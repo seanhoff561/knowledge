@@ -7,9 +7,11 @@ The questions that matter most, each with an honest number, and every number con
 Two parts:
 
 - **Beliefs**: 238 statements across 13 categories (reality, mind, religion, cosmos, Earth, history, health, ethics, living well, economics, politics, psychology, the future). Each has a probability of being true, a short explanation, evidence for and against, sources, and links to the beliefs it rests on, implies, or rules out. The logical links are checked so the numbers stay consistent.
-- **Acting**: 158 actions for everyday life, each with a probability that it helps, how-to steps, evidence, exceptions, and links to the beliefs it rests on. Organized into sections: Metacognition, Behavior, Organization (with a priority ladder), Schedule (daily, weekly, monthly, yearly, plus automation and money order), and Places, poverty, and upbringing (step-by-step paths from 14 common situations).
+- **Acting**: 159 actions for everyday life, each with a probability that it helps, how-to steps, evidence, exceptions, and links to the beliefs it rests on. Organized into sections: Metacognition, Behavior, Organization (with a priority ladder), Schedule (daily, weekly, monthly, yearly, plus automation and money order), and Places, poverty, and upbringing (step-by-step paths from 14 common situations).
 
 Each part has an Introduction, Index (sort and filter), Graph, Line, and Yours (enter your own numbers and see where you disagree or contradict yourself; stored only in your browser).
+
+Every article shows its number as a frequency too ("about 1 in 10"), and the introduction and Metacognition page explain what percentages mean, with a converter. Blue links go to other beliefs and actions; gold links open the [Grokipedia](https://grokipedia.com) article on a person, place, thing or idea mentioned in the text (the first mention on each page).
 
 ## Files
 
@@ -19,6 +21,7 @@ Each part has an Introduction, Index (sort and filter), Graph, Line, and Yours (
 - `data/acting.json` — actions, plus the section pages, schedule and places pathways
 - `data/prose-*.json` — summaries, evidence and sources for each belief
 - `data/aprose-*.json` — summaries, how-to steps, evidence and sources for each action
+- `data/glossary.json` — terms linked to Grokipedia: page title `g`, the words that link to it `m`, and `i: 1` to ignore case
 - `build.py` — merges the skeleton and prose into `data/beliefs.json`
 
 ## Changing a belief

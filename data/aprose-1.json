@@ -683,5 +683,29 @@
    "Maslach & Leiter 2016, Understanding the burnout experience, World Psychiatry",
    "Ekers et al. 2014, PLoS ONE, behavioural activation meta-analysis"
   ]
+ },
+ {
+  "id": "a-freq",
+  "s": "A percentage is easier to use when it is turned into a count. Saying \"11%\" invites people to round it to zero; saying \"about 1 in 9\" or \"in 100 cases like this, about 11\" makes the risk concrete. The same move keeps high confidence honest: if you hold ten beliefs at 90%, about one of them is probably wrong, which is what [[r-degrees|holding beliefs as degrees]] means. Studies find that people reason about risks and test results far more accurately when numbers are given as natural frequencies, and frequency thinking supports [[y-calibration|calibration]]. It is 85% rather than higher because the gains vary by task and the habit does not fix every error.",
+  "how": [
+   "When you see a percentage, say it as \"about N in M\" before deciding what it means.",
+   "For a single event, picture 100 copies of the situation and count how many go each way.",
+   "For your own 90% beliefs, ask which one in ten is most likely to be the wrong one."
+  ],
+  "for": [
+   "Gigerenzer and Hoffrage (1995) found that correct Bayesian answers rose from about 16% with probability formats to about 46% with natural frequencies.",
+   "Hoffrage, Lindsey, Hertwig and Gigerenzer (2000) showed doctors and lawyers interpret test results more accurately when statistics are given as frequencies.",
+   "Calibration training, which judges confidence by how often stated percentages come true, improves forecasting accuracy (Mellers et al. 2014)."
+  ],
+  "against": [
+   "The size of the frequency advantage varies across tasks and studies, and some researchers attribute much of it to clearer problem structure rather than the format itself.",
+   "Some probabilities describe one-off events, where \"in 100 cases like this\" is an imaginative device rather than a real count."
+  ],
+  "src": [
+   "Gigerenzer & Hoffrage 1995, Psychological Review",
+   "Hoffrage, Lindsey, Hertwig & Gigerenzer 2000, Science",
+   "Gigerenzer 2002, Calculated Risks",
+   "Mellers et al. 2014, Psychological Science"
+  ]
  }
 ]

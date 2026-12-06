@@ -6,6 +6,8 @@ Sources:
                        plus the section pages, the schedule and the places pathways
   data/prose-*.json    summaries, evidence and sources for beliefs
   data/aprose-*.json   summaries, how-to steps, evidence and sources for actions
+  data/glossary.json   people, places, things and concepts linked to Grokipedia:
+                       {"g": page title, "m": [words that link to it], "i": 1 to ignore case}
 
 Run from anywhere:  python build.py
 
@@ -109,6 +111,20 @@ def main():
         if r not in byid:
             problems.append(f"sections/schedule/places refer to unknown id {r}")
 
+    # glossary of Grokipedia links
+    gloss = load("glossary.json") if os.path.exists(os.path.join(DATA, "glossary.json")) else []
+    words = {}
+    for e in gloss:
+        if not re.fullmatch(r"[^\s#?]+", e.get("g", "")):
+            problems.append(f"glossary: bad page title {e.get('g')!r}")
+        if not e.get("m"):
+            problems.append(f"glossary: {e.get('g')} has no words")
+        for w in e.get("m", []):
+            k = w.lower() if e.get("i") else w
+            if k in words and words[k] != e["g"]:
+                problems.append(f"glossary: '{w}' points to both {words[k]} and {e['g']}")
+            words[k] = e["g"]
+
     if problems:
         print(f"{len(problems)} problem(s); beliefs.json was NOT updated:")
         for p in problems:
@@ -123,11 +139,12 @@ def main():
         "sections": ac.get("sections", []),
         "schedule": ac.get("schedule", {}),
         "places": ac.get("places", []),
+        "gloss": gloss,
     }
     with open(os.path.join(DATA, "beliefs.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     nb, na = len(sk["items"]), len(ac["items"])
-    print(f"Wrote data/beliefs.json: {nb} beliefs, {na} actions, {checks} logical checks, all satisfied.")
+    print(f"Wrote data/beliefs.json: {nb} beliefs, {na} actions, {checks} logical checks, all satisfied, {len(gloss)} Grokipedia links.")
 
 
 if __name__ == "__main__":

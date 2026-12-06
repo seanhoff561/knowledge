@@ -109,6 +109,28 @@
    ]
   },
   {
+   "id": "a-freq",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Translate percentages into frequencies (\"about 1 in 9\", \"in 100 cases like this, about 11\"), and remember that a belief held at 90% should still be wrong about 1 time in 10.",
+   "r": [
+    [
+     "bld",
+     "r-degrees"
+    ],
+    [
+     "bld",
+     "y-calibration"
+    ],
+    [
+     "bld",
+     "a-pct"
+    ]
+   ]
+  },
+  {
    "id": "a-mindread",
    "c": "a-think",
    "k": "action",
@@ -2632,6 +2654,10 @@
      "a-baserate"
     ],
     [
+     "Translate the number into a frequency: 10% is about 1 in 10, 90% is wrong about 1 time in 10.",
+     "a-freq"
+    ],
+    [
      "Adjust for the specific evidence, and check it fits your other beliefs.",
      "a-consistent"
     ],
@@ -2656,7 +2682,8 @@
       "a-pct",
       "a-pct-others",
       "a-senses",
-      "a-mindread"
+      "a-mindread",
+      "a-freq"
      ]
     ],
     [

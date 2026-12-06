@@ -142,6 +142,24 @@ body[data-mode="a"] .sub{display:flex}
 .stp .k{color:var(--ink);font-weight:500;line-height:26px}
 .stp .v{color:var(--ink2);font-size:14.5px}
 .stp .end::before{content:"→";border-color:var(--green);color:var(--green)}
+.pcx{border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:18px 18px 14px;margin:18px 0 8px}
+.pcx .top2{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.pcx .pv{font-size:34px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.5px;min-width:96px}
+.pcx .pf{color:var(--ink);font-size:16px}
+.pcx input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0 4px}
+.pcx .pres{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.pcx .lines{color:var(--ink2);font-size:14.5px;line-height:1.6}
+.pcx .lines b{color:var(--ink);font-weight:500}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:340px;margin:12px 0 4px}
+.grid100 i{aspect-ratio:1;border-radius:50%;background:var(--bg4);display:block}
+.grid100 i.on{background:var(--blue)}
+.gcap{font-size:12px;color:var(--mut)}
+.pts{margin:6px 0 0;padding:0;list-style:none}
+.pts li{position:relative;padding:8px 0 8px 18px;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15.5px;line-height:1.6}
+.pts li::before{content:"";position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.pts li b{color:var(--ink);font-weight:600}
+.freq{color:var(--ink2);font-size:14px;margin:8px 0 0}
+.freq b{color:var(--ink);font-weight:500}
 .flash{animation:fl 1.6s ease}
 @keyframes fl{0%{box-shadow:0 0 0 2px var(--blue)}100%{box-shadow:0 0 0 2px transparent}}
 
@@ -288,6 +306,9 @@ svg .nl.dim{display:none}
 .sum{font-family:var(--serif);font-size:18px;line-height:1.66;color:var(--ink);margin:22px 0 0}
 .art a.bl,.reveal a.bl,.sec a.bl{color:#8cc3ee;border-bottom:1px solid rgba(140,195,238,.3)}
 .art a.bl:hover{border-bottom-color:#8cc3ee}
+a.gk{color:#dcb866;border-bottom:1px dotted rgba(220,184,102,.6)}
+a.gk:hover{border-bottom:1px solid #dcb866}
+.intro .ldot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px 0 1px;vertical-align:1px}
 .art h3{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:30px 0 10px}
 .ev{margin:0;padding:0;list-style:none}
 .ev li{position:relative;padding:6px 0 6px 18px;color:var(--ink2);font-size:15px;line-height:1.55}
@@ -461,11 +482,99 @@ function pc(p) {
 const short = t => String(t).replace(/\.$/, '');
 const clip = (t, n) => { t = short(t); return t.length > n ? t.slice(0, n - 2).replace(/[\s,;:]+\S*$/, '') + '…' : t; };
 const plain = s => String(s || '').replace(/\[\[([A-Za-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, txt) => txt || (B[id] ? short(B[id].t) : id));
-const linkify = s => esc(s).replace(/\[\[([A-Za-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, txt) =>
-  B[id] ? `<a class="bl" href="#${id}">${txt || esc(short(B[id].t))}</a>` : (txt || esc(id)));
+/* Grokipedia links: the first mention of each glossary term on a page turns gold and opens Grokipedia */
+let GK = null;
+function buildGloss() {
+  const map = new Map(), ws = new Set();
+  for (const e of D.gloss || []) for (const w of e.m) { map.set(e.i ? 'i:' + w.toLowerCase() : 'c:' + w, e.g); ws.add(w); }
+  const alts = [...ws].sort((a, b) => b.length - a.length).map(w => w.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'));
+  GK = alts.length ? {map, re: new RegExp('(?<![\\p{L}\\p{N}_-])(?:' + alts.join('|') + ')(?![\\p{L}\\p{N}_-])', 'giu')} : null;
+}
+const gkUrl = g => 'https://grokipedia.com/page/' + encodeURIComponent(g);
+function gk(s, seen) {
+  s = String(s || '');
+  if (!GK) return esc(s);
+  let out = '', last = 0;
+  for (const m of s.matchAll(GK.re)) {
+    const w = m[0], g = GK.map.get('c:' + w) || GK.map.get('i:' + w.toLowerCase());
+    if (!g || seen.has(g)) continue;
+    seen.add(g);
+    out += esc(s.slice(last, m.index)) + `<a class="gk" href="${gkUrl(g)}" target="_blank" rel="noopener" title="${esc(g.replace(/_/g, ' '))} on Grokipedia (opens in a new tab)">${esc(w)}</a>`;
+    last = m.index + w.length;
+  }
+  return out + esc(s.slice(last));
+}
+const LRE = /\[\[([A-Za-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
+function linkify(s, seen) {
+  s = String(s || ''); seen = seen || new Set();
+  let out = '', last = 0;
+  for (const m of s.matchAll(LRE)) {
+    const id = m[1], txt = m[2];
+    out += gk(s.slice(last, m.index), seen) + (B[id] ? `<a class="bl" href="#${id}">${esc(txt || short(B[id].t))}</a>` : esc(txt || id));
+    last = m.index + m[0].length;
+  }
+  return out + gk(s.slice(last), seen);
+}
 const pill = id => B[id] ? `<a class="ap" href="#${id}"><b style="color:${pc(B[id].p)}">${fmt(B[id].p)}</b>${esc(clip(B[id].t, 46))}</a>` : '';
 const pills = ids => `<div class="aps">${(ids || []).map(pill).join('')}</div>`;
 const catLabel = b => b.part === 'a' ? `${SEC[CAT[b.c].sec].n} · ${CAT[b.c].n}` : CAT[b.c].n;
+function freq(p) {
+  const q = p / 100;
+  if (q <= 0) return 'never';
+  if (q >= 1) return 'always';
+  if (q < 0.05) return `1 in ${Math.round(1 / q).toLocaleString()}`;
+  if (q > 0.95) { const n = Math.round(1 / (1 - q)); return `${(n - 1).toLocaleString()} in ${n.toLocaleString()}`; }
+  if (q <= .5) { const n = Math.round(1 / q); if (Math.abs(100 / n - p) <= 0.5) return `1 in ${n}`; }
+  else { const n = Math.round(1 / (1 - q)); if (n <= 12 && Math.abs(100 / n - (100 - p)) <= 0.5) return `${n - 1} in ${n}`; }
+  const gcd = (a, b) => b ? gcd(b, a % b) : a, P = Math.round(p), g = gcd(P, 100);
+  return `${P / g} in ${100 / g}`;
+}
+const about = p => (p <= 0 || p >= 100 ? '' : 'about ') + freq(p);
+function oddsStr(p) {
+  const q = Math.min(Math.max(p / 100, 1e-6), 1 - 1e-6), r = q >= .5 ? q / (1 - q) : (1 - q) / q;
+  const f = r < 10 ? String(+r.toFixed(1)) : Math.round(r).toLocaleString();
+  return Math.abs(q - .5) < 1e-9 ? 'even odds (1 to 1)' : `${f} to 1 ${q >= .5 ? 'in favor' : 'against'}`;
+}
+function freqLine(b) {
+  const f = `<b>${about(b.p)}</b>`;
+  if (b.k === 'action') return `Of many actions rated like this, ${f} should turn out to help. Odds ${oddsStr(b.p)}.`;
+  if (b.k === 'forecast') return `Of many forecasts made at this level, ${f} should come true. Odds ${oddsStr(b.p)}.`;
+  if (b.k === 'moral') return `Of many moral claims rated like this, ${f} should win agreement on reflection. Odds ${oddsStr(b.p)}.`;
+  return `Of many claims held at this confidence, ${f} should turn out true. Odds ${oddsStr(b.p)}.`;
+}
+function pctConverter(v) {
+  return `<div class="pcx" data-pcx><div class="top2"><span class="pv" data-pv></span><span class="pf" data-pf></span></div>
+<input type="range" min="0" max="100" step="1" value="${v}" data-pcr aria-label="Try a percentage">
+<div class="pres">${[0.1, 1, 5, 11, 25, 50, 75, 90, 99, 99.9].map(x => `<button class="chip" data-pcset="${x}">${x}%</button>`).join('')}</div>
+<div class="lines" data-pl></div><div class="grid100" data-pg>${'<i></i>'.repeat(100)}</div><div class="gcap" data-pgc></div></div>`;
+}
+function setPct(box, p) {
+  const q = p / 100, n = Math.round(p);
+  box.querySelector('[data-pv]').textContent = fmt(p); box.querySelector('[data-pv]').style.color = pc(p);
+  box.querySelector('[data-pf]').textContent = about(p);
+  box.querySelector('[data-pl]').innerHTML = `Odds: <b>${oddsStr(p)}</b>.<br>In 100 situations like this, it happens about <b>${+(q * 100).toFixed(1)}</b> times and does not happen about <b>${+((1 - q) * 100).toFixed(1)}</b> times.<br>If you hold 10 beliefs at this level, expect about <b>${+(q * 10).toFixed(1)}</b> to be true and <b>${+((1 - q) * 10).toFixed(1)}</b> to be false.`;
+  $$('[data-pg] i', box).forEach((d, i) => d.classList.toggle('on', i < n));
+  box.querySelector('[data-pgc]').textContent = p > 0 && p < 1 ? `Each dot is 1 in 100. ${fmt(p)} is less than one dot: ${about(p)}.` : p > 99 && p < 100 ? `Each dot is 1 in 100. The missing ${+(100 - p).toFixed(2)}% is less than one dot: ${about(100 - p)} cases go the other way.` : 'Each dot is 1 in 100.';
+}
+document.addEventListener('input', e => { if (e.target.matches('[data-pcr]')) setPct(e.target.closest('[data-pcx]'), +e.target.value); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-pcset]'); if (b) { const box = b.closest('[data-pcx]'), v = +b.dataset.pcset; box.querySelector('[data-pcr]').value = Math.round(v); setPct(box, v); } });
+const initPct = () => $$('[data-pcx]').forEach(box => setPct(box, +box.querySelector('[data-pcr]').value));
+function pctExplainer() {
+  return `<p>A percentage is a statement about how often. The clearest way to read one is to turn it into a count.</p>
+${pctConverter(11)}
+<ul class="pts">
+<li><b>Picture many cases.</b> 11% means about 1 in 9. If you could replay a situation 100 times, it would happen about 11 times and not happen about 89. For a one-off event that cannot be replayed, imagine many similar situations and count.</li>
+<li><b>High confidence still means some misses.</b> A belief at 90% should be wrong about 1 time in 10. If you hold ten beliefs at 90%, expect about one of them to be false. That is not a failure; it is what 90% means. Being right every single time would mean the number should have been higher.</li>
+<li><b>One outcome does not prove a number wrong.</b> If a 30% forecast comes true, the forecast was not wrong; 30% things happen about 3 times in 10. Numbers are judged across many claims: of everything rated 30%, about 30% should come true. This is called calibration.</li>
+<li><b>Near the ends, small differences are huge.</b> 99% is wrong 1 time in 100; 99.9% is wrong 1 time in 1,000, ten times less often. The same is true at the bottom: 1% and 0.1% are 1 in 100 and 1 in 1,000. That is why the line view stretches the ends.</li>
+<li><b>0% and 100% mean impossible and certain.</b> No amount of evidence could move them, so this document avoids them and writes “under 0.1%” or “over 99.9%” instead.</li>
+<li><b>Odds are another way to say it.</b> 75% is 3 to 1 in favor; 10% is 9 to 1 against; 50% is even odds.</li>
+<li><b>Chains multiply.</b> Two independent things that are each 90% likely are both true only about 81% of the time. Ten independent 90% steps in an argument all hold only about 35% of the time, which is why long chains of reasoning need every step checked.</li>
+<li><b>Repeated risks add up.</b> A 1% risk each year is about a 26% risk over 30 years. Small daily choices, like wearing a seatbelt or not smoking, matter because they are repeated thousands of times.</li>
+<li><b>Ask “1 in how many?” about relative risks.</b> “Doubles your risk” can mean going from 1 in 10,000 to 2 in 10,000, which may matter much less than it sounds. Always ask for the starting number.</li>
+<li><b>Low is not zero, and stakes matter.</b> A 5% chance is 1 in 20: such things happen all the time. A small chance of something catastrophic can deserve more attention than a large chance of something trivial.</li>
+</ul>`;
+}
 function oddsText(u, p) {
   const d = lg(u) - lg(p), r = Math.exp(Math.abs(d));
   if (r < 1.3) return 'close to this document';
@@ -522,6 +631,7 @@ fetch('data/beliefs.json').then(r => { if (!r.ok) throw new Error(r.status); ret
 function init(data) {
   D = data;
   for (const s of D.sections || []) SEC[s.id] = s;
+  buildGloss();
   for (const c of D.cats) { CAT[c.id] = c; CATS[c.part || 'b'].push(c); }
   for (const it of D.items) { it.part = CAT[it.c].part || 'b'; B[it.id] = it; ORD[it.part].push(it.id); OUT[it.id] = []; INC[it.id] = []; NB[it.id] = new Set(); }
   for (const it of D.items) for (const [t, o] of (it.r || [])) {
@@ -603,7 +713,7 @@ function showView() {
   refreshView();
 }
 function refreshView() {
-  if (view === 'intro') { $('#v-intro').innerHTML = INTRO[mode]; }
+  if (view === 'intro') { $('#v-intro').innerHTML = INTRO[mode]; initPct(); }
   if (view === 'index') { syncFilters(); renderList(); }
   if (view === 'graph') { showGraph(); if (pendingFocus && G[mode]) { G[mode].focus(pendingFocus); pendingFocus = null; } }
   if (view === 'line') drawSpec();
@@ -673,11 +783,15 @@ function buildIntros() {
 <h2>Reading the numbers</h2>
 <div class="scale"></div>
 <div class="scalel"><span>almost certainly false</span><span>a coin flip</span><span>almost certainly true</span></div>
-<p style="margin-top:16px">A number means slightly different things for different kinds of claim:</p>
+<h2 id="x-pct">What a percentage means</h2>
+${pctExplainer()}
+<h2>Kinds of claim</h2>
+<p>A number means slightly different things for different kinds of claim:</p>
 <dl class="defs">${['empirical', 'historical', 'philosophical', 'moral', 'forecast'].map(k => `<dt>${KN[k]}</dt><dd>${esc(D.kinds[k] || '')}</dd>`).join('')}</dl>
 <p style="margin-top:18px">Each belief also has a grade for how firm the evidence is, separate from how likely it is. A claim can be 50% and settled (a fair coin) or 50% and wide open.</p>
 <dl class="defs">${Object.keys(GN).map(g => `<dt>${GN[g]} <span class="mut">(${grades[g]})</span></dt><dd>${esc((D.grades[g] || '').replace(/^[^:]*:\s*/, ''))}</dd>`).join('')}</dl>
 <h2>How the links work</h2>
+<p><span class="ldot" style="background:#8cc3ee"></span> <b>Blue links</b> go to other beliefs and actions in this app. <span class="ldot" style="background:#dcb866"></span> <b>Gold links</b> open the <a class="gk" href="https://grokipedia.com" target="_blank" rel="noopener">Grokipedia</a> article on a person, place, thing or idea in a new tab, so you can learn the background. Each is linked the first time it appears on a page. Between beliefs, the links have exact meanings:</p>
 ${linkDefs}
 <p style="margin-top:16px">The <a href="#graph">graph</a> shows all of these at once, and the <a href="#line">line</a> places every belief on one scale. In <a href="#yours">Yours</a> you can enter your own numbers, see where you disagree most, and check whether your own beliefs are consistent with each other.</p>
 <h2>Categories</h2>
@@ -714,7 +828,9 @@ ${linkDefs}
 <h2>Reading the numbers</h2>
 <div class="scale"></div>
 <div class="scalel"><span>probably harmful</span><span>a toss-up</span><span>almost always helps</span></div>
+<p style="margin-top:16px">Read each number as a count. An action at 90% should turn out to help about 9 times in 10, so about 1 in 10 actions rated 90% will be wrong for most people. An action at 70% is closer to 7 in 10. Every article shows its number as a count like this, and the <a href="#metacognition" data-scroll="x-pct">Metacognition</a> page explains how to read percentages in full, with a converter you can try.</p>
 <p style="margin-top:16px">Grades work as for beliefs: <b>Settled</b> (${aGrades.E}) means strong, converging evidence; <b>Supported</b> (${aGrades.S}) means good evidence with some debate about size or scope; <b>Contested</b> (${aGrades.C}) means the evidence is thinner or experts disagree.</p>
+<p><span class="ldot" style="background:#8cc3ee"></span> <b>Blue links</b> go to other actions and beliefs here. <span class="ldot" style="background:#dcb866"></span> <b>Gold links</b> open the <a class="gk" href="https://grokipedia.com" target="_blank" rel="noopener">Grokipedia</a> article on a person, place, thing or idea in a new tab, for background on anything you want to learn more about.</p>
 <p>These are general guidance for most people, not medical, legal, or financial advice for your particular case. Where your situation is unusual, the articles say what to watch for, and a professional who knows you should have the last word.</p>
 <h2>Categories</h2>
 <div class="cats">${catCards('a')}</div>
@@ -729,17 +845,20 @@ function catRows(cid) {
 }
 function renderSection() {
   const s = SEC[secId]; if (!s) return;
-  let h = `<h1>${esc(s.n)}</h1><p class="lede">${esc(s.d)}</p><p class="ip">${esc(s.intro || '')}</p>`;
+  const seen = new Set();
+  let h = `<h1>${esc(s.n)}</h1><p class="lede">${esc(s.d)}</p><p class="ip">${gk(s.intro, seen)}</p>`;
   if (s.loop) h += `<h2 id="x-loop">The core loop</h2><ol class="loop">${s.loop.map(([t, id]) => `<li><div><div class="x">${esc(t)}</div>${pills([id])}</div></li>`).join('')}</ol>`;
+  if (secId === 'metacognition') h += `<h2 id="x-pct">What a percentage means</h2><div class="ip">${pctExplainer()}</div>`;
   if (s.dose) h += `<h2 id="x-dose">How much practice</h2><div class="tbl">${s.dose.map(([k, v, ids]) => `<div class="tr${k === 'Never' ? ' no' : ''}"><div class="k">${esc(k)}</div><div class="v">${esc(v)}${pills(ids)}</div></div>`).join('')}</div>`;
   if (s.core) h += `<h2 id="x-core">The short version</h2><ol class="loop">${s.core.map(([t, id]) => `<li><div><div class="x">${esc(t)}</div>${pills([id])}</div></li>`).join('')}</ol>`;
   if (s.ladder) h += `<h2 id="x-ladder">Priority ladder</h2><ol class="ladder">${s.ladder.map(([k, v, ids]) => `<li><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>${pills(ids)}</li>`).join('')}</ol><p class="note">${esc(s.ladder_note || '')}</p>`;
   if (secId === 'schedule') h += scheduleHtml();
-  if (secId === 'places') h += placesHtml();
+  if (secId === 'places') h += placesHtml(seen);
   const cs = CATS.a.filter(c => c.sec === secId);
   if (cs.length) h += `<h2>${secId === 'places' ? 'Situation-specific actions' : 'All actions in this section'}</h2>` + cs.map(c => catRows(c.id)).join('');
   if (secId === 'schedule') h += `<p class="note" style="margin-top:30px">The schedule draws on actions from every section. Their full articles are in the <a class="lk" href="#acting-index">index</a>.</p>`;
   $('#secb').innerHTML = h;
+  initPct();
 }
 function scheduleHtml() {
   const S = D.schedule || {};
@@ -753,10 +872,10 @@ function scheduleHtml() {
   h += `<p class="note" style="margin-top:18px">Not starting from a stable life? See <a class="lk" href="#places">Places, poverty, and upbringing</a> for the path from where you are to here.</p>`;
   return h;
 }
-function placesHtml() {
+function placesHtml(seen) {
   const P = D.places || [];
   let h = `<h2>Find your starting point</h2><div class="plist">${P.map(p => `<a href="#places" data-scroll="pl-${p.id}">${esc(p.n)}</a>`).join('')}</div>`;
-  h += P.map(p => `<div class="place" id="pl-${p.id}"><h3>${esc(p.n)}</h3><div class="who">${esc(p.who)}</div><p class="pd">${esc(p.d)}</p><ol class="stp">${p.stages.map(st => `<li><div class="k">${esc(st.n)}</div><div class="v">${esc(st.t)}</div>${pills(st.a)}</li>`).join('')}<li class="end"><div class="k"><a class="lk" href="#schedule">The full schedule</a></div></li></ol></div>`).join('');
+  h += P.map(p => `<div class="place" id="pl-${p.id}"><h3>${esc(p.n)}</h3><div class="who">${esc(p.who)}</div><p class="pd">${gk(p.d, seen)}</p><ol class="stp">${p.stages.map(st => `<li><div class="k">${esc(st.n)}</div><div class="v">${gk(st.t, seen)}</div>${pills(st.a)}</li>`).join('')}<li class="end"><div class="k"><a class="lk" href="#schedule">The full schedule</a></div></li></ol></div>`).join('');
   return h;
 }
 
@@ -874,7 +993,7 @@ function renderPanel() {
   const g6 = uniq(outT('con').concat(inT('con'))); if (g6.length) groups.push(['In tension with', 'evidence for one weighs against the other', g6.map(o => line(o))]);
   const g7 = inT('bld').filter(o => B[o].part === part); if (g7.length) groups.push(['Supports', part === 'a' ? 'actions that build on this one' : 'beliefs that rest on this one', g7.map(o => line(o))]);
   const acts = part === 'b' ? inT('bld').filter(o => B[o].part === 'a').sort((x, y) => B[y].p - B[x].p) : [];
-  const used = USED[id] || [];
+  const used = USED[id] || [], seen = new Set();
 
   panel.innerHTML = `<div class="ph">
   <a class="crumb" href="#${hashOf(part, 'index')}" data-cat="${b.c}">${esc(catLabel(b))} · ${i + 1} of ${order.length}</a>
@@ -886,14 +1005,15 @@ function renderPanel() {
   <div class="part">${part === 'a' ? 'Action' : 'Belief'}</div>
   <h1>${esc(b.t)}</h1>
   <div class="big"><span class="bp" style="color:${pc(b.p)}">${fmt(b.p)}</span><span class="bl">${PL[b.k] || 'probability true'}</span></div>
+  <p class="freq">${freqLine(b)}</p>
   <div class="trk"><div class="ln"></div>${tks.map(t => `<div class="tk" style="left:${X(t)}%"></div>`).join('')}<div class="mk" style="left:${X(b.p)}%;background:${pc(b.p)}"></div>${m != null ? `<div class="my" id="pmy" style="left:${X(m)}%" title="You"></div>` : '<div class="my" id="pmy" style="display:none"></div>'}</div>
   <div class="trkl">${tks.map(t => `<span style="left:${X(t)}%">${t}</span>`).join('')}</div>
   <div class="tags"><span class="tag" title="${esc(D.kinds[b.k] || '')}">${KN[b.k] || b.k}</span><span class="tag g-${b.g}" title="${esc(D.grades[b.g] || '')}">${GN[b.g]}</span><span class="tag" title="Links to other items">${DEG[id]} connection${DEG[id] === 1 ? '' : 's'}</span></div>
   <p class="mean">${esc(D.kinds[b.k] || '')}</p>
-  ${b.s ? `<p class="sum">${linkify(b.s)}</p>` : ''}
-  ${b.how && b.how.length ? `<h3>How to do it</h3><ol class="how">${b.how.map(x => `<li>${linkify(x)}</li>`).join('')}</ol>` : ''}
-  ${b.for && b.for.length ? `<h3>Evidence for</h3><ul class="ev for">${b.for.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : ''}
-  ${b.against && b.against.length ? `<h3>${part === 'a' ? 'Exceptions, risks, and what remains uncertain' : 'Against, and what remains uncertain'}</h3><ul class="ev ag">${b.against.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : ''}
+  ${b.s ? `<p class="sum">${linkify(b.s, seen)}</p>` : ''}
+  ${b.how && b.how.length ? `<h3>How to do it</h3><ol class="how">${b.how.map(x => `<li>${linkify(x, seen)}</li>`).join('')}</ol>` : ''}
+  ${b.for && b.for.length ? `<h3>Evidence for</h3><ul class="ev for">${b.for.map(x => `<li>${linkify(x, seen)}</li>`).join('')}</ul>` : ''}
+  ${b.against && b.against.length ? `<h3>${part === 'a' ? 'Exceptions, risks, and what remains uncertain' : 'Against, and what remains uncertain'}</h3><ul class="ev ag">${b.against.map(x => `<li>${linkify(x, seen)}</li>`).join('')}</ul>` : ''}
   ${groups.length ? `<h3>Logical connections</h3>` + groups.map(([h, sub, items]) => `<div class="cg"><div class="h">${h} <span>· ${sub}</span></div>${items.join('')}</div>`).join('') : ''}
   ${acts.length ? `<h3>What to do about it</h3><div class="cg"><div class="h">Actions that rest on this belief</div>${acts.map(o => line(o)).join('')}</div>` : ''}
   ${used.length ? `<h3>Where it fits</h3><div class="used">${used.map(u => `<a href="#${u.hash}" data-scroll="${u.scroll}">${esc(u.label)} <span>→</span></a>`).join('')}</div>` : ''}
