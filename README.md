@@ -14,6 +14,13 @@ Views: Introduction, Index (sort and filter), Graph, Spectrum, and Yours (enter 
 - `data/beliefs.json` — the merged data the app loads
 - `data/skeleton.json` — statements, probabilities, categories and logical relations
 - `data/prose-*.json` — summaries, evidence and sources for each belief
+- `build.py` — merges the skeleton and prose into `data/beliefs.json`
+
+## Changing a belief
+
+1. Edit `data/skeleton.json` (statement `t`, probability `p`, relations `r`) or a `data/prose-*.json` file (summary `s`, `for`, `against`, `src`). In summaries, link to another belief with `[[id]]` or `[[id|link text]]`.
+2. Run `python build.py`. It checks that every link exists and that the numbers obey the logical relations (`imp`: A cannot be more likely than what it implies; `ex`: two exclusive claims sum to at most 100; `not`: opposites sum to exactly 100). If anything fails it lists the problems and leaves `beliefs.json` unchanged.
+3. Commit and push. GitHub Pages updates the site within about a minute.
 
 ## Run locally
 
