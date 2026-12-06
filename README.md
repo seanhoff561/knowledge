@@ -2,7 +2,7 @@
 
 A globe you can spin through all of time, and the questions that matter most, each with an honest number, and every number connected to the others.
 
-**Live site:** https://seanhoff561.github.io/beliefs/
+**Live site:** https://seanhoff561.github.io/knowledge/
 
 Three parts:
 
