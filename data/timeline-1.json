@@ -1,0 +1,1069 @@
+[
+ {
+  "id": "t-c-pre",
+  "pre": true,
+  "n": "Before the Big Bang: the open questions",
+  "g": "Cosmological_argument",
+  "v": "universe",
+  "d": "Nobody knows what, if anything, came before the Big Bang, or whether \"before\" even means anything there. The open questions are old: why there is something rather than nothing, whether time had a beginning, whether a God or a simulator made our universe, and why physical constants seem suited to life. No current observation can test the answers.",
+  "pins": [
+   {
+    "n": "Hanover",
+    "g": "Hanover",
+    "ll": [
+     9.74,
+     52.37
+    ],
+    "k": "idea",
+    "d": "Leibniz, working here, asked in 1714 why there is something rather than nothing."
+   },
+   {
+    "n": "Hippo Regius",
+    "g": "Hippo_Regius",
+    "ll": [
+     7.75,
+     36.88
+    ],
+    "k": "idea",
+    "d": "As bishop here, Augustine argued the world was made with time, not in time."
+   },
+   {
+    "n": "Nizamiyya of Baghdad",
+    "g": "Al-Nizamiyya_of_Baghdad",
+    "ll": [
+     44.37,
+     33.31
+    ],
+    "k": "idea",
+    "d": "Al-Ghazali taught here before arguing in 1095 that the world must have a beginning."
+   },
+   {
+    "n": "University of Oxford",
+    "g": "University_of_Oxford",
+    "ll": [
+     -1.25,
+     51.75
+    ],
+    "k": "idea",
+    "d": "Nick Bostrom published his simulation argument here in 2003."
+   }
+  ],
+  "b": [
+   "r-limits",
+   "g-creator",
+   "g-none",
+   "r-sim",
+   "c-finetune",
+   "c-multiverse"
+  ]
+ },
+ {
+  "id": "t-c-planck",
+  "bb": 1e-43,
+  "n": "The Planck epoch",
+  "g": "Quantum_gravity",
+  "v": "universe",
+  "d": "In the first 10^-43 seconds, the universe was so hot and dense that gravity and quantum effects were equally strong. No tested theory describes this moment: general relativity and quantum mechanics give conflicting answers here. A theory of quantum gravity, still missing, is needed to say what happened.",
+  "pins": [
+   {
+    "n": "KU Leuven",
+    "g": "KU_Leuven",
+    "ll": [
+     4.7,
+     50.88
+    ],
+    "k": "idea",
+    "d": "Georges Lemaître, a priest and physicist here, proposed in 1931 that the universe began as a single \"primeval atom\"."
+   },
+   {
+    "n": "Humboldt University of Berlin",
+    "g": "Humboldt_University_of_Berlin",
+    "ll": [
+     13.39,
+     52.52
+    ],
+    "k": "people",
+    "d": "Max Planck, professor here, defined the natural units of length and time in 1899."
+   },
+   {
+    "n": "Perimeter Institute",
+    "g": "Perimeter_Institute_for_Theoretical_Physics",
+    "ll": [
+     -80.53,
+     43.46
+    ],
+    "k": "tech",
+    "d": "A center for research on quantum gravity in Waterloo, Canada."
+   }
+  ],
+  "b": [
+   "c-incomplete",
+   "c-gr"
+  ]
+ },
+ {
+  "id": "t-c-inflation",
+  "bb": 1e-36,
+  "n": "Cosmic inflation",
+  "g": "Inflaton",
+  "v": "universe",
+  "d": "Between about 10^-36 and 10^-32 seconds, space probably expanded by a factor of at least 10^26. Inflation explains why the universe looks flat and nearly identical in every direction, and its quantum ripples became the seeds of galaxies. It fits the data well but is unproven: its predicted primordial gravitational waves have not been found, and some versions imply many universes.",
+  "pins": [
+   {
+    "n": "SLAC",
+    "g": "SLAC_National_Accelerator_Laboratory",
+    "ll": [
+     -122.2,
+     37.42
+    ],
+    "k": "idea",
+    "d": "Alan Guth worked out the idea of inflation here in December 1979."
+   },
+   {
+    "n": "MIT",
+    "g": "Massachusetts_Institute_of_Technology",
+    "ll": [
+     -71.09,
+     42.36
+    ],
+    "k": "people",
+    "d": "Guth's home institution for most of his work on inflation."
+   },
+   {
+    "n": "BICEP and Keck Array, South Pole",
+    "g": "BICEP_and_Keck_Array",
+    "ll": [
+     0.0,
+     -89.99
+    ],
+    "k": "tech",
+    "d": "Telescopes hunting inflation's gravitational waves; a 2014 claimed detection turned out to be dust."
+   }
+  ],
+  "b": [
+   "c-multiverse",
+   "r-occam",
+   "r-realism"
+  ]
+ },
+ {
+  "id": "t-c-qgp",
+  "bb": 1e-06,
+  "n": "Quark-gluon plasma and the surplus of matter",
+  "g": "Quark–gluon_plasma",
+  "v": "universe",
+  "d": "For about the first microsecond, quarks and gluons moved freely in a plasma hotter than 10^12 K, then bound into protons and neutrons. For every billion matter–antimatter pairs there was about one extra matter particle; the pairs annihilated into light, and everything made of atoms comes from the leftovers. Why matter won is unexplained.",
+  "pins": [
+   {
+    "n": "CERN",
+    "g": "CERN",
+    "ll": [
+     6.05,
+     46.23
+    ],
+    "k": "tech",
+    "d": "The Large Hadron Collider recreates droplets of quark-gluon plasma in lead-ion collisions."
+   },
+   {
+    "n": "Brookhaven National Laboratory",
+    "g": "Brookhaven_National_Laboratory",
+    "ll": [
+     -72.88,
+     40.87
+    ],
+    "k": "tech",
+    "d": "Its RHIC collider showed in 2005 that the plasma behaves like a nearly perfect liquid."
+   },
+   {
+    "n": "Fermilab",
+    "g": "Fermilab",
+    "ll": [
+     -88.26,
+     41.83
+    ],
+    "k": "tech",
+    "d": "Studies neutrinos for a matter-antimatter difference that could explain the surplus."
+   }
+  ],
+  "b": [
+   "c-qm",
+   "c-incomplete"
+  ]
+ },
+ {
+  "id": "t-c-bbn",
+  "bb": 180,
+  "n": "The first atomic nuclei",
+  "g": "Big_Bang_nucleosynthesis",
+  "v": "universe",
+  "d": "Between about 10 seconds and 20 minutes, protons and neutrons fused into helium, deuterium and a trace of lithium. The predicted mix, about 75% hydrogen and 25% helium by mass, matches what astronomers measure in the oldest gas, a strong confirmation of the Big Bang. Lithium is the exception: old stars hold about three times less than predicted.",
+  "pins": [
+   {
+    "n": "George Washington University",
+    "g": "George_Washington_University",
+    "ll": [
+     -77.05,
+     38.9
+    ],
+    "k": "idea",
+    "d": "Ralph Alpher and George Gamow worked out Big Bang element formation here in 1948."
+   },
+   {
+    "n": "W. M. Keck Observatory",
+    "g": "W._M._Keck_Observatory",
+    "ll": [
+     -155.47,
+     19.83
+    ],
+    "k": "tech",
+    "d": "Measured primordial deuterium in distant gas clouds, fixing the density of ordinary matter."
+   }
+  ],
+  "b": [
+   "c-bigbang",
+   "r-consensus",
+   "r-science"
+  ]
+ },
+ {
+  "id": "t-c-cmb",
+  "bb": 12000000000000.0,
+  "n": "Atoms form and light breaks free",
+  "g": "Cosmic_microwave_background",
+  "v": "universe",
+  "d": "About 380,000 years after the Big Bang, the universe cooled to about 3,000 K and electrons joined nuclei to form neutral atoms. Light could then travel freely. That light, stretched into microwaves, still fills the sky at 2.725 K; its tiny ripples fix the universe's age at 13.8 billion years and show that most matter is dark.",
+  "pins": [
+   {
+    "n": "Holmdel Horn Antenna",
+    "g": "Holmdel_Horn_Antenna",
+    "ll": [
+     -74.18,
+     40.39
+    ],
+    "k": "tech",
+    "d": "Arno Penzias and Robert Wilson found the microwave background here by accident in 1964."
+   },
+   {
+    "n": "Princeton University",
+    "g": "Princeton_University",
+    "ll": [
+     -74.66,
+     40.35
+    ],
+    "k": "people",
+    "d": "Robert Dicke's group here had predicted the signal and explained the discovery."
+   },
+   {
+    "n": "Atacama Cosmology Telescope",
+    "g": "Atacama_Cosmology_Telescope",
+    "ll": [
+     -67.79,
+     -22.96
+    ],
+    "k": "tech",
+    "d": "Mapped the background's fine detail from 5,190 m in the Chilean Andes."
+   }
+  ],
+  "b": [
+   "c-bigbang",
+   "c-age",
+   "c-darkmatter"
+  ]
+ },
+ {
+  "id": "t-c-dark",
+  "ago": 13740000000,
+  "n": "The cosmic dark ages",
+  "g": "Chronology_of_the_universe",
+  "v": "universe",
+  "d": "For about 100 million years there were no stars, only cooling hydrogen and helium and invisible dark matter, about five times more abundant than ordinary matter. Dark matter pulled itself into clumps and drew gas in after it. The only signal from this era is faint 21-centimeter radio emission from hydrogen, which no experiment has yet clearly detected.",
+  "pins": [
+   {
+    "n": "Harvard University",
+    "g": "Harvard_University",
+    "ll": [
+     -71.12,
+     42.37
+    ],
+    "k": "tech",
+    "d": "Harold Ewen and Edward Purcell first detected hydrogen's 21-centimeter radio line here in 1951."
+   },
+   {
+    "n": "Carnegie Institution, Washington",
+    "g": "Carnegie_Institution_for_Science",
+    "ll": [
+     -77.07,
+     38.94
+    ],
+    "k": "people",
+    "d": "Vera Rubin's measurements of spinning galaxies here made the case for dark matter."
+   },
+   {
+    "n": "Square Kilometre Array (Low), Murchison",
+    "g": "Square_Kilometre_Array",
+    "ll": [
+     116.67,
+     -26.7
+    ],
+    "k": "tech",
+    "d": "Radio telescope in remote Western Australia built to detect hydrogen from the dark ages."
+   }
+  ],
+  "b": [
+   "c-darkmatter",
+   "r-realism"
+  ]
+ },
+ {
+  "id": "t-c-firststars",
+  "ago": 13650000000,
+  "n": "The first stars ignite",
+  "g": "Stellar_population",
+  "v": "universe",
+  "d": "Roughly 100 to 200 million years after the Big Bang, gas in dark-matter clumps collapsed into the first stars. Made only of hydrogen and helium, they were probably tens to hundreds of times the Sun's mass and lived a few million years. Their explosions forged the first carbon, oxygen and iron. None has been observed directly yet.",
+  "pins": [
+   {
+    "n": "Caltech",
+    "g": "California_Institute_of_Technology",
+    "ll": [
+     -118.13,
+     34.14
+    ],
+    "k": "idea",
+    "d": "Fowler's lab here confirmed Fred Hoyle's predicted carbon resonance, key to how stars make carbon."
+   },
+   {
+    "n": "Australian National University",
+    "g": "Australian_National_University",
+    "ll": [
+     149.12,
+     -35.28
+    ],
+    "k": "tech",
+    "d": "Its astronomers found SMSS J0313-6708 in 2014, a star with almost no iron, made from first-star debris."
+   }
+  ],
+  "b": [
+   "c-finetune",
+   "c-laws"
+  ]
+ },
+ {
+  "id": "t-c-galaxies",
+  "ago": 13500000000,
+  "n": "The first galaxies, seen by Webb",
+  "g": "James_Webb_Space_Telescope",
+  "v": "universe",
+  "d": "The James Webb Space Telescope, launched in 2021, has found galaxies already shining about 280 to 300 million years after the Big Bang, such as JADES-GS-z14-0. Many early galaxies are brighter and more common than models predicted. Astronomers treat this as a puzzle about how fast stars formed, not as evidence against the Big Bang.",
+  "pins": [
+   {
+    "n": "Guiana Space Centre",
+    "g": "Guiana_Space_Centre",
+    "ll": [
+     -52.77,
+     5.24
+    ],
+    "k": "event",
+    "d": "Webb launched from Kourou on an Ariane 5 on 25 December 2021."
+   },
+   {
+    "n": "Space Telescope Science Institute",
+    "g": "Space_Telescope_Science_Institute",
+    "ll": [
+     -76.62,
+     39.33
+    ],
+    "k": "tech",
+    "d": "Runs Webb's science operations from Baltimore."
+   },
+   {
+    "n": "Goddard Space Flight Center",
+    "g": "Goddard_Space_Flight_Center",
+    "ll": [
+     -76.85,
+     38.99
+    ],
+    "k": "tech",
+    "d": "NASA center that managed Webb's construction."
+   }
+  ],
+  "b": [
+   "c-bigbang",
+   "c-age",
+   "r-degrees"
+  ]
+ },
+ {
+  "id": "t-c-reion",
+  "ago": 13100000000,
+  "n": "Starlight reionizes the universe",
+  "g": "Reionization",
+  "v": "universe",
+  "d": "Ultraviolet light from early stars and galaxies stripped electrons from the hydrogen between galaxies. The process was about half done some 700 million years after the Big Bang and finished by about 1 billion years. Quasar spectra and the microwave background both record when it happened.",
+  "pins": [
+   {
+    "n": "Sloan Digital Sky Survey, Apache Point",
+    "g": "Sloan_Digital_Sky_Survey",
+    "ll": [
+     -105.82,
+     32.78
+    ],
+    "k": "tech",
+    "d": "Its distant quasars showed in 2001 the last traces of neutral hydrogen before reionization ended."
+   },
+   {
+    "n": "MeerKAT, Karoo",
+    "g": "MeerKAT",
+    "ll": [
+     21.44,
+     -30.71
+    ],
+    "k": "tech",
+    "d": "South Africa's radio site, also home to the HERA array that searches for hydrogen's signal from this era."
+   }
+  ],
+  "b": [
+   "r-senses",
+   "c-laws"
+  ]
+ },
+ {
+  "id": "t-c-milkyway",
+  "ago": 13000000000,
+  "n": "The Milky Way takes shape",
+  "g": "Milky_Way",
+  "v": "galaxy",
+  "d": "Our galaxy's oldest stars are about 13 billion years old, so it began assembling within the first billion years from gas and merging small galaxies. Today it is a barred spiral about 100,000 light-years across with 100 to 400 billion stars. The Sun orbits about 26,000 light-years from the center, where a black hole of 4 million solar masses sits.",
+  "pins": [
+   {
+    "n": "University of Padua",
+    "g": "University_of_Padua",
+    "ll": [
+     11.88,
+     45.41
+    ],
+    "k": "idea",
+    "d": "Galileo, teaching here, saw in 1610 that the Milky Way is made of countless stars."
+   },
+   {
+    "n": "Paranal Observatory",
+    "g": "Paranal_Observatory",
+    "ll": [
+     -70.4,
+     -24.63
+    ],
+    "k": "tech",
+    "d": "Tracked stars orbiting the central black hole, work honored by the 2020 Nobel Prize."
+   },
+   {
+    "n": "European Space Operations Centre",
+    "g": "European_Space_Operations_Centre",
+    "ll": [
+     8.62,
+     49.87
+    ],
+    "k": "tech",
+    "d": "Operated the Gaia spacecraft, which mapped nearly 2 billion stars."
+   }
+  ],
+  "b": [
+   "c-intel",
+   "c-life",
+   "c-darkmatter"
+  ]
+ },
+ {
+  "id": "t-c-gse",
+  "ago": 10500000000,
+  "n": "A dwarf galaxy crashes into the Milky Way",
+  "g": "Gaia_Sausage",
+  "v": "galaxy",
+  "d": "About 10 billion years ago (estimates range from 8 to 11), a dwarf galaxy perhaps a quarter of the Milky Way's mass at the time collided with it and was torn apart. Its stars still move on long, partly backward orbits through the inner halo, which is how Gaia data revealed the merger in 2018. The collision probably helped puff up the thick disk.",
+  "pins": [
+   {
+    "n": "University of Groningen",
+    "g": "University_of_Groningen",
+    "ll": [
+     6.54,
+     53.24
+    ],
+    "k": "people",
+    "d": "Amina Helmi's team here named the merged galaxy Gaia-Enceladus in 2018."
+   },
+   {
+    "n": "Institute of Astronomy, Cambridge",
+    "g": "University_of_Cambridge",
+    "ll": [
+     0.09,
+     52.21
+    ],
+    "k": "people",
+    "d": "Vasily Belokurov's group here found the same debris and called it the Gaia Sausage."
+   }
+  ],
+  "b": [
+   "r-science",
+   "r-senses"
+  ]
+ },
+ {
+  "id": "t-c-noon",
+  "ago": 10000000000,
+  "n": "Cosmic noon: peak star formation",
+  "g": "Star_formation",
+  "v": "universe",
+  "d": "About 10 billion years ago, galaxies formed stars roughly ten times faster than they do today, and quasars, powered by gas falling into giant black holes, were at their most common. Since then the cosmic star-formation rate has fallen as galaxies used up and heated their gas. Roughly half of all stars had formed by about 9 billion years ago.",
+  "pins": [
+   {
+    "n": "Palomar Observatory",
+    "g": "Palomar_Observatory",
+    "ll": [
+     -116.86,
+     33.36
+    ],
+    "k": "tech",
+    "d": "Maarten Schmidt showed here in 1963 that quasar 3C 273 is billions of light-years away."
+   },
+   {
+    "n": "Parkes Observatory",
+    "g": "Parkes_Observatory",
+    "ll": [
+     148.26,
+     -33.0
+    ],
+    "k": "tech",
+    "d": "Pinpointed 3C 273 in 1962 as the Moon passed in front of it."
+   }
+  ],
+  "b": [
+   "r-senses",
+   "c-laws"
+  ]
+ },
+ {
+  "id": "t-c-darkenergy",
+  "ago": 6000000000,
+  "n": "Cosmic expansion starts to speed up",
+  "g": "Dark_energy",
+  "v": "universe",
+  "d": "About 6 billion years ago, the push of dark energy overtook the pull of matter, and the expansion of the universe began to accelerate. Two teams discovered this in 1998 using exploding white dwarfs as distance markers. Dark energy is about 70% of the universe's energy; it may be constant, but DESI results in 2024 and 2025 hint that it is weakening.",
+  "pins": [
+   {
+    "n": "Lawrence Berkeley National Laboratory",
+    "g": "Lawrence_Berkeley_National_Laboratory",
+    "ll": [
+     -122.25,
+     37.88
+    ],
+    "k": "people",
+    "d": "Saul Perlmutter's Supernova Cosmology Project, one of the two discovery teams, was based here."
+   },
+   {
+    "n": "Cerro Tololo Inter-American Observatory",
+    "g": "Cerro_Tololo_Inter-American_Observatory",
+    "ll": [
+     -70.81,
+     -30.17
+    ],
+    "k": "tech",
+    "d": "Both teams found and measured many of their distant supernovae here."
+   },
+   {
+    "n": "Kitt Peak National Observatory",
+    "g": "Kitt_Peak_National_Observatory",
+    "ll": [
+     -111.6,
+     31.96
+    ],
+    "k": "tech",
+    "d": "Home of DESI, which has mapped tens of millions of galaxies to trace dark energy over time."
+   }
+  ],
+  "b": [
+   "c-forever",
+   "c-incomplete",
+   "c-gr"
+  ]
+ },
+ {
+  "id": "t-c-supernova",
+  "ago": 4568500000,
+  "n": "A dying star seeds the solar nebula",
+  "g": "Aluminium-26",
+  "v": "solar",
+  "d": "Meteorites contain the decay products of short-lived radioactive atoms such as aluminium-26, which must have been made in a star shortly before the solar system formed. A nearby supernova, or the winds of a massive star, probably delivered them to our parent cloud and may have helped trigger its collapse. Aluminium-26 heat later melted the first small planetesimals.",
+  "pins": [
+   {
+    "n": "Murchison meteorite fall site",
+    "g": "Murchison_meteorite",
+    "ll": [
+     145.2,
+     -36.62
+    ],
+    "k": "event",
+    "d": "Fell in Victoria, Australia, in 1969; it holds stardust grains older than the Sun."
+   },
+   {
+    "n": "University of Chicago",
+    "g": "University_of_Chicago",
+    "ll": [
+     -87.6,
+     41.79
+    ],
+    "k": "tech",
+    "d": "Edward Anders's group here isolated the first presolar grains from meteorites in 1987."
+   },
+   {
+    "n": "Las Campanas Observatory",
+    "g": "Magellan_Telescopes",
+    "ll": [
+     -70.69,
+     -29.01
+    ],
+    "k": "event",
+    "d": "Ian Shelton spotted supernova 1987A here, the nearest seen since the telescope was invented."
+   }
+  ],
+  "b": [
+   "e-age",
+   "r-time"
+  ]
+ },
+ {
+  "id": "t-c-sun",
+  "ago": 4568000000,
+  "n": "The Sun and its disk of dust form",
+  "g": "Formation_and_evolution_of_the_Solar_System",
+  "v": "solar",
+  "d": "About 4.568 billion years ago, a collapsing fragment of a gas cloud formed the Sun, surrounded by a flat disk of gas and dust. The date comes from the oldest solids in meteorites, calcium-aluminium-rich inclusions, dated by lead isotopes. Within a few million years, dust in the disk clumped into planetesimals, the building blocks of the planets.",
+  "pins": [
+   {
+    "n": "Allende meteorite fall site",
+    "g": "Allende_meteorite",
+    "ll": [
+     -105.32,
+     26.97
+    ],
+    "k": "event",
+    "d": "Over two tonnes fell in Chihuahua in 1969; its white inclusions are the oldest dated solids."
+   },
+   {
+    "n": "Atacama Large Millimeter Array",
+    "g": "Atacama_Large_Millimeter_Array",
+    "ll": [
+     -67.75,
+     -23.02
+    ],
+    "k": "tech",
+    "d": "Imaged the ringed planet-forming disk around the young star HL Tauri in 2014."
+   },
+   {
+    "n": "Königsberg (Kaliningrad)",
+    "g": "Königsberg",
+    "ll": [
+     20.51,
+     54.71
+    ],
+    "k": "idea",
+    "d": "Immanuel Kant proposed here in 1755 that the solar system formed from a spinning cloud."
+   }
+  ],
+  "b": [
+   "e-age",
+   "e-young",
+   "c-life-solar"
+  ]
+ },
+ {
+  "id": "t-c-co2",
+  "ahead": 600000000,
+  "n": "The brightening Sun starves plants of carbon dioxide",
+  "g": "Future_of_Earth",
+  "v": "earth",
+  "d": "The Sun grows about 1% brighter every 110 million years. Warmer conditions speed up rock weathering, which pulls carbon dioxide out of the air; in roughly 600 million years it may fall too low for most plants to photosynthesize. As plants fail, oxygen declines and animals die out; estimates for the end of complex life range from about 0.8 to 1.5 billion years.",
+  "pins": [
+   {
+    "n": "Mauna Loa Observatory",
+    "g": "Mauna_Loa_Observatory",
+    "ll": [
+     -155.58,
+     19.54
+    ],
+    "k": "tech",
+    "d": "Has measured the air's carbon dioxide continuously since 1958."
+   },
+   {
+    "n": "Amazon rainforest",
+    "g": "Amazon_rainforest",
+    "ll": [
+     -62.0,
+     -3.5
+    ],
+    "k": "life",
+    "d": "The largest rainforest, among the plant life that would fade as carbon dioxide runs short."
+   }
+  ],
+  "b": [
+   "v-future",
+   "v-xrisk",
+   "e-evolution"
+  ]
+ },
+ {
+  "id": "t-c-oceans",
+  "ahead": 1500000000,
+  "n": "The oceans boil away",
+  "g": "Runaway_greenhouse_effect",
+  "v": "earth",
+  "d": "When the Sun is about 10% brighter, perhaps 1 to 1.5 billion years from now, water vapor will reach the upper atmosphere, where sunlight splits it and hydrogen escapes to space. Over the following hundreds of millions of years the oceans are lost and Earth becomes hot and dry like Venus. Microbes may survive in refuges until then. Clouds make the timing uncertain.",
+  "pins": [
+   {
+    "n": "Death Valley",
+    "g": "Death_Valley",
+    "ll": [
+     -116.87,
+     36.46
+    ],
+    "k": "place",
+    "d": "Holds the highest reliably measured air temperature on Earth, 54 °C."
+   },
+   {
+    "n": "Dallol",
+    "g": "Dallol_(hydrothermal_system)",
+    "ll": [
+     40.3,
+     14.24
+    ],
+    "k": "life",
+    "d": "Hot, acidic, salty pools in Ethiopia that test the limits of microbial life."
+   },
+   {
+    "n": "Grand Prismatic Spring",
+    "g": "Grand_Prismatic_Spring",
+    "ll": [
+     -110.84,
+     44.53
+    ],
+    "k": "life",
+    "d": "Its colors come from heat-loving microbes, the kind of life that may last longest."
+   }
+  ],
+  "b": [
+   "c-life-solar",
+   "c-life"
+  ]
+ },
+ {
+  "id": "t-c-andromeda",
+  "ahead": 4500000000,
+  "n": "The Milky Way meets Andromeda",
+  "g": "Andromeda–Milky_Way_collision",
+  "v": "galaxy",
+  "d": "Andromeda, 2.5 million light-years away, is approaching at about 110 km/s. Older forecasts had a near-certain collision in about 4.5 billion years; a 2025 study using Gaia and Hubble data puts the chance of a merger within 10 billion years at about 50%, and within 5 billion years at about 2%. If they merge, almost no stars would collide.",
+  "pins": [
+   {
+    "n": "Mount Wilson Observatory",
+    "g": "Mount_Wilson_Observatory",
+    "ll": [
+     -118.06,
+     34.23
+    ],
+    "k": "tech",
+    "d": "Edwin Hubble found a Cepheid star in Andromeda here in 1923, proving it a separate galaxy."
+   },
+   {
+    "n": "University of Helsinki",
+    "g": "University_of_Helsinki",
+    "ll": [
+     24.95,
+     60.17
+    ],
+    "k": "people",
+    "d": "Till Sawala's team here ran the 2025 simulations that revised the odds."
+   },
+   {
+    "n": "Isfahan",
+    "g": "Isfahan",
+    "ll": [
+     51.67,
+     32.65
+    ],
+    "k": "idea",
+    "d": "Al-Sufi, working at the Buyid court, recorded Andromeda as a \"small cloud\" in 964."
+   }
+  ],
+  "b": [
+   "a-update",
+   "r-degrees"
+  ]
+ },
+ {
+  "id": "t-c-redgiant",
+  "ahead": 5000000000,
+  "n": "The Sun swells into a red giant",
+  "g": "Red_giant",
+  "v": "solar",
+  "d": "In about 5 billion years the Sun runs out of hydrogen in its core and starts to swell. By about 7.6 billion years from now it will be more than 200 times its present width and a few thousand times as bright, swallowing Mercury and Venus. Earth's fate is uncertain: the Sun's mass loss pushes its orbit outward, but tidal drag probably pulls it in.",
+  "pins": [
+   {
+    "n": "Harvard College Observatory",
+    "g": "Harvard–Smithsonian_Center_for_Astrophysics",
+    "ll": [
+     -71.13,
+     42.38
+    ],
+    "k": "people",
+    "d": "Cecilia Payne showed here in 1925 that stars are made mostly of hydrogen."
+   },
+   {
+    "n": "Sudbury Neutrino Observatory",
+    "g": "Sudbury_Neutrino_Observatory",
+    "ll": [
+     -81.2,
+     46.48
+    ],
+    "k": "tech",
+    "d": "Its neutrino counts confirmed in 2001 how hydrogen fusion powers the Sun's core."
+   }
+  ],
+  "b": [
+   "r-induction",
+   "v-xrisk"
+  ]
+ },
+ {
+  "id": "t-c-whitedwarf",
+  "ahead": 8000000000,
+  "n": "The Sun becomes a white dwarf",
+  "g": "White_dwarf",
+  "v": "solar",
+  "d": "About 8 billion years from now, the Sun sheds its outer layers as a glowing planetary nebula that fades within tens of thousands of years. What remains is a white dwarf: a carbon and oxygen core with about half the Sun's present mass, packed into a ball roughly the size of Earth. With no fuel left, it shines only by stored heat and slowly cools.",
+  "pins": [
+   {
+    "n": "Mount Wilson Observatory",
+    "g": "Mount_Wilson_Observatory",
+    "ll": [
+     -118.06,
+     34.23
+    ],
+    "k": "tech",
+    "d": "Walter Adams's 1915 spectrum here showed that Sirius B, a white dwarf, is extremely dense."
+   },
+   {
+    "n": "Yerkes Observatory",
+    "g": "Yerkes_Observatory",
+    "ll": [
+     -88.56,
+     42.57
+    ],
+    "k": "people",
+    "d": "Subrahmanyan Chandrasekhar, based here, explained how quantum pressure holds white dwarfs up."
+   }
+  ],
+  "b": [
+   "c-qm",
+   "r-induction"
+  ]
+ },
+ {
+  "id": "t-c-horizon",
+  "ahead": 150000000000,
+  "n": "Other galaxies vanish from view",
+  "g": "Future_of_an_expanding_universe",
+  "v": "universe",
+  "d": "Accelerating expansion carries distant galaxies away faster than their light can keep up. In roughly 100 to 150 billion years, every galaxy beyond the Local Group will have faded beyond detection, leaving the merged Milky Way and Andromeda alone in the dark. Astronomers then could not see the expansion that reveals the Big Bang.",
+  "pins": [
+   {
+    "n": "Lowell Observatory",
+    "g": "Lowell_Observatory",
+    "ll": [
+     -111.66,
+     35.2
+    ],
+    "k": "tech",
+    "d": "Vesto Slipher measured here from 1912 that most galaxies are moving away from us."
+   },
+   {
+    "n": "Vanderbilt University",
+    "g": "Vanderbilt_University",
+    "ll": [
+     -86.8,
+     36.14
+    ],
+    "k": "idea",
+    "d": "Robert Scherrer, with Lawrence Krauss, argued in 2007 that future astronomers would lose the evidence for the Big Bang."
+   }
+  ],
+  "b": [
+   "c-forever",
+   "r-limits"
+  ]
+ },
+ {
+  "id": "t-c-laststars",
+  "ahead": 100000000000000,
+  "n": "The last stars burn out",
+  "g": "Red_dwarf",
+  "v": "galaxy",
+  "d": "Star formation fades as galaxies run out of gas. The smallest stars, red dwarfs, burn for up to about 10 trillion years, and the last of them should form and die by about 100 trillion years from now. After that, galaxies hold only white dwarfs, neutron stars, brown dwarfs and black holes, all slowly cooling in the dark.",
+  "pins": [
+   {
+    "n": "Union Observatory, Johannesburg",
+    "g": "Johannesburg",
+    "ll": [
+     28.08,
+     -26.18
+    ],
+    "k": "tech",
+    "d": "Robert Innes found Proxima Centauri, the nearest star and a red dwarf, here in 1915."
+   },
+   {
+    "n": "La Silla Observatory",
+    "g": "La_Silla_Observatory",
+    "ll": [
+     -70.73,
+     -29.26
+    ],
+    "k": "tech",
+    "d": "The TRAPPIST telescope here found the red dwarf TRAPPIST-1 with seven Earth-sized planets."
+   },
+   {
+    "n": "University of Michigan",
+    "g": "University_of_Michigan",
+    "ll": [
+     -83.74,
+     42.28
+    ],
+    "k": "idea",
+    "d": "Fred Adams and Greg Laughlin mapped the universe's far future in eras here in 1997."
+   }
+  ],
+  "b": [
+   "c-life",
+   "v-future"
+  ]
+ },
+ {
+  "id": "t-c-degenerate",
+  "ahead": 1e+30,
+  "n": "The degenerate era: do protons decay?",
+  "g": "Proton_decay",
+  "v": "galaxy",
+  "d": "From about 10^15 to 10^40 years, only stellar remnants are left. Close encounters fling most of them out of galaxies, and many others fall into central black holes. If protons decay, as many unified theories predict, even white dwarfs and planets eventually evaporate. Experiments show the proton lifetime exceeds about 10^34 years, and protons may be stable forever.",
+  "pins": [
+   {
+    "n": "Super-Kamiokande",
+    "g": "Super-Kamiokande",
+    "ll": [
+     137.31,
+     36.43
+    ],
+    "k": "tech",
+    "d": "A 50,000-tonne water tank 1 km under a Japanese mountain, watching for a proton to decay."
+   },
+   {
+    "n": "Sanford Underground Research Facility",
+    "g": "Sanford_Underground_Research_Facility",
+    "ll": [
+     -103.75,
+     44.35
+    ],
+    "k": "tech",
+    "d": "Former gold mine in South Dakota, being fitted with the DUNE detector, which will also look for proton decay."
+   }
+  ],
+  "b": [
+   "c-qm",
+   "r-degrees"
+  ]
+ },
+ {
+  "id": "t-c-blackholes",
+  "ahead": 1e+67,
+  "n": "The black hole era",
+  "g": "Hawking_radiation",
+  "v": "universe",
+  "d": "After about 10^40 years, black holes are the main objects left. Stephen Hawking showed in 1974 that they should slowly leak radiation and lose mass: a black hole of the Sun's mass would take about 10^67 years to evaporate, and the largest up to about 10^100 years. Hawking radiation has never been observed, but most physicists expect it is real.",
+  "pins": [
+   {
+    "n": "University of Cambridge",
+    "g": "University_of_Cambridge",
+    "ll": [
+     0.1,
+     52.21
+    ],
+    "k": "idea",
+    "d": "Hawking derived black hole radiation while working here."
+   },
+   {
+    "n": "LIGO Hanford",
+    "g": "LIGO",
+    "ll": [
+     -119.41,
+     46.46
+    ],
+    "k": "tech",
+    "d": "Detected gravitational waves from merging black holes for the first time in 2015, with its Louisiana twin."
+   },
+   {
+    "n": "Mauna Kea Observatories",
+    "g": "Mauna_Kea_Observatories",
+    "ll": [
+     -155.47,
+     19.82
+    ],
+    "k": "tech",
+    "d": "Its dishes joined the Event Horizon Telescope, which imaged a black hole's shadow in 2019."
+   }
+  ],
+  "b": [
+   "c-gr",
+   "r-realism"
+  ]
+ },
+ {
+  "id": "t-c-heatdeath",
+  "ahead": 1e+100,
+  "n": "Heat death",
+  "g": "Heat_death_of_the_universe",
+  "v": "universe",
+  "d": "Once the last black holes evaporate, after about 10^100 years, the universe is a thin, ever-colder bath of photons and stray particles. Entropy nears its maximum and nothing more can happen: no stars, chemistry or life. This is the likeliest ending on current evidence; speculative alternatives include a vacuum decay, a Big Rip, and Roger Penrose's idea that a new universe follows.",
+  "pins": [
+   {
+    "n": "University of Glasgow",
+    "g": "University_of_Glasgow",
+    "ll": [
+     -4.29,
+     55.87
+    ],
+    "k": "idea",
+    "d": "Lord Kelvin warned here in 1852 of a universal tendency toward the dissipation of energy."
+   },
+   {
+    "n": "ETH Zurich",
+    "g": "ETH_Zurich",
+    "ll": [
+     8.55,
+     47.38
+    ],
+    "k": "idea",
+    "d": "Rudolf Clausius coined the word entropy here in 1865."
+   },
+   {
+    "n": "University of Vienna",
+    "g": "University_of_Vienna",
+    "ll": [
+     16.36,
+     48.21
+    ],
+    "k": "people",
+    "d": "Ludwig Boltzmann explained entropy here as a count of possible arrangements."
+   }
+  ],
+  "b": [
+   "c-forever",
+   "g-meaning",
+   "v-future"
+  ]
+ }
+]

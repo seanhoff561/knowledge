@@ -1,0 +1,2091 @@
+[
+ {
+  "id": "t-e-earth-forms",
+  "ago": 4540000000,
+  "n": "Earth forms from the dust around the young Sun",
+  "g": "Age_of_Earth",
+  "v": "earth",
+  "d": "Dust and rock circling the newborn Sun clumped into planetesimals, which collided and merged into Earth over roughly 10 to 100 million years. The surface was molten, heated by impacts and radioactive decay. Meteorites that formed at the same time give the age: about 4.54 billion years, with an uncertainty of about 1%.",
+  "pins": [
+   {
+    "n": "Meteor Crater",
+    "g": "Meteor_Crater",
+    "ll": [
+     -111.02,
+     35.03
+    ],
+    "k": "place",
+    "d": "Fragments of the Canyon Diablo iron meteorite from here gave Clair Patterson his 1956 age for Earth."
+   },
+   {
+    "n": "Argonne National Laboratory",
+    "g": "Argonne_National_Laboratory",
+    "ll": [
+     -87.98,
+     41.71
+    ],
+    "k": "tech",
+    "d": "Where Patterson measured meteorite lead isotopes in 1953."
+   },
+   {
+    "n": "Allende meteorite fall site",
+    "g": "Allende_meteorite",
+    "ll": [
+     -105.32,
+     26.97
+    ],
+    "k": "life",
+    "d": "Its calcium-aluminum-rich inclusions, 4.567 billion years old, are the oldest solids known from the solar system."
+   },
+   {
+    "n": "Murchison meteorite fall site",
+    "g": "Murchison_meteorite",
+    "ll": [
+     145.2,
+     -36.62
+    ],
+    "k": "life",
+    "d": "Contains amino acids and stardust grains older than the Sun."
+   }
+  ],
+  "b": [
+   "e-age",
+   "e-young",
+   "r-time"
+  ]
+ },
+ {
+  "id": "t-e-moon-impact",
+  "ago": 4510000000,
+  "n": "A Mars-sized body strikes Earth and makes the Moon",
+  "g": "Giant-impact_hypothesis",
+  "v": "earth",
+  "d": "Within about 100 million years of Earth's formation, a body roughly the size of Mars, often called Theia, probably struck the young planet. Debris thrown into orbit gathered into the Moon. The leading evidence is that Moon rocks have almost the same oxygen isotopes as Earth's mantle and very little iron or water. Details of the collision are still debated.",
+  "pins": [
+   {
+    "n": "Lyndon B. Johnson Space Center",
+    "g": "Johnson_Space_Center",
+    "ll": [
+     -95.09,
+     29.56
+    ],
+    "k": "tech",
+    "d": "Stores most of the 382 kg of rock brought back by Apollo."
+   },
+   {
+    "n": "Launch Complex 39A",
+    "g": "Kennedy_Space_Center_Launch_Complex_39A",
+    "ll": [
+     -80.6,
+     28.61
+    ],
+    "k": "tech",
+    "d": "Launch pad of the Apollo missions that collected the samples."
+   },
+   {
+    "n": "Wenchang Space Launch Site",
+    "g": "Wenchang_Space_Launch_Site",
+    "ll": [
+     110.95,
+     19.61
+    ],
+    "k": "tech",
+    "d": "Launched Chang'e 5 and 6, which returned young lunar basalts and the first far-side samples."
+   }
+  ],
+  "b": [
+   "c-laws",
+   "r-science"
+  ]
+ },
+ {
+  "id": "t-e-zircons",
+  "ago": 4400000000,
+  "n": "Tiny crystals show water on the early Earth",
+  "g": "Jack_Hills",
+  "v": "earth",
+  "d": "Zircon grains from Western Australia crystallized about 4.4 billion years ago, only about 140 million years after Earth formed. Their oxygen isotopes suggest they formed from rock that had touched liquid water, so the Hadean Earth probably already had a solid crust and oceans. The grains survived because zircon is extremely hard and resists weathering.",
+  "pins": [
+   {
+    "n": "Jack Hills",
+    "g": "Jack_Hills",
+    "ll": [
+     117.17,
+     -26.13
+    ],
+    "k": "place",
+    "d": "Source of the oldest known pieces of Earth, zircons dated to 4.404 billion years."
+   },
+   {
+    "n": "Australian National University",
+    "g": "Australian_National_University",
+    "ll": [
+     149.12,
+     -35.28
+    ],
+    "k": "tech",
+    "d": "Where the SHRIMP ion microprobe used to date single zircon grains was built."
+   },
+   {
+    "n": "University of Wisconsin–Madison",
+    "g": "University_of_Wisconsin–Madison",
+    "ll": [
+     -89.41,
+     43.08
+    ],
+    "k": "idea",
+    "d": "Where the 2001 oxygen-isotope study argued for early liquid water."
+   }
+  ],
+  "b": [
+   "e-age",
+   "r-senses",
+   "a-update"
+  ]
+ },
+ {
+  "id": "t-e-oldest-rocks",
+  "ago": 4000000000,
+  "n": "The oldest surviving rocks",
+  "g": "Acasta_Gneiss",
+  "v": "earth",
+  "d": "Rocks as old as about 4.0 billion years survive in northern Canada, the first fragments of continental crust still intact. Older ages, up to 4.3 billion years, have been claimed for Quebec's Nuvvuagittuq belt but are disputed. Earth was also probably being hit by many large impacts in this period, though how intense this bombardment was is uncertain.",
+  "pins": [
+   {
+    "n": "Acasta Gneiss",
+    "g": "Acasta_Gneiss",
+    "ll": [
+     -115.53,
+     65.17
+    ],
+    "k": "place",
+    "d": "Gneiss on an island in the Acasta River dated to about 4.03 billion years."
+   },
+   {
+    "n": "Nuvvuagittuq Greenstone Belt",
+    "g": "Nuvvuagittuq_Greenstone_Belt",
+    "ll": [
+     -77.67,
+     58.27
+    ],
+    "k": "place",
+    "d": "Volcanic rocks on Hudson Bay dated to 3.8 or possibly 4.3 billion years."
+   },
+   {
+    "n": "Isua Greenstone Belt",
+    "g": "Isua_Greenstone_Belt",
+    "ll": [
+     -49.83,
+     65.17
+    ],
+    "k": "place",
+    "d": "Greenland's 3.8 billion-year-old rocks, some of the oldest formed under water."
+   }
+  ],
+  "b": [
+   "e-young",
+   "r-consensus"
+  ]
+ },
+ {
+  "id": "t-e-first-life",
+  "ago": 3700000000,
+  "n": "The earliest signs of life",
+  "g": "Earliest_known_life_forms",
+  "v": "earth",
+  "d": "Carbon in Greenland's 3.7 billion-year-old rocks is enriched in the light isotope that living cells prefer, a possible sign of life. Clearer evidence comes from Western Australia, where stromatolites, layered mounds built by microbial mats, grew about 3.48 to 3.43 billion years ago. Each claim is debated, but by about 3.5 billion years ago life was almost certainly present.",
+  "pins": [
+   {
+    "n": "Isua Greenstone Belt",
+    "g": "Isua_Greenstone_Belt",
+    "ll": [
+     -49.83,
+     65.17
+    ],
+    "k": "life",
+    "d": "Graphite here, and disputed 3.7 billion-year-old stromatolites, may be the oldest traces of life."
+   },
+   {
+    "n": "Strelley Pool",
+    "g": "Pilbara_Craton",
+    "ll": [
+     119.15,
+     -21.18
+    ],
+    "k": "life",
+    "d": "Cone-shaped stromatolites about 3.43 billion years old."
+   },
+   {
+    "n": "Barberton Greenstone Belt",
+    "g": "Barberton_Greenstone_Belt",
+    "ll": [
+     31.0,
+     -25.9
+    ],
+    "k": "life",
+    "d": "South African rocks with microbial mats about 3.4 to 3.2 billion years old."
+   },
+   {
+    "n": "Hamelin Pool",
+    "g": "hamelin_pool_marine_nature_reserve",
+    "ll": [
+     114.18,
+     -26.4
+    ],
+    "k": "life",
+    "d": "Living stromatolites in Shark Bay show what these ancient mats looked like."
+   }
+  ],
+  "b": [
+   "e-abiogenesis",
+   "e-common",
+   "c-life",
+   "a-disconfirm"
+  ]
+ },
+ {
+  "id": "t-e-cyanobacteria",
+  "ago": 2700000000,
+  "n": "Cyanobacteria begin to make oxygen",
+  "g": "Cyanobacteria",
+  "v": "earth",
+  "d": "At some point between about 3.0 and 2.7 billion years ago, cyanobacteria evolved photosynthesis that splits water and releases oxygen. At first the oxygen reacted with dissolved iron in the oceans, which settled out as banded iron formations, layered rocks of iron oxide and silica. These formations, mostly 2.7 to 1.8 billion years old, supply most of the iron mined today.",
+  "pins": [
+   {
+    "n": "Karijini National Park",
+    "g": "Karijini_National_Park",
+    "ll": [
+     118.3,
+     -22.5
+    ],
+    "k": "place",
+    "d": "Gorges cut through the 2.5 billion-year-old banded iron of the Hamersley Range."
+   },
+   {
+    "n": "Mesabi Range",
+    "g": "Mesabi_Range",
+    "ll": [
+     -93.07,
+     47.5
+    ],
+    "k": "tech",
+    "d": "Minnesota's iron range, mined from banded iron formation about 1.9 billion years old."
+   },
+   {
+    "n": "Steep Rock Lake",
+    "g": "steep_rock_lake",
+    "ll": [
+     -91.6,
+     48.8
+    ],
+    "k": "life",
+    "d": "Ontario stromatolite reefs about 2.8 billion years old, built by microbes."
+   }
+  ],
+  "b": [
+   "c-life-solar",
+   "e-abiogenesis"
+  ]
+ },
+ {
+  "id": "t-e-goe",
+  "ago": 2400000000,
+  "n": "Oxygen fills the air and Earth freezes",
+  "g": "Great_Oxidation_Event",
+  "v": "earth",
+  "d": "Between about 2.4 and 2.1 billion years ago, oxygen from cyanobacteria accumulated in the atmosphere for the first time, the Great Oxidation Event. Oxygen destroyed much of the methane that had kept Earth warm, which probably helped trigger the Huronian glaciation, one of the longest ice ages known. Minerals that cannot survive in oxygen, like river-rolled pyrite and uraninite, stop appearing in younger rocks.",
+  "pins": [
+   {
+    "n": "Elliot Lake",
+    "g": "Elliot_Lake",
+    "ll": [
+     -82.65,
+     46.38
+    ],
+    "k": "tech",
+    "d": "Uranium mined here from river gravels laid down before oxygen rose."
+   },
+   {
+    "n": "Gowganda",
+    "g": "gowganda",
+    "ll": [
+     -80.77,
+     47.65
+    ],
+    "k": "place",
+    "d": "Glacial deposits of the Huronian ice age in Ontario."
+   },
+   {
+    "n": "Hotazel",
+    "g": "hotazel",
+    "ll": [
+     22.97,
+     -27.2
+    ],
+    "k": "place",
+    "d": "Mining town on the Kalahari manganese field, one of the largest manganese deposits, laid down as oxygen first rose."
+   },
+   {
+    "n": "Witwatersrand",
+    "g": "Witwatersrand",
+    "ll": [
+     28.0,
+     -26.2
+    ],
+    "k": "tech",
+    "d": "Gold and uraninite deposited in rivers under an oxygen-poor sky."
+   }
+  ],
+  "b": [
+   "s-human",
+   "c-life"
+  ]
+ },
+ {
+  "id": "t-e-columbia",
+  "ago": 1700000000,
+  "n": "Columbia, complex cells and the boring billion",
+  "g": "Columbia_(supercontinent)",
+  "v": "earth",
+  "d": "By about 1.8 billion years ago most continents had joined into the supercontinent Columbia, also called Nuna. Cells with a nucleus, the eukaryotes, appear in the fossil record by about 1.65 billion years ago, possibly earlier. There followed the so-called boring billion, from about 1.8 to 0.8 billion years ago, when oxygen and climate stayed fairly steady and life changed slowly.",
+  "pins": [
+   {
+    "n": "Gunflint Chert",
+    "g": "gunflint_chert",
+    "ll": [
+     -87.27,
+     48.8
+    ],
+    "k": "life",
+    "d": "1.88 billion-year-old microfossils on Lake Superior, the first Precambrian fossils widely accepted (1954)."
+   },
+   {
+    "n": "Sudbury Basin",
+    "g": "Sudbury_Basin",
+    "ll": [
+     -81.18,
+     46.6
+    ],
+    "k": "event",
+    "d": "A 1.85 billion-year-old impact structure, now a major nickel mining district."
+   },
+   {
+    "n": "Glacier National Park",
+    "g": "Glacier_National_Park_(U.S.)",
+    "ll": [
+     -113.79,
+     48.7
+    ],
+    "k": "place",
+    "d": "Mountains of Belt Supergroup sediment, about 1.4 billion years old, with stromatolites."
+   }
+  ],
+  "b": [
+   "e-common",
+   "r-degrees"
+  ]
+ },
+ {
+  "id": "t-e-rodinia",
+  "ago": 1000000000,
+  "n": "Rodinia and the first sexual reproduction",
+  "g": "Rodinia",
+  "v": "earth",
+  "d": "About 1.1 to 0.9 billion years ago the continents gathered into Rodinia, raising the Grenville mountain belt. In shallow seas, the red alga Bangiomorpha, about 1.05 billion years old, is the oldest known organism with sexual reproduction and distinct cell types. Seaweeds and other many-celled eukaryotes slowly diversified. Exactly how the continents fitted together in Rodinia is still uncertain.",
+  "pins": [
+   {
+    "n": "Somerset Island",
+    "g": "Somerset_Island_(Nunavut)",
+    "ll": [
+     -93.5,
+     73.0
+    ],
+    "k": "life",
+    "d": "Arctic island where fossils of the red alga Bangiomorpha were found."
+   },
+   {
+    "n": "Adirondack Mountains",
+    "g": "Adirondack_Mountains",
+    "ll": [
+     -74.2,
+     44.1
+    ],
+    "k": "place",
+    "d": "Roots of the Grenville mountains raised as Rodinia assembled."
+   },
+   {
+    "n": "Keweenaw Peninsula",
+    "g": "Keweenaw_Peninsula",
+    "ll": [
+     -88.4,
+     47.25
+    ],
+    "k": "tech",
+    "d": "Native copper from the 1.1 billion-year-old Midcontinent Rift that nearly split North America."
+   }
+  ],
+  "b": [
+   "a-idk",
+   "r-realism"
+  ]
+ },
+ {
+  "id": "t-e-snowball",
+  "ago": 700000000,
+  "n": "Snowball Earth",
+  "g": "Snowball_Earth",
+  "v": "earth",
+  "d": "Between about 717 and 635 million years ago, Earth went through at least two global glaciations, the Sturtian and the Marinoan. Glacial deposits formed near the equator, so ice probably reached the tropical oceans, though some scientists argue for open water there. Volcanic carbon dioxide built up over millions of years until a strong greenhouse melted the ice, leaving thick cap carbonate rocks.",
+  "pins": [
+   {
+    "n": "Flinders Ranges",
+    "g": "Flinders_Ranges",
+    "ll": [
+     138.62,
+     -30.92
+    ],
+    "k": "place",
+    "d": "Marinoan glacial rocks here formed close to the equator."
+   },
+   {
+    "n": "Otavi",
+    "g": "otavi",
+    "ll": [
+     17.33,
+     -19.65
+    ],
+    "k": "place",
+    "d": "Namibian region where Paul Hoffman's team studied glacial deposits and cap carbonates."
+   },
+   {
+    "n": "Death Valley",
+    "g": "Death_Valley",
+    "ll": [
+     -116.87,
+     36.5
+    ],
+    "k": "place",
+    "d": "Rocks of the Kingston Peak Formation in its mountains record the glaciations."
+   }
+  ],
+  "b": [
+   "r-degrees",
+   "s-warming"
+  ]
+ },
+ {
+  "id": "t-e-ediacaran",
+  "ago": 560000000,
+  "n": "The first large animals of the Ediacaran",
+  "g": "Ediacaran_biota",
+  "v": "earth",
+  "d": "After the ice, large soft-bodied organisms appeared on the sea floor, from about 575 million years ago. Some, like the frond-shaped Charnia and quilted Dickinsonia, are hard to place in any living group; Dickinsonia has traces of animal cholesterol. Kimberella was probably an early relative of molluscs. Most of these forms disappear by about 539 million years ago.",
+  "pins": [
+   {
+    "n": "Mistaken Point",
+    "g": "Mistaken_Point_Ecological_Reserve",
+    "ll": [
+     -53.18,
+     46.63
+    ],
+    "k": "life",
+    "d": "Sea-floor communities about 565 million years old buried by volcanic ash."
+   },
+   {
+    "n": "Ediacara Hills",
+    "g": "Ediacara_Hills",
+    "ll": [
+     138.13,
+     -30.8
+    ],
+    "k": "life",
+    "d": "The Australian hills that gave the period its name."
+   },
+   {
+    "n": "Charnwood Forest",
+    "g": "Charnwood_Forest",
+    "ll": [
+     -1.25,
+     52.73
+    ],
+    "k": "people",
+    "d": "Where a schoolboy, Roger Mason, recognized Charnia in 1957."
+   }
+  ],
+  "b": [
+   "c-intel",
+   "a-idk"
+  ]
+ },
+ {
+  "id": "t-e-cambrian",
+  "ago": 518000000,
+  "n": "The Cambrian explosion",
+  "g": "Cambrian_explosion",
+  "v": "earth",
+  "d": "Within about 20 million years after 539 million years ago, most major animal groups appeared in the fossil record, many with shells, eyes and legs. Fossil beds such as Chengjiang (518 million years) and the Burgess Shale (508 million years) preserve soft parts: the predator Anomalocaris, five-eyed Opabinia, Hallucigenia, trilobites, and early chordates such as Pikaia and the fish-like Haikouichthys.",
+  "pins": [
+   {
+    "n": "Maotianshan Shales",
+    "g": "Maotianshan_Shales",
+    "ll": [
+     102.97,
+     24.67
+    ],
+    "k": "life",
+    "d": "The Chengjiang biota of Yunnan, with some of the earliest vertebrates."
+   },
+   {
+    "n": "Burgess Shale",
+    "g": "Burgess_Shale",
+    "ll": [
+     -116.47,
+     51.43
+    ],
+    "k": "life",
+    "d": "Soft-bodied fossils found by Charles Walcott in 1909 in the Canadian Rockies."
+   },
+   {
+    "n": "Emu Bay Shale",
+    "g": "Emu_Bay_Shale",
+    "ll": [
+     137.5,
+     -35.6
+    ],
+    "k": "life",
+    "d": "Kangaroo Island rocks with the eyes of Anomalocaris preserved."
+   },
+   {
+    "n": "Fortune Head",
+    "g": "fortune_head",
+    "ll": [
+     -55.86,
+     47.07
+    ],
+    "k": "place",
+    "d": "The marker section for the start of the Cambrian, set by burrows of Treptichnus pedum."
+   }
+  ],
+  "b": [
+   "e-evolution",
+   "g-creator",
+   "r-occam"
+  ]
+ },
+ {
+  "id": "t-e-gobe",
+  "ago": 470000000,
+  "n": "The Ordovician fills the seas with life",
+  "g": "Great_Ordovician_Biodiversification_Event",
+  "v": "earth",
+  "d": "Between about 485 and 445 million years ago, the number of marine animal genera roughly tripled. Reefs of corals, sponges and bryozoans grew, while trilobites, brachiopods, crinoids, graptolites and nautiloids such as Endoceras, up to several metres long, spread through the seas. Spores show that the first small plants, related to liverworts, reached land by about 470 million years ago.",
+  "pins": [
+   {
+    "n": "Fezouata Formation",
+    "g": "fezouata_formation",
+    "ll": [
+     -5.85,
+     30.4
+    ],
+    "k": "life",
+    "d": "Moroccan rocks preserving soft-bodied Ordovician animals such as the giant filter-feeder Aegirocassis."
+   },
+   {
+    "n": "Kinnekulle",
+    "g": "kinnekulle",
+    "ll": [
+     13.4,
+     58.58
+    ],
+    "k": "event",
+    "d": "Fossil meteorites in its limestone record an asteroid breakup about 466 million years ago."
+   },
+   {
+    "n": "Cincinnati",
+    "g": "Cincinnati",
+    "ll": [
+     -84.51,
+     39.1
+    ],
+    "k": "life",
+    "d": "Built on Ordovician limestone packed with brachiopods and bryozoans."
+   }
+  ],
+  "b": [
+   "e-sixth",
+   "r-induction"
+  ]
+ },
+ {
+  "id": "t-e-end-ordovician",
+  "ago": 445000000,
+  "n": "The end-Ordovician extinction",
+  "g": "Late_Ordovician_mass_extinction",
+  "v": "earth",
+  "d": "About 445 million years ago a glaciation centered on Gondwana, then over the South Pole, dropped sea levels and cooled the oceans. In two pulses, about 85% of marine species died out, the second-largest mass extinction. Ice sheets left scoured surfaces and glacial valleys in what is now the Sahara.",
+  "pins": [
+   {
+    "n": "Cederberg",
+    "g": "Cederberg",
+    "ll": [
+     19.0,
+     -32.4
+    ],
+    "k": "place",
+    "d": "South African mountains whose Pakhuis Formation holds tillite from the Ordovician ice sheet."
+   },
+   {
+    "n": "Anticosti Island",
+    "g": "Anticosti_Island",
+    "ll": [
+     -63.0,
+     49.5
+    ],
+    "k": "life",
+    "d": "Limestones recording reef life through the extinction."
+   },
+   {
+    "n": "Tassili n'Ajjer",
+    "g": "Tassili_n'Ajjer",
+    "ll": [
+     9.0,
+     25.5
+    ],
+    "k": "place",
+    "d": "Sahara plateau whose sandstones include deposits of the Ordovician ice age."
+   }
+  ],
+  "b": [
+   "f-climate-ext",
+   "e-sixth"
+  ]
+ },
+ {
+  "id": "t-e-silurian",
+  "ago": 425000000,
+  "n": "Jawed fish, sea scorpions and the first upright plants",
+  "g": "Silurian",
+  "v": "earth",
+  "d": "In the Silurian, from about 444 to 419 million years ago, fish with jaws spread; Guiyu and Entelognathus from China are among the earliest well-preserved ones. Eurypterids, the sea scorpions, grew over a metre long. On land, Cooksonia, a few centimetres tall, is the oldest known plant with upright, water-conducting stems, and millipedes were among the first land animals.",
+  "pins": [
+   {
+    "n": "Qujing",
+    "g": "Qujing",
+    "ll": [
+     103.8,
+     25.5
+    ],
+    "k": "life",
+    "d": "Yunnan rocks of the Xiaoxiang fauna, with early jawed fish such as Guiyu."
+   },
+   {
+    "n": "Gotland",
+    "g": "Gotland",
+    "ll": [
+     18.5,
+     57.5
+    ],
+    "k": "life",
+    "d": "A Swedish island built of Silurian reef limestone."
+   },
+   {
+    "n": "Ludlow",
+    "g": "Ludlow",
+    "ll": [
+     -2.72,
+     52.37
+    ],
+    "k": "idea",
+    "d": "English town that names a Silurian epoch; its bone bed is full of fish remains."
+   }
+  ],
+  "b": [
+   "m-fish",
+   "e-common"
+  ]
+ },
+ {
+  "id": "t-e-devonian",
+  "ago": 385000000,
+  "n": "The age of fishes and the first forests",
+  "g": "Devonian",
+  "v": "earth",
+  "d": "In the Devonian, fish diversified into armoured placoderms such as Dunkleosteus, up to about 4 m long, sharks, and lobe-finned fish. On land, plants grew roots and wood: by about 385 million years ago trees like Wattieza and Archaeopteris formed the first forests. Their roots broke up rock and their spread pulled carbon dioxide from the air.",
+  "pins": [
+   {
+    "n": "Gilboa Fossil Forest",
+    "g": "gilboa_fossil_forest",
+    "ll": [
+     -74.45,
+     42.4
+    ],
+    "k": "life",
+    "d": "Stumps of 385 million-year-old trees in New York."
+   },
+   {
+    "n": "Rhynie chert",
+    "g": "Rhynie_chert",
+    "ll": [
+     -2.84,
+     57.33
+    ],
+    "k": "life",
+    "d": "Scottish hot-spring deposits preserving 407 million-year-old plants, fungi and mites cell by cell."
+   },
+   {
+    "n": "Gogo Formation",
+    "g": "gogo_formation",
+    "ll": [
+     125.8,
+     -18.3
+    ],
+    "k": "life",
+    "d": "Western Australian reef fossils, including a placoderm with an embryo, the oldest known live birth."
+   },
+   {
+    "n": "Cleveland Shale",
+    "g": "cleveland_shale",
+    "ll": [
+     -81.69,
+     41.45
+    ],
+    "k": "life",
+    "d": "Ohio rocks with skulls of Dunkleosteus."
+   }
+  ],
+  "b": [
+   "m-fish",
+   "v-animals"
+  ]
+ },
+ {
+  "id": "t-e-tiktaalik",
+  "ago": 375000000,
+  "n": "Fish step toward land",
+  "g": "Tiktaalik",
+  "v": "earth",
+  "d": "In shallow, warm waters, lobe-finned fish evolved sturdy fins, mobile necks and greater reliance on breathing air. Tiktaalik, about 375 million years old, had a flat head, a mobile neck and fins with wrist bones; its finders predicted the age and type of rock where such a fish should be, then searched there. Limbed animals such as Acanthostega and Ichthyostega followed by 365 million years ago.",
+  "pins": [
+   {
+    "n": "Ellesmere Island",
+    "g": "Ellesmere_Island",
+    "ll": [
+     -86.4,
+     77.2
+    ],
+    "k": "life",
+    "d": "Arctic island where Tiktaalik was found in 2004 after several summers of searching."
+   },
+   {
+    "n": "Miguasha National Park",
+    "g": "miguasha_national_park",
+    "ll": [
+     -66.35,
+     48.11
+    ],
+    "k": "life",
+    "d": "Quebec cliffs with Eusthenopteron and Elpistostege, close relatives of the first tetrapods."
+   },
+   {
+    "n": "Zachełmie",
+    "g": "zachelmie_trackways",
+    "ll": [
+     20.67,
+     50.97
+    ],
+    "k": "life",
+    "d": "Polish quarry with tetrapod-like trackways about 395 million years old, older than Tiktaalik."
+   }
+  ],
+  "b": [
+   "e-evolution",
+   "r-science",
+   "a-predict"
+  ]
+ },
+ {
+  "id": "t-e-late-devonian",
+  "ago": 372000000,
+  "n": "The Late Devonian extinction",
+  "g": "late_devonian_mass_extinction",
+  "v": "earth",
+  "d": "In pulses around 372 and 359 million years ago, low-oxygen water spread through the oceans and about 70% or more of species died out. Tropical reefs collapsed and most armoured fish, including the placoderms, were gone by the end of the Devonian. Proposed causes include nutrients washed off newly forested land, volcanism and climate swings; which mattered most is unresolved.",
+  "pins": [
+   {
+    "n": "Windjana Gorge",
+    "g": "windjana_gorge_national_park",
+    "ll": [
+     124.97,
+     -17.41
+    ],
+    "k": "place",
+    "d": "A Devonian barrier reef, now exposed in Australian desert."
+   },
+   {
+    "n": "Harz",
+    "g": "Harz",
+    "ll": [
+     10.62,
+     51.75
+    ],
+    "k": "place",
+    "d": "German mountains where the black Kellwasser shales record the extinction."
+   },
+   {
+    "n": "Coumiac quarry",
+    "g": "coumiac_formation",
+    "ll": [
+     3.04,
+     43.46
+    ],
+    "k": "idea",
+    "d": "French quarry in the Montagne Noire that holds the reference section for the Frasnian–Famennian boundary."
+   }
+  ],
+  "b": [
+   "e-sixth",
+   "r-degrees"
+  ]
+ },
+ {
+  "id": "t-e-carboniferous",
+  "ago": 310000000,
+  "n": "Coal forests, giant insects and the first amniotes",
+  "g": "Carboniferous",
+  "v": "earth",
+  "d": "Swamp forests of giant clubmosses such as Lepidodendron, tree ferns and horsetails covered the tropics; their buried remains became much of the world's coal. Oxygen rose to perhaps 30%, and arthropods grew large: the dragonfly-like Meganeura spanned about 70 cm and the millipede Arthropleura over 2 m. Hylonomus, about 315 million years old, is one of the first amniotes, animals laying eggs on land.",
+  "pins": [
+   {
+    "n": "Joggins Fossil Cliffs",
+    "g": "joggins_formation",
+    "ll": [
+     -64.44,
+     45.7
+    ],
+    "k": "life",
+    "d": "Nova Scotia cliffs where Hylonomus was found inside fossil tree stumps."
+   },
+   {
+    "n": "Mazon Creek fossil beds",
+    "g": "Mazon_Creek_fossil_beds",
+    "ll": [
+     -88.35,
+     41.32
+    ],
+    "k": "life",
+    "d": "Illinois ironstone nodules with the Tully monster and hundreds of other species."
+   },
+   {
+    "n": "Commentry",
+    "g": "commentry",
+    "ll": [
+     2.74,
+     46.29
+    ],
+    "k": "life",
+    "d": "French coal town where Meganeura was found."
+   },
+   {
+    "n": "Ruhr",
+    "g": "Ruhr",
+    "ll": [
+     7.2,
+     51.5
+    ],
+    "k": "tech",
+    "d": "Its Carboniferous coal powered Germany's industrialization."
+   }
+  ],
+  "b": [
+   "m-insects",
+   "f-15c"
+  ]
+ },
+ {
+  "id": "t-e-pangaea",
+  "ago": 280000000,
+  "n": "Pangaea assembles and synapsids rule",
+  "g": "Pangaea",
+  "v": "earth",
+  "d": "By about 300 to 270 million years ago the continents had joined into Pangaea, raising the Appalachians and the Urals; its interior grew dry. Land was dominated by synapsids, the group that includes mammals: the sail-backed Dimetrodon, then later dicynodonts and saber-toothed gorgonopsians. Seed plants, including early conifers and Glossopteris, spread as the coal swamps dried up.",
+  "pins": [
+   {
+    "n": "Ural Mountains",
+    "g": "Ural_Mountains",
+    "ll": [
+     59.5,
+     60.0
+    ],
+    "k": "place",
+    "d": "Raised where Siberia and Europe collided."
+   },
+   {
+    "n": "Appalachian Mountains",
+    "g": "Appalachian_Mountains",
+    "ll": [
+     -82.5,
+     36.5
+    ],
+    "k": "place",
+    "d": "Once a Himalaya-scale range from the collision of Africa and North America."
+   },
+   {
+    "n": "Seymour, Texas",
+    "g": "Seymour,_Texas",
+    "ll": [
+     -99.26,
+     33.59
+    ],
+    "k": "life",
+    "d": "Red beds around Seymour are rich in Dimetrodon fossils."
+   },
+   {
+    "n": "Karoo",
+    "g": "Karoo",
+    "ll": [
+     22.0,
+     -32.3
+    ],
+    "k": "life",
+    "d": "South African basin with the world's richest record of Permian synapsids."
+   }
+  ],
+  "b": [
+   "e-plates",
+   "m-animals"
+  ]
+ },
+ {
+  "id": "t-e-great-dying",
+  "ago": 251900000,
+  "n": "The Great Dying",
+  "g": "Permian–Triassic_extinction_event",
+  "v": "earth",
+  "d": "About 251.9 million years ago, Siberian Traps volcanism, lasting hundreds of thousands of years, released vast amounts of carbon dioxide. Oceans warmed by about 10 °C, lost oxygen and acidified. About 80 to 90% of marine species and most land vertebrates died, the largest extinction known. Lystrosaurus, a pig-sized dicynodont, was among the few survivors and spread across Pangaea.",
+  "pins": [
+   {
+    "n": "Putorana Plateau",
+    "g": "Putorana_Plateau",
+    "ll": [
+     94.16,
+     69.05
+    ],
+    "k": "event",
+    "d": "Stacked lava flows of the Siberian Traps, kilometres thick."
+   },
+   {
+    "n": "Meishan, Changxing",
+    "g": "changxing_county",
+    "ll": [
+     119.7,
+     31.08
+    ],
+    "k": "idea",
+    "d": "Chinese quarry that holds the reference section and precise date for the boundary."
+   },
+   {
+    "n": "Norilsk",
+    "g": "Norilsk",
+    "ll": [
+     88.2,
+     69.35
+    ],
+    "k": "tech",
+    "d": "Its nickel and palladium ores formed in Siberian Traps magma."
+   }
+  ],
+  "b": [
+   "s-warming",
+   "f-climate-ext",
+   "s-severe"
+  ]
+ },
+ {
+  "id": "t-e-first-dinosaurs",
+  "ago": 231000000,
+  "n": "The first dinosaurs",
+  "g": "Ischigualasto_Formation",
+  "v": "earth",
+  "d": "Dinosaurs appear by about 233 to 231 million years ago, as small two-legged animals such as Eoraptor and Herrerasaurus in Argentina. For millions of years they shared the land with larger crocodile-line reptiles and the last dicynodonts. A wet episode about 232 million years ago, the Carnian Pluvial Event, may have helped them spread. The first pterosaurs and turtles also date from the Triassic.",
+  "pins": [
+   {
+    "n": "Ischigualasto Provincial Park",
+    "g": "Ischigualasto_Provincial_Park",
+    "ll": [
+     -67.92,
+     -30.08
+    ],
+    "k": "life",
+    "d": "The 'Valley of the Moon', where Eoraptor and Herrerasaurus were found."
+   },
+   {
+    "n": "Santa Maria Formation",
+    "g": "Santa_Maria_Formation",
+    "ll": [
+     -53.8,
+     -29.7
+    ],
+    "k": "life",
+    "d": "Brazilian rocks with some of the oldest dinosaurs, such as Staurikosaurus."
+   },
+   {
+    "n": "Petrified Forest National Park",
+    "g": "Petrified_Forest_National_Park",
+    "ll": [
+     -109.78,
+     35.07
+    ],
+    "k": "life",
+    "d": "Late Triassic log jams of fossil conifers in Arizona."
+   },
+   {
+    "n": "Ghost Ranch",
+    "g": "Ghost_Ranch",
+    "ll": [
+     -106.47,
+     36.33
+    ],
+    "k": "life",
+    "d": "New Mexico site with hundreds of Coelophysis skeletons."
+   }
+  ],
+  "b": [
+   "e-birds",
+   "m-animals"
+  ]
+ },
+ {
+  "id": "t-e-first-mammals",
+  "ago": 205000000,
+  "n": "The first mammals",
+  "g": "Mammaliaformes",
+  "v": "earth",
+  "d": "Small, probably nocturnal mammal relatives with mammal-like jaws and teeth appear in the Late Triassic. Morganucodon and Megazostrodon, about 205 to 200 million years old and shrew-sized, are among the best known. Their larger brains, fur and warm-bloodedness came in steps from synapsid ancestors. Mammals stayed mostly small for the next 140 million years.",
+  "pins": [
+   {
+    "n": "Vale of Glamorgan",
+    "g": "Vale_of_Glamorgan",
+    "ll": [
+     -3.45,
+     51.45
+    ],
+    "k": "life",
+    "d": "Welsh limestone fissures that yielded thousands of Morganucodon teeth and bones."
+   },
+   {
+    "n": "Lesotho",
+    "g": "Lesotho",
+    "ll": [
+     28.2,
+     -29.6
+    ],
+    "k": "life",
+    "d": "Where Megazostrodon was found in the Elliot Formation."
+   },
+   {
+    "n": "Lufeng",
+    "g": "lufeng_yunnan",
+    "ll": [
+     102.08,
+     25.03
+    ],
+    "k": "life",
+    "d": "Yunnan beds with early mammals and the dinosaur Lufengosaurus."
+   }
+  ],
+  "b": [
+   "m-animals",
+   "m-brain"
+  ]
+ },
+ {
+  "id": "t-e-end-triassic",
+  "ago": 201400000,
+  "n": "The end-Triassic extinction",
+  "g": "Triassic–Jurassic_extinction_event",
+  "v": "earth",
+  "d": "About 201.4 million years ago, as Pangaea began to split, huge lava eruptions of the Central Atlantic Magmatic Province released carbon dioxide and sulfur. Roughly three quarters of species disappeared, including most large crocodile-line reptiles. Dinosaurs survived and dominated the land for the next 135 million years.",
+  "pins": [
+   {
+    "n": "The Palisades",
+    "g": "The_Palisades_(Hudson_River)",
+    "ll": [
+     -73.95,
+     40.85
+    ],
+    "k": "place",
+    "d": "Cliffs on the Hudson formed by magma of the Central Atlantic Magmatic Province."
+   },
+   {
+    "n": "Bay of Fundy",
+    "g": "Bay_of_Fundy",
+    "ll": [
+     -65.5,
+     45.0
+    ],
+    "k": "place",
+    "d": "Its North Mountain basalt cliffs are lava flows of the same eruptions."
+   },
+   {
+    "n": "Manicouagan Reservoir",
+    "g": "Manicouagan_Reservoir",
+    "ll": [
+     -68.7,
+     51.38
+    ],
+    "k": "event",
+    "d": "A 100 km crater about 214 million years old, once blamed for the extinction but too early."
+   }
+  ],
+  "b": [
+   "s-severe",
+   "r-consensus"
+  ]
+ },
+ {
+  "id": "t-e-jurassic",
+  "ago": 150000000,
+  "n": "Giant sauropods and the first birds",
+  "g": "Morrison_Formation",
+  "v": "earth",
+  "d": "By the Late Jurassic, Pangaea was splitting and sauropods such as Diplodocus, Brachiosaurus and Giraffatitan reached 20 to 30 m long, hunted by Allosaurus; Stegosaurus grazed beside them. In lagoons in Germany, about 150 million years ago, lived Archaeopteryx: feathered wings with clawed fingers, teeth and a long bony tail, a mix of bird and small theropod dinosaur.",
+  "pins": [
+   {
+    "n": "Dinosaur National Monument",
+    "g": "Dinosaur_National_Monument",
+    "ll": [
+     -109.3,
+     40.44
+    ],
+    "k": "life",
+    "d": "A wall of about 1,500 Morrison Formation dinosaur bones."
+   },
+   {
+    "n": "Solnhofen",
+    "g": "Solnhofen_Limestone",
+    "ll": [
+     11.0,
+     48.9
+    ],
+    "k": "life",
+    "d": "Fine limestone quarries where Archaeopteryx was found in 1861, two years after Darwin's Origin."
+   },
+   {
+    "n": "Tendaguru",
+    "g": "Tendaguru_Formation",
+    "ll": [
+     39.2,
+     -9.7
+    ],
+    "k": "life",
+    "d": "Tanzanian beds that gave Berlin's mounted Giraffatitan."
+   }
+  ],
+  "b": [
+   "e-birds",
+   "a-disconfirm"
+  ]
+ },
+ {
+  "id": "t-e-flowers",
+  "ago": 125000000,
+  "n": "Flowering plants appear",
+  "g": "Flowering_plant",
+  "v": "earth",
+  "d": "Flowering plants, the angiosperms, appear in the fossil record about 130 million years ago and spread across most environments by 100 million years ago, with insects as pollinators. The Yixian beds in China preserve early flowers such as Archaefructus beside feathered dinosaurs like Sinosauropteryx and the mammal Repenomamus, which ate baby dinosaurs. Darwin called their sudden rise an 'abominable mystery'.",
+  "pins": [
+   {
+    "n": "Yixian Formation",
+    "g": "Yixian_Formation",
+    "ll": [
+     120.8,
+     41.6
+    ],
+    "k": "life",
+    "d": "Liaoning volcanic lake beds with feathered dinosaurs and early flowers."
+   },
+   {
+    "n": "Montsec",
+    "g": "montsec_range",
+    "ll": [
+     0.9,
+     42.05
+    ],
+    "k": "life",
+    "d": "Spanish range where Montsechia, a 130 million-year-old aquatic flowering plant, was found."
+   },
+   {
+    "n": "Crato Formation",
+    "g": "Crato_Formation",
+    "ll": [
+     -39.4,
+     -7.2
+    ],
+    "k": "life",
+    "d": "Brazilian limestone with early flowers, insects and pterosaurs."
+   }
+  ],
+  "b": [
+   "m-insects",
+   "r-limits"
+  ]
+ },
+ {
+  "id": "t-e-cretaceous-seas",
+  "ago": 85000000,
+  "n": "Warm Cretaceous seas cover the continents",
+  "g": "Western_Interior_Seaway",
+  "v": "earth",
+  "d": "In the warm mid- and Late Cretaceous, with no polar ice, sea level stood roughly 100 to 250 m higher than today. A seaway split North America from the Gulf of Mexico to the Arctic, home to mosasaurs such as Tylosaurus, plesiosaurs, the large fish Xiphactinus and ammonites, with Pteranodon overhead. Tiny plankton shells piled up as the chalk that gives the period its name.",
+  "pins": [
+   {
+    "n": "Monument Rocks",
+    "g": "Monument_Rocks_(Kansas)",
+    "ll": [
+     -100.76,
+     38.79
+    ],
+    "k": "life",
+    "d": "Kansas chalk spires of the Niobrara Formation, deposited on the seaway floor."
+   },
+   {
+    "n": "White Cliffs of Dover",
+    "g": "White_Cliffs_of_Dover",
+    "ll": [
+     1.37,
+     51.13
+    ],
+    "k": "place",
+    "d": "Chalk made of coccolith plankton."
+   },
+   {
+    "n": "Kem Kem Group",
+    "g": "Kem_Kem_Group",
+    "ll": [
+     -4.0,
+     30.8
+    ],
+    "k": "life",
+    "d": "Moroccan river beds of about 95 million years ago, home of Spinosaurus."
+   }
+  ],
+  "b": [
+   "e-flood",
+   "s-warming"
+  ]
+ },
+ {
+  "id": "t-e-hell-creek",
+  "ago": 67000000,
+  "n": "The last dinosaurs of Hell Creek",
+  "g": "Hell_Creek_Formation",
+  "v": "earth",
+  "d": "In the last two million years of the Cretaceous, the forests and rivers of western North America were home to Tyrannosaurus rex, Triceratops, Edmontosaurus and Ankylosaurus, along with early birds and small mammals. In India, the Deccan Traps were pouring out vast lava flows, which changed the climate. Europe was an archipelago, with dwarf dinosaurs on islands.",
+  "pins": [
+   {
+    "n": "Hell Creek",
+    "g": "Hell_Creek_Formation",
+    "ll": [
+     -106.9,
+     47.6
+    ],
+    "k": "life",
+    "d": "Montana badlands where the first Tyrannosaurus rex skeleton was found in 1902."
+   },
+   {
+    "n": "Deccan Traps",
+    "g": "Deccan_Traps",
+    "ll": [
+     73.66,
+     17.92
+    ],
+    "k": "event",
+    "d": "Stacked lava flows more than 2 km thick in India's Western Ghats."
+   },
+   {
+    "n": "Hațeg Basin",
+    "g": "Hațeg_Island",
+    "ll": [
+     22.95,
+     45.6
+    ],
+    "k": "life",
+    "d": "Romanian beds with island-dwarf sauropods such as Magyarosaurus."
+   }
+  ],
+  "b": [
+   "e-birds",
+   "e-asteroid"
+  ]
+ },
+ {
+  "id": "t-e-kpg",
+  "ago": 66000000,
+  "n": "The asteroid that ended the dinosaurs",
+  "g": "Cretaceous–Paleogene_extinction_event",
+  "v": "earth",
+  "d": "About 66.0 million years ago, an asteroid about 10 km wide struck the Yucatán. Soot and sulfate darkened the sky for months to years, collapsing food chains; about three quarters of species died, including every non-bird dinosaur, pterosaurs and ammonites. A thin layer rich in iridium, found worldwide, led Luis and Walter Alvarez to propose the impact in 1980; the crater was identified in 1991.",
+  "pins": [
+   {
+    "n": "Chicxulub crater",
+    "g": "Chicxulub_crater",
+    "ll": [
+     -89.52,
+     21.4
+    ],
+    "k": "event",
+    "d": "The 180 km impact crater, now buried under the Yucatán."
+   },
+   {
+    "n": "Gubbio",
+    "g": "Gubbio",
+    "ll": [
+     12.58,
+     43.35
+    ],
+    "k": "idea",
+    "d": "Italian gorge where the Alvarezes measured the iridium layer."
+   },
+   {
+    "n": "Stevns Klint",
+    "g": "Stevns_Klint",
+    "ll": [
+     12.45,
+     55.29
+    ],
+    "k": "place",
+    "d": "Danish cliffs where the boundary clay is clearly exposed."
+   },
+   {
+    "n": "Tanis",
+    "g": "Tanis_(fossil_site)",
+    "ll": [
+     -103.47,
+     46.13
+    ],
+    "k": "life",
+    "d": "North Dakota site with fish that may have died in the first hour after impact."
+   }
+  ],
+  "b": [
+   "e-asteroid",
+   "v-xrisk",
+   "r-science"
+  ]
+ },
+ {
+  "id": "t-e-paleocene",
+  "ago": 62000000,
+  "n": "Mammals inherit the Earth",
+  "g": "Paleocene",
+  "v": "earth",
+  "d": "Within a million years of the impact, forests recovered and the largest mammals grew from rat-sized to about 50 kg. By about 60 million years ago there were early primate relatives such as Purgatorius, hoofed mammals, and in Colombia's tropical rainforest the snake Titanoboa, about 13 m long. By the late Paleocene, the large flightless bird Gastornis lived in Europe.",
+  "pins": [
+   {
+    "n": "Corral Bluffs",
+    "g": "Denver_Basin",
+    "ll": [
+     -104.6,
+     38.88
+    ],
+    "k": "life",
+    "d": "Colorado bluffs in the Denver Basin that record the first million years of mammal recovery."
+   },
+   {
+    "n": "Cerrejón",
+    "g": "Cerrejón",
+    "ll": [
+     -72.6,
+     11.1
+    ],
+    "k": "life",
+    "d": "Colombian coal mine where Titanoboa was found."
+   },
+   {
+    "n": "Nacimiento Formation",
+    "g": "nacimiento_formation",
+    "ll": [
+     -107.5,
+     36.3
+    ],
+    "k": "life",
+    "d": "New Mexico rocks rich in early Paleocene mammals."
+   }
+  ],
+  "b": [
+   "e-apes",
+   "e-asteroid"
+  ]
+ },
+ {
+  "id": "t-e-petm",
+  "ago": 56000000,
+  "n": "A sudden global warming: the PETM",
+  "g": "Paleocene–Eocene_Thermal_Maximum",
+  "v": "earth",
+  "d": "About 56 million years ago, thousands of billions of tonnes of carbon entered the air and ocean within a few thousand to 20,000 years, probably from volcanism and released methane or organic carbon. Global temperature rose by about 5 to 8 °C and stayed high for more than 100,000 years; the deep ocean acidified. Mammals including the first primates, horses and even-toed hoofed animals spread across the northern continents.",
+  "pins": [
+   {
+    "n": "Bighorn Basin",
+    "g": "Bighorn_Basin",
+    "ll": [
+     -108.2,
+     44.5
+    ],
+    "k": "life",
+    "d": "Wyoming badlands where the first horses and primates appear at the event."
+   },
+   {
+    "n": "Zumaia",
+    "g": "Zumaia",
+    "ll": [
+     -2.26,
+     43.3
+    ],
+    "k": "place",
+    "d": "Basque cliffs exposing sea-floor rocks across the warming."
+   },
+   {
+    "n": "Lomonosov Ridge",
+    "g": "Lomonosov_Ridge",
+    "ll": [
+     140.0,
+     88.0
+    ],
+    "k": "idea",
+    "d": "Arctic cores drilled here in 2004 showed sea surface near 23 °C during the event."
+   }
+  ],
+  "b": [
+   "f-15c",
+   "s-human",
+   "s-severe"
+  ]
+ },
+ {
+  "id": "t-e-whales",
+  "ago": 47000000,
+  "n": "Whales return to the sea",
+  "g": "Evolution_of_cetaceans",
+  "v": "earth",
+  "d": "Whales evolved from land mammals related to hippos. Pakicetus, about 50 million years old, was a wolf-sized land animal with a whale's ear; Ambulocetus and Rodhocetus swam with large feet; by 40 million years ago Basilosaurus, 15 to 18 m long, lived fully at sea with tiny hind legs. In Germany, the Messel lake beds preserve the primate Darwinius and early horses.",
+  "pins": [
+   {
+    "n": "Wadi Al-Hitan",
+    "g": "Wadi_al_Hitan",
+    "ll": [
+     30.03,
+     29.27
+    ],
+    "k": "life",
+    "d": "Egypt's 'Valley of the Whales' with Basilosaurus skeletons in the desert."
+   },
+   {
+    "n": "Kohat",
+    "g": "Kohat",
+    "ll": [
+     71.44,
+     33.58
+    ],
+    "k": "life",
+    "d": "Pakistani region where Pakicetus was found."
+   },
+   {
+    "n": "Messel Pit",
+    "g": "messel_formation",
+    "ll": [
+     8.76,
+     49.92
+    ],
+    "k": "life",
+    "d": "A 47 million-year-old lake deposit with complete mammals and birds."
+   }
+  ],
+  "b": [
+   "e-evolution",
+   "v-animals"
+  ]
+ },
+ {
+  "id": "t-e-antarctic-ice",
+  "ago": 34000000,
+  "n": "Antarctica freezes over",
+  "g": "Eocene–Oligocene_extinction_event",
+  "v": "earth",
+  "d": "About 34 million years ago, as carbon dioxide fell and ocean gateways around Antarctica opened, a permanent ice sheet spread over the continent within a few hundred thousand years. Global climate cooled sharply. In Europe many mammals were replaced (the Grande Coupure), while in Egypt early apes and monkeys such as Aegyptopithecus lived in forests.",
+  "pins": [
+   {
+    "n": "Gamburtsev Mountains",
+    "g": "Gamburtsev_Mountain_Range",
+    "ll": [
+     76.0,
+     -80.5
+    ],
+    "k": "place",
+    "d": "Buried mountains in East Antarctica where the first ice sheet probably grew."
+   },
+   {
+    "n": "Drake Passage",
+    "g": "Drake_Passage",
+    "ll": [
+     -65.9,
+     -58.58
+    ],
+    "k": "place",
+    "d": "Gap between South America and Antarctica whose opening helped isolate the continent."
+   },
+   {
+    "n": "Faiyum",
+    "g": "Faiyum_Oasis",
+    "ll": [
+     30.6,
+     29.4
+    ],
+    "k": "life",
+    "d": "Egyptian fossil beds with early anthropoid primates."
+   }
+  ],
+  "b": [
+   "f-15c",
+   "r-consensus"
+  ]
+ },
+ {
+  "id": "t-e-himalaya-grasslands",
+  "ago": 15000000,
+  "n": "The Himalayas rise and grasslands spread",
+  "g": "Himalayas",
+  "v": "earth",
+  "d": "India, which began colliding with Asia about 50 million years ago, pushed up the Himalayas and the Tibetan Plateau, strengthening the Asian monsoon. Through the Miocene the climate cooled and dried; grasslands spread, and grasses using C4 photosynthesis expanded after about 8 million years ago. Horses such as Merychippus grew high-crowned teeth for grazing. Megalodon, up to about 15 m long, hunted the seas.",
+  "pins": [
+   {
+    "n": "Mount Everest",
+    "g": "Mount_Everest",
+    "ll": [
+     86.93,
+     27.99
+    ],
+    "k": "place",
+    "d": "Its summit is marine limestone, lifted from an ancient sea floor."
+   },
+   {
+    "n": "Ashfall Fossil Beds",
+    "g": "Ashfall_Fossil_Beds",
+    "ll": [
+     -98.13,
+     42.42
+    ],
+    "k": "life",
+    "d": "Rhinos and three-toed horses buried by volcanic ash about 12 million years ago."
+   },
+   {
+    "n": "Siwalik Hills",
+    "g": "Sivalik_Hills",
+    "ll": [
+     77.9,
+     30.4
+    ],
+    "k": "life",
+    "d": "Foothill sediments with the ape Sivapithecus and a long record of the switch to grasses."
+   },
+   {
+    "n": "Calvert Cliffs",
+    "g": "Calvert_Cliffs_State_Park",
+    "ll": [
+     -76.4,
+     38.4
+    ],
+    "k": "life",
+    "d": "Maryland cliffs that yield megalodon teeth."
+   }
+  ],
+  "b": [
+   "e-plates",
+   "e-flood"
+  ]
+ },
+ {
+  "id": "t-e-sahelanthropus",
+  "ago": 7000000,
+  "n": "Our line splits from the chimpanzees'",
+  "g": "Sahelanthropus",
+  "v": "earth",
+  "d": "Genetic and fossil evidence puts the split between the human and chimpanzee lineages at roughly 7 to 6 million years ago, in Africa. Sahelanthropus tchadensis, nicknamed Toumaï, about 7 million years old, had a small brain but a face and skull base that may indicate upright walking, which is debated. Orrorin from Kenya, about 6 million years old, and Ardipithecus followed.",
+  "pins": [
+   {
+    "n": "Toros-Menalla",
+    "g": "djurab_desert",
+    "ll": [
+     17.5,
+     16.25
+    ],
+    "k": "life",
+    "d": "Site in Chad's Djurab Desert where the Toumaï skull was found in 2001."
+   },
+   {
+    "n": "Tugen Hills",
+    "g": "Lake_Baringo",
+    "ll": [
+     35.8,
+     0.8
+    ],
+    "k": "life",
+    "d": "Kenyan hills west of Lake Baringo that yielded Orrorin tugenensis."
+   },
+   {
+    "n": "Middle Awash",
+    "g": "middle_awash",
+    "ll": [
+     40.5,
+     10.5
+    ],
+    "k": "life",
+    "d": "Ethiopian valley where Ardipithecus ramidus, 4.4 million years old, was found."
+   }
+  ],
+  "b": [
+   "e-apes",
+   "a-update"
+  ]
+ },
+ {
+  "id": "t-e-messinian",
+  "ago": 5960000,
+  "n": "The Mediterranean dries out",
+  "g": "Messinian_salinity_crisis",
+  "v": "earth",
+  "d": "About 5.96 million years ago, the connection between the Atlantic and the Mediterranean was restricted as plates moved. The sea largely evaporated, leaving salt and gypsum layers over a kilometre thick, and rivers like the Nile cut deep canyons. About 5.33 million years ago the Atlantic broke back through at Gibraltar, possibly refilling the basin within a few years in the Zanclean flood.",
+  "pins": [
+   {
+    "n": "Strait of Gibraltar",
+    "g": "Strait_of_Gibraltar",
+    "ll": [
+     -5.6,
+     35.95
+    ],
+    "k": "event",
+    "d": "Where the Atlantic poured back in."
+   },
+   {
+    "n": "Sorbas",
+    "g": "sorbas_basin",
+    "ll": [
+     -2.12,
+     37.1
+    ],
+    "k": "place",
+    "d": "Spanish basin with exposed Messinian gypsum."
+   },
+   {
+    "n": "Realmonte",
+    "g": "realmonte",
+    "ll": [
+     13.46,
+     37.31
+    ],
+    "k": "tech",
+    "d": "Sicilian salt mine cut into Messinian rock salt."
+   }
+  ],
+  "b": [
+   "e-flood",
+   "r-time"
+  ]
+ },
+ {
+  "id": "t-e-lucy",
+  "ago": 3200000,
+  "n": "Lucy and the Laetoli footprints",
+  "g": "Australopithecus_afarensis",
+  "v": "earth",
+  "d": "Australopithecus afarensis lived in East Africa from about 3.9 to 2.9 million years ago. Lucy, a partial skeleton about 3.2 million years old found in 1974, walked upright but had a chimpanzee-sized brain. Footprints at Laetoli, 3.66 million years old, show upright walking in volcanic ash. Stone tools from Lomekwi, Kenya, about 3.3 million years old, predate the genus Homo.",
+  "pins": [
+   {
+    "n": "Hadar",
+    "g": "Hadar,_Ethiopia",
+    "ll": [
+     40.63,
+     11.1
+    ],
+    "k": "life",
+    "d": "Where Lucy was found by Donald Johanson's team."
+   },
+   {
+    "n": "Laetoli",
+    "g": "Laetoli",
+    "ll": [
+     35.2,
+     -3.22
+    ],
+    "k": "life",
+    "d": "Tanzanian site of hominin footprints found by Mary Leakey's team in 1978."
+   },
+   {
+    "n": "Lomekwi",
+    "g": "Lomekwi",
+    "ll": [
+     35.9,
+     3.9
+    ],
+    "k": "tech",
+    "d": "Kenyan site of the oldest known stone tools."
+   },
+   {
+    "n": "Taung",
+    "g": "Taung",
+    "ll": [
+     24.77,
+     -27.55
+    ],
+    "k": "life",
+    "d": "South African quarry where the Taung Child, Australopithecus africanus, was found in 1924."
+   }
+  ],
+  "b": [
+   "e-apes",
+   "m-brain"
+  ]
+ },
+ {
+  "id": "t-e-panama-ice",
+  "ago": 2700000,
+  "n": "Panama closes and the ice ages begin",
+  "g": "Isthmus_of_Panama",
+  "v": "earth",
+  "d": "By about 3 million years ago a land bridge joined North and South America; armadillos, ground sloths and terror birds moved north while cats, bears and camels moved south. As carbon dioxide declined, large ice sheets began growing on North America and Europe about 2.7 million years ago. The Pleistocene, the epoch of repeated ice ages, starts by convention 2.58 million years ago.",
+  "pins": [
+   {
+    "n": "Isthmus of Panama",
+    "g": "Isthmus_of_Panama",
+    "ll": [
+     -79.5,
+     9.0
+    ],
+    "k": "place",
+    "d": "The land bridge that split the Atlantic from the Pacific."
+   },
+   {
+    "n": "Loess Plateau",
+    "g": "Loess_Plateau",
+    "ll": [
+     109.0,
+     36.5
+    ],
+    "k": "place",
+    "d": "Wind-blown dust layers in China that record each glacial cycle since about 2.6 million years ago."
+   },
+   {
+    "n": "Lake El'gygytgyn",
+    "g": "Lake_El'gygytgyn",
+    "ll": [
+     172.08,
+     67.5
+    ],
+    "k": "idea",
+    "d": "Siberian crater lake whose sediments record 3.6 million years of Arctic climate."
+   }
+  ],
+  "b": [
+   "e-iceages",
+   "r-induction"
+  ]
+ },
+ {
+  "id": "t-e-next-glacial",
+  "ahead": 50000,
+  "n": "The next glacial period",
+  "g": "Glacial_period",
+  "v": "earth",
+  "d": "Ice ages are paced by changes in Earth's orbit. Because the orbit is now nearly circular, the present warm interval would probably last about 50,000 years even without human influence. The carbon dioxide people have added may postpone the next glaciation to 100,000 years or more. Meanwhile erosion will carry Niagara Falls back to Lake Erie in roughly 50,000 years.",
+  "pins": [
+   {
+    "n": "Dome C",
+    "g": "Dome_C",
+    "ll": [
+     123.35,
+     -75.1
+    ],
+    "k": "idea",
+    "d": "EPICA ice cores here record eight glacial cycles over 800,000 years."
+   },
+   {
+    "n": "Hudson Bay",
+    "g": "Hudson_Bay",
+    "ll": [
+     -86.0,
+     60.0
+    ],
+    "k": "place",
+    "d": "Center of the last North American ice sheet, still rising after its melt."
+   },
+   {
+    "n": "Niagara Falls",
+    "g": "Niagara_Falls",
+    "ll": [
+     -79.07,
+     43.08
+    ],
+    "k": "place",
+    "d": "Cutting back toward Lake Erie, now at about 0.3 m a year or less because water is diverted for power."
+   }
+  ],
+  "b": [
+   "e-iceages",
+   "s-human",
+   "v-future"
+  ]
+ },
+ {
+  "id": "t-e-supereruptions-impacts",
+  "ahead": 1000000,
+  "n": "Supereruptions and big impacts over a million years",
+  "g": "Supervolcano",
+  "v": "earth",
+  "d": "Supereruptions, which eject more than 1,000 km³ of material, happen on average about once every 17,000 years, with estimates from about 5,000 to 50,000 years, so a million years should bring dozens. Yellowstone's chance in any single year is about 1 in 730,000. Asteroids 1 km or larger hit Earth about once every 500,000 years; one 10 km wide, like the dinosaur killer, about once in 100 million years.",
+  "pins": [
+   {
+    "n": "Yellowstone Caldera",
+    "g": "Yellowstone_Caldera",
+    "ll": [
+     -110.67,
+     44.43
+    ],
+    "k": "place",
+    "d": "Site of three caldera-forming eruptions in the last 2.1 million years."
+   },
+   {
+    "n": "Lake Toba",
+    "g": "Lake_Toba",
+    "ll": [
+     98.83,
+     2.68
+    ],
+    "k": "event",
+    "d": "Caldera of one of the largest eruptions of the last 2 million years, about 74,000 years ago."
+   },
+   {
+    "n": "Campi Flegrei",
+    "g": "Phlegraean_Fields",
+    "ll": [
+     14.14,
+     40.83
+    ],
+    "k": "place",
+    "d": "Restless caldera beside Naples."
+   },
+   {
+    "n": "Vera C. Rubin Observatory",
+    "g": "Vera_C._Rubin_Observatory",
+    "ll": [
+     -70.75,
+     -30.24
+    ],
+    "k": "tech",
+    "d": "Chilean telescope surveying the sky for near-Earth asteroids."
+   }
+  ],
+  "b": [
+   "v-xrisk",
+   "a-baserate",
+   "f-extinct"
+  ]
+ },
+ {
+  "id": "t-e-east-africa-ocean",
+  "ahead": 10000000,
+  "n": "East Africa splits off along the Rift",
+  "g": "East_African_Rift",
+  "v": "earth",
+  "d": "The East African Rift is pulling apart at a few millimetres a year. Within perhaps 5 to 10 million years, the sea may flood the low Afar region, and over tens of millions of years a new ocean basin may separate the Somali plate, including much of Kenya, Tanzania and Somalia, from the rest of Africa. Rifts sometimes stop before becoming oceans, so this is not certain.",
+  "pins": [
+   {
+    "n": "Afar Triangle",
+    "g": "Afar_Triangle",
+    "ll": [
+     41.0,
+     11.5
+    ],
+    "k": "place",
+    "d": "Low desert already below sea level, where three plates pull apart."
+   },
+   {
+    "n": "Dabbahu",
+    "g": "Dabbahu_Volcano",
+    "ll": [
+     40.48,
+     12.6
+    ],
+    "k": "event",
+    "d": "A 60 km rift opened here in a few weeks in 2005."
+   },
+   {
+    "n": "Lake Tanganyika",
+    "g": "Lake_Tanganyika",
+    "ll": [
+     29.5,
+     -6.0
+    ],
+    "k": "place",
+    "d": "One of the world's deepest lakes, filling a rift valley."
+   },
+   {
+    "n": "Ol Doinyo Lengai",
+    "g": "Ol_Doinyo_Lengai",
+    "ll": [
+     35.91,
+     -2.76
+    ],
+    "k": "place",
+    "d": "Active rift volcano erupting unusual carbonate lava."
+   }
+  ],
+  "b": [
+   "a-predict",
+   "r-induction"
+  ]
+ },
+ {
+  "id": "t-e-mediterranean-closes",
+  "ahead": 50000000,
+  "n": "Africa closes the Mediterranean",
+  "g": "Mediterranean_Sea",
+  "v": "earth",
+  "d": "Africa is moving north into Europe at about 1 cm a year. Over roughly 50 million years, models predict the Mediterranean will close and a mountain range like the Himalayas will rise along the line of today's sea. Australia, moving north about 7 cm a year, is likely to collide with Southeast Asia on a similar timescale.",
+  "pins": [
+   {
+    "n": "Matterhorn",
+    "g": "Matterhorn",
+    "ll": [
+     7.66,
+     45.98
+    ],
+    "k": "place",
+    "d": "Its peak is made of African-plate rock thrust over Europe in the Alps."
+   },
+   {
+    "n": "Mount Etna",
+    "g": "Mount_Etna",
+    "ll": [
+     14.99,
+     37.75
+    ],
+    "k": "place",
+    "d": "Sicilian volcano near where the African and Eurasian plates meet."
+   },
+   {
+    "n": "Santorini",
+    "g": "Santorini",
+    "ll": [
+     25.4,
+     36.4
+    ],
+    "k": "place",
+    "d": "Volcanic island above the Hellenic subduction zone, where Africa's plate sinks."
+   },
+   {
+    "n": "Timor",
+    "g": "Timor",
+    "ll": [
+     124.93,
+     -9.23
+    ],
+    "k": "place",
+    "d": "Where the Australian plate is already colliding with the islands of Southeast Asia."
+   }
+  ],
+  "b": [
+   "e-plates",
+   "a-predict"
+  ]
+ },
+ {
+  "id": "t-e-next-supercontinent",
+  "ahead": 250000000,
+  "n": "The next supercontinent",
+  "g": "Supercontinent_cycle",
+  "v": "earth",
+  "d": "Continents have joined into supercontinents roughly every 400 to 600 million years. In 200 to 250 million years they will probably assemble again; models differ on how: closing the Atlantic (Pangaea Proxima), closing the Pacific (Novopangaea), closing both (Aurica), or meeting over the Arctic (Amasia). One climate model suggests a supercontinent near the equator would be too hot for most mammals across much of its area.",
+  "pins": [
+   {
+    "n": "Þingvellir",
+    "g": "Þingvellir",
+    "ll": [
+     -21.12,
+     64.26
+    ],
+    "k": "place",
+    "d": "Where the Mid-Atlantic Ridge, widening the Atlantic about 2 cm a year, crosses Iceland."
+   },
+   {
+    "n": "Challenger Deep",
+    "g": "Challenger_Deep",
+    "ll": [
+     142.59,
+     11.37
+    ],
+    "k": "place",
+    "d": "Deepest point of the Pacific, where ocean floor is being subducted."
+   },
+   {
+    "n": "Bering Strait",
+    "g": "Bering_Strait",
+    "ll": [
+     -168.97,
+     65.75
+    ],
+    "k": "place",
+    "d": "Where Asia and North America would join if the Arctic closes (Amasia)."
+   }
+  ],
+  "b": [
+   "e-plates",
+   "a-idk",
+   "v-future"
+  ]
+ },
+ {
+  "id": "t-e-photosynthesis-ends",
+  "ahead": 600000000,
+  "n": "Falling carbon dioxide starves most plants",
+  "g": "Future_of_Earth",
+  "v": "earth",
+  "d": "The Sun slowly brightens, by about 1% every 110 million years. A warmer Earth weathers rock faster, which draws carbon dioxide out of the air. In roughly 500 million to 1 billion years, carbon dioxide may fall below the level most plants need for photosynthesis; grasses and other C4 plants could last somewhat longer. Without plants, most land animals would die out.",
+  "pins": [
+   {
+    "n": "Mauna Loa Observatory",
+    "g": "Mauna_Loa_Observatory",
+    "ll": [
+     -155.58,
+     19.54
+    ],
+    "k": "tech",
+    "d": "Where atmospheric carbon dioxide has been measured continuously since 1958."
+   },
+   {
+    "n": "Amazon rainforest",
+    "g": "Amazon_rainforest",
+    "ll": [
+     -62.0,
+     -3.5
+    ],
+    "k": "life",
+    "d": "The largest tropical forest, dependent on C3 photosynthesis."
+   },
+   {
+    "n": "Serengeti",
+    "g": "Serengeti",
+    "ll": [
+     34.83,
+     -2.33
+    ],
+    "k": "life",
+    "d": "C4 grasslands, the type of plant expected to survive longest."
+   }
+  ],
+  "b": [
+   "c-life",
+   "v-future",
+   "r-limits"
+  ]
+ }
+]

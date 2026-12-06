@@ -1,4 +1,4 @@
-"""Build data/beliefs.json from the source files in data/.
+"""Build data/beliefs.json and data/time.json from the source files in data/.
 
 Sources:
   data/skeleton.json   beliefs: categories, statements, probabilities, relations
@@ -8,6 +8,8 @@ Sources:
   data/aprose-*.json   summaries, how-to steps, evidence and sources for actions
   data/glossary.json   people, places, things and concepts linked to Grokipedia:
                        {"g": page title, "m": [words that link to it], "i": 1 to ignore case}
+  data/timeline-*.json moments for the time explorer; merged into data/time.json,
+                       with each deep-time pin's ancient position from data/geo/pins.json
 
 Run from anywhere:  python build.py
 
@@ -125,6 +127,66 @@ def main():
                 problems.append(f"glossary: '{w}' points to both {words[k]} and {e['g']}")
             words[k] = e["g"]
 
+    # timeline for the explorer
+    stops, kinds = [], {"life", "place", "event", "tech", "idea", "people"}
+    for path in sorted(glob.glob(os.path.join(DATA, "timeline-*.json"))):
+        stops += load(os.path.basename(path))
+    seen_stop = set()
+    for s in stops:
+        sid = s.get("id", "?")
+        if not sid.startswith("t-") or sid in seen_stop:
+            problems.append(f"timeline: bad or duplicate id {sid}")
+        seen_stop.add(sid)
+        if sum(k in s for k in ("pre", "bb", "ago", "yr", "ahead")) != 1:
+            problems.append(f"timeline {sid}: needs exactly one of pre, bb, ago, yr, ahead")
+        for k in ("n", "d"):
+            if not s.get(k):
+                problems.append(f"timeline {sid}: missing '{k}'")
+        for b in s.get("b", []):
+            if b not in byid:
+                problems.append(f"timeline {sid}: unknown belief id {b}")
+        for p in s.get("pins", []):
+            ll = p.get("ll") or []
+            if len(ll) != 2 or not (-180 <= ll[0] <= 180 and -90 <= ll[1] <= 90):
+                problems.append(f"timeline {sid}: pin {p.get('n')} has bad coordinates {ll}")
+            if p.get("k") not in kinds or not p.get("g") or not p.get("n"):
+                problems.append(f"timeline {sid}: pin {p.get('n')} needs n, g and a kind in {sorted(kinds)}")
+
+    def when(s):  # years from 2026, for ordering
+        if s.get("pre"):
+            return -1e30
+        if "bb" in s:
+            return -13.787e9 + s["bb"] / 3.15576e7
+        if "ago" in s:
+            return -s["ago"]
+        if "yr" in s:
+            return s["yr"] - 2026
+        return s["ahead"]
+
+    stops.sort(key=when)
+    geo = os.path.join(DATA, "geo")
+    slices = json.load(open(os.path.join(geo, "index.json"))) if os.path.exists(os.path.join(geo, "index.json")) else []
+    paleo = json.load(open(os.path.join(geo, "pins.json"))) if os.path.exists(os.path.join(geo, "pins.json")) else {}
+    nearest = lambda ma: min(slices, key=lambda x: abs(x - ma)) if slices else None
+    missing_paleo = 0
+    for i, s in enumerate(stops):
+        T = when(s)
+        if T >= 0 or not slices:
+            continue
+        hi = -T / 1e6
+        lo = -when(stops[i + 1]) / 1e6 if i + 1 < len(stops) else 0
+        lo = max(lo, 0)
+        if hi < 2.5 or lo > 1100:
+            continue
+        a, b = nearest(max(lo, 2.5)), nearest(min(hi, 1100))
+        want = [x for x in slices if a <= x <= b]
+        for p in s.get("pins", []):
+            key = f"{round(p['ll'][0], 2)},{round(p['ll'][1], 2)}"
+            if key not in paleo:
+                missing_paleo += 1
+                continue
+            p["pp"] = {str(x): paleo[key].get(str(x)) for x in want if paleo[key].get(str(x))}
+
     if problems:
         print(f"{len(problems)} problem(s); beliefs.json was NOT updated:")
         for p in problems:
@@ -143,6 +205,11 @@ def main():
     }
     with open(os.path.join(DATA, "beliefs.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(DATA, "time.json"), "w", encoding="utf-8") as f:
+        json.dump({"stops": stops, "slices": slices}, f, ensure_ascii=False, separators=(",", ":"))
+    if missing_paleo:
+        print(f"Note: {missing_paleo} deep-time pin(s) have no plate positions yet; run python tools/paleo_pins.py, then build again.")
+    print(f"Wrote data/time.json: {len(stops)} moments on the timeline.")
     nb, na = len(sk["items"]), len(ac["items"])
     print(f"Wrote data/beliefs.json: {nb} beliefs, {na} actions, {checks} logical checks, all satisfied, {len(gloss)} Grokipedia links.")
 

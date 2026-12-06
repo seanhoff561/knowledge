@@ -1,0 +1,2640 @@
+[
+ {
+  "id": "t-h-oldowan",
+  "ago": 2600000,
+  "n": "First stone tools and the earliest Homo",
+  "g": "Oldowan",
+  "v": "earth",
+  "d": "A jaw from Ledi-Geraru, Ethiopia, shows that the genus Homo existed by about 2.8 million years ago. By 2.6 million years ago, hominins at Gona were striking sharp flakes from river cobbles to butcher carcasses: the Oldowan toolkit, used for about a million years. Older tools from Lomekwi, Kenya, about 3.3 million years old, were probably made by earlier, non-Homo hominins.",
+  "pins": [
+   {
+    "n": "Ledi-Geraru",
+    "g": "LD_350-1",
+    "ll": [
+     40.7,
+     11.25
+    ],
+    "k": "life",
+    "d": "Site of the LD 350-1 jaw, the oldest known fossil of the genus Homo."
+   },
+   {
+    "n": "Hadar",
+    "g": "Hadar,_Ethiopia",
+    "ll": [
+     40.58,
+     11.1
+    ],
+    "k": "life",
+    "d": "Afar site with a Homo jaw about 2.33 million years old; Gona, with 2.6-million-year-old tools, lies just west."
+   },
+   {
+    "n": "Olduvai Gorge",
+    "g": "Olduvai_Gorge",
+    "ll": [
+     35.35,
+     -2.99
+    ],
+    "k": "place",
+    "d": "Where Mary and Louis Leakey found Oldowan tools and Homo habilis fossils."
+   },
+   {
+    "n": "Lomekwi",
+    "g": "Lomekwi",
+    "ll": [
+     35.79,
+     3.91
+    ],
+    "k": "tech",
+    "d": "Stone tools about 3.3 million years old, older than any known Homo fossil."
+   }
+  ],
+  "b": [
+   "e-apes",
+   "e-evolution"
+  ]
+ },
+ {
+  "id": "t-h-erectus",
+  "ago": 1850000,
+  "n": "Homo erectus walks out of Africa",
+  "g": "Homo_erectus",
+  "v": "earth",
+  "d": "Homo erectus, with a body as tall as ours and a larger brain than earlier hominins, appeared in Africa about 2 million years ago. It soon spread across Eurasia: skulls at Dmanisi, Georgia, are about 1.8 million years old, and stone tools at Shangchen, China, about 2.1 million. It was the first long-distance traveller of the human family, and survived in Java until about 110,000 years ago.",
+  "pins": [
+   {
+    "n": "Dmanisi",
+    "g": "Dmanisi",
+    "ll": [
+     44.34,
+     41.33
+    ],
+    "k": "life",
+    "d": "Five skulls about 1.8 million years old, the earliest hominins known outside Africa."
+   },
+   {
+    "n": "Turkana Boy",
+    "g": "Turkana_Boy",
+    "ll": [
+     35.86,
+     4.04
+    ],
+    "k": "life",
+    "d": "A nearly complete Homo erectus skeleton, about 1.5 million years old."
+   },
+   {
+    "n": "Sangiran",
+    "g": "Sangiran",
+    "ll": [
+     110.82,
+     -7.45
+    ],
+    "k": "life",
+    "d": "Javan site with dozens of Homo erectus fossils spanning over a million years."
+   },
+   {
+    "n": "Zhoukoudian",
+    "g": "Zhoukoudian",
+    "ll": [
+     115.92,
+     39.69
+    ],
+    "k": "life",
+    "d": "Cave near Beijing where Peking Man, a Homo erectus population, was found."
+   }
+  ],
+  "b": [
+   "e-common",
+   "e-evolution"
+  ]
+ },
+ {
+  "id": "t-h-acheulean",
+  "ago": 1760000,
+  "n": "Acheulean handaxes",
+  "g": "Acheulean",
+  "v": "earth",
+  "d": "About 1.76 million years ago, at Kokiselei in Kenya, hominins began shaping stones on both faces into symmetrical, teardrop-shaped handaxes. Making one takes planning and practice, and the design was passed on for over 1.5 million years across Africa, Europe and South Asia, longer than any other human technology.",
+  "pins": [
+   {
+    "n": "Olorgesailie",
+    "g": "Olorgesailie",
+    "ll": [
+     36.44,
+     -1.58
+    ],
+    "k": "tech",
+    "d": "Kenyan basin littered with thousands of handaxes made over hundreds of thousands of years."
+   },
+   {
+    "n": "Saint-Acheul, Amiens",
+    "g": "Amiens",
+    "ll": [
+     2.32,
+     49.88
+    ],
+    "k": "place",
+    "d": "Suburb of Amiens, France, that gave the handaxe tradition its name."
+   },
+   {
+    "n": "Attirampakkam",
+    "g": "Attirampakkam",
+    "ll": [
+     79.88,
+     13.23
+    ],
+    "k": "tech",
+    "d": "Handaxes about 1.5 million years old, among the oldest in Asia."
+   },
+   {
+    "n": "Kalambo Falls",
+    "g": "Kalambo_Falls",
+    "ll": [
+     31.24,
+     -8.6
+    ],
+    "k": "tech",
+    "d": "Acheulean tools and the oldest known wooden structure, about 476,000 years old."
+   }
+  ],
+  "b": [
+   "e-apes",
+   "a-skills"
+  ]
+ },
+ {
+  "id": "t-h-fire",
+  "ago": 1000000,
+  "n": "Controlled fire at Wonderwerk Cave",
+  "g": "Control_of_fire_by_early_humans",
+  "v": "earth",
+  "d": "Burned bone and plant ash deep inside Wonderwerk Cave, South Africa, show hominins using fire about 1 million years ago. Hearths at Gesher Benot Ya'aqov in Israel follow about 780,000 years ago, and regular fire use becomes common after about 400,000. Cooking makes food easier to digest and may have helped fuel larger brains, though when it began is still debated.",
+  "pins": [
+   {
+    "n": "Wonderwerk Cave",
+    "g": "Wonderwerk_Cave",
+    "ll": [
+     23.55,
+     -27.85
+    ],
+    "k": "tech",
+    "d": "Ash and burned bone about 1 million years old, the oldest firm evidence of fire use."
+   },
+   {
+    "n": "Gesher Benot Ya'aqov",
+    "g": "Gesher_Benot_Ya'aqov",
+    "ll": [
+     35.63,
+     33.01
+    ],
+    "k": "tech",
+    "d": "Clusters of burned flint and seeds suggest hearths about 780,000 years ago."
+   },
+   {
+    "n": "Qesem Cave",
+    "g": "Qesem_cave",
+    "ll": [
+     34.98,
+     32.11
+    ],
+    "k": "people",
+    "d": "A central hearth used again and again about 300,000 years ago."
+   },
+   {
+    "n": "Swartkrans",
+    "g": "Swartkrans",
+    "ll": [
+     27.75,
+     -25.97
+    ],
+    "k": "life",
+    "d": "Burned bones from about 1 million years ago, possibly from controlled fires."
+   }
+  ],
+  "b": [
+   "m-brain",
+   "e-evolution"
+  ]
+ },
+ {
+  "id": "t-h-neanderthals",
+  "ago": 430000,
+  "n": "Neanderthals, Denisovans and other humans",
+  "g": "Neanderthal",
+  "v": "earth",
+  "d": "Bones about 430,000 years old in Spain's Sima de los Huesos carry early Neanderthal DNA, so the Neanderthal and Denisovan lineages had already split from ours. Neanderthals spread across Europe and western Asia; Denisovans, known mostly from DNA, lived across Asia. Small-bodied Homo floresiensis on Flores and Homo luzonensis in the Philippines show how varied the human family was.",
+  "pins": [
+   {
+    "n": "Sima de los Huesos",
+    "g": "Atapuerca_Mountains",
+    "ll": [
+     -3.52,
+     42.35
+    ],
+    "k": "life",
+    "d": "A pit holding at least 28 early Neanderthals, the oldest human DNA yet read."
+   },
+   {
+    "n": "Denisova Cave",
+    "g": "Denisova_Cave",
+    "ll": [
+     84.68,
+     51.4
+    ],
+    "k": "life",
+    "d": "A finger bone here revealed the Denisovans, a human group first identified by DNA."
+   },
+   {
+    "n": "Neander Valley",
+    "g": "Neanderthal_1",
+    "ll": [
+     6.95,
+     51.23
+    ],
+    "k": "life",
+    "d": "Where the first recognized Neanderthal fossil was found in 1856."
+   },
+   {
+    "n": "Liang Bua",
+    "g": "Liang_Bua",
+    "ll": [
+     120.44,
+     -8.53
+    ],
+    "k": "life",
+    "d": "Cave on Flores where the metre-tall Homo floresiensis was found."
+   },
+   {
+    "n": "Callao Cave",
+    "g": "Callao_Cave",
+    "ll": [
+     121.81,
+     17.7
+    ],
+    "k": "life",
+    "d": "Bones and teeth of Homo luzonensis, at least 50,000 years old."
+   }
+  ],
+  "b": [
+   "e-apes",
+   "e-common"
+  ]
+ },
+ {
+  "id": "t-h-sapiens",
+  "ago": 300000,
+  "n": "Homo sapiens appears in Africa",
+  "g": "Human",
+  "v": "earth",
+  "d": "Fossils from Jebel Irhoud, Morocco, about 300,000 years old, have faces much like ours but longer braincases. The Omo Kibish skulls from Ethiopia are at least 230,000 years old. Fossil and genetic evidence suggests our species emerged across Africa from linked populations rather than in one cradle, and every living person shares that African ancestry.",
+  "pins": [
+   {
+    "n": "Jebel Irhoud",
+    "g": "Jebel_Irhoud",
+    "ll": [
+     -8.87,
+     31.86
+    ],
+    "k": "life",
+    "d": "The oldest known Homo sapiens fossils, about 300,000 years old."
+   },
+   {
+    "n": "Omo Kibish",
+    "g": "Omo_remains",
+    "ll": [
+     35.97,
+     4.8
+    ],
+    "k": "life",
+    "d": "Skulls at least 230,000 years old, found by Richard Leakey's team in 1967."
+   },
+   {
+    "n": "Florisbad",
+    "g": "Florisbad_Skull",
+    "ll": [
+     26.07,
+     -28.77
+    ],
+    "k": "life",
+    "d": "A skull about 260,000 years old, close to the origin of our species."
+   },
+   {
+    "n": "Rising Star Cave",
+    "g": "Rising_Star_Cave",
+    "ll": [
+     27.72,
+     -25.92
+    ],
+    "k": "life",
+    "d": "Home of Homo naledi, a small-brained species alive 335,000 to 236,000 years ago."
+   }
+  ],
+  "b": [
+   "e-africa",
+   "v-alike"
+  ]
+ },
+ {
+  "id": "t-h-blombos",
+  "ago": 75000,
+  "n": "Symbols at Blombos Cave",
+  "g": "Blombos_Cave",
+  "v": "earth",
+  "d": "At Blombos Cave in South Africa, people engraved crosshatched patterns on ochre and strung shell beads about 75,000 years ago, and mixed ochre paint in abalone shells 100,000 years ago. Shell beads of similar age appear in Morocco and Israel. Such objects point to symbolic thinking, though many archaeologists now think it built up gradually rather than appearing all at once.",
+  "pins": [
+   {
+    "n": "Blombos Cave",
+    "g": "Blombos_Cave",
+    "ll": [
+     21.22,
+     -34.41
+    ],
+    "k": "idea",
+    "d": "Engraved ochre, shell beads and a 100,000-year-old paint kit."
+   },
+   {
+    "n": "Pinnacle Point",
+    "g": "Pinnacle_Point",
+    "ll": [
+     22.09,
+     -34.21
+    ],
+    "k": "people",
+    "d": "Caves where people ate shellfish and used ochre about 164,000 years ago."
+   },
+   {
+    "n": "Taforalt",
+    "g": "Taforalt",
+    "ll": [
+     -2.41,
+     34.81
+    ],
+    "k": "idea",
+    "d": "Perforated shell beads about 82,000 years old in the Grotte des Pigeons."
+   },
+   {
+    "n": "Skhul Cave",
+    "g": "Skhul_Cave",
+    "ll": [
+     34.97,
+     32.67
+    ],
+    "k": "people",
+    "d": "Burials and shell beads of early Homo sapiens, about 100,000 years old."
+   }
+  ],
+  "b": [
+   "v-alike",
+   "r-others"
+  ]
+ },
+ {
+  "id": "t-h-outofafrica",
+  "ago": 60000,
+  "n": "Modern humans spread out of Africa",
+  "g": "Recent_African_origin_of_modern_humans",
+  "v": "earth",
+  "d": "Earlier groups of Homo sapiens left Africa and died out, as fossils in Israel (about 180,000 years old) and Greece show. The dispersal that gave rise to all living non-Africans came about 60,000 to 50,000 years ago, probably through Arabia and along the coasts of southern Asia. By 45,000 years ago people lived from Siberia to Europe.",
+  "pins": [
+   {
+    "n": "Bab-el-Mandeb",
+    "g": "Bab-el-Mandeb",
+    "ll": [
+     43.33,
+     12.58
+    ],
+    "k": "place",
+    "d": "A likely crossing from Africa to Arabia when sea level was lower."
+   },
+   {
+    "n": "Misliya Cave, Mount Carmel",
+    "g": "Mount_Carmel",
+    "ll": [
+     34.97,
+     32.71
+    ],
+    "k": "life",
+    "d": "A Homo sapiens jaw about 180,000 years old, from an early dispersal."
+   },
+   {
+    "n": "Apidima Cave",
+    "g": "Apidima_Cave",
+    "ll": [
+     22.38,
+     36.66
+    ],
+    "k": "life",
+    "d": "A skull fragment about 210,000 years old, possibly an early Homo sapiens in Europe."
+   },
+   {
+    "n": "Ust'-Ishim",
+    "g": "Ust'-Ishim_man",
+    "ll": [
+     71.17,
+     57.69
+    ],
+    "k": "life",
+    "d": "A 45,000-year-old thigh bone that yielded one of the oldest modern human genomes."
+   }
+  ],
+  "b": [
+   "e-africa",
+   "v-equal"
+  ]
+ },
+ {
+  "id": "t-h-cave-art",
+  "ago": 51200,
+  "n": "The oldest cave art",
+  "g": "Cave_painting",
+  "v": "earth",
+  "d": "In Leang Karampuang cave on the Indonesian island of Sulawesi, a painting of three human-like figures and a wild pig is at least 51,200 years old, the oldest known figurative art. At the other end of Eurasia, Chauvet Cave in France holds lions, horses and rhinos painted about 36,000 years ago with shading and perspective. Ice Age art shows the same skill on both continents.",
+  "pins": [
+   {
+    "n": "Leang Karampuang, Sulawesi",
+    "g": "Sulawesi",
+    "ll": [
+     119.62,
+     -4.95
+    ],
+    "k": "idea",
+    "d": "Limestone cave in the Maros-Pangkep karst with the oldest known painting of animals and people."
+   },
+   {
+    "n": "Chauvet Cave",
+    "g": "Chauvet_Cave",
+    "ll": [
+     4.42,
+     44.39
+    ],
+    "k": "idea",
+    "d": "Over 400 animal images painted about 36,000 years ago."
+   },
+   {
+    "n": "Hohle Fels",
+    "g": "Hohle_Fels",
+    "ll": [
+     9.75,
+     48.38
+    ],
+    "k": "idea",
+    "d": "A 40,000-year-old ivory figurine and bone flutes, among the oldest instruments."
+   },
+   {
+    "n": "Lascaux",
+    "g": "Lascaux",
+    "ll": [
+     1.17,
+     45.05
+    ],
+    "k": "idea",
+    "d": "Painted galleries of bulls and horses, about 17,000 years old."
+   }
+  ],
+  "b": [
+   "r-others",
+   "g-natural"
+  ]
+ },
+ {
+  "id": "t-h-australia",
+  "ago": 50000,
+  "n": "People reach Australia",
+  "g": "Prehistory_of_Australia",
+  "v": "earth",
+  "d": "Crossing at least 90 km of open sea from the islands of Wallacea, people reached Sahul, the joined landmass of Australia and New Guinea, by about 50,000 years ago. Madjedbebe rock shelter has dates of about 65,000 years, which are still debated. At Lake Mungo, a woman was cremated and a man buried with red ochre about 42,000 years ago.",
+  "pins": [
+   {
+    "n": "Madjedbebe",
+    "g": "Madjedbebe",
+    "ll": [
+     132.88,
+     -12.5
+    ],
+    "k": "people",
+    "d": "Rock shelter with grinding stones and ochre possibly 65,000 years old."
+   },
+   {
+    "n": "Lake Mungo",
+    "g": "Lake_Mungo",
+    "ll": [
+     143.08,
+     -33.73
+    ],
+    "k": "people",
+    "d": "Dry lake where the burials of Mungo Lady and Mungo Man were found."
+   },
+   {
+    "n": "Sahul Shelf",
+    "g": "Sahul",
+    "ll": [
+     135.0,
+     -9.5
+    ],
+    "k": "place",
+    "d": "Now-drowned land that joined Australia and New Guinea when sea level was low."
+   }
+  ],
+  "b": [
+   "e-iceages",
+   "r-time"
+  ]
+ },
+ {
+  "id": "t-h-interbreeding",
+  "ago": 42000,
+  "n": "Interbreeding and the last Neanderthals",
+  "g": "Interbreeding_between_archaic_and_modern_humans",
+  "v": "earth",
+  "d": "As Homo sapiens spread into Eurasia it mixed with Neanderthals, mostly around 50,000 to 45,000 years ago; about 2% of the DNA of people outside Africa is Neanderthal. Papuans and Aboriginal Australians also carry about 3 to 5% Denisovan DNA. Neanderthals disappeared about 40,000 years ago, probably through small numbers, competition and absorption rather than one single cause.",
+  "pins": [
+   {
+    "n": "Peștera cu Oase",
+    "g": "Peștera_cu_Oase",
+    "ll": [
+     21.86,
+     45.01
+    ],
+    "k": "life",
+    "d": "A 40,000-year-old jaw from a man with a Neanderthal ancestor four to six generations back."
+   },
+   {
+    "n": "Vindija Cave",
+    "g": "Vindija_Cave",
+    "ll": [
+     16.08,
+     46.3
+    ],
+    "k": "life",
+    "d": "Neanderthal bones used for the first draft Neanderthal genome in 2010."
+   },
+   {
+    "n": "Gorham's Cave",
+    "g": "Gorham's_Cave",
+    "ll": [
+     -5.34,
+     36.12
+    ],
+    "k": "life",
+    "d": "Gibraltar cave that may have been one of the last Neanderthal refuges."
+   },
+   {
+    "n": "Max Planck Institute for Evolutionary Anthropology",
+    "g": "Max_Planck_Institute_for_Evolutionary_Anthropology",
+    "ll": [
+     12.39,
+     51.32
+    ],
+    "k": "tech",
+    "d": "Svante Pääbo's lab in Leipzig, which sequenced the Neanderthal and Denisovan genomes."
+   }
+  ],
+  "b": [
+   "e-common",
+   "a-update"
+  ]
+ },
+ {
+  "id": "t-h-lgm",
+  "ago": 21000,
+  "n": "The Last Glacial Maximum",
+  "g": "Last_Glacial_Maximum",
+  "v": "earth",
+  "d": "Ice sheets up to 3 km thick covered most of Canada, Scandinavia and northern Britain, and sea level was about 120 m lower than today, joining Siberia to Alaska. Global average temperature was roughly 6 °C colder. People abandoned much of northern Europe, yet footprints at White Sands, New Mexico, show humans were already in North America between about 23,000 and 21,000 years ago.",
+  "pins": [
+   {
+    "n": "Hudson Bay",
+    "g": "Hudson_Bay",
+    "ll": [
+     -85.0,
+     60.0
+    ],
+    "k": "place",
+    "d": "Centre of the Laurentide ice sheet, which buried most of Canada."
+   },
+   {
+    "n": "White Sands footprints",
+    "g": "White_Sands_National_Park",
+    "ll": [
+     -106.33,
+     32.78
+    ],
+    "k": "people",
+    "d": "Human footprints in old lake mud, dated to about 23,000 to 21,000 years ago."
+   },
+   {
+    "n": "Beringia",
+    "g": "Beringia",
+    "ll": [
+     -168.0,
+     65.5
+    ],
+    "k": "place",
+    "d": "Dry land between Siberia and Alaska, now under the Bering Strait."
+   },
+   {
+    "n": "Doggerland",
+    "g": "Doggerland",
+    "ll": [
+     3.0,
+     54.5
+    ],
+    "k": "place",
+    "d": "Plains joining Britain to Europe, flooded by the North Sea as the ice melted."
+   }
+  ],
+  "b": [
+   "e-iceages",
+   "s-warming"
+  ]
+ },
+ {
+  "id": "t-h-dog",
+  "ago": 15000,
+  "n": "Wolves become dogs",
+  "g": "Domestication_of_the_dog",
+  "v": "earth",
+  "d": "Dogs descend from an extinct population of grey wolves and were the first domesticated animal, probably between 15,000 and 23,000 years ago, possibly in Siberia. A dog buried with two people at Bonn-Oberkassel, Germany, about 14,200 years ago had been nursed through distemper as a puppy. Dogs travelled with people into the Americas and almost everywhere else humans went.",
+  "pins": [
+   {
+    "n": "Oberkassel, Bonn",
+    "g": "Bonn",
+    "ll": [
+     7.16,
+     50.71
+    ],
+    "k": "life",
+    "d": "A dog buried with a man and a woman about 14,200 years ago."
+   },
+   {
+    "n": "Ain Mallaha (Eynan)",
+    "g": "Natufian_culture",
+    "ll": [
+     35.57,
+     33.09
+    ],
+    "k": "people",
+    "d": "A Natufian woman buried with her hand on a puppy, about 12,000 years ago."
+   },
+   {
+    "n": "Goyet Caves",
+    "g": "Goyet_Caves",
+    "ll": [
+     5.01,
+     50.44
+    ],
+    "k": "life",
+    "d": "A canid skull about 36,000 years old, argued to be an early dog, though many think it a wolf."
+   }
+  ],
+  "b": [
+   "m-animals",
+   "v-animals"
+  ]
+ },
+ {
+  "id": "t-h-americas",
+  "ago": 14500,
+  "n": "People spread through the Americas",
+  "g": "Peopling_of_the_Americas",
+  "v": "earth",
+  "d": "As the ice retreated, people moved south from Beringia, probably along the Pacific coast and later through an ice-free corridor. By about 14,500 years ago they lived at Monte Verde in southern Chile, building huts and eating seaweed. Clovis spear points spread across North America about 13,000 years ago. Most Indigenous Americans descend from a population that split from Siberians about 20,000 years ago.",
+  "pins": [
+   {
+    "n": "Monte Verde",
+    "g": "Monte_Verde",
+    "ll": [
+     -73.2,
+     -41.5
+    ],
+    "k": "people",
+    "d": "A camp about 14,500 years old that overturned the 'Clovis first' model."
+   },
+   {
+    "n": "Paisley Caves",
+    "g": "Paisley_Caves",
+    "ll": [
+     -120.55,
+     42.76
+    ],
+    "k": "people",
+    "d": "Human coprolites with DNA, about 14,300 years old."
+   },
+   {
+    "n": "Blackwater Draw",
+    "g": "Blackwater_Draw",
+    "ll": [
+     -103.33,
+     34.28
+    ],
+    "k": "tech",
+    "d": "Site near Clovis, New Mexico, that gave the Clovis points their name."
+   },
+   {
+    "n": "Bluefish Caves",
+    "g": "Bluefish_Caves",
+    "ll": [
+     -140.53,
+     67.13
+    ],
+    "k": "people",
+    "d": "Yukon caves with cut-marked bones, possibly 24,000 years old."
+   }
+  ],
+  "b": [
+   "r-consensus",
+   "a-update"
+  ]
+ },
+ {
+  "id": "t-h-megafauna",
+  "ago": 12800,
+  "n": "The giant Ice Age animals die out",
+  "g": "Late_Pleistocene_extinctions",
+  "v": "earth",
+  "d": "Between about 50,000 and 10,000 years ago most large land animals outside Africa vanished: Australia's giant marsupials about 45,000 years ago, and North America's mammoths, horses, camels and ground sloths about 13,000 to 11,000 years ago. Extinctions tend to follow human arrival, which points to hunting, though climate change also played a part. Woolly mammoths survived on Wrangel Island until about 4,000 years ago.",
+  "pins": [
+   {
+    "n": "La Brea Tar Pits",
+    "g": "La_Brea_Tar_Pits",
+    "ll": [
+     -118.36,
+     34.06
+    ],
+    "k": "life",
+    "d": "Asphalt seeps that trapped sabre-toothed cats, dire wolves and mammoths."
+   },
+   {
+    "n": "Naracoorte Caves",
+    "g": "Naracoorte_Caves_National_Park",
+    "ll": [
+     140.8,
+     -37.04
+    ],
+    "k": "life",
+    "d": "Fossils of Australia's giant kangaroos and marsupial lions."
+   },
+   {
+    "n": "Wrangel Island",
+    "g": "Wrangel_Island",
+    "ll": [
+     -179.4,
+     71.25
+    ],
+    "k": "life",
+    "d": "Arctic island where the last woolly mammoths lived until about 4,000 years ago."
+   }
+  ],
+  "b": [
+   "e-sixth",
+   "v-animals"
+  ]
+ },
+ {
+  "id": "t-h-gobekli",
+  "yr": -9500,
+  "n": "Göbekli Tepe",
+  "g": "Göbekli_Tepe",
+  "v": "earth",
+  "d": "Around 9500 BCE, hunter-gatherers in what is now southeastern Turkey began raising T-shaped limestone pillars, up to 5.5 m tall and carved with foxes, boars, snakes and vultures. Göbekli Tepe predates pottery, writing and metal; recent digs found houses and cisterns, so it was a settlement as well as a gathering place. Nearby Karahan Tepe shows it was not unique.",
+  "pins": [
+   {
+    "n": "Göbekli Tepe",
+    "g": "Göbekli_Tepe",
+    "ll": [
+     38.92,
+     37.22
+    ],
+    "k": "place",
+    "d": "Carved stone enclosures about 11,500 years old."
+   },
+   {
+    "n": "Karahan Tepe",
+    "g": "Karahan_Tepe",
+    "ll": [
+     39.3,
+     37.1
+    ],
+    "k": "place",
+    "d": "A similar site with pillars and carved human heads."
+   },
+   {
+    "n": "Nevalı Çori",
+    "g": "Nevalı_Çori",
+    "ll": [
+     38.62,
+     37.43
+    ],
+    "k": "place",
+    "d": "Early village with a cult building, now under a reservoir."
+   }
+  ],
+  "b": [
+   "h-atlantis",
+   "g-natural",
+   "e-young"
+  ]
+ },
+ {
+  "id": "t-h-farming",
+  "yr": -9000,
+  "n": "Farming begins in the Fertile Crescent",
+  "g": "Neolithic_Revolution",
+  "v": "earth",
+  "d": "As the climate warmed after the Ice Age, people in southwest Asia began cultivating wild wheat, barley, lentils and peas, and herding goats, sheep, cattle and pigs. Over a few thousand years these became domesticated, with grains that no longer fell from the stalk. Farming fed far more people per square kilometre than foraging, but early farmers were often shorter and less healthy than foragers.",
+  "pins": [
+   {
+    "n": "Abu Hureyra",
+    "g": "Tell_Abu_Hureyra",
+    "ll": [
+     38.4,
+     35.87
+    ],
+    "k": "people",
+    "d": "Village where foragers turned to cultivating rye and wheat."
+   },
+   {
+    "n": "Çayönü",
+    "g": "Çayönü",
+    "ll": [
+     39.73,
+     38.22
+    ],
+    "k": "people",
+    "d": "Early farming village near Karacadağ, where einkorn wheat was probably domesticated."
+   },
+   {
+    "n": "Ganj Dareh",
+    "g": "Ganj_Dareh",
+    "ll": [
+     47.48,
+     34.27
+    ],
+    "k": "life",
+    "d": "Zagros village with early evidence of goat herding, about 8000 BCE."
+   },
+   {
+    "n": "Jarmo",
+    "g": "Jarmo",
+    "ll": [
+     44.95,
+     35.55
+    ],
+    "k": "people",
+    "d": "Early farming village in the Zagros foothills."
+   }
+  ],
+  "b": [
+   "h-agri",
+   "h-progress"
+  ]
+ },
+ {
+  "id": "t-h-towns",
+  "yr": -7100,
+  "n": "The first towns: Jericho and Çatalhöyük",
+  "g": "Çatalhöyük",
+  "v": "earth",
+  "d": "At Jericho, beside a spring in the Jordan Valley, people built a stone wall and an 8.5 m tower about 8000 BCE. Çatalhöyük in central Turkey, settled from about 7100 BCE, housed several thousand people in mud-brick houses packed so tightly that residents entered through the roofs. Houses were similar in size, suggesting little difference in wealth.",
+  "pins": [
+   {
+    "n": "Jericho",
+    "g": "Tell_es-Sultan",
+    "ll": [
+     35.44,
+     31.87
+    ],
+    "k": "place",
+    "d": "Tell es-Sultan, with its Neolithic stone tower."
+   },
+   {
+    "n": "Çatalhöyük",
+    "g": "Çatalhöyük",
+    "ll": [
+     32.83,
+     37.67
+    ],
+    "k": "place",
+    "d": "Large Neolithic town with wall paintings and burials under the floors."
+   },
+   {
+    "n": "Mehrgarh",
+    "g": "Mehrgarh",
+    "ll": [
+     67.61,
+     29.39
+    ],
+    "k": "people",
+    "d": "Farming village in Pakistan, growing wheat and barley by about 7000 BCE."
+   },
+   {
+    "n": "'Ain Ghazal",
+    "g": "ʿAin_Ghazal",
+    "ll": [
+     35.98,
+     31.99
+    ],
+    "k": "idea",
+    "d": "Large Neolithic village known for its plaster human statues."
+   }
+  ],
+  "b": [
+   "y-cooperate",
+   "a-community"
+  ]
+ },
+ {
+  "id": "t-h-farming-world",
+  "yr": -7000,
+  "n": "Farming begins on other continents",
+  "g": "History_of_agriculture",
+  "v": "earth",
+  "d": "Farming was invented separately in several regions. In China, people began cultivating rice along the Yangtze and millet in the north by about 7000 BCE. New Guinea highlanders dug drainage ditches at Kuk to grow bananas and taro. In Mexico, squash was grown by about 8000 BCE and maize bred from the wild grass teosinte by about 7000 BCE; in the Andes, people domesticated potatoes and quinoa.",
+  "pins": [
+   {
+    "n": "Kuk Swamp",
+    "g": "Kuk_Swamp",
+    "ll": [
+     144.33,
+     -5.78
+    ],
+    "k": "life",
+    "d": "Early farming of bananas and taro in the New Guinea highlands."
+   },
+   {
+    "n": "Balsas River valley",
+    "g": "Balsas_River",
+    "ll": [
+     -99.7,
+     18.3
+    ],
+    "k": "life",
+    "d": "Where maize was bred from wild teosinte, by about 7000 BCE."
+   },
+   {
+    "n": "Jiahu",
+    "g": "Jiahu",
+    "ll": [
+     113.67,
+     33.61
+    ],
+    "k": "people",
+    "d": "Early rice-growing village, also known for bone flutes."
+   },
+   {
+    "n": "Lake Titicaca",
+    "g": "Lake_Titicaca",
+    "ll": [
+     -69.33,
+     -15.92
+    ],
+    "k": "life",
+    "d": "The region where the potato was probably first domesticated."
+   }
+  ],
+  "b": [
+   "h-agri",
+   "s-gmo"
+  ]
+ },
+ {
+  "id": "t-h-metal-wheel",
+  "yr": -3500,
+  "n": "Copper, gold and the wheel",
+  "g": "Wheel",
+  "v": "earth",
+  "d": "Copper was smelted in the Balkans by about 5000 BCE, and graves at Varna, Bulgaria, from about 4500 BCE hold the oldest worked gold yet found. Wheeled vehicles appeared around 3500 BCE, at about the same time from Mesopotamia to Poland, and a wooden wheel from Slovenia's Ljubljana Marshes is over 5,000 years old. Ötzi, killed in the Alps about 3300 BCE, carried a copper axe.",
+  "pins": [
+   {
+    "n": "Varna Necropolis",
+    "g": "Varna_Necropolis",
+    "ll": [
+     27.88,
+     43.21
+    ],
+    "k": "tech",
+    "d": "Copper Age cemetery with the world's oldest gold treasure."
+   },
+   {
+    "n": "Ljubljana Marshes",
+    "g": "Ljubljana_Marshes_Wheel",
+    "ll": [
+     14.33,
+     45.96
+    ],
+    "k": "tech",
+    "d": "The oldest wooden wheel yet found, with its axle."
+   },
+   {
+    "n": "Ötzi's discovery site",
+    "g": "Ötzi",
+    "ll": [
+     10.84,
+     46.78
+    ],
+    "k": "people",
+    "d": "Glacier pass where the iceman's body and copper axe were found in 1991."
+   },
+   {
+    "n": "Belovode",
+    "g": "Belovode_(archaeological_site)",
+    "ll": [
+     21.39,
+     44.31
+    ],
+    "k": "tech",
+    "d": "Serbian site with some of the earliest evidence of copper smelting."
+   }
+  ],
+  "b": [
+   "x-growth"
+  ]
+ },
+ {
+  "id": "t-h-writing",
+  "yr": -3200,
+  "n": "Writing is invented",
+  "g": "History_of_writing",
+  "v": "earth",
+  "d": "In Uruk, then probably the largest city on Earth with tens of thousands of people, temple officials began pressing signs into clay to count grain, beer, livestock and workers around 3300 to 3200 BCE. Over centuries these records became cuneiform, able to write any sentence. Egyptian hieroglyphs appeared about the same time, and writing was later invented separately in China and Mesoamerica.",
+  "pins": [
+   {
+    "n": "Uruk",
+    "g": "Uruk",
+    "ll": [
+     45.64,
+     31.32
+    ],
+    "k": "place",
+    "d": "Sumerian city where the earliest proto-cuneiform tablets were found."
+   },
+   {
+    "n": "Abydos",
+    "g": "Abydos,_Egypt",
+    "ll": [
+     31.92,
+     26.19
+    ],
+    "k": "idea",
+    "d": "Labels from tomb U-j, about 3250 BCE, are among Egypt's earliest writing."
+   },
+   {
+    "n": "Susa",
+    "g": "Susa",
+    "ll": [
+     48.26,
+     32.19
+    ],
+    "k": "idea",
+    "d": "City where proto-Elamite tablets show another early script."
+   }
+  ],
+  "b": [
+   "y-offload",
+   "a-doc"
+  ]
+ },
+ {
+  "id": "t-h-stonehenge",
+  "yr": -3000,
+  "n": "Stonehenge",
+  "g": "Stonehenge",
+  "v": "earth",
+  "d": "Stonehenge began as a circular ditch and bank about 3000 BCE; its great sarsen stones were raised around 2500 BCE, and the smaller bluestones were dragged over 200 km from Wales. The monument is aligned on the midsummer sunrise and midwinter sunset. Its builders were Neolithic farmers; within a few centuries, newcomers with steppe ancestry had largely replaced Britain's population.",
+  "pins": [
+   {
+    "n": "Stonehenge",
+    "g": "Stonehenge",
+    "ll": [
+     -1.83,
+     51.18
+    ],
+    "k": "place",
+    "d": "Stone circle built in stages from about 3000 to 1500 BCE."
+   },
+   {
+    "n": "Durrington Walls",
+    "g": "Durrington_Walls",
+    "ll": [
+     -1.79,
+     51.19
+    ],
+    "k": "people",
+    "d": "Huge henge where Stonehenge's builders probably feasted at midwinter."
+   },
+   {
+    "n": "Preseli Hills",
+    "g": "Preseli_Mountains",
+    "ll": [
+     -4.75,
+     51.96
+    ],
+    "k": "place",
+    "d": "Welsh hills where the bluestones were quarried."
+   },
+   {
+    "n": "Newgrange",
+    "g": "Newgrange",
+    "ll": [
+     -6.48,
+     53.69
+    ],
+    "k": "idea",
+    "d": "Irish passage tomb, about 3200 BCE, lit by the midwinter sunrise."
+   }
+  ],
+  "b": [
+   "r-induction"
+  ]
+ },
+ {
+  "id": "t-h-caral",
+  "yr": -2600,
+  "n": "Caral, among the oldest cities in the Americas",
+  "g": "Caral",
+  "v": "earth",
+  "d": "In Peru's Supe Valley, people built Caral, with six large platform mounds and sunken circular plazas, around 2600 BCE, as Egypt's pyramids were rising. The Norte Chico society grew cotton for fishing nets and traded with coastal villages for anchovies and shellfish. Archaeologists have found little evidence of warfare, and no pottery.",
+  "pins": [
+   {
+    "n": "Caral",
+    "g": "Caral",
+    "ll": [
+     -77.52,
+     -10.89
+    ],
+    "k": "place",
+    "d": "Monumental town of the Norte Chico civilization."
+   },
+   {
+    "n": "Áspero",
+    "g": "Aspero",
+    "ll": [
+     -77.74,
+     -10.82
+    ],
+    "k": "people",
+    "d": "Coastal fishing town with platform mounds, linked to Caral."
+   },
+   {
+    "n": "Sechín Bajo",
+    "g": "Sechin_Bajo",
+    "ll": [
+     -78.27,
+     -9.47
+    ],
+    "k": "place",
+    "d": "Plaza perhaps 5,500 years old, one of the oldest monuments in the Americas."
+   }
+  ],
+  "b": [
+   "y-cooperate"
+  ]
+ },
+ {
+  "id": "t-h-giza",
+  "yr": -2560,
+  "n": "The pyramids of Giza",
+  "g": "Giza_pyramid_complex",
+  "v": "earth",
+  "d": "The Great Pyramid of Khufu, about 146 m tall and built from about 2.3 million stone blocks, was finished around 2560 BCE. Its builders were organized Egyptian workers, housed and fed in a town beside the plateau. Papyri found at Wadi al-Jarf record an inspector named Merer shipping limestone to Giza. It remained the tallest human-made structure for about 3,800 years.",
+  "pins": [
+   {
+    "n": "Great Pyramid of Giza",
+    "g": "Great_Pyramid_of_Giza",
+    "ll": [
+     31.13,
+     29.98
+    ],
+    "k": "place",
+    "d": "Tomb of the pharaoh Khufu, the last surviving Wonder of the ancient world."
+   },
+   {
+    "n": "Wadi al-Jarf",
+    "g": "Wadi_al-Jarf",
+    "ll": [
+     32.66,
+     28.89
+    ],
+    "k": "idea",
+    "d": "Red Sea harbour where the Diary of Merer, the oldest inscribed papyri, was found."
+   },
+   {
+    "n": "Pyramid of Djoser",
+    "g": "Pyramid_of_Djoser",
+    "ll": [
+     31.22,
+     29.87
+    ],
+    "k": "tech",
+    "d": "Egypt's first pyramid, built in steps about 2670 BCE."
+   }
+  ],
+  "b": [
+   "h-pyramids",
+   "h-atlantis"
+  ]
+ },
+ {
+  "id": "t-h-indus",
+  "yr": -2500,
+  "n": "The Indus cities",
+  "g": "Indus_Valley_Civilisation",
+  "v": "earth",
+  "d": "Between about 2600 and 1900 BCE, cities such as Mohenjo-daro and Harappa held tens of thousands of people in grid-planned streets with covered drains, standard bricks and uniform weights. Indus merchants traded with Mesopotamia by sea. No palaces or royal tombs have been found, and the Indus script, known from thousands of short seal inscriptions, remains undeciphered.",
+  "pins": [
+   {
+    "n": "Mohenjo-daro",
+    "g": "Mohenjo-daro",
+    "ll": [
+     68.14,
+     27.33
+    ],
+    "k": "place",
+    "d": "The largest Indus city, with its Great Bath."
+   },
+   {
+    "n": "Harappa",
+    "g": "Harappa",
+    "ll": [
+     72.86,
+     30.63
+    ],
+    "k": "place",
+    "d": "The first Indus city excavated, which gave the civilization its other name."
+   },
+   {
+    "n": "Dholavira",
+    "g": "Dholavira",
+    "ll": [
+     70.21,
+     23.89
+    ],
+    "k": "tech",
+    "d": "City with elaborate reservoirs and a large signboard in Indus script."
+   },
+   {
+    "n": "Lothal",
+    "g": "Lothal",
+    "ll": [
+     72.25,
+     22.52
+    ],
+    "k": "tech",
+    "d": "Port town with what may be a tidal dockyard."
+   }
+  ],
+  "b": [
+   "a-idk",
+   "x-trade"
+  ]
+ },
+ {
+  "id": "t-h-shang",
+  "yr": -1250,
+  "n": "Shang China and the oracle bones",
+  "g": "Shang_dynasty",
+  "v": "earth",
+  "d": "The Shang kings ruled the middle Yellow River valley from about 1600 to 1046 BCE. At their capital near modern Anyang, diviners heated ox shoulder blades and turtle shells, read the cracks as answers from ancestors, and carved the questions, and sometimes the outcomes, on the bones. These inscriptions, from about 1250 BCE, are the oldest known Chinese writing.",
+  "pins": [
+   {
+    "n": "Yinxu",
+    "g": "Yinxu",
+    "ll": [
+     114.31,
+     36.13
+    ],
+    "k": "idea",
+    "d": "The late Shang capital, source of over 100,000 oracle bone fragments."
+   },
+   {
+    "n": "Tomb of Fu Hao",
+    "g": "Fu_Hao",
+    "ll": [
+     114.3,
+     36.12
+    ],
+    "k": "people",
+    "d": "Intact tomb of a Shang queen and general, filled with bronzes and jades."
+   },
+   {
+    "n": "Sanxingdui",
+    "g": "Sanxingdui",
+    "ll": [
+     104.2,
+     31.0
+    ],
+    "k": "tech",
+    "d": "A separate bronze-casting culture in Sichuan with giant bronze masks."
+   },
+   {
+    "n": "Erlitou",
+    "g": "Erlitou_culture",
+    "ll": [
+     112.69,
+     34.69
+    ],
+    "k": "place",
+    "d": "Bronze Age city, about 1900 to 1500 BCE, before the Shang."
+   }
+  ],
+  "b": [
+   "a-predict",
+   "g-natural"
+  ]
+ },
+ {
+  "id": "t-h-bronze-collapse",
+  "yr": -1177,
+  "n": "The Late Bronze Age collapse",
+  "g": "Late_Bronze_Age_collapse",
+  "v": "earth",
+  "d": "Around 1200 to 1150 BCE, the linked palace states of the eastern Mediterranean fell apart. Ugarit, Hattusa and Mycenae were burned or abandoned, and Egypt fought off invaders it called the Sea Peoples. Drought, earthquakes, revolts, migration and the breakdown of trade in copper and tin probably combined; no single cause explains it. Writing vanished from Greece for about four centuries.",
+  "pins": [
+   {
+    "n": "Ugarit",
+    "g": "Ugarit",
+    "ll": [
+     35.78,
+     35.6
+    ],
+    "k": "place",
+    "d": "Port city destroyed about 1185 BCE; its archives hold an early alphabet."
+   },
+   {
+    "n": "Hattusa",
+    "g": "Hattusa",
+    "ll": [
+     34.62,
+     40.02
+    ],
+    "k": "place",
+    "d": "Capital of the Hittite Empire, abandoned during the collapse."
+   },
+   {
+    "n": "Mycenae",
+    "g": "Mycenae",
+    "ll": [
+     22.76,
+     37.73
+    ],
+    "k": "place",
+    "d": "Fortified palace centre of Bronze Age Greece."
+   },
+   {
+    "n": "Medinet Habu",
+    "g": "Medinet_Habu",
+    "ll": [
+     32.6,
+     25.72
+    ],
+    "k": "event",
+    "d": "Temple whose reliefs show Ramesses III fighting the Sea Peoples."
+   },
+   {
+    "n": "Uluburun shipwreck",
+    "g": "Uluburun_shipwreck",
+    "ll": [
+     29.69,
+     36.13
+    ],
+    "k": "tech",
+    "d": "Ship sunk about 1300 BCE with ten tonnes of copper and one of tin."
+   }
+  ],
+  "b": [
+   "x-trade",
+   "h-war"
+  ]
+ },
+ {
+  "id": "t-h-hebrew-bible",
+  "yr": -587,
+  "n": "Exile in Babylon and the Hebrew Bible",
+  "g": "Babylonian_captivity",
+  "v": "earth",
+  "d": "In 587 or 586 BCE the Babylonian king Nebuchadnezzar II destroyed Jerusalem and its temple and deported much of Judah's elite. Many scholars think much of the Hebrew Bible was edited into its present form during and after the exile, drawing on older texts and on prophets such as Isaiah and Jeremiah. Worship of one God alone became firmly established in this period.",
+  "pins": [
+   {
+    "n": "City of David",
+    "g": "City_of_David_(archaeological_site)",
+    "ll": [
+     35.24,
+     31.77
+    ],
+    "k": "place",
+    "d": "The oldest part of Jerusalem, capital of the kingdom of Judah."
+   },
+   {
+    "n": "Babylon",
+    "g": "Babylon",
+    "ll": [
+     44.42,
+     32.54
+    ],
+    "k": "place",
+    "d": "Capital of Nebuchadnezzar II and place of the Judean exile."
+   },
+   {
+    "n": "Tel Lachish",
+    "g": "Tel_Lachish",
+    "ll": [
+     34.85,
+     31.56
+    ],
+    "k": "event",
+    "d": "Judean fortress whose letters on pottery record the Babylonian invasion."
+   }
+  ],
+  "b": [
+   "g-scripture",
+   "e-flood"
+  ]
+ },
+ {
+  "id": "t-h-persia",
+  "yr": -539,
+  "n": "Cyrus and the Persian Empire",
+  "g": "Achaemenid_Empire",
+  "v": "earth",
+  "d": "In 539 BCE Cyrus the Great took Babylon and let deported peoples, including the Judeans, return home. Under Darius I the Achaemenid Empire stretched from Egypt and Thrace to the Indus, the largest empire yet seen, run through provinces called satrapies, a royal road and standard coinage. Darius's inscriptions honour Ahura Mazda, the god of Zoroastrianism.",
+  "pins": [
+   {
+    "n": "Persepolis",
+    "g": "Persepolis",
+    "ll": [
+     52.89,
+     29.93
+    ],
+    "k": "place",
+    "d": "Ceremonial capital begun by Darius I about 518 BCE."
+   },
+   {
+    "n": "Pasargadae",
+    "g": "Pasargadae",
+    "ll": [
+     53.17,
+     30.19
+    ],
+    "k": "place",
+    "d": "Cyrus's capital and the site of his tomb."
+   },
+   {
+    "n": "Behistun Inscription",
+    "g": "Behistun_Inscription",
+    "ll": [
+     47.44,
+     34.39
+    ],
+    "k": "idea",
+    "d": "Darius's cliff inscription in three languages, the key to deciphering cuneiform."
+   },
+   {
+    "n": "Sardis",
+    "g": "Sardis",
+    "ll": [
+     28.04,
+     38.49
+    ],
+    "k": "place",
+    "d": "Western end of the Royal Road, about 2,700 km from Susa."
+   }
+  ],
+  "b": [
+   "p-power",
+   "x-institutions"
+  ]
+ },
+ {
+  "id": "t-h-axial",
+  "yr": -500,
+  "n": "The Buddha, Confucius and the first philosophers",
+  "g": "Axial_Age",
+  "v": "earth",
+  "d": "In the centuries around 500 BCE, new teachings about ethics and the mind arose in several regions. In northern India, Siddhartha Gautama, the Buddha, taught that craving causes suffering and that meditation and ethical living can end it; he probably died between 480 and 400 BCE. In China, Confucius (551–479 BCE) taught virtue and duty. In Greece, thinkers sought natural explanations of the world.",
+  "pins": [
+   {
+    "n": "Mahabodhi Temple",
+    "g": "Mahabodhi_Temple",
+    "ll": [
+     84.99,
+     24.7
+    ],
+    "k": "idea",
+    "d": "Bodh Gaya, where the Buddha is said to have reached awakening."
+   },
+   {
+    "n": "Lumbini",
+    "g": "Lumbini",
+    "ll": [
+     83.28,
+     27.47
+    ],
+    "k": "place",
+    "d": "The Buddha's traditional birthplace, marked by a pillar of Ashoka."
+   },
+   {
+    "n": "Qufu",
+    "g": "Qufu",
+    "ll": [
+     116.99,
+     35.6
+    ],
+    "k": "idea",
+    "d": "Confucius's hometown, with his temple and family cemetery."
+   },
+   {
+    "n": "Miletus",
+    "g": "Miletus",
+    "ll": [
+     27.28,
+     37.53
+    ],
+    "k": "idea",
+    "d": "Home of Thales and Anaximander, early Greek natural philosophers."
+   }
+  ],
+  "b": [
+   "a-meditate",
+   "a-golden",
+   "g-reincarnation"
+  ]
+ },
+ {
+  "id": "t-h-athens",
+  "yr": -450,
+  "n": "Athens: democracy and philosophy",
+  "g": "Athenian_democracy",
+  "v": "earth",
+  "d": "From 508 BCE Athens let its adult male citizens, perhaps 30,000 men, vote directly on laws and war in an assembly on the Pnyx hill; women, slaves and foreigners were excluded. Many officials were chosen by lot. The city was also home to Socrates, executed in 399 BCE for impiety, his student Plato, who founded the Academy, and Plato's student Aristotle.",
+  "pins": [
+   {
+    "n": "Pnyx",
+    "g": "Pnyx",
+    "ll": [
+     23.72,
+     37.97
+    ],
+    "k": "idea",
+    "d": "Hill where the Athenian assembly met and voted."
+   },
+   {
+    "n": "Parthenon",
+    "g": "Parthenon",
+    "ll": [
+     23.73,
+     37.97
+    ],
+    "k": "place",
+    "d": "Temple of Athena built 447–432 BCE under Pericles."
+   },
+   {
+    "n": "Platonic Academy",
+    "g": "Platonic_Academy",
+    "ll": [
+     23.71,
+     37.99
+    ],
+    "k": "idea",
+    "d": "Plato's school, founded about 387 BCE."
+   },
+   {
+    "n": "Marathon",
+    "g": "Battle_of_Marathon",
+    "ll": [
+     23.98,
+     38.12
+    ],
+    "k": "event",
+    "d": "Where Athens defeated a Persian army in 490 BCE."
+   }
+  ],
+  "b": [
+   "p-democracy",
+   "p-voters",
+   "p-speech"
+  ]
+ },
+ {
+  "id": "t-h-ashoka",
+  "yr": -260,
+  "n": "Ashoka and the Mauryan Empire",
+  "g": "Ashoka",
+  "v": "earth",
+  "d": "Chandragupta Maurya founded an empire covering most of the Indian subcontinent around 320 BCE. His grandson Ashoka conquered Kalinga about 261 BCE; his own edicts say 100,000 were killed there, and that remorse turned him to Buddhism. He carved edicts on rocks and pillars urging non-violence, tolerance of all sects and restraint in killing animals, and sent Buddhist missions abroad.",
+  "pins": [
+   {
+    "n": "Pataliputra",
+    "g": "Pataliputra",
+    "ll": [
+     85.14,
+     25.61
+    ],
+    "k": "place",
+    "d": "Mauryan capital, under today's Patna."
+   },
+   {
+    "n": "Dhauli",
+    "g": "Dhauli",
+    "ll": [
+     85.84,
+     20.19
+    ],
+    "k": "idea",
+    "d": "Rock edicts near the Kalinga battlefield."
+   },
+   {
+    "n": "Sanchi",
+    "g": "Great_Stupa_at_Sanchi",
+    "ll": [
+     77.74,
+     23.48
+    ],
+    "k": "idea",
+    "d": "Buddhist stupa first built under Ashoka."
+   },
+   {
+    "n": "Kandahar Bilingual Rock Inscription",
+    "g": "Kandahar_Bilingual_Rock_Inscription",
+    "ll": [
+     65.6,
+     31.61
+    ],
+    "k": "idea",
+    "d": "Ashoka's edict in Greek and Aramaic, at the empire's western edge."
+   }
+  ],
+  "b": [
+   "v-animals",
+   "h-war"
+  ]
+ },
+ {
+  "id": "t-h-rome",
+  "yr": -27,
+  "n": "Rome becomes an empire",
+  "g": "Roman_Empire",
+  "v": "earth",
+  "d": "Rome grew from a small city-state into a republic that controlled the Mediterranean by the 2nd century BCE. After decades of civil war, Octavian became Augustus, the first emperor, in 27 BCE. At its height in the 2nd century CE the empire held perhaps 60 to 70 million people, bound by roads, Roman law, Latin and Greek; its western half fell in 476 CE.",
+  "pins": [
+   {
+    "n": "Roman Forum",
+    "g": "Roman_Forum",
+    "ll": [
+     12.49,
+     41.89
+    ],
+    "k": "place",
+    "d": "Political centre of the city of Rome."
+   },
+   {
+    "n": "Pompeii",
+    "g": "Pompeii",
+    "ll": [
+     14.49,
+     40.75
+    ],
+    "k": "event",
+    "d": "Roman town buried by Vesuvius in 79 CE and preserved in ash."
+   },
+   {
+    "n": "Hadrian's Wall",
+    "g": "Hadrian's_Wall",
+    "ll": [
+     -2.36,
+     55.02
+    ],
+    "k": "place",
+    "d": "Frontier wall across northern Britain, begun in 122 CE."
+   },
+   {
+    "n": "Leptis Magna",
+    "g": "Leptis_Magna",
+    "ll": [
+     14.29,
+     32.64
+    ],
+    "k": "place",
+    "d": "Rich Roman city in Libya, birthplace of the emperor Septimius Severus."
+   }
+  ],
+  "b": [
+   "x-institutions",
+   "p-power"
+  ]
+ },
+ {
+  "id": "t-h-jesus",
+  "yr": 30,
+  "n": "Jesus of Nazareth",
+  "g": "Jesus",
+  "v": "earth",
+  "d": "Jesus, a Jewish preacher from Galilee, taught about the coming kingdom of God and was crucified in Jerusalem on the orders of the Roman prefect Pontius Pilate, around 30 to 33 CE. Nearly all historians accept these basic facts, attested by Paul's letters, the Gospels, Josephus and Tacitus. His followers soon proclaimed that he had risen from the dead; that claim lies beyond what historical methods can confirm.",
+  "pins": [
+   {
+    "n": "Nazareth",
+    "g": "Nazareth",
+    "ll": [
+     35.3,
+     32.7
+    ],
+    "k": "place",
+    "d": "The Galilean village where Jesus grew up."
+   },
+   {
+    "n": "Capernaum",
+    "g": "Capernaum",
+    "ll": [
+     35.57,
+     32.88
+    ],
+    "k": "people",
+    "d": "Fishing town on the Sea of Galilee, centre of his early preaching."
+   },
+   {
+    "n": "Church of the Holy Sepulchre",
+    "g": "Church_of_the_Holy_Sepulchre",
+    "ll": [
+     35.23,
+     31.78
+    ],
+    "k": "place",
+    "d": "Traditional site of the crucifixion and tomb, marked since the 4th century."
+   },
+   {
+    "n": "Caesarea Maritima",
+    "g": "Pilate_stone",
+    "ll": [
+     34.89,
+     32.5
+    ],
+    "k": "idea",
+    "d": "Where an inscription naming Pontius Pilate as prefect of Judaea was found."
+   }
+  ],
+  "b": [
+   "h-jesus",
+   "h-resurrection",
+   "g-miracles"
+  ]
+ },
+ {
+  "id": "t-h-han",
+  "yr": 105,
+  "n": "Han China, the Silk Road and paper",
+  "g": "Han_dynasty",
+  "v": "earth",
+  "d": "The Han dynasty (202 BCE–220 CE) ruled about 58 million people, counted in a census in 2 CE. Its envoys opened routes across Central Asia, later called the Silk Road, that carried silk west and, later, Buddhism east. In 105 CE the court official Cai Lun presented an improved way of making paper from bark, hemp and rags; cruder hemp paper existed from the 2nd century BCE.",
+  "pins": [
+   {
+    "n": "Luoyang",
+    "g": "Luoyang",
+    "ll": [
+     112.45,
+     34.62
+    ],
+    "k": "place",
+    "d": "Eastern Han capital, where Cai Lun worked."
+   },
+   {
+    "n": "Terracotta Army",
+    "g": "Terracotta_Army",
+    "ll": [
+     109.27,
+     34.38
+    ],
+    "k": "place",
+    "d": "Clay army of Qin Shi Huang, who first unified China in 221 BCE."
+   },
+   {
+    "n": "Yumen Pass",
+    "g": "Yumen_Pass",
+    "ll": [
+     93.86,
+     40.35
+    ],
+    "k": "place",
+    "d": "Han gateway to the western regions on the Silk Road."
+   }
+  ],
+  "b": [
+   "a-read",
+   "x-growth"
+  ]
+ },
+ {
+  "id": "t-h-christianity",
+  "yr": 330,
+  "n": "Christianity becomes an imperial religion",
+  "g": "Constantine_the_Great",
+  "v": "earth",
+  "d": "Christianity spread through the cities of the Roman Empire despite periodic persecution; by 300 CE perhaps 5 to 10% of its people were Christian. The emperor Constantine backed the faith from 312 and called the Council of Nicaea in 325 to settle doctrine. Armenia had adopted Christianity around 301, and King Ezana of Aksum, in today's Ethiopia and Eritrea, converted around 330.",
+  "pins": [
+   {
+    "n": "Nicaea",
+    "g": "Nicaea",
+    "ll": [
+     29.72,
+     40.43
+    ],
+    "k": "idea",
+    "d": "Today's İznik, where the first ecumenical council met in 325."
+   },
+   {
+    "n": "Aksum",
+    "g": "Kingdom_of_Aksum",
+    "ll": [
+     38.72,
+     14.13
+    ],
+    "k": "place",
+    "d": "Capital of a Red Sea trading kingdom, with giant granite stelae and its own coins."
+   },
+   {
+    "n": "Etchmiadzin Cathedral",
+    "g": "Etchmiadzin_Cathedral",
+    "ll": [
+     44.29,
+     40.16
+    ],
+    "k": "place",
+    "d": "Armenian cathedral first built in the early 4th century."
+   },
+   {
+    "n": "Dura-Europos church",
+    "g": "Dura-Europos_church",
+    "ll": [
+     40.73,
+     34.75
+    ],
+    "k": "idea",
+    "d": "The oldest identified house church, about 240 CE."
+   }
+  ],
+  "b": [
+   "g-birthplace"
+  ]
+ },
+ {
+  "id": "t-h-teotihuacan",
+  "yr": 450,
+  "n": "Teotihuacan and the Classic Maya",
+  "g": "Teotihuacan",
+  "v": "earth",
+  "d": "Teotihuacan, in the Valley of Mexico, had perhaps 100,000 people around 450 CE, one of the largest cities in the world, laid out along the Avenue of the Dead around the Pyramid of the Sun. To the south, Classic Maya city-states such as Tikal and Palenque built temples, kept precise calendars and wrote in a full script that scholars can now largely read.",
+  "pins": [
+   {
+    "n": "Teotihuacan",
+    "g": "Teotihuacan",
+    "ll": [
+     -98.84,
+     19.69
+    ],
+    "k": "place",
+    "d": "Planned city with the Pyramids of the Sun and Moon."
+   },
+   {
+    "n": "Tikal",
+    "g": "Tikal",
+    "ll": [
+     -89.62,
+     17.22
+    ],
+    "k": "place",
+    "d": "One of the largest Classic Maya cities, in Guatemala's rainforest."
+   },
+   {
+    "n": "Palenque",
+    "g": "Palenque",
+    "ll": [
+     -92.05,
+     17.48
+    ],
+    "k": "idea",
+    "d": "Maya city whose inscriptions helped scholars decipher the script."
+   },
+   {
+    "n": "San Lorenzo",
+    "g": "San_Lorenzo_Tenochtitlán",
+    "ll": [
+     -94.76,
+     17.75
+    ],
+    "k": "place",
+    "d": "Earlier Olmec centre, about 1200–900 BCE, known for colossal stone heads."
+   }
+  ],
+  "b": [
+   "r-induction",
+   "p-power"
+  ]
+ },
+ {
+  "id": "t-h-islam",
+  "yr": 622,
+  "n": "Muhammad and the rise of Islam",
+  "g": "Muhammad",
+  "v": "earth",
+  "d": "Muhammad, a merchant of Mecca born around 570, began preaching strict monotheism around 610, reciting revelations later gathered as the Quran. Facing persecution, he and his followers moved to Medina in 622, year one of the Islamic calendar. By his death in 632 most of Arabia was united under Islam, and within a century Arab armies ruled from Spain to Central Asia.",
+  "pins": [
+   {
+    "n": "Kaaba",
+    "g": "Kaaba",
+    "ll": [
+     39.83,
+     21.42
+    ],
+    "k": "place",
+    "d": "Shrine in Mecca, the direction of Muslim prayer."
+   },
+   {
+    "n": "Prophet's Mosque",
+    "g": "Prophet's_Mosque",
+    "ll": [
+     39.61,
+     24.47
+    ],
+    "k": "place",
+    "d": "Mosque in Medina built by Muhammad, where he is buried."
+   },
+   {
+    "n": "Birmingham Quran manuscript",
+    "g": "Birmingham_Quran_manuscript",
+    "ll": [
+     -1.93,
+     52.45
+    ],
+    "k": "idea",
+    "d": "Parchment radiocarbon-dated to 568–645 CE, among the oldest Quran fragments."
+   },
+   {
+    "n": "Dome of the Rock",
+    "g": "Dome_of_the_Rock",
+    "ll": [
+     35.24,
+     31.78
+    ],
+    "k": "place",
+    "d": "Shrine finished in 691, the oldest surviving major Islamic building."
+   }
+  ],
+  "b": [
+   "h-muhammad",
+   "h-quran",
+   "g-scripture"
+  ]
+ },
+ {
+  "id": "t-h-baghdad",
+  "yr": 830,
+  "n": "Baghdad and the House of Wisdom",
+  "g": "House_of_Wisdom",
+  "v": "earth",
+  "d": "Baghdad, founded in 762 as the Abbasid capital, may have reached several hundred thousand people. Under caliphs such as al-Ma'mun, scholars translated Greek, Persian and Indian works into Arabic and built on them: al-Khwarizmi's books of about 820 on algebra and on Hindu–Arabic numerals gave us the words algebra and algorithm. Paper mills, learned from China, made books cheaper.",
+  "pins": [
+   {
+    "n": "Baghdad",
+    "g": "Baghdad",
+    "ll": [
+     44.36,
+     33.31
+    ],
+    "k": "place",
+    "d": "The Abbasid 'Round City', centre of the translation movement."
+   },
+   {
+    "n": "University of al-Qarawiyyin",
+    "g": "University_of_al-Qarawiyyin",
+    "ll": [
+     -4.97,
+     34.06
+    ],
+    "k": "idea",
+    "d": "Founded in Fez in 859 by Fatima al-Fihri; still teaching today."
+   },
+   {
+    "n": "Mosque–Cathedral of Córdoba",
+    "g": "Mosque–Cathedral_of_Córdoba",
+    "ll": [
+     -4.78,
+     37.88
+    ],
+    "k": "place",
+    "d": "Great mosque of Córdoba, the capital and centre of learning of al-Andalus."
+   }
+  ],
+  "b": [
+   "r-science",
+   "r-math-true"
+  ]
+ },
+ {
+  "id": "t-h-vikings",
+  "yr": 1021,
+  "n": "Vikings reach North America",
+  "g": "L'Anse_aux_Meadows",
+  "v": "earth",
+  "d": "Norse voyagers settled Iceland around 870 and Greenland around 985. From Greenland they built a small camp at L'Anse aux Meadows in Newfoundland; tree rings in wood cut with metal tools show they were there in 1021 CE, the first known Europeans in the Americas. The camp lasted only a few years. It was found in 1960, confirming the outline of the Icelandic sagas.",
+  "pins": [
+   {
+    "n": "L'Anse aux Meadows",
+    "g": "L'Anse_aux_Meadows",
+    "ll": [
+     -55.53,
+     51.6
+    ],
+    "k": "place",
+    "d": "The only confirmed Norse site in North America."
+   },
+   {
+    "n": "Þingvellir",
+    "g": "Þingvellir",
+    "ll": [
+     -21.13,
+     64.26
+    ],
+    "k": "idea",
+    "d": "Where Iceland's assembly, the Althing, first met in 930."
+   },
+   {
+    "n": "Brattahlíð",
+    "g": "Brattahlíð",
+    "ll": [
+     -45.51,
+     61.16
+    ],
+    "k": "place",
+    "d": "Erik the Red's farm in Greenland."
+   },
+   {
+    "n": "Birka",
+    "g": "Birka",
+    "ll": [
+     17.54,
+     59.33
+    ],
+    "k": "place",
+    "d": "Viking trading town in Sweden."
+   }
+  ],
+  "b": [
+   "a-sources"
+  ]
+ },
+ {
+  "id": "t-h-song",
+  "yr": 1044,
+  "n": "Printing, gunpowder and the compass in China",
+  "g": "Song_dynasty",
+  "v": "earth",
+  "d": "China under the Tang (618–907) and Song (960–1279) was the world's most technically advanced society. Woodblock printing produced the Diamond Sutra, the oldest dated printed book, in 868. A military manual of 1044 gives the first written gunpowder recipes; in the same decade Bi Sheng made movable type, and Shen Kuo later described the magnetic compass needle. Song China passed 100 million people.",
+  "pins": [
+   {
+    "n": "Mogao Caves",
+    "g": "Mogao_Caves",
+    "ll": [
+     94.81,
+     40.04
+    ],
+    "k": "idea",
+    "d": "Library cave near Dunhuang where the 868 Diamond Sutra was found in 1900."
+   },
+   {
+    "n": "Kaifeng",
+    "g": "Kaifeng",
+    "ll": [
+     114.31,
+     34.8
+    ],
+    "k": "place",
+    "d": "Northern Song capital, then one of the largest cities in the world."
+   },
+   {
+    "n": "Hangzhou",
+    "g": "Hangzhou",
+    "ll": [
+     120.16,
+     30.27
+    ],
+    "k": "place",
+    "d": "Southern Song capital from 1138."
+   },
+   {
+    "n": "Quanzhou",
+    "g": "Quanzhou",
+    "ll": [
+     118.59,
+     24.91
+    ],
+    "k": "tech",
+    "d": "Major port for ocean trade with Southeast Asia, India and Arabia."
+   }
+  ],
+  "b": [
+   "x-growth",
+   "a-read"
+  ]
+ },
+ {
+  "id": "t-h-angkor",
+  "yr": 1150,
+  "n": "Angkor",
+  "g": "Angkor",
+  "v": "earth",
+  "d": "The Khmer Empire ruled much of mainland Southeast Asia from its capital at Angkor in Cambodia. Angkor Wat, built for King Suryavarman II in the early 12th century as a Hindu temple to Vishnu, is the largest religious monument in the world. Lidar surveys show Greater Angkor was a sprawling city of perhaps 700,000 to 900,000 people, fed by huge reservoirs and canals.",
+  "pins": [
+   {
+    "n": "Angkor Wat",
+    "g": "Angkor_Wat",
+    "ll": [
+     103.87,
+     13.41
+    ],
+    "k": "place",
+    "d": "Temple begun in the early 12th century, later Buddhist."
+   },
+   {
+    "n": "Bayon",
+    "g": "Bayon",
+    "ll": [
+     103.86,
+     13.44
+    ],
+    "k": "idea",
+    "d": "Buddhist temple of Jayavarman VII, covered with giant stone faces."
+   },
+   {
+    "n": "West Baray",
+    "g": "West_Baray",
+    "ll": [
+     103.78,
+     13.44
+    ],
+    "k": "tech",
+    "d": "Reservoir about 8 km long, part of Angkor's water system."
+   },
+   {
+    "n": "Bagan",
+    "g": "Bagan",
+    "ll": [
+     94.86,
+     21.17
+    ],
+    "k": "place",
+    "d": "Contemporary Burmese capital with over 2,000 surviving temples."
+   },
+   {
+    "n": "Borobudur",
+    "g": "Borobudur",
+    "ll": [
+     110.2,
+     -7.61
+    ],
+    "k": "idea",
+    "d": "Javanese Buddhist monument built around 800 CE."
+   }
+  ],
+  "b": [
+   "g-birthplace"
+  ]
+ },
+ {
+  "id": "t-h-mongols",
+  "yr": 1206,
+  "n": "The Mongol Empire",
+  "g": "Mongol_Empire",
+  "v": "earth",
+  "d": "In 1206 the Mongol tribes proclaimed Temüjin as Genghis Khan. He and his successors built the largest contiguous land empire in history, from Korea to Hungary, killing millions; Baghdad was sacked in 1258. The empire also protected trade along the Silk Road, moving goods, ideas and diseases across Eurasia, and his grandson Kublai Khan founded China's Yuan dynasty.",
+  "pins": [
+   {
+    "n": "Karakorum",
+    "g": "Karakorum",
+    "ll": [
+     102.84,
+     47.2
+    ],
+    "k": "place",
+    "d": "Mongol capital founded under Ögedei Khan."
+   },
+   {
+    "n": "Shangdu (Xanadu)",
+    "g": "Shangdu",
+    "ll": [
+     116.18,
+     42.36
+    ],
+    "k": "place",
+    "d": "Kublai Khan's summer capital, described by Marco Polo."
+   },
+   {
+    "n": "Mohi",
+    "g": "Battle_of_Mohi",
+    "ll": [
+     20.92,
+     47.98
+    ],
+    "k": "event",
+    "d": "Where a Mongol army crushed the Hungarians in 1241."
+   },
+   {
+    "n": "Ain Jalut",
+    "g": "Battle_of_Ain_Jalut",
+    "ll": [
+     35.36,
+     32.55
+    ],
+    "k": "event",
+    "d": "Where the Mamluks halted the Mongol advance in 1260."
+   }
+  ],
+  "b": [
+   "h-war"
+  ]
+ },
+ {
+  "id": "t-h-polynesia",
+  "yr": 1250,
+  "n": "Polynesians settle the remote Pacific",
+  "g": "Polynesian_navigation",
+  "v": "earth",
+  "d": "Descendants of the Lapita people, who reached Tonga and Samoa by about 800 BCE, sailed double-hulled canoes thousands of kilometres east, steering by stars, swells and birds. Radiocarbon dates suggest a rapid burst of settlement around 1000 to 1250 CE: Hawaiʻi, Rapa Nui and finally Aotearoa New Zealand, the last large land mass people reached. Sweet potatoes show they also touched South America.",
+  "pins": [
+   {
+    "n": "Hawaiʻi Island",
+    "g": "Hawaii_(island)",
+    "ll": [
+     -155.5,
+     19.6
+    ],
+    "k": "place",
+    "d": "Largest Hawaiian island, settled around 1000 to 1200 CE."
+   },
+   {
+    "n": "Rapa Nui",
+    "g": "Easter_Island",
+    "ll": [
+     -109.35,
+     -27.12
+    ],
+    "k": "place",
+    "d": "Easter Island, famous for its moai statues."
+   },
+   {
+    "n": "Taputapuātea",
+    "g": "Taputapuatea_marae",
+    "ll": [
+     -151.36,
+     -16.84
+    ],
+    "k": "idea",
+    "d": "Sacred marae on Raiatea, a centre of voyaging."
+   },
+   {
+    "n": "Teouma, Vanuatu",
+    "g": "Lapita_culture",
+    "ll": [
+     168.41,
+     -17.75
+    ],
+    "k": "people",
+    "d": "Lapita cemetery in Vanuatu, about 3,000 years old."
+   }
+  ],
+  "b": [
+   "y-cooperate"
+  ]
+ },
+ {
+  "id": "t-h-great-zimbabwe",
+  "yr": 1300,
+  "n": "Great Zimbabwe",
+  "g": "Great_Zimbabwe",
+  "v": "earth",
+  "d": "Ancestors of today's Shona people built Great Zimbabwe between the 11th and 15th centuries, its granite walls laid without mortar up to 11 m high. At its peak around 1300 it may have held 10,000 to 18,000 people and controlled gold exports to the Swahili coast, traded for Chinese porcelain and Persian glass. Colonial-era writers wrongly credited it to outsiders; archaeology shows it was African-built.",
+  "pins": [
+   {
+    "n": "Great Zimbabwe",
+    "g": "Great_Zimbabwe",
+    "ll": [
+     30.93,
+     -20.27
+    ],
+    "k": "place",
+    "d": "The Great Enclosure, the largest ancient structure south of the Sahara."
+   },
+   {
+    "n": "Mapungubwe",
+    "g": "Kingdom_of_Mapungubwe",
+    "ll": [
+     29.24,
+     -22.19
+    ],
+    "k": "place",
+    "d": "Earlier kingdom, about 1075 to 1220, famous for a gold rhinoceros."
+   },
+   {
+    "n": "Kilwa Kisiwani",
+    "g": "Kilwa_Kisiwani",
+    "ll": [
+     39.51,
+     -8.96
+    ],
+    "k": "place",
+    "d": "Swahili port that grew rich on the gold trade."
+   }
+  ],
+  "b": [
+   "v-equal",
+   "a-sources"
+  ]
+ },
+ {
+  "id": "t-h-mali",
+  "yr": 1324,
+  "n": "Mansa Musa and the Mali Empire",
+  "g": "Mansa_Musa",
+  "v": "earth",
+  "d": "The Mali Empire controlled the gold fields of West Africa and the trade routes across the Sahara. In 1324 its ruler Mansa Musa made the pilgrimage to Mecca with thousands of followers and so much gold that its price fell in Cairo for years. Timbuktu grew into a centre of trade and Islamic scholarship, and Musa is credited with building its Djinguereber Mosque.",
+  "pins": [
+   {
+    "n": "Timbuktu",
+    "g": "Timbuktu",
+    "ll": [
+     -3.01,
+     16.77
+    ],
+    "k": "idea",
+    "d": "Trading city and centre of Islamic learning on the edge of the Sahara."
+   },
+   {
+    "n": "Great Mosque of Djenné",
+    "g": "Great_Mosque_of_Djenné",
+    "ll": [
+     -4.56,
+     13.91
+    ],
+    "k": "place",
+    "d": "The largest mud-brick building in the world, on a site used since the 13th century."
+   },
+   {
+    "n": "Cairo",
+    "g": "Cairo",
+    "ll": [
+     31.24,
+     30.04
+    ],
+    "k": "event",
+    "d": "Where Musa's spending in 1324 lowered the value of gold."
+   }
+  ],
+  "b": [
+   "x-inflation"
+  ]
+ },
+ {
+  "id": "t-h-black-death",
+  "yr": 1347,
+  "n": "The Black Death",
+  "g": "Black_Death",
+  "v": "earth",
+  "d": "Plague, caused by the bacterium Yersinia pestis and spread by fleas, rats and people along trade routes, reached the Black Sea and then Sicily in 1347. Within about five years it killed perhaps 30 to 50% of Europe's people, with heavy losses in the Middle East and North Africa. Ancient DNA traces the strain to Central Asia around 1338. Labour shortages later raised wages for survivors.",
+  "pins": [
+   {
+    "n": "Feodosia",
+    "g": "Feodosia",
+    "ll": [
+     35.38,
+     45.03
+    ],
+    "k": "event",
+    "d": "Genoese Caffa, besieged in 1346 as plague broke out."
+   },
+   {
+    "n": "Messina",
+    "g": "Messina",
+    "ll": [
+     15.55,
+     38.19
+    ],
+    "k": "event",
+    "d": "Sicilian port where plague ships arrived in October 1347."
+   },
+   {
+    "n": "Chüy Valley",
+    "g": "Chüy_Region",
+    "ll": [
+     74.6,
+     42.8
+    ],
+    "k": "life",
+    "d": "Graves from 1338–39 whose DNA revealed the plague strain's origin."
+   },
+   {
+    "n": "Florence",
+    "g": "Florence",
+    "ll": [
+     11.26,
+     43.77
+    ],
+    "k": "place",
+    "d": "City that lost over half its people; Boccaccio set the Decameron here."
+   }
+  ],
+  "b": [
+   "f-pandemic",
+   "h-lifeexp"
+  ]
+ },
+ {
+  "id": "t-h-ming-voyages",
+  "yr": 1405,
+  "n": "Zheng He's treasure voyages",
+  "g": "Ming_treasure_voyages",
+  "v": "earth",
+  "d": "Between 1405 and 1433 the Ming court sent seven fleets under the admiral Zheng He across the Indian Ocean to Java, Sri Lanka, Calicut, Hormuz, Arabia and the Swahili coast. The largest carried about 27,000 men, though the size of the biggest 'treasure ships' is disputed. The voyages displayed Ming power and gathered tribute, including a giraffe from Malindi, until the court ended them.",
+  "pins": [
+   {
+    "n": "Nanjing",
+    "g": "Nanjing",
+    "ll": [
+     118.8,
+     32.06
+    ],
+    "k": "tech",
+    "d": "Ming capital whose shipyards built the treasure fleet."
+   },
+   {
+    "n": "Galle",
+    "g": "Galle",
+    "ll": [
+     80.22,
+     6.03
+    ],
+    "k": "idea",
+    "d": "Sri Lankan port where Zheng He left an inscription in Chinese, Tamil and Persian in 1409."
+   },
+   {
+    "n": "Calicut",
+    "g": "Kozhikode",
+    "ll": [
+     75.78,
+     11.26
+    ],
+    "k": "place",
+    "d": "Indian spice port visited on every voyage."
+   },
+   {
+    "n": "Malindi",
+    "g": "Malindi",
+    "ll": [
+     40.12,
+     -3.22
+    ],
+    "k": "place",
+    "d": "Swahili city whose envoys sent a giraffe to the Ming court."
+   }
+  ],
+  "b": [
+   "x-trade"
+  ]
+ },
+ {
+  "id": "t-h-gutenberg",
+  "yr": 1455,
+  "n": "Gutenberg's printing press",
+  "g": "Printing_press",
+  "v": "earth",
+  "d": "In Mainz, Johannes Gutenberg combined metal movable type, oil-based ink and a screw press; his Bible, about 180 copies, was finished around 1455. By 1500 presses were working in over 250 European towns and had printed roughly 20 million books. Cheap print spread literacy, science and propaganda, and later carried the Protestant Reformation. Korea had printed with metal type in 1377.",
+  "pins": [
+   {
+    "n": "Gutenberg Museum",
+    "g": "Gutenberg_Museum",
+    "ll": [
+     8.28,
+     50.0
+    ],
+    "k": "tech",
+    "d": "Mainz museum holding copies of the Gutenberg Bible."
+   },
+   {
+    "n": "Aldine Press",
+    "g": "Aldine_Press",
+    "ll": [
+     12.33,
+     45.44
+    ],
+    "k": "tech",
+    "d": "Venice, Europe's printing capital around 1500, home of Aldus Manutius."
+   },
+   {
+    "n": "Jikji",
+    "g": "Jikji",
+    "ll": [
+     127.48,
+     36.65
+    ],
+    "k": "idea",
+    "d": "Printed with metal type at Heungdeok Temple in 1377, the oldest such book surviving."
+   }
+  ],
+  "b": [
+   "a-read",
+   "a-sources"
+  ]
+ },
+ {
+  "id": "t-h-aztec-inca",
+  "yr": 1470,
+  "n": "The Aztec and Inca empires",
+  "g": "Inca_Empire",
+  "v": "earth",
+  "d": "Tenochtitlan, founded on an island in Lake Texcoco in 1325, became the capital of the Aztec Triple Alliance and by 1500 held perhaps 200,000 people. In the Andes, the Inca under Pachacuti expanded from Cusco after about 1438 to rule some 10 million people along 4,000 km of mountains, linked by about 40,000 km of roads and recorded with knotted khipu cords.",
+  "pins": [
+   {
+    "n": "Templo Mayor",
+    "g": "Templo_Mayor",
+    "ll": [
+     -99.13,
+     19.43
+    ],
+    "k": "place",
+    "d": "Great temple of Tenochtitlan, in today's Mexico City."
+   },
+   {
+    "n": "Cusco",
+    "g": "Cusco",
+    "ll": [
+     -71.97,
+     -13.53
+    ],
+    "k": "place",
+    "d": "Inca capital, with walls of precisely fitted stone."
+   },
+   {
+    "n": "Machu Picchu",
+    "g": "Machu_Picchu",
+    "ll": [
+     -72.55,
+     -13.16
+    ],
+    "k": "place",
+    "d": "Mountain estate built for Pachacuti around 1450."
+   },
+   {
+    "n": "Cahokia",
+    "g": "Cahokia",
+    "ll": [
+     -90.06,
+     38.66
+    ],
+    "k": "place",
+    "d": "Mississippian city near St. Louis, largest north of Mexico around 1100, abandoned by 1400."
+   }
+  ],
+  "b": [
+   "h-americas"
+  ]
+ },
+ {
+  "id": "t-h-columbus",
+  "yr": 1492,
+  "n": "Columbus crosses the Atlantic",
+  "g": "Voyages_of_Christopher_Columbus",
+  "v": "earth",
+  "d": "On 12 October 1492, Christopher Columbus, sailing for Spain with three ships, landed in the Bahamas, believing he had reached Asia. His voyages began lasting contact between the Eastern and Western Hemispheres: crops, animals and germs crossed both ways in the Columbian exchange. Smallpox and other diseases, with war and forced labour, made the Indigenous population of the Americas collapse over the following century.",
+  "pins": [
+   {
+    "n": "San Salvador Island",
+    "g": "San_Salvador_Island",
+    "ll": [
+     -74.48,
+     24.06
+    ],
+    "k": "event",
+    "d": "Probable site of Columbus's first landfall, called Guanahani by the Lucayans."
+   },
+   {
+    "n": "Palos de la Frontera",
+    "g": "Palos_de_la_Frontera",
+    "ll": [
+     -6.89,
+     37.23
+    ],
+    "k": "place",
+    "d": "Spanish port the expedition sailed from on 3 August 1492."
+   },
+   {
+    "n": "La Isabela",
+    "g": "La_Isabela",
+    "ll": [
+     -71.08,
+     19.89
+    ],
+    "k": "place",
+    "d": "Columbus's settlement on Hispaniola, founded in 1494."
+   }
+  ],
+  "b": [
+   "h-americas",
+   "v-equal"
+  ]
+ }
+]
