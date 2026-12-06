@@ -3204,6 +3204,480 @@
      "x-growth"
     ]
    ]
+  },
+  {
+   "id": "y-mindread",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "People are poor at knowing what specific others think of them, and overestimate how much others notice and judge them.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ]
+   ]
+  },
+  {
+   "id": "y-feel",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "How strongly a belief feels true is only a weak guide to whether it is true.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ],
+    [
+     "bld",
+     "m-unconscious"
+    ]
+   ]
+  },
+  {
+   "id": "y-habits",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Much of daily behavior runs on habits cued by context, so changing surroundings and routines changes behavior more reliably than willpower alone.",
+   "r": [
+    [
+     "bld",
+     "m-unconscious"
+    ]
+   ]
+  },
+  {
+   "id": "y-rumination",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Repeatedly dwelling on problems and distress (rumination) prolongs and deepens low mood and anxiety.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "y-planning",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Specific if-then plans (\"when X happens, I will do Y\") substantially raise the chance of following through on intentions.",
+   "r": [
+    [
+     "bld",
+     "y-habits"
+    ]
+   ]
+  },
+  {
+   "id": "y-retrieval",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Testing yourself and spacing study over time produce far better long-term memory than rereading or cramming.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "y-affectlabel",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 75,
+   "t": "Putting feelings into precise words reduces their intensity and helps regulate them.",
+   "r": [
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "y-reciprocity",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "People tend to return the treatment they receive: kindness, trust, and hostility are all reciprocated.",
+   "r": [
+    [
+     "bld",
+     "y-cooperate"
+    ]
+   ]
+  },
+  {
+   "id": "y-listening",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "People like and trust others more when those others ask questions and listen attentively.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "y-hedonic",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "People adapt to most good and bad changes in circumstance, so chasing pleasure alone gives diminishing returns.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "y-cults",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "High-control groups rely on recognizable techniques: isolation from outsiders, control of information, demands for total loyalty, and punishment of doubt.",
+   "r": [
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  },
+  {
+   "id": "y-planfallacy",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "People routinely underestimate how long their own tasks will take (the planning fallacy).",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ]
+   ]
+  },
+  {
+   "id": "y-offload",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Moving reminders and schedules out of memory into external tools frees attention and reduces forgetting.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-sleepreg",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Most adults need 7 to 9 hours of sleep, and keeping regular sleep times improves sleep and health.",
+   "r": [
+    [
+     "bld",
+     "l-sleep"
+    ]
+   ]
+  },
+  {
+   "id": "l-strength",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Muscle-strengthening exercise lowers the risk of early death and preserves function with age, beyond the benefits of aerobic exercise.",
+   "r": [
+    [
+     "bld",
+     "l-exercise"
+    ]
+   ]
+  },
+  {
+   "id": "l-fitness",
+   "c": "life",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Cardiorespiratory fitness is one of the strongest measurable predictors of how long a person lives.",
+   "r": [
+    [
+     "bld",
+     "l-exercise"
+    ]
+   ]
+  },
+  {
+   "id": "l-weight",
+   "c": "life",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Obesity substantially raises the risk of type 2 diabetes, heart disease, several cancers, and early death.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-bp",
+   "c": "life",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "High blood pressure is the leading modifiable risk factor for death worldwide.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-screening",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Recommended screenings, such as blood pressure checks and colorectal and cervical cancer screening, reduce deaths.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-sun",
+   "c": "life",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Ultraviolet light from the sun causes most skin cancers, and sun protection reduces the risk.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-supplements",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "For people without a deficiency, most vitamin and mineral supplements do not reduce disease or death.",
+   "r": [
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "s-seatbelt",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "Wearing a seatbelt roughly halves the risk of death for front-seat occupants in a serious crash.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "s-alcohol-harm",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "Heavy drinking greatly raises the risk of disease, injury, and early death.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "x-index",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 90,
+   "t": "Over long periods, low-cost index funds beat most actively managed funds and stock pickers after fees.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "x-compound",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "Money invested at a positive real return grows exponentially, so starting early makes a large difference.",
+   "r": [
+    [
+     "bld",
+     "r-math-true"
+    ]
+   ]
+  },
+  {
+   "id": "x-highinterest",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "High-interest consumer debt, such as credit card balances and payday loans, costs more than almost any safe investment earns.",
+   "r": [
+    [
+     "bld",
+     "x-compound"
+    ]
+   ]
+  },
+  {
+   "id": "x-emergency",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Having emergency savings lowers financial stress and the chance that a setback turns into a crisis.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "x-edu-return",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 90,
+   "t": "Education and skills raise earnings substantially on average, in rich and poor countries alike.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  },
+  {
+   "id": "x-migration",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 90,
+   "t": "A worker who moves from a poor country to a rich one typically earns several times more for the same work (the place premium).",
+   "r": [
+    [
+     "bld",
+     "x-institutions"
+    ]
+   ]
+  },
+  {
+   "id": "v-honesty",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 90,
+   "t": "Honesty is right in almost all situations; deception is justified only to prevent serious harm.",
+   "r": [
+    [
+     "bld",
+     "v-good"
+    ],
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "v-selfcare",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 95,
+   "t": "Caring for your own health and well-being is legitimate, not selfish, and it makes you better able to help others.",
+   "r": [
+    [
+     "bld",
+     "v-equal"
+    ]
+   ]
+  },
+  {
+   "id": "v-near",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 85,
+   "t": "We have special obligations to family, friends, and dependents beyond what we owe strangers, though not unlimited ones.",
+   "r": [
+    [
+     "bld",
+     "v-good"
+    ]
+   ]
+  },
+  {
+   "id": "v-obligation",
+   "c": "ethics",
+   "k": "moral",
+   "g": "C",
+   "p": 75,
+   "t": "People who are well off have a real obligation to help those in extreme poverty when they can do so at modest cost.",
+   "r": [
+    [
+     "bld",
+     "v-equal"
+    ],
+    [
+     "bld",
+     "v-charity"
+    ]
+   ]
   }
  ]
 }

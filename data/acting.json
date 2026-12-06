@@ -1,0 +1,4067 @@
+{
+ "cats": [
+  {
+   "id": "a-think",
+   "sec": "metacognition",
+   "n": "Thinking with evidence",
+   "d": "Holding beliefs as probabilities and updating them well."
+  },
+  {
+   "id": "a-practice",
+   "sec": "metacognition",
+   "n": "Metacognitive practice",
+   "d": "Meditation, review, and other habits that train the mind to watch itself."
+  },
+  {
+   "id": "a-private",
+   "sec": "behavior",
+   "n": "In private",
+   "d": "Habits, temptations, and conduct when no one is watching."
+  },
+  {
+   "id": "a-people",
+   "sec": "behavior",
+   "n": "With other people",
+   "d": "Conversation, friendship, family, partners, and conflict."
+  },
+  {
+   "id": "a-public",
+   "sec": "behavior",
+   "n": "Public life and institutions",
+   "d": "Strangers, work, organizations, law, and government."
+  },
+  {
+   "id": "a-others",
+   "sec": "behavior",
+   "n": "Self and others",
+   "d": "What you owe yourself, those close to you, and everyone else."
+  },
+  {
+   "id": "a-body",
+   "sec": "organization",
+   "n": "Health and longevity",
+   "d": "Sleep, food, movement, medicine, and safety."
+  },
+  {
+   "id": "a-money",
+   "sec": "organization",
+   "n": "Money",
+   "d": "Earning, spending, saving, investing, and giving, in priority order."
+  },
+  {
+   "id": "a-time",
+   "sec": "organization",
+   "n": "Time, work and learning",
+   "d": "Planning, focus, career, and learning."
+  },
+  {
+   "id": "a-tech",
+   "sec": "organization",
+   "n": "Technology and automation",
+   "d": "Letting tools carry the routine so attention goes where it matters."
+  },
+  {
+   "id": "a-place",
+   "sec": "places",
+   "n": "Situations",
+   "d": "What changes depending on where and how you live."
+  }
+ ],
+ "items": [
+  {
+   "id": "a-pct",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "When you notice yourself forming or accepting a belief, ask: \"percent true?\" Weigh the evidence and what else you believe, and give it a number.",
+   "r": [
+    [
+     "bld",
+     "r-degrees"
+    ],
+    [
+     "bld",
+     "y-overconfidence"
+    ],
+    [
+     "bld",
+     "y-calibration"
+    ]
+   ]
+  },
+  {
+   "id": "a-pct-others",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "When someone else states a belief, ask the same question, \"percent true?\", instead of accepting or rejecting it whole.",
+   "r": [
+    [
+     "bld",
+     "a-pct"
+    ],
+    [
+     "bld",
+     "y-confirmation"
+    ]
+   ]
+  },
+  {
+   "id": "a-mindread",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Notice and drop thoughts that claim to know what others are thinking or intending when you have little evidence; take people at their word unless you have a real reason not to.",
+   "r": [
+    [
+     "bld",
+     "y-mindread"
+    ],
+    [
+     "bld",
+     "a-pct"
+    ]
+   ]
+  },
+  {
+   "id": "a-feel",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Treat a strong feeling of certainty as a signal to check, not as evidence that you are right.",
+   "r": [
+    [
+     "bld",
+     "y-feel"
+    ]
+   ]
+  },
+  {
+   "id": "a-update",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Change your confidence in proportion to the strength of new evidence: small evidence, small change; never all or nothing.",
+   "r": [
+    [
+     "bld",
+     "r-degrees"
+    ]
+   ]
+  },
+  {
+   "id": "a-baserate",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Start every estimate from the base rate (how often things like this usually happen), then adjust for the details.",
+   "r": [
+    [
+     "bld",
+     "y-calibration"
+    ]
+   ]
+  },
+  {
+   "id": "a-consistent",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Check that your beliefs fit together: if one claim implies another, never be more confident in the first than in the second.",
+   "r": [
+    [
+     "bld",
+     "r-logic"
+    ]
+   ]
+  },
+  {
+   "id": "a-disconfirm",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "For each important belief, write down the strongest case against it and what evidence would change your mind.",
+   "r": [
+    [
+     "bld",
+     "y-confirmation"
+    ],
+    [
+     "bld",
+     "y-dogmatism"
+    ]
+   ]
+  },
+  {
+   "id": "a-steelman",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Before disagreeing, restate the other person's view well enough that they would accept your summary.",
+   "r": [
+    [
+     "bld",
+     "y-confirmation"
+    ],
+    [
+     "bld",
+     "a-listen"
+    ]
+   ]
+  },
+  {
+   "id": "a-sources",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Prefer sources with a track record and a correction process (expert consensus, systematic reviews, careful reporting) over anecdotes and viral claims.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ],
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "a-idk",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Say \"I don't know\" or give a range when you don't know; it is more honest than false confidence and usually more trusted.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ],
+    [
+     "bld",
+     "v-honesty"
+    ]
+   ]
+  },
+  {
+   "id": "a-identity",
+   "c": "a-think",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Hold political, religious, and group beliefs as conclusions to test, not as parts of your identity to defend.",
+   "r": [
+    [
+     "bld",
+     "y-dogmatism"
+    ],
+    [
+     "bld",
+     "g-birthplace"
+    ]
+   ]
+  },
+  {
+   "id": "a-emotion-decide",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Postpone important decisions made in strong anger, fear, or euphoria until the feeling has passed.",
+   "r": [
+    [
+     "bld",
+     "m-unconscious"
+    ],
+    [
+     "bld",
+     "y-feel"
+    ]
+   ]
+  },
+  {
+   "id": "a-attribution",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "When someone behaves badly, consider situational explanations before concluding they are a bad person.",
+   "r": [
+    [
+     "bld",
+     "v-actions"
+    ],
+    [
+     "bld",
+     "m-determined"
+    ]
+   ]
+  },
+  {
+   "id": "a-predict",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Make written predictions with probabilities, then check how often you were right and adjust (calibration practice).",
+   "r": [
+    [
+     "bld",
+     "y-calibration"
+    ],
+    [
+     "bld",
+     "a-pct"
+    ]
+   ]
+  },
+  {
+   "id": "a-stats",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Learn the basics of probability and statistics: base rates, sample size, regression to the mean, and correlation versus causation.",
+   "r": [
+    [
+     "bld",
+     "y-calibration"
+    ],
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "a-doc",
+   "c": "a-think",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Keep your most important beliefs, priorities, and plans in a written document, and revise it when the evidence changes.",
+   "r": [
+    [
+     "bld",
+     "y-offload"
+    ],
+    [
+     "bld",
+     "a-consistent"
+    ]
+   ]
+  },
+  {
+   "id": "a-humble",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Assume you might be wrong and that others may know things you don't, especially outside your expertise.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ]
+   ]
+  },
+  {
+   "id": "a-meditate",
+   "c": "a-practice",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Meditate about 10 to 20 minutes a day: rest attention on the senses (breath, sound, body), and when thoughts pull you away, notice and return without judgment.",
+   "r": [
+    [
+     "bld",
+     "l-meditation"
+    ],
+    [
+     "bld",
+     "y-rumination"
+    ]
+   ]
+  },
+  {
+   "id": "a-senses",
+   "c": "a-practice",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Several times a day, briefly return to your senses, especially when you notice your thoughts chasing a pleasure or fleeing a discomfort.",
+   "r": [
+    [
+     "bld",
+     "y-hedonic"
+    ],
+    [
+     "bld",
+     "y-rumination"
+    ],
+    [
+     "bld",
+     "a-meditate"
+    ]
+   ]
+  },
+  {
+   "id": "a-decenter",
+   "c": "a-practice",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Treat thoughts as passing mental events rather than facts or commands, especially anxious and self-critical ones.",
+   "r": [
+    [
+     "bld",
+     "y-feel"
+    ],
+    [
+     "bld",
+     "y-rumination"
+    ]
+   ]
+  },
+  {
+   "id": "a-label",
+   "c": "a-practice",
+   "k": "action",
+   "g": "S",
+   "p": 75,
+   "t": "When an emotion is strong, name it precisely (\"disappointed\", \"embarrassed\", \"afraid of losing this\") rather than just \"bad\".",
+   "r": [
+    [
+     "bld",
+     "y-affectlabel"
+    ]
+   ]
+  },
+  {
+   "id": "a-ruminate",
+   "c": "a-practice",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "When you catch yourself replaying the same worry or regret without progress, switch to one concrete next step or back to your senses.",
+   "r": [
+    [
+     "bld",
+     "y-rumination"
+    ]
+   ]
+  },
+  {
+   "id": "a-review-day",
+   "c": "a-practice",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "End each day with a five-minute review: what happened, what you expected, what you learned, and the first task for tomorrow.",
+   "r": [
+    [
+     "bld",
+     "y-planning"
+    ],
+    [
+     "bld",
+     "a-predict"
+    ]
+   ]
+  },
+  {
+   "id": "a-review-week",
+   "c": "a-practice",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Once a week, spend 30 to 60 minutes reviewing goals, calendar, money, and how well your predictions and plans held up.",
+   "r": [
+    [
+     "bld",
+     "y-planfallacy"
+    ],
+    [
+     "bld",
+     "y-planning"
+    ]
+   ]
+  },
+  {
+   "id": "a-journal",
+   "c": "a-practice",
+   "k": "action",
+   "g": "C",
+   "p": 65,
+   "t": "Write about difficult experiences and big decisions; it clarifies thinking and modestly improves well-being for many people.",
+   "r": [
+    [
+     "bld",
+     "y-affectlabel"
+    ]
+   ]
+  },
+  {
+   "id": "a-dose",
+   "c": "a-practice",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Aim for roughly 20 to 40 minutes a day of deliberate metacognitive practice in total (meditation plus reviews); more is not clearly better for most people.",
+   "r": [
+    [
+     "bld",
+     "a-meditate"
+    ],
+    [
+     "bld",
+     "a-review-day"
+    ]
+   ]
+  },
+  {
+   "id": "a-intensive",
+   "c": "a-practice",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Approach intensive meditation retreats, long fasts, or psychedelics gradually, with guidance and good sleep, and stop if you feel destabilized.",
+   "r": [
+    [
+     "bld",
+     "l-meditation"
+    ],
+    [
+     "bld",
+     "a-sleep"
+    ]
+   ]
+  },
+  {
+   "id": "a-therapy",
+   "c": "a-practice",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "If low mood, anxiety, or compulsions last for weeks and get in the way of life, get evidence-based help such as cognitive behavioral therapy.",
+   "r": [
+    [
+     "bld",
+     "l-therapy"
+    ]
+   ]
+  },
+  {
+   "id": "a-overload",
+   "c": "a-practice",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "If sleep worsens or you start withdrawing and doing less, cut back on commitments, rest more, and simplify until you recover.",
+   "r": [
+    [
+     "bld",
+     "l-sleep"
+    ],
+    [
+     "bld",
+     "a-therapy"
+    ]
+   ]
+  },
+  {
+   "id": "a-smoke",
+   "c": "a-private",
+   "k": "action",
+   "g": "E",
+   "p": 99.5,
+   "t": "Do not smoke; if you do, quitting at any age is the single best thing you can do for your health.",
+   "r": [
+    [
+     "bld",
+     "s-smoking"
+    ]
+   ]
+  },
+  {
+   "id": "a-alcohol",
+   "c": "a-private",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Drink little or no alcohol; never drink heavily, and never drink and drive.",
+   "r": [
+    [
+     "bld",
+     "s-alcohol"
+    ],
+    [
+     "bld",
+     "s-alcohol-harm"
+    ]
+   ]
+  },
+  {
+   "id": "a-drugs",
+   "c": "a-private",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Avoid recreational drugs, especially opioids and anything not from a pharmacy; if you do use, never use alone or mix substances.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "a-gamble",
+   "c": "a-private",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Never gamble with money you need; treat any gambling as paid entertainment with an expected loss.",
+   "r": [
+    [
+     "bld",
+     "r-math-true"
+    ]
+   ]
+  },
+  {
+   "id": "a-environment",
+   "c": "a-private",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Arrange your surroundings so temptations are out of reach and good options are the default, instead of relying on willpower.",
+   "r": [
+    [
+     "bld",
+     "y-habits"
+    ]
+   ]
+  },
+  {
+   "id": "a-habit",
+   "c": "a-private",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Build habits by attaching them to fixed cues in your day and starting small enough that you cannot fail.",
+   "r": [
+    [
+     "bld",
+     "y-habits"
+    ],
+    [
+     "bld",
+     "y-planning"
+    ]
+   ]
+  },
+  {
+   "id": "a-ifthen",
+   "c": "a-private",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Turn every intention into a specific if-then plan: when, where, and what you will do.",
+   "r": [
+    [
+     "bld",
+     "y-planning"
+    ]
+   ]
+  },
+  {
+   "id": "a-pleasure",
+   "c": "a-private",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Enjoy pleasures fully, but do not organize your life around chasing them; relationships, purpose, and contribution give more lasting satisfaction.",
+   "r": [
+    [
+     "bld",
+     "y-hedonic"
+    ],
+    [
+     "bld",
+     "l-purpose"
+    ],
+    [
+     "bld",
+     "l-relationships"
+    ]
+   ]
+  },
+  {
+   "id": "a-mistakes",
+   "c": "a-private",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Admit mistakes quickly and fix them, without excessive self-blame.",
+   "r": [
+    [
+     "bld",
+     "m-compat"
+    ],
+    [
+     "bld",
+     "v-actions"
+    ]
+   ]
+  },
+  {
+   "id": "a-tidy",
+   "c": "a-private",
+   "k": "action",
+   "g": "C",
+   "p": 65,
+   "t": "Keep your living space reasonably clean and organized, with a place for everything; it reduces daily friction.",
+   "r": [
+    [
+     "bld",
+     "y-habits"
+    ]
+   ]
+  },
+  {
+   "id": "a-hygiene",
+   "c": "a-private",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Wash your hands before eating and after using the toilet, and keep basic personal hygiene.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "a-listen",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "In conversation, aim first to understand: ask questions, listen fully, and summarize what you heard before giving your own view.",
+   "r": [
+    [
+     "bld",
+     "y-listening"
+    ],
+    [
+     "bld",
+     "r-others"
+    ]
+   ]
+  },
+  {
+   "id": "a-honest",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Tell the truth. If you would rather not share something, say so instead of lying.",
+   "r": [
+    [
+     "bld",
+     "v-honesty"
+    ]
+   ]
+  },
+  {
+   "id": "a-kind",
+   "c": "a-people",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Be kind and courteous to everyone, including people who can do nothing for you.",
+   "r": [
+    [
+     "bld",
+     "v-equal"
+    ],
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "a-names",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Remember people's names and something they care about, write it down if needed, and bring it up later.",
+   "r": [
+    [
+     "bld",
+     "y-listening"
+    ],
+    [
+     "bld",
+     "y-offload"
+    ]
+   ]
+  },
+  {
+   "id": "a-initiate",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Take the initiative in relationships: reach out first, suggest the next meeting, and follow up.",
+   "r": [
+    [
+     "bld",
+     "l-lonely"
+    ],
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "a-friends",
+   "c": "a-people",
+   "k": "action",
+   "g": "E",
+   "p": 90,
+   "t": "Spend regular time in person with friends and family, and protect that time in your schedule.",
+   "r": [
+    [
+     "bld",
+     "l-relationships"
+    ],
+    [
+     "bld",
+     "l-lonely"
+    ]
+   ]
+  },
+  {
+   "id": "a-forgive",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Apologize easily and forgive readily; do not hold grudges, but stop trusting people who repeatedly harm you.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ],
+    [
+     "bld",
+     "v-actions"
+    ]
+   ]
+  },
+  {
+   "id": "a-anger",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Do not speak or act in anger: pause, breathe, and return to the issue when calm.",
+   "r": [
+    [
+     "bld",
+     "a-emotion-decide"
+    ]
+   ]
+  },
+  {
+   "id": "a-feedback",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Criticize actions, not a person's worth; give criticism privately and specifically, and praise publicly.",
+   "r": [
+    [
+     "bld",
+     "v-actions"
+    ]
+   ]
+  },
+  {
+   "id": "a-consent",
+   "c": "a-people",
+   "k": "action",
+   "g": "E",
+   "p": 99,
+   "t": "Respect other people's physical and personal boundaries; touch only with clear consent.",
+   "r": [
+    [
+     "bld",
+     "v-equal"
+    ]
+   ]
+  },
+  {
+   "id": "a-partner",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Choose a partner for kindness, honesty, and shared values, and keep investing time and attention in the relationship.",
+   "r": [
+    [
+     "bld",
+     "l-relationships"
+    ]
+   ]
+  },
+  {
+   "id": "a-parent",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "If you raise children, give warmth, consistent rules, and safety, and never use severe physical punishment.",
+   "r": [
+    [
+     "bld",
+     "y-aces"
+    ]
+   ]
+  },
+  {
+   "id": "a-abuse",
+   "c": "a-people",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Leave, or get help to leave, relationships that involve violence, threats, or control; safety comes first.",
+   "r": [
+    [
+     "bld",
+     "v-suffering"
+    ],
+    [
+     "bld",
+     "y-aces"
+    ]
+   ]
+  },
+  {
+   "id": "a-gossip",
+   "c": "a-people",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Do not spread negative gossip; speak about absent people as if they could hear you.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "a-reliable",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Keep your commitments and be on time; if you cannot, tell people as early as possible.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ],
+    [
+     "bld",
+     "a-buffer"
+    ]
+   ]
+  },
+  {
+   "id": "a-respond",
+   "c": "a-people",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Reply to messages from people who matter to you within about a day.",
+   "r": [
+    [
+     "bld",
+     "a-reliable"
+    ],
+    [
+     "con",
+     "a-notif"
+    ]
+   ]
+  },
+  {
+   "id": "a-compromise",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "In disagreements, look for shared goals and compromise before trying to win.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ],
+    [
+     "bld",
+     "a-steelman"
+    ]
+   ]
+  },
+  {
+   "id": "a-recover",
+   "c": "a-people",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "After demanding social time, take quiet time to recover if you need it; it is normal, not antisocial.",
+   "r": [
+    [
+     "bld",
+     "a-overload"
+    ]
+   ]
+  },
+  {
+   "id": "a-presence",
+   "c": "a-people",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "When with people, give them your full attention: put the phone away and focus on one person at a time.",
+   "r": [
+    [
+     "bld",
+     "y-listening"
+    ]
+   ]
+  },
+  {
+   "id": "a-law",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Obey the law in a reasonably just society, including paying taxes, and work to change bad laws by legal means.",
+   "r": [
+    [
+     "bld",
+     "x-institutions"
+    ],
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  },
+  {
+   "id": "a-vote",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Vote, informed by evidence about policies and candidates' records rather than by group loyalty.",
+   "r": [
+    [
+     "bld",
+     "p-democracy"
+    ],
+    [
+     "bld",
+     "p-voters"
+    ]
+   ]
+  },
+  {
+   "id": "a-community",
+   "c": "a-public",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Take part in at least one community: a religious congregation, club, volunteer group, or civic organization.",
+   "r": [
+    [
+     "bld",
+     "g-attend"
+    ],
+    [
+     "bld",
+     "l-lonely"
+    ]
+   ]
+  },
+  {
+   "id": "a-manners",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Follow the etiquette and dress norms of the place and occasion.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "a-work",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "At work, do reliable, honest, high-quality work and make your colleagues' jobs easier.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ],
+    [
+     "bld",
+     "a-reliable"
+    ]
+   ]
+  },
+  {
+   "id": "a-contracts",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Read contracts, terms, and bills before signing, and get important agreements in writing.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ]
+   ]
+  },
+  {
+   "id": "a-scams",
+   "c": "a-public",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Never give passwords, codes, or payments to anyone who contacts you unexpectedly; verify through an official channel first.",
+   "r": [
+    [
+     "bld",
+     "a-pct-others"
+    ]
+   ]
+  },
+  {
+   "id": "a-trust",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Trust institutions in proportion to their track record and transparency, neither blindly nor cynically.",
+   "r": [
+    [
+     "bld",
+     "p-transparency"
+    ],
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "a-news",
+   "c": "a-public",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Get news from a few reliable sources at set times, and avoid feeds built on outrage.",
+   "r": [
+    [
+     "bld",
+     "a-sources"
+    ]
+   ]
+  },
+  {
+   "id": "a-speech",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Disagree openly but respectfully, and defend others' right to speak even when you disagree with them.",
+   "r": [
+    [
+     "bld",
+     "p-speech"
+    ]
+   ]
+  },
+  {
+   "id": "a-loyalty",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Be wary of any leader, group, or institution that demands unquestioning loyalty or punishes doubt.",
+   "r": [
+    [
+     "bld",
+     "p-power"
+    ],
+    [
+     "bld",
+     "y-cults"
+    ]
+   ]
+  },
+  {
+   "id": "a-bystander",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "If you see someone in danger or distress, help directly if it is safe, or call for help.",
+   "r": [
+    [
+     "bld",
+     "v-good"
+    ]
+   ]
+  },
+  {
+   "id": "a-early",
+   "c": "a-public",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Arrive a few minutes early to appointments and meetings.",
+   "r": [
+    [
+     "bld",
+     "y-planfallacy"
+    ],
+    [
+     "bld",
+     "a-reliable"
+    ]
+   ]
+  },
+  {
+   "id": "a-selfcare",
+   "c": "a-others",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Look after your own health, sleep, and finances well enough to function; you cannot help others well from collapse.",
+   "r": [
+    [
+     "bld",
+     "v-selfcare"
+    ]
+   ]
+  },
+  {
+   "id": "a-dependents",
+   "c": "a-others",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Meet your obligations to those who depend on you (children, sick or elderly family) before optional goals.",
+   "r": [
+    [
+     "bld",
+     "v-near"
+    ]
+   ]
+  },
+  {
+   "id": "a-harm",
+   "c": "a-others",
+   "k": "action",
+   "g": "E",
+   "p": 99,
+   "t": "Never seriously harm others to benefit yourself.",
+   "r": [
+    [
+     "bld",
+     "v-equal"
+    ],
+    [
+     "bld",
+     "v-suffering"
+    ]
+   ]
+  },
+  {
+   "id": "a-golden",
+   "c": "a-others",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Treat others as you would want to be treated in their position.",
+   "r": [
+    [
+     "bld",
+     "v-veil"
+    ],
+    [
+     "bld",
+     "v-equal"
+    ]
+   ]
+  },
+  {
+   "id": "a-give",
+   "c": "a-others",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Once your basic needs and emergency savings are secure, give a fixed share of income (for example 1 to 10 percent) to effective causes.",
+   "r": [
+    [
+     "bld",
+     "v-obligation"
+    ],
+    [
+     "bld",
+     "l-giving"
+    ],
+    [
+     "bld",
+     "a-emergency"
+    ]
+   ]
+  },
+  {
+   "id": "a-effective",
+   "c": "a-others",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "When you give, choose causes and charities with strong evidence of impact per dollar.",
+   "r": [
+    [
+     "bld",
+     "v-charity"
+    ]
+   ]
+  },
+  {
+   "id": "a-animals",
+   "c": "a-others",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Reduce the animal suffering you cause, for example by eating fewer factory-farmed animal products.",
+   "r": [
+    [
+     "bld",
+     "v-animals"
+    ],
+    [
+     "bld",
+     "v-factory"
+    ]
+   ]
+  },
+  {
+   "id": "a-future",
+   "c": "a-others",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Avoid needless waste and pollution, and leave shared places and resources in good condition.",
+   "r": [
+    [
+     "bld",
+     "v-future"
+    ],
+    [
+     "bld",
+     "s-human"
+    ]
+   ]
+  },
+  {
+   "id": "a-volunteer",
+   "c": "a-others",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Spend some regular time helping others directly, such as volunteering or mentoring.",
+   "r": [
+    [
+     "bld",
+     "l-giving"
+    ],
+    [
+     "bld",
+     "l-purpose"
+    ]
+   ]
+  },
+  {
+   "id": "a-repay",
+   "c": "a-others",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Repay debts and favors, and show gratitude to the people who helped you.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "a-balance",
+   "c": "a-others",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Balance self and others by a rule: secure your basics, meet your duties, then divide surplus time and money between your own growth and helping others.",
+   "r": [
+    [
+     "bld",
+     "a-selfcare"
+    ],
+    [
+     "bld",
+     "a-dependents"
+    ],
+    [
+     "bld",
+     "a-give"
+    ]
+   ]
+  },
+  {
+   "id": "a-sleep",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 95,
+   "t": "Sleep 7 to 9 hours a night at consistent times, in a dark, quiet, cool room.",
+   "r": [
+    [
+     "bld",
+     "l-sleep"
+    ],
+    [
+     "bld",
+     "l-sleepreg"
+    ]
+   ]
+  },
+  {
+   "id": "a-winddown",
+   "c": "a-body",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Stop screens and bright light about an hour before bed, and use the time to wind down.",
+   "r": [
+    [
+     "bld",
+     "l-sleepreg"
+    ]
+   ]
+  },
+  {
+   "id": "a-caffeine",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Avoid caffeine in the 8 hours before bed.",
+   "r": [
+    [
+     "bld",
+     "l-sleepreg"
+    ]
+   ]
+  },
+  {
+   "id": "a-move",
+   "c": "a-body",
+   "k": "action",
+   "g": "E",
+   "p": 98,
+   "t": "Get at least 150 minutes a week of moderate aerobic activity (or 75 minutes of vigorous activity), and more if you can.",
+   "r": [
+    [
+     "bld",
+     "l-exercise"
+    ],
+    [
+     "bld",
+     "l-fitness"
+    ]
+   ]
+  },
+  {
+   "id": "a-strength",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Do muscle-strengthening exercise at least twice a week.",
+   "r": [
+    [
+     "bld",
+     "l-strength"
+    ]
+   ]
+  },
+  {
+   "id": "a-steps",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Sit less and walk often through the day; around 7,000 or more steps a day is a reasonable target.",
+   "r": [
+    [
+     "bld",
+     "l-exercise"
+    ]
+   ]
+  },
+  {
+   "id": "a-plants",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Eat mostly whole foods: vegetables, fruit, legumes, whole grains, nuts, and olive oil, with fish or other lean protein.",
+   "r": [
+    [
+     "bld",
+     "l-diet"
+    ]
+   ]
+  },
+  {
+   "id": "a-upf",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Limit ultra-processed foods, sugary drinks, and processed meat.",
+   "r": [
+    [
+     "bld",
+     "l-upf"
+    ],
+    [
+     "bld",
+     "l-weight"
+    ]
+   ]
+  },
+  {
+   "id": "a-protein",
+   "c": "a-body",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Eat enough protein, especially as you get older, to preserve muscle.",
+   "r": [
+    [
+     "bld",
+     "l-strength"
+    ]
+   ]
+  },
+  {
+   "id": "a-water",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Make water your main drink, and drink enough that you are rarely thirsty.",
+   "r": [
+    [
+     "bld",
+     "l-upf"
+    ],
+    [
+     "bld",
+     "l-weight"
+    ]
+   ]
+  },
+  {
+   "id": "a-weight",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Keep a healthy weight; if obesity is harming your health, ask a doctor about every option, including medication.",
+   "r": [
+    [
+     "bld",
+     "l-weight"
+    ],
+    [
+     "bld",
+     "s-glp1"
+    ]
+   ]
+  },
+  {
+   "id": "a-supplements",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Do not take supplements without a reason; correct real or likely deficiencies (such as vitamin D with little sun) instead.",
+   "r": [
+    [
+     "bld",
+     "l-supplements"
+    ]
+   ]
+  },
+  {
+   "id": "a-doctor",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Have a regular doctor or clinic, and get the check-ups and screenings recommended for your age and sex.",
+   "r": [
+    [
+     "bld",
+     "l-screening"
+    ]
+   ]
+  },
+  {
+   "id": "a-bp",
+   "c": "a-body",
+   "k": "action",
+   "g": "E",
+   "p": 90,
+   "t": "Know your blood pressure and keep it in a healthy range through diet, exercise, and medication if needed.",
+   "r": [
+    [
+     "bld",
+     "l-bp"
+    ]
+   ]
+  },
+  {
+   "id": "a-vax",
+   "c": "a-body",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Keep recommended vaccinations up to date.",
+   "r": [
+    [
+     "bld",
+     "s-vaccines"
+    ],
+    [
+     "bld",
+     "s-mrna"
+    ]
+   ]
+  },
+  {
+   "id": "a-sun",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Use sunscreen or cover up for long sun exposure, and never let yourself burn.",
+   "r": [
+    [
+     "bld",
+     "l-sun"
+    ]
+   ]
+  },
+  {
+   "id": "a-seatbelt",
+   "c": "a-body",
+   "k": "action",
+   "g": "E",
+   "p": 99,
+   "t": "Always wear a seatbelt or helmet; never drive tired, impaired, or while texting.",
+   "r": [
+    [
+     "bld",
+     "s-seatbelt"
+    ]
+   ]
+  },
+  {
+   "id": "a-teeth",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Brush twice a day with fluoride toothpaste, clean between your teeth, and see a dentist regularly.",
+   "r": [
+    [
+     "bld",
+     "s-fluoride"
+    ]
+   ]
+  },
+  {
+   "id": "a-mental",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Treat mental health like physical health: watch for warning signs and get help early.",
+   "r": [
+    [
+     "bld",
+     "l-therapy"
+    ],
+    [
+     "bld",
+     "a-therapy"
+    ]
+   ]
+  },
+  {
+   "id": "a-homesafe",
+   "c": "a-body",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Keep working smoke alarms, and store medicines, chemicals, and any firearms locked and out of reach of children.",
+   "r": [
+    [
+     "bld",
+     "p-guns"
+    ]
+   ]
+  },
+  {
+   "id": "a-basics",
+   "c": "a-body",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Be skeptical of expensive longevity products; the proven basics (no smoking, exercise, sleep, diet, weight, blood pressure, relationships) matter far more.",
+   "r": [
+    [
+     "bld",
+     "l-supplements"
+    ],
+    [
+     "con",
+     "f-aging"
+    ]
+   ]
+  },
+  {
+   "id": "a-money-order",
+   "c": "a-money",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Spend in priority order: essentials and safety, minimum debt payments, a starter emergency fund, high-interest debt, full emergency fund, retirement and investing, then wants and giving.",
+   "r": [
+    [
+     "bld",
+     "x-highinterest"
+    ],
+    [
+     "bld",
+     "x-emergency"
+    ],
+    [
+     "bld",
+     "x-compound"
+    ]
+   ]
+  },
+  {
+   "id": "a-budget",
+   "c": "a-money",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Know where your money goes: track spending and review it once a month.",
+   "r": [
+    [
+     "bld",
+     "y-offload"
+    ]
+   ]
+  },
+  {
+   "id": "a-emergency",
+   "c": "a-money",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Build an emergency fund of 3 to 6 months of essential expenses in a safe, accessible account.",
+   "r": [
+    [
+     "bld",
+     "x-emergency"
+    ]
+   ]
+  },
+  {
+   "id": "a-debt",
+   "c": "a-money",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Pay off high-interest debt, such as credit cards and payday loans, before investing.",
+   "r": [
+    [
+     "bld",
+     "x-highinterest"
+    ]
+   ]
+  },
+  {
+   "id": "a-index",
+   "c": "a-money",
+   "k": "action",
+   "g": "E",
+   "p": 90,
+   "t": "Invest long-term savings in diversified, low-cost index funds, and leave them alone through ups and downs.",
+   "r": [
+    [
+     "bld",
+     "x-index"
+    ],
+    [
+     "bld",
+     "x-compound"
+    ]
+   ]
+  },
+  {
+   "id": "a-save-early",
+   "c": "a-money",
+   "k": "action",
+   "g": "E",
+   "p": 90,
+   "t": "Start saving and investing early, even small amounts, and automate it.",
+   "r": [
+    [
+     "bld",
+     "x-compound"
+    ]
+   ]
+  },
+  {
+   "id": "a-spend-less",
+   "c": "a-money",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Spend less than you earn; once basics are covered, aim to save at least 10 to 20 percent of income.",
+   "r": [
+    [
+     "bld",
+     "x-compound"
+    ]
+   ]
+  },
+  {
+   "id": "a-insure",
+   "c": "a-money",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Insure against catastrophes you could not afford (health, disability, liability, home, car), not small losses.",
+   "r": [
+    [
+     "bld",
+     "x-emergency"
+    ]
+   ]
+  },
+  {
+   "id": "a-lifestyle",
+   "c": "a-money",
+   "k": "action",
+   "g": "C",
+   "p": 80,
+   "t": "When your income rises, raise your savings before your lifestyle.",
+   "r": [
+    [
+     "bld",
+     "y-hedonic"
+    ],
+    [
+     "bld",
+     "x-compound"
+    ]
+   ]
+  },
+  {
+   "id": "a-speculate",
+   "c": "a-money",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Do not put money you need into speculation, get-rich-quick schemes, or anything you do not understand.",
+   "r": [
+    [
+     "bld",
+     "x-index"
+    ],
+    [
+     "bld",
+     "a-scams"
+    ]
+   ]
+  },
+  {
+   "id": "a-taxadv",
+   "c": "a-money",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Use tax-advantaged retirement and savings accounts where they are available.",
+   "r": [
+    [
+     "bld",
+     "x-compound"
+    ]
+   ]
+  },
+  {
+   "id": "a-experiences",
+   "c": "a-money",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Spend discretionary money more on experiences, saved time, and other people than on things.",
+   "r": [
+    [
+     "bld",
+     "l-giving"
+    ],
+    [
+     "bld",
+     "y-hedonic"
+    ]
+   ]
+  },
+  {
+   "id": "a-will",
+   "c": "a-money",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Once you have dependents or assets, keep a simple will and up-to-date beneficiaries.",
+   "r": [
+    [
+     "bld",
+     "a-dependents"
+    ]
+   ]
+  },
+  {
+   "id": "a-calendar",
+   "c": "a-time",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Put commitments and recurring routines in a calendar with reminders instead of relying on memory.",
+   "r": [
+    [
+     "bld",
+     "y-offload"
+    ]
+   ]
+  },
+  {
+   "id": "a-plan-day",
+   "c": "a-time",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Each morning, list the day's tasks in priority order and start with the most important.",
+   "r": [
+    [
+     "bld",
+     "y-planning"
+    ]
+   ]
+  },
+  {
+   "id": "a-buffer",
+   "c": "a-time",
+   "k": "action",
+   "g": "E",
+   "p": 85,
+   "t": "Plan for tasks to take longer than you expect, and build in buffers.",
+   "r": [
+    [
+     "bld",
+     "y-planfallacy"
+    ]
+   ]
+  },
+  {
+   "id": "a-focus",
+   "c": "a-time",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Work in focused blocks of about 60 to 90 minutes with notifications off, then take a short break.",
+   "r": [
+    [
+     "bld",
+     "a-notif"
+    ]
+   ]
+  },
+  {
+   "id": "a-learn",
+   "c": "a-time",
+   "k": "action",
+   "g": "E",
+   "p": 90,
+   "t": "Learn by testing yourself and spacing your review (flashcards, practice problems), not by rereading.",
+   "r": [
+    [
+     "bld",
+     "y-retrieval"
+    ]
+   ]
+  },
+  {
+   "id": "a-skills",
+   "c": "a-time",
+   "k": "action",
+   "g": "E",
+   "p": 90,
+   "t": "Keep building valuable skills throughout life, through formal education where it pays and steady self-study.",
+   "r": [
+    [
+     "bld",
+     "x-edu-return"
+    ]
+   ]
+  },
+  {
+   "id": "a-career",
+   "c": "a-time",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Choose work that is useful to others, fits your abilities, and pays enough to meet your goals; build skills and connections early.",
+   "r": [
+    [
+     "bld",
+     "x-edu-return"
+    ],
+    [
+     "bld",
+     "l-purpose"
+    ]
+   ]
+  },
+  {
+   "id": "a-network",
+   "c": "a-time",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Build relationships with people in your field before you need them: help them, and stay in touch.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "a-rest",
+   "c": "a-time",
+   "k": "action",
+   "g": "C",
+   "p": 80,
+   "t": "Take one day a week mostly off work, for rest, relationships, and planning the week ahead.",
+   "r": [
+    [
+     "bld",
+     "a-overload"
+    ],
+    [
+     "bld",
+     "a-review-week"
+    ]
+   ]
+  },
+  {
+   "id": "a-no",
+   "c": "a-time",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "Say no to commitments that do not fit your priorities.",
+   "r": [
+    [
+     "bld",
+     "y-planfallacy"
+    ],
+    [
+     "bld",
+     "a-overload"
+    ]
+   ]
+  },
+  {
+   "id": "a-read",
+   "c": "a-time",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Read books regularly, including some that challenge your views.",
+   "r": [
+    [
+     "bld",
+     "a-disconfirm"
+    ]
+   ]
+  },
+  {
+   "id": "a-goals",
+   "c": "a-time",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Set a few specific goals each year and break them into monthly and weekly steps.",
+   "r": [
+    [
+     "bld",
+     "y-planning"
+    ]
+   ]
+  },
+  {
+   "id": "a-autopay",
+   "c": "a-tech",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Automate recurring bills, savings, and investments so the right thing happens by default.",
+   "r": [
+    [
+     "bld",
+     "y-habits"
+    ],
+    [
+     "bld",
+     "x-compound"
+    ]
+   ]
+  },
+  {
+   "id": "a-alarms",
+   "c": "a-tech",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Use phone alarms and calendar reminders for routines: bedtime, medication, workouts, and reviews.",
+   "r": [
+    [
+     "bld",
+     "y-offload"
+    ],
+    [
+     "bld",
+     "y-planning"
+    ]
+   ]
+  },
+  {
+   "id": "a-notif",
+   "c": "a-tech",
+   "k": "action",
+   "g": "C",
+   "p": 80,
+   "t": "Turn off all non-essential notifications, allowing only the people and alerts that truly need you.",
+   "r": [
+    [
+     "bld",
+     "y-habits"
+    ]
+   ]
+  },
+  {
+   "id": "a-backup",
+   "c": "a-tech",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Back up important files and photos automatically to at least two places, one of them off-site or in the cloud.",
+   "r": [
+    [
+     "bld",
+     "r-induction"
+    ]
+   ]
+  },
+  {
+   "id": "a-passwords",
+   "c": "a-tech",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "Use a password manager, unique passwords, and two-factor authentication on important accounts.",
+   "r": [
+    [
+     "bld",
+     "a-scams"
+    ]
+   ]
+  },
+  {
+   "id": "a-ai",
+   "c": "a-tech",
+   "k": "action",
+   "g": "C",
+   "p": 80,
+   "t": "Use AI tools to draft, check, plan, and learn faster, but verify important claims and do not outsource the thinking you need to learn.",
+   "r": [
+    [
+     "bld",
+     "f-ai-econ"
+    ],
+    [
+     "bld",
+     "y-offload"
+    ],
+    [
+     "bld",
+     "a-pct-others"
+    ]
+   ]
+  },
+  {
+   "id": "a-phone-bed",
+   "c": "a-tech",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Set limits on entertainment apps, and keep your phone out of the bedroom at night.",
+   "r": [
+    [
+     "bld",
+     "l-sleepreg"
+    ],
+    [
+     "bld",
+     "y-teens"
+    ]
+   ]
+  },
+  {
+   "id": "a-notes",
+   "c": "a-tech",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Keep one trusted system (a notes app or documents) for tasks, ideas, and reference, and review it weekly.",
+   "r": [
+    [
+     "bld",
+     "y-offload"
+    ]
+   ]
+  },
+  {
+   "id": "a-restock",
+   "c": "a-tech",
+   "k": "action",
+   "g": "C",
+   "p": 70,
+   "t": "Automate routine purchases (groceries, toiletries, medication) with standing lists, subscriptions, or delivery where it is affordable.",
+   "r": [
+    [
+     "bld",
+     "y-habits"
+    ]
+   ]
+  },
+  {
+   "id": "a-track",
+   "c": "a-tech",
+   "k": "action",
+   "g": "C",
+   "p": 65,
+   "t": "Track a few health numbers (sleep, steps, weight, blood pressure) with simple devices, without obsessing over them.",
+   "r": [
+    [
+     "bld",
+     "a-bp"
+    ],
+    [
+     "bld",
+     "a-steps"
+    ]
+   ]
+  },
+  {
+   "id": "a-docs",
+   "c": "a-tech",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Keep identity documents and important records safe, with scanned copies backed up.",
+   "r": [
+    [
+     "bld",
+     "a-backup"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-survive",
+   "c": "a-place",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "In a crisis, secure safety, water, food, and shelter first; everything else can wait.",
+   "r": [
+    [
+     "bld",
+     "v-suffering"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-aid",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "If you live in extreme poverty, use every aid program, cash transfer, and community support available; accepting help is not failure.",
+   "r": [
+    [
+     "bld",
+     "x-cash"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-lifesavers",
+   "c": "a-place",
+   "k": "action",
+   "g": "E",
+   "p": 95,
+   "t": "In low-income settings, prioritize the cheapest life-savers: bed nets, clean water, vaccines, oral rehydration salts, and prenatal care.",
+   "r": [
+    [
+     "bld",
+     "s-vaccines"
+    ],
+    [
+     "bld",
+     "v-charity"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-school",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Keep children, girls included, in school as long as possible; it is one of the highest-return investments a poor family can make.",
+   "r": [
+    [
+     "bld",
+     "x-edu-return"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-phone",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Get access to a mobile phone and mobile money where possible; they open markets, information, and safer saving.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-migrate",
+   "c": "a-place",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "If you can do so legally and safely, moving to where opportunity is greater (a city or a richer country) often raises income greatly.",
+   "r": [
+    [
+     "bld",
+     "x-migration"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-exit",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "If you are in a group that isolates you, controls information, or punishes doubt, quietly reconnect with outsiders and plan a safe exit.",
+   "r": [
+    [
+     "bld",
+     "y-cults"
+    ],
+    [
+     "bld",
+     "a-loyalty"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-refugee",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "If displaced, register with official agencies such as UNHCR, keep your documents, and pursue legal routes to work and resettlement.",
+   "r": [
+    [
+     "bld",
+     "a-p-survive"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-reentry",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "In or after prison, use education, work, and reentry programs; they lower reoffending and raise employment.",
+   "r": [
+    [
+     "bld",
+     "x-edu-return"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-illness",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "With chronic illness or disability, build a care team, learn your condition, and adapt the schedule rather than abandon it.",
+   "r": [
+    [
+     "bld",
+     "a-doctor"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-debttrap",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "If you are trapped in debt, stop new borrowing, list every debt, talk to creditors or a nonprofit counselor, and pay the highest interest first.",
+   "r": [
+    [
+     "bld",
+     "x-highinterest"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-addiction",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "If you are struggling with addiction, seek evidence-based treatment (such as medication for opioid use disorder) and peer support.",
+   "r": [
+    [
+     "bld",
+     "l-therapy"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-jobless",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "If you are unemployed, treat finding work as a full-time job: apply widely, use your network, and keep a daily routine.",
+   "r": [
+    [
+     "bld",
+     "a-network"
+    ],
+    [
+     "bld",
+     "a-habit"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-young",
+   "c": "a-place",
+   "k": "action",
+   "g": "C",
+   "p": 80,
+   "t": "If you are young and dependent on others, focus on school, skills, health habits, and finding at least one trustworthy adult mentor.",
+   "r": [
+    [
+     "bld",
+     "x-edu-return"
+    ],
+    [
+     "bld",
+     "y-aces"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-older",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "In older age, prioritize strength and balance training, social contact, and preventing falls.",
+   "r": [
+    [
+     "bld",
+     "l-strength"
+    ],
+    [
+     "bld",
+     "l-lonely"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-comfort",
+   "c": "a-place",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "If you are comfortably off, your biggest levers are your health habits, your relationships, and how much of your surplus helps others.",
+   "r": [
+    [
+     "bld",
+     "v-obligation"
+    ],
+    [
+     "bld",
+     "l-money"
+    ]
+   ]
+  },
+  {
+   "id": "a-p-repression",
+   "c": "a-place",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "Under a repressive government, put the safety of yourself and your family first, rely on trusted people and reliable information, and avoid risks you cannot undo.",
+   "r": [
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  }
+ ],
+ "kinds": {
+  "action": "A recommendation. The number is the probability that, for most people it applies to, following it leaves them and others better off than not following it, given current evidence."
+ },
+ "sections": [
+  {
+   "id": "metacognition",
+   "n": "Metacognition",
+   "d": "How to think with evidence and probability, and how to train the mind that does the thinking.",
+   "intro": "Every other action depends on this one: noticing what you believe, how sure you are, and whether that confidence is earned. The core habit is simple enough to use dozens of times a day. Whenever a belief forms in your head, or comes out of someone else's mouth, ask \"percent true?\" and answer with a number that respects the evidence and everything else you believe. Around that habit sit a few practices that train the watcher itself: meditation, naming feelings, deliberate doubt, and regular review.",
+   "loop": [
+    [
+     "Notice a belief forming, in your own head or in someone else's words.",
+     "a-pct"
+    ],
+    [
+     "Ask \"percent true?\" and start from how often things like this are true.",
+     "a-baserate"
+    ],
+    [
+     "Adjust for the specific evidence, and check it fits your other beliefs.",
+     "a-consistent"
+    ],
+    [
+     "Drop claims to know what others think when you have little evidence.",
+     "a-mindread"
+    ],
+    [
+     "Act in proportion to the number, not to how certain it feels.",
+     "a-feel"
+    ],
+    [
+     "Later, check what happened and update.",
+     "a-predict"
+    ]
+   ],
+   "dose": [
+    [
+     "Throughout the day",
+     "Ask \"percent true?\" about your own and others' claims; return to the senses for a few breaths when thoughts chase pleasure or flee discomfort.",
+     [
+      "a-pct",
+      "a-pct-others",
+      "a-senses",
+      "a-mindread"
+     ]
+    ],
+    [
+     "Daily, 15 to 25 minutes",
+     "10 to 20 minutes of meditation in the morning or evening, plus a 5-minute end-of-day review.",
+     [
+      "a-meditate",
+      "a-review-day",
+      "a-dose"
+     ]
+    ],
+    [
+     "Weekly, 30 to 60 minutes",
+     "Review goals and plans, score last week's predictions, and write new ones.",
+     [
+      "a-review-week",
+      "a-predict"
+     ]
+    ],
+    [
+     "Monthly, about an hour",
+     "Re-read your beliefs and priorities document; write the strongest case against one important belief.",
+     [
+      "a-doc",
+      "a-disconfirm"
+     ]
+    ],
+    [
+     "Yearly",
+     "Re-examine your core beliefs and goals against what you learned this year.",
+     [
+      "a-goals",
+      "a-update"
+     ]
+    ],
+    [
+     "Never",
+     "Rapid, intense practice (long retreats, psychedelics, extreme fasting) without guidance, good sleep, and a way out.",
+     [
+      "a-intensive"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "behavior",
+   "n": "Behavior",
+   "d": "How to act in private and in public: toward yourself, the people around you, institutions, and everyone else.",
+   "intro": "Good behavior here is not etiquette for its own sake. It follows from two well-supported facts: other people have minds and suffering like yours, and people tend to return the treatment they receive. So the rules below protect others from harm, build trust, and make cooperation easy, while protecting your own health and sanity enough to keep doing it. Where an action applies only in some situations, the article says so.",
+   "core": [
+    [
+     "Never seriously harm others to benefit yourself.",
+     "a-harm"
+    ],
+    [
+     "Treat others as you would want to be treated in their place.",
+     "a-golden"
+    ],
+    [
+     "Tell the truth; if you would rather not share, say so.",
+     "a-honest"
+    ],
+    [
+     "Listen to understand before you speak.",
+     "a-listen"
+    ],
+    [
+     "Take people at their word; don't invent what they are thinking.",
+     "a-mindread"
+    ],
+    [
+     "Be kind to everyone, especially those who can do nothing for you.",
+     "a-kind"
+    ],
+    [
+     "Keep your commitments and be on time.",
+     "a-reliable"
+    ],
+    [
+     "Apologize easily, forgive readily, but protect yourself from repeated harm.",
+     "a-forgive"
+    ],
+    [
+     "Never act in anger.",
+     "a-anger"
+    ],
+    [
+     "Obey just laws, pay taxes, and change bad laws by legal means.",
+     "a-law"
+    ],
+    [
+     "Be wary of anyone who demands unquestioning loyalty.",
+     "a-loyalty"
+    ],
+    [
+     "Look after yourself enough to keep helping others.",
+     "a-selfcare"
+    ]
+   ]
+  },
+  {
+   "id": "organization",
+   "n": "Organization",
+   "d": "How to organize a life: health and longevity, money, time, work, learning, and the tools that automate them.",
+   "intro": "A person is one mind with limited attention, so a well-organized life is mostly about two things: doing the highest-value things first, and moving everything routine out of your head and into habits, calendars, and automatic transfers. The priority ladder below says what comes first when things compete. The categories under it say how to do each part well, and the Schedule turns them into days, weeks, and months.",
+   "ladder": [
+    [
+     "Moral limits",
+     "Always: do not seriously harm others, do not lie, keep your basic duties. These constrain everything below.",
+     [
+      "a-harm",
+      "a-golden",
+      "a-honest"
+     ]
+    ],
+    [
+     "Safety",
+     "Protect life first: your own and others'. Leave dangerous situations; never drive impaired.",
+     [
+      "a-p-survive",
+      "a-abuse",
+      "a-seatbelt"
+     ]
+    ],
+    [
+     "Basic needs",
+     "Water, food, shelter, sleep, and essential medical care.",
+     [
+      "a-sleep",
+      "a-doctor",
+      "a-plants"
+     ]
+    ],
+    [
+     "Duties",
+     "Dependents, debts, laws, and promises you have made.",
+     [
+      "a-dependents",
+      "a-repay",
+      "a-law",
+      "a-reliable"
+     ]
+    ],
+    [
+     "Stability",
+     "Steady income, a starter emergency fund, and no high-interest debt.",
+     [
+      "a-money-order",
+      "a-emergency",
+      "a-debt"
+     ]
+    ],
+    [
+     "Health for a long life",
+     "Exercise, diet, weight, blood pressure, and no smoking.",
+     [
+      "a-move",
+      "a-strength",
+      "a-smoke",
+      "a-bp"
+     ]
+    ],
+    [
+     "Relationships",
+     "Friends, family, partner, and community.",
+     [
+      "a-friends",
+      "a-community",
+      "a-partner"
+     ]
+    ],
+    [
+     "A clear mind",
+     "Metacognitive practice and mental health.",
+     [
+      "a-meditate",
+      "a-pct",
+      "a-mental"
+     ]
+    ],
+    [
+     "Growth",
+     "Skills, career, learning, and long-term investing.",
+     [
+      "a-skills",
+      "a-learn",
+      "a-index"
+     ]
+    ],
+    [
+     "Contribution",
+     "Giving money and time to others, effectively.",
+     [
+      "a-give",
+      "a-effective",
+      "a-volunteer"
+     ]
+    ],
+    [
+     "Enjoyment",
+     "Rest, play, and experiences. Important, but never at the cost of the levels above.",
+     [
+      "a-rest",
+      "a-pleasure",
+      "a-experiences"
+     ]
+    ]
+   ],
+   "ladder_note": "Higher levels win when two things truly compete. Lower levels are not unimportant: once the higher ones are secure, every level gets time every week."
+  },
+  {
+   "id": "schedule",
+   "n": "Schedule",
+   "d": "A general daily, weekly, monthly, and yearly schedule built from the actions, if they are true.",
+   "intro": "This is what a week looks like if you take the actions seriously. Times are an example for someone who works days; shift the whole thing to fit your work, culture, and body clock, but keep its proportions: 7 to 9 hours of sleep, about an hour of movement, a few minutes of reflection, focused work, real time with people, and some learning. Build it into alarms and recurring calendar events once, so you follow it without having to remember it. When life is hard, fall back to the minimum version rather than abandoning it."
+  },
+  {
+   "id": "places",
+   "n": "Places, poverty, and upbringing",
+   "d": "How to act depending on your financial, geographical, and cultural situation, and how to get from where you are to the schedule.",
+   "intro": "The schedule assumes safety, a home, enough income, and some free time. Billions of people do not have all of that, so the right next step depends on where you start. Each pathway below runs from the most urgent priorities in that situation to the full schedule. Stages are in order: finish the earlier ones before putting much effort into the later ones, because each one makes the next possible. Population figures are rough and overlap."
+  }
+ ],
+ "schedule": {
+  "daily": [
+   [
+    "06:30",
+    "Wake",
+    "Get up at the same time every day, including weekends. Open the curtains or go outside for daylight; drink a glass of water.",
+    [
+     "a-sleep",
+     "a-alarms",
+     "a-water"
+    ]
+   ],
+   [
+    "06:40",
+    "Reflect",
+    "10 to 20 minutes of meditation on the senses, then read your priorities document and today's calendar.",
+    [
+     "a-meditate",
+     "a-doc"
+    ]
+   ],
+   [
+    "07:00",
+    "Move",
+    "30 to 45 minutes: cardio most days, strength training two or three days a week, or at least a brisk walk.",
+    [
+     "a-move",
+     "a-strength"
+    ]
+   ],
+   [
+    "07:45",
+    "Prepare",
+    "Wash, brush teeth, dress for the day and weather, breakfast built from whole foods and protein, sunscreen if you will be outside long.",
+    [
+     "a-hygiene",
+     "a-teeth",
+     "a-plants",
+     "a-protein",
+     "a-sun"
+    ]
+   ],
+   [
+    "08:15",
+    "Plan",
+    "List today's tasks in priority order. Reply briefly to messages that need you.",
+    [
+     "a-plan-day",
+     "a-calendar",
+     "a-respond"
+    ]
+   ],
+   [
+    "08:30",
+    "Deep work",
+    "The most important task first, in a 60 to 90 minute block with notifications off.",
+    [
+     "a-focus",
+     "a-work",
+     "a-notif"
+    ]
+   ],
+   [
+    "10:00",
+    "Break",
+    "Walk, water, a minute back in the senses.",
+    [
+     "a-steps",
+     "a-senses"
+    ]
+   ],
+   [
+    "10:15",
+    "Work",
+    "Meetings, collaboration, errands. Arrive a little early; keep commitments.",
+    [
+     "a-work",
+     "a-reliable",
+     "a-early"
+    ]
+   ],
+   [
+    "12:30",
+    "Lunch",
+    "Away from screens, with someone if you can.",
+    [
+     "a-plants",
+     "a-friends",
+     "a-presence"
+    ]
+   ],
+   [
+    "13:15",
+    "Work",
+    "A second focused block, then lighter tasks. Last caffeine by about 2 pm.",
+    [
+     "a-focus",
+     "a-caffeine"
+    ]
+   ],
+   [
+    "17:00",
+    "Transition",
+    "Finish work; walk; quick household tasks; wash dishes right after use.",
+    [
+     "a-tidy",
+     "a-steps"
+    ]
+   ],
+   [
+    "18:00",
+    "People",
+    "Dinner with family or friends, a call, or community time. Phone away, one person at a time.",
+    [
+     "a-friends",
+     "a-presence",
+     "a-listen"
+    ]
+   ],
+   [
+    "19:30",
+    "Learn",
+    "30 to 60 minutes of spaced practice, reading, or skill-building.",
+    [
+     "a-learn",
+     "a-skills",
+     "a-read"
+    ]
+   ],
+   [
+    "20:30",
+    "Wind down",
+    "Screens off, dim lights. Five-minute review of the day. Teeth. Optional short meditation.",
+    [
+     "a-winddown",
+     "a-review-day",
+     "a-teeth",
+     "a-phone-bed"
+    ]
+   ],
+   [
+    "22:30",
+    "Sleep",
+    "Phone outside the bedroom; dark, quiet, cool room. 7 to 9 hours.",
+    [
+     "a-sleep"
+    ]
+   ]
+  ],
+  "always": [
+   "Throughout the day",
+   "Ask \"percent true?\" about claims, yours and others'. Drop guesses about what others are thinking. Treat thoughts as events. Drink water. Be kind.",
+   [
+    "a-pct",
+    "a-pct-others",
+    "a-mindread",
+    "a-decenter",
+    "a-kind"
+   ]
+  ],
+  "weekly": [
+   [
+    "Rest day",
+    "One day mostly free of work: rest, people, nature, and worship or community if you practice.",
+    [
+     "a-rest",
+     "a-community",
+     "a-friends"
+    ]
+   ],
+   [
+    "Weekly review",
+    "About an hour: calendar, tasks, goals, a quick budget check, score last week's predictions, plan the week.",
+    [
+     "a-review-week",
+     "a-predict",
+     "a-goals",
+     "a-budget"
+    ]
+   ],
+   [
+    "Food",
+    "Shop from a standing list and prepare some meals ahead.",
+    [
+     "a-restock",
+     "a-plants",
+     "a-upf"
+    ]
+   ],
+   [
+    "Home",
+    "Laundry, trash, and a quick clean.",
+    [
+     "a-tidy"
+    ]
+   ],
+   [
+    "Movement totals",
+    "At least 150 minutes of moderate cardio and two strength sessions across the week.",
+    [
+     "a-move",
+     "a-strength"
+    ]
+   ],
+   [
+    "Connection",
+    "At least one longer in-person time with friends; reach out to someone you have not talked to lately.",
+    [
+     "a-friends",
+     "a-initiate"
+    ]
+   ],
+   [
+    "Helping",
+    "Some time helping others, if you can.",
+    [
+     "a-volunteer"
+    ]
+   ]
+  ],
+  "monthly": [
+   [
+    "Money day",
+    "Check that automatic bills, savings, and investments ran; compare spending with your budget; move money in priority order; give.",
+    [
+     "a-money-order",
+     "a-budget",
+     "a-autopay",
+     "a-index",
+     "a-give"
+    ]
+   ],
+   [
+    "Deep clean",
+    "Clean and reorganize the home, wash bedding, restock supplies.",
+    [
+     "a-tidy",
+     "a-restock"
+    ]
+   ],
+   [
+    "Beliefs check",
+    "Re-read your beliefs and priorities document; argue against one important belief in writing.",
+    [
+     "a-doc",
+     "a-disconfirm"
+    ]
+   ],
+   [
+    "Digital check",
+    "Confirm backups ran, check account security, cancel unused subscriptions.",
+    [
+     "a-backup",
+     "a-passwords"
+    ]
+   ],
+   [
+    "Something new",
+    "A new place, skill, book, or person.",
+    [
+     "a-read",
+     "a-network"
+    ]
+   ]
+  ],
+  "yearly": [
+   [
+    "Health",
+    "Check-up, blood pressure, recommended screenings, dentist, vaccines.",
+    [
+     "a-doctor",
+     "a-bp",
+     "a-teeth",
+     "a-vax"
+    ]
+   ],
+   [
+    "Annual review",
+    "Set a few specific goals for the year; check your career direction and skills plan.",
+    [
+     "a-goals",
+     "a-career",
+     "a-skills"
+    ]
+   ],
+   [
+    "Paperwork",
+    "Taxes, insurance review, will and beneficiaries, rebalance investments.",
+    [
+     "a-law",
+     "a-insure",
+     "a-will",
+     "a-taxadv"
+    ]
+   ],
+   [
+    "Break",
+    "A longer rest or holiday; reconnect with distant family and friends.",
+    [
+     "a-rest",
+     "a-friends"
+    ]
+   ],
+   [
+    "Update",
+    "Review this whole system against new evidence and your own results.",
+    [
+     "a-update",
+     "a-doc"
+    ]
+   ]
+  ],
+  "minimum": [
+   "When life is hard",
+   "Protect sleep; move for 20 minutes; eat one real meal; talk to one person; five minutes of stillness; pay what must be paid. Cut everything else until you recover.",
+   [
+    "a-sleep",
+    "a-move",
+    "a-friends",
+    "a-meditate",
+    "a-overload",
+    "a-money-order"
+   ]
+  ],
+  "automate": [
+   [
+    "Alarms",
+    "Wake, wind-down, bedtime, workouts, and review times as recurring phone alarms.",
+    [
+     "a-alarms"
+    ]
+   ],
+   [
+    "Calendar",
+    "Every weekly, monthly, and yearly item above as a recurring event with a reminder.",
+    [
+     "a-calendar"
+    ]
+   ],
+   [
+    "Payday transfers",
+    "Automatic, in order: bills, emergency fund, retirement or index fund, giving. What remains is free to spend.",
+    [
+     "a-autopay",
+     "a-money-order"
+    ]
+   ],
+   [
+    "Notifications",
+    "Off for everything except people who matter and truly urgent accounts.",
+    [
+     "a-notif"
+    ]
+   ],
+   [
+    "Shopping",
+    "Standing grocery and toiletry lists, subscriptions, or delivery where affordable.",
+    [
+     "a-restock"
+    ]
+   ],
+   [
+    "Security",
+    "Password manager, two-factor authentication, automatic backups.",
+    [
+     "a-passwords",
+     "a-backup",
+     "a-docs"
+    ]
+   ],
+   [
+    "Memory",
+    "One notes app as the inbox for everything; a flashcard app for anything worth remembering.",
+    [
+     "a-notes",
+     "a-learn"
+    ]
+   ],
+   [
+    "AI",
+    "An assistant for drafting, planning, comparing options, and explaining; verify anything important.",
+    [
+     "a-ai"
+    ]
+   ],
+   [
+    "Tracking",
+    "A step counter and a simple sleep log; a home blood pressure cuff if you are at risk.",
+    [
+     "a-track",
+     "a-bp"
+    ]
+   ]
+  ],
+  "money": [
+   [
+    "Essentials",
+    "Food, housing, utilities, transport to work, essential medicine.",
+    [
+     "a-p-survive"
+    ]
+   ],
+   [
+    "Minimum payments",
+    "On every debt, so nothing goes into default.",
+    [
+     "a-repay"
+    ]
+   ],
+   [
+    "Starter emergency fund",
+    "About one month of essential expenses.",
+    [
+     "a-emergency"
+    ]
+   ],
+   [
+    "High-interest debt",
+    "Pay it off, highest interest rate first.",
+    [
+     "a-debt"
+    ]
+   ],
+   [
+    "Full emergency fund",
+    "Three to six months of essential expenses.",
+    [
+     "a-emergency"
+    ]
+   ],
+   [
+    "Insurance",
+    "Against catastrophes you could not absorb.",
+    [
+     "a-insure"
+    ]
+   ],
+   [
+    "Long-term investing",
+    "10 to 20 percent of income into low-cost index funds, tax-advantaged accounts first.",
+    [
+     "a-index",
+     "a-taxadv",
+     "a-save-early"
+    ]
+   ],
+   [
+    "Giving",
+    "A fixed share, to effective causes.",
+    [
+     "a-give",
+     "a-effective"
+    ]
+   ],
+   [
+    "Wants",
+    "Experiences, time-savers, and things, from what remains.",
+    [
+     "a-experiences",
+     "a-lifestyle"
+    ]
+   ]
+  ]
+ },
+ "places": [
+  {
+   "id": "rural-poverty",
+   "n": "Extreme poverty in a rural area",
+   "who": "Roughly 800 million people live on under $3 a day, most of them in rural sub-Saharan Africa and South Asia.",
+   "d": "Subsistence farming or day labor, little or no savings, distant clinics and schools, and high exposure to disease, drought, and price shocks.",
+   "stages": [
+    {
+     "n": "Survive",
+     "t": "Treat or boil drinking water, sleep under insecticide-treated bed nets, vaccinate children, keep oral rehydration salts for diarrhea, and use prenatal care.",
+     "a": [
+      "a-p-survive",
+      "a-p-lifesavers",
+      "a-vax"
+     ]
+    },
+    {
+     "n": "Use every support",
+     "t": "Register for government programs, cash transfers, and aid; join a savings group or cooperative.",
+     "a": [
+      "a-p-aid",
+      "a-community"
+     ]
+    },
+    {
+     "n": "Protect the future",
+     "t": "Keep every child in school, girls included; save something each month, however small, through mobile money or a savings group.",
+     "a": [
+      "a-p-school",
+      "a-p-phone",
+      "a-emergency"
+     ]
+    },
+    {
+     "n": "Build skills and income",
+     "t": "Literacy, numeracy, and a trade; use a phone to check prices and reach buyers; add a second source of income.",
+     "a": [
+      "a-skills",
+      "a-p-phone"
+     ]
+    },
+    {
+     "n": "Move toward opportunity",
+     "t": "If it can be done legally and safely, move to a town or city, or work elsewhere and send money home.",
+     "a": [
+      "a-p-migrate"
+     ]
+    },
+    {
+     "n": "Grow into the schedule",
+     "t": "As income steadies, adopt the routine: regular sleep, real meals, people, learning, and money in priority order.",
+     "a": [
+      "a-money-order",
+      "a-sleep",
+      "a-learn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urban-poor",
+   "n": "Low income in a city of a developing country",
+   "who": "About a billion people live in informal settlements, and many more work informal jobs.",
+   "d": "Crowded housing, informal or irregular work, high living costs, and exposure to crime, flooding, and illness.",
+   "stages": [
+    {
+     "n": "Safety and health basics",
+     "t": "Clean water, safe cooking, vaccines, and knowing where the nearest clinic is.",
+     "a": [
+      "a-p-survive",
+      "a-p-lifesavers",
+      "a-hygiene"
+     ]
+    },
+    {
+     "n": "Get on the record",
+     "t": "Obtain an ID, a phone, and a bank or mobile-money account; they unlock jobs, aid, and safer savings.",
+     "a": [
+      "a-docs",
+      "a-p-phone"
+     ]
+    },
+    {
+     "n": "Avoid the traps",
+     "t": "No loan sharks, gambling, or heavy drinking; keep a small emergency cushion.",
+     "a": [
+      "a-gamble",
+      "a-alcohol",
+      "a-p-debttrap",
+      "a-emergency"
+     ]
+    },
+    {
+     "n": "Skills and formal work",
+     "t": "Finish schooling or a vocational course, build a network, and aim for a job with a contract.",
+     "a": [
+      "a-skills",
+      "a-network",
+      "a-p-school"
+     ]
+    },
+    {
+     "n": "Grow into the schedule",
+     "t": "Fixed sleep and work hours, movement, family time, and money in priority order.",
+     "a": [
+      "a-money-order",
+      "a-sleep",
+      "a-move"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "middle-income",
+   "n": "Working or middle class in a middle-income country",
+   "who": "The largest group: several billion people, from Latin America to China, India, and Southeast Asia.",
+   "d": "Basic needs mostly met, but savings are thin, health risks are rising (smoking, diet, blood pressure), and opportunities depend heavily on education.",
+   "stages": [
+    {
+     "n": "Guard health",
+     "t": "No smoking, little alcohol, know your blood pressure, cut sugary drinks and ultra-processed food.",
+     "a": [
+      "a-smoke",
+      "a-alcohol",
+      "a-bp",
+      "a-upf"
+     ]
+    },
+    {
+     "n": "Secure money",
+     "t": "Budget, a starter emergency fund, and no high-interest debt.",
+     "a": [
+      "a-budget",
+      "a-emergency",
+      "a-debt"
+     ]
+    },
+    {
+     "n": "Invest in skills",
+     "t": "Education for yourself and your children; steady self-study.",
+     "a": [
+      "a-skills",
+      "a-learn",
+      "a-p-school"
+     ]
+    },
+    {
+     "n": "Build long-term",
+     "t": "Insurance, automatic saving, index funds where available.",
+     "a": [
+      "a-insure",
+      "a-autopay",
+      "a-index"
+     ]
+    },
+    {
+     "n": "The full schedule",
+     "t": "Adopt the daily, weekly, and monthly routine.",
+     "a": [
+      "a-alarms",
+      "a-calendar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rich-struggling",
+   "n": "Living paycheck to paycheck in a rich country",
+   "who": "A large minority: in the US, many adults would struggle to cover an unexpected $400 expense.",
+   "d": "Income covers the month only just; high-interest debt, irregular hours, and stress crowd out sleep and health.",
+   "stages": [
+    {
+     "n": "Stop the bleeding",
+     "t": "No new high-interest borrowing; claim every benefit and tax credit you qualify for; list all debts.",
+     "a": [
+      "a-p-debttrap",
+      "a-debt"
+     ]
+    },
+    {
+     "n": "Starter cushion",
+     "t": "A budget and one month of essentials saved, even if slowly.",
+     "a": [
+      "a-budget",
+      "a-emergency"
+     ]
+    },
+    {
+     "n": "Free health basics",
+     "t": "A regular clinic, vaccines, sleep, walking, cooking simple whole foods.",
+     "a": [
+      "a-doctor",
+      "a-sleep",
+      "a-steps",
+      "a-plants"
+     ]
+    },
+    {
+     "n": "Raise income",
+     "t": "A credential or skill that pays more; apply widely; use your network.",
+     "a": [
+      "a-skills",
+      "a-network",
+      "a-p-jobless"
+     ]
+    },
+    {
+     "n": "The schedule",
+     "t": "Automate saving and adopt the routine.",
+     "a": [
+      "a-autopay",
+      "a-money-order",
+      "a-alarms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comfortable",
+   "n": "Comfortably off in a rich country",
+   "who": "Several hundred million people.",
+   "d": "Needs and most wants are met. The risks are quieter: inactivity, overwork, isolation, lifestyle inflation, and not using the surplus well.",
+   "stages": [
+    {
+     "n": "Audit",
+     "t": "Health numbers, sleep, spending, and how much time goes to people versus screens.",
+     "a": [
+      "a-track",
+      "a-budget",
+      "a-phone-bed"
+     ]
+    },
+    {
+     "n": "Automate",
+     "t": "Saving, investing, bills, and routines on autopilot.",
+     "a": [
+      "a-autopay",
+      "a-index",
+      "a-alarms"
+     ]
+    },
+    {
+     "n": "Full schedule",
+     "t": "Exercise, strength, sleep, relationships, and learning every week.",
+     "a": [
+      "a-move",
+      "a-strength",
+      "a-friends",
+      "a-learn"
+     ]
+    },
+    {
+     "n": "Contribute",
+     "t": "A fixed share of income and time to effective causes.",
+     "a": [
+      "a-p-comfort",
+      "a-give",
+      "a-effective",
+      "a-volunteer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "displaced",
+   "n": "Displaced by war, persecution, or disaster",
+   "who": "More than 100 million people are forcibly displaced worldwide.",
+   "d": "Loss of home, documents, income, and community, often with trauma and legal uncertainty.",
+   "stages": [
+    {
+     "n": "Safety",
+     "t": "Reach safety, water, food, shelter, and medical care.",
+     "a": [
+      "a-p-survive"
+     ]
+    },
+    {
+     "n": "Register",
+     "t": "Register with official agencies such as UNHCR or national authorities; protect your documents.",
+     "a": [
+      "a-p-refugee",
+      "a-docs"
+     ]
+    },
+    {
+     "n": "Stabilize",
+     "t": "Find community, schooling for children, and mental health support.",
+     "a": [
+      "a-community",
+      "a-p-school",
+      "a-therapy"
+     ]
+    },
+    {
+     "n": "Legal work and language",
+     "t": "Pursue legal work permits, learn the local language, rebuild skills.",
+     "a": [
+      "a-skills",
+      "a-learn"
+     ]
+    },
+    {
+     "n": "The schedule",
+     "t": "Once housed and working, adopt the routine.",
+     "a": [
+      "a-sleep",
+      "a-money-order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "high-control-group",
+   "n": "Inside a cult or high-control group",
+   "who": "Unknown, but thousands of such groups exist, religious, political, commercial, and therapeutic.",
+   "d": "The group controls information, contact with outsiders, money, or time, and treats doubt as betrayal.",
+   "stages": [
+    {
+     "n": "Notice the signs",
+     "t": "Isolation from outsiders, control of information, demands of total loyalty, punishment for doubt. Ask \"percent true?\" about what you are told.",
+     "a": [
+      "a-loyalty",
+      "a-pct",
+      "a-pct-others"
+     ]
+    },
+    {
+     "n": "Reconnect quietly",
+     "t": "Rebuild contact with family, old friends, or former members, and keep a private record of what happens.",
+     "a": [
+      "a-p-exit",
+      "a-initiate"
+     ]
+    },
+    {
+     "n": "Prepare",
+     "t": "Secure your documents, some money, and a place to go.",
+     "a": [
+      "a-docs",
+      "a-emergency"
+     ]
+    },
+    {
+     "n": "Leave safely",
+     "t": "Leave with support; contact former-member networks or a therapist familiar with high-control groups.",
+     "a": [
+      "a-p-exit",
+      "a-therapy"
+     ]
+    },
+    {
+     "n": "Rebuild beliefs",
+     "t": "Rebuild beliefs one at a time with evidence and numbers; expect grief and doubt; find a healthy community.",
+     "a": [
+      "a-pct",
+      "a-disconfirm",
+      "a-community",
+      "a-decenter"
+     ]
+    },
+    {
+     "n": "The schedule",
+     "t": "Adopt the routine as a stable structure of your own choosing.",
+     "a": [
+      "a-doc",
+      "a-alarms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abuse",
+   "n": "In an abusive home or relationship",
+   "who": "Hundreds of millions: about one in four women experience intimate partner violence in their lifetime, and children and men are abused too.",
+   "d": "Violence, threats, or control by someone close, often with dependence on that person for money or housing.",
+   "stages": [
+    {
+     "n": "Safety first",
+     "t": "If you are in immediate danger, call emergency services. Make a safety plan: a bag, documents, a place to go.",
+     "a": [
+      "a-abuse",
+      "a-p-survive",
+      "a-docs"
+     ]
+    },
+    {
+     "n": "Tell someone",
+     "t": "Contact a domestic violence hotline, a doctor, a teacher, or a trusted person.",
+     "a": [
+      "a-abuse",
+      "a-initiate"
+     ]
+    },
+    {
+     "n": "Leave",
+     "t": "Leave with help when it is safest; use shelters and legal protection.",
+     "a": [
+      "a-abuse"
+     ]
+    },
+    {
+     "n": "Recover",
+     "t": "Trauma-focused therapy, safe relationships, and rest.",
+     "a": [
+      "a-therapy",
+      "a-friends",
+      "a-overload"
+     ]
+    },
+    {
+     "n": "The schedule",
+     "t": "Build a routine that is yours.",
+     "a": [
+      "a-sleep",
+      "a-meditate",
+      "a-alarms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "addiction",
+   "n": "Struggling with addiction",
+   "who": "Hundreds of millions of people have an alcohol, drug, or gambling problem.",
+   "d": "A substance or behavior has taken over time, money, health, or relationships, and stopping feels impossible.",
+   "stages": [
+    {
+     "n": "Tell someone",
+     "t": "Admit it to one trusted person and a doctor; withdrawal from alcohol or some drugs can be dangerous without medical help.",
+     "a": [
+      "a-p-addiction",
+      "a-doctor"
+     ]
+    },
+    {
+     "n": "Evidence-based treatment",
+     "t": "Medication where it exists (for example for opioid or alcohol use disorder), therapy, and peer support.",
+     "a": [
+      "a-p-addiction",
+      "a-therapy"
+     ]
+    },
+    {
+     "n": "Change the environment",
+     "t": "Remove access, change routines and places, and spend time with people who support recovery.",
+     "a": [
+      "a-environment",
+      "a-habit",
+      "a-friends"
+     ]
+    },
+    {
+     "n": "Fill the time",
+     "t": "Exercise, work, learning, and service.",
+     "a": [
+      "a-move",
+      "a-skills",
+      "a-volunteer"
+     ]
+    },
+    {
+     "n": "The schedule",
+     "t": "A full routine keeps cues and idle time low.",
+     "a": [
+      "a-alarms",
+      "a-sleep"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prison",
+   "n": "In prison or recently released",
+   "who": "About 11 million people are in prison worldwide on any given day.",
+   "d": "Lost freedom and income, broken ties, and stigma that makes work and housing hard to find after release.",
+   "stages": [
+    {
+     "n": "Health and safety inside",
+     "t": "Avoid conflict, look after your health, and keep contact with family.",
+     "a": [
+      "a-anger",
+      "a-friends"
+     ]
+    },
+    {
+     "n": "Education and work programs",
+     "t": "Take every education, training, and work program available.",
+     "a": [
+      "a-p-reentry",
+      "a-skills"
+     ]
+    },
+    {
+     "n": "Prepare for release",
+     "t": "Documents, a place to live, and reentry services lined up before release.",
+     "a": [
+      "a-docs",
+      "a-p-reentry"
+     ]
+    },
+    {
+     "n": "Work and stability",
+     "t": "Any legal job first, then better ones; avoid old cues and contacts.",
+     "a": [
+      "a-p-jobless",
+      "a-environment"
+     ]
+    },
+    {
+     "n": "The schedule",
+     "t": "Adopt the routine.",
+     "a": [
+      "a-alarms",
+      "a-money-order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "illness",
+   "n": "Living with chronic illness or disability",
+   "who": "More than a billion people live with significant disability, and many more with chronic disease.",
+   "d": "Limited energy, pain, or mobility; medical costs; and a world built for other bodies.",
+   "stages": [
+    {
+     "n": "Care team",
+     "t": "A regular doctor or specialist, an accurate diagnosis, and a treatment plan you understand.",
+     "a": [
+      "a-p-illness",
+      "a-doctor"
+     ]
+    },
+    {
+     "n": "Learn your condition",
+     "t": "Track symptoms and what helps; bring notes to appointments.",
+     "a": [
+      "a-track",
+      "a-notes"
+     ]
+    },
+    {
+     "n": "Adapt",
+     "t": "Budget energy, use assistive tools and automation, and ask for accommodations.",
+     "a": [
+      "a-autopay",
+      "a-alarms",
+      "a-no"
+     ]
+    },
+    {
+     "n": "Stay connected",
+     "t": "Friends, community, and peer groups.",
+     "a": [
+      "a-friends",
+      "a-community"
+     ]
+    },
+    {
+     "n": "An adapted schedule",
+     "t": "The same structure at a pace your body allows.",
+     "a": [
+      "a-sleep",
+      "a-move",
+      "a-meditate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "young",
+   "n": "Young and dependent on others",
+   "who": "About a quarter of humanity is under 15.",
+   "d": "Little control over money, home, or schooling; habits and beliefs are forming fast.",
+   "stages": [
+    {
+     "n": "Safety",
+     "t": "If an adult is harming you, tell another adult you trust: a teacher, doctor, or relative.",
+     "a": [
+      "a-abuse",
+      "a-p-young"
+     ]
+    },
+    {
+     "n": "School and a mentor",
+     "t": "Stay in school, find at least one adult who believes in you, and ask for help.",
+     "a": [
+      "a-p-young",
+      "a-p-school"
+     ]
+    },
+    {
+     "n": "Habits now",
+     "t": "Sleep, movement, real food, limited phone time, and no smoking or vaping.",
+     "a": [
+      "a-sleep",
+      "a-move",
+      "a-phone-bed",
+      "a-smoke"
+     ]
+    },
+    {
+     "n": "Skills and first job",
+     "t": "Learn deeply, build something, and take any first job to learn how work works.",
+     "a": [
+      "a-learn",
+      "a-skills",
+      "a-work"
+     ]
+    },
+    {
+     "n": "Think for yourself",
+     "t": "Ask \"percent true?\" about everything, including what you were raised to believe.",
+     "a": [
+      "a-pct",
+      "a-identity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repression",
+   "n": "Under a repressive government",
+   "who": "Over a third of the world's people live under authoritarian rule.",
+   "d": "Speech, assembly, and information are restricted, and dissent can carry serious personal risk.",
+   "stages": [
+    {
+     "n": "Safety first",
+     "t": "Protect yourself and your family; avoid risks you cannot undo.",
+     "a": [
+      "a-p-repression"
+     ]
+    },
+    {
+     "n": "Trusted people",
+     "t": "Rely on a small circle of people you trust.",
+     "a": [
+      "a-friends",
+      "a-community"
+     ]
+    },
+    {
+     "n": "Reliable information",
+     "t": "Seek multiple sources and ask \"percent true?\" about official and unofficial claims alike.",
+     "a": [
+      "a-sources",
+      "a-pct-others"
+     ]
+    },
+    {
+     "n": "Build options",
+     "t": "Skills, savings, and documents that keep options open, including legal emigration.",
+     "a": [
+      "a-skills",
+      "a-emergency",
+      "a-docs",
+      "a-p-migrate"
+     ]
+    },
+    {
+     "n": "The schedule",
+     "t": "Most of the routine works anywhere.",
+     "a": [
+      "a-sleep",
+      "a-move",
+      "a-meditate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "older",
+   "n": "In older age",
+   "who": "About a billion people are over 60.",
+   "d": "Health risks rise, social circles shrink, and work may end, but there is time for what matters.",
+   "stages": [
+    {
+     "n": "Health checks",
+     "t": "Regular check-ups, blood pressure, screenings, and vaccines.",
+     "a": [
+      "a-doctor",
+      "a-bp",
+      "a-vax"
+     ]
+    },
+    {
+     "n": "Strength and balance",
+     "t": "Strength and balance training to prevent falls and keep independence.",
+     "a": [
+      "a-p-older",
+      "a-strength"
+     ]
+    },
+    {
+     "n": "Connection and purpose",
+     "t": "Family, friends, community, volunteering, and mentoring.",
+     "a": [
+      "a-friends",
+      "a-community",
+      "a-volunteer"
+     ]
+    },
+    {
+     "n": "Paperwork",
+     "t": "A will, beneficiaries, and plans for care.",
+     "a": [
+      "a-will"
+     ]
+    },
+    {
+     "n": "The schedule",
+     "t": "Keep the routine; it protects sleep, mood, and memory.",
+     "a": [
+      "a-sleep",
+      "a-learn",
+      "a-alarms"
+     ]
+    }
+   ]
+  }
+ ]
+}

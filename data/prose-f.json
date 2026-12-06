@@ -1,0 +1,603 @@
+[
+ {
+  "id": "y-mindread",
+  "s": "Two related errors are well documented. First, people overestimate how much others notice their appearance, slips and nervousness (the spotlight effect and the illusion of transparency). Second, they are poor at telling what a particular person thinks of them, even though they know roughly how people see them on average. Both fit the broader pattern of [[y-overconfidence]] about our own judgments. The number is 90 rather than higher because the effects vary in size, general reputation is read fairly well, and sometimes people really are watched closely. The practical lesson is in [[a-mindread]].",
+  "for": [
+   "Gilovich, Medvec and Savitsky (2000): students made to wear an embarrassing T-shirt guessed about half of observers noticed it; in fact roughly a quarter did.",
+   "Kenny and DePaulo (1993) found people know how others in general see them but are much less accurate about how specific individuals see them.",
+   "Boothby et al. (2018), the liking gap: after conversations, people consistently underestimated how much their partner liked them."
+  ],
+  "against": [
+   "Meta-accuracy for overall reputation is moderate, not poor; people are not clueless about how they come across.",
+   "In some settings, such as small communities or for visibly stigmatized groups, others may notice and judge more than this research suggests."
+  ],
+  "src": [
+   "Gilovich, Medvec & Savitsky 2000, Journal of Personality and Social Psychology",
+   "Kenny & DePaulo 1993, Psychological Bulletin",
+   "Epley 2014, Mindwise",
+   "Boothby et al. 2018, Psychological Science"
+  ]
+ },
+ {
+  "id": "y-feel",
+  "s": "The sense that something is obviously true comes from cues such as familiarity, fluency and agreement with what others say, not from a direct check on reality. These cues often track truth, which is why the feeling is a weak guide rather than no guide. But they can be produced by repetition alone, and they fail exactly where common opinion is wrong. Because much of this happens below awareness ([[m-unconscious]]), feeling certain and being right come apart more than people expect ([[y-overconfidence]]). It sits at 90 because under good conditions, such as a fair first eyewitness lineup, confidence can be quite diagnostic.",
+  "for": [
+   "Koriat's consensuality principle (2008): confidence tracks whether an answer is the common one, so people are confidently wrong on questions most people get wrong.",
+   "The illusory truth effect: repeated statements are rated more true, first shown by Hasher, Goldstein and Toppino (1977), and even for claims people know are false (Fazio et al. 2015).",
+   "Calibration studies show high-confidence answers are wrong far more often than the confidence implies."
+  ],
+  "against": [
+   "Wixted and Wells (2017) show initial eyewitness confidence, collected under fair procedures, is strongly related to accuracy; the feeling is not useless.",
+   "Experts with fast, clear feedback develop intuitions that are reliable within their domain."
+  ],
+  "src": [
+   "Koriat 2008, Journal of Experimental Psychology: Learning, Memory, and Cognition",
+   "Hasher, Goldstein & Toppino 1977, Journal of Verbal Learning and Verbal Behavior",
+   "Fazio et al. 2015, Journal of Experimental Psychology: General",
+   "Wixted & Wells 2017, Psychological Science in the Public Interest"
+  ]
+ },
+ {
+  "id": "y-habits",
+  "s": "Habits are actions triggered automatically by familiar cues such as a place, time or preceding action. Diary studies suggest a large share of what people do each day is repeated in the same context, with little deliberate thought. This is a specific case of [[m-unconscious|much behavior running outside awareness]]. If behavior follows cues, then changing the cues, by moving the biscuits or laying out running shoes, works more reliably than resolving to try harder ([[a-environment]]). The figure is 90 rather than higher because measures of habit rely heavily on self-report, and conscious intention still matters when a habit is first being built.",
+  "for": [
+   "Wood, Quinn and Kashy (2002): in diary studies, about 43% of daily behaviors were performed almost daily and usually in the same location.",
+   "Neal et al. (2011): habitual popcorn eaters ate stale popcorn in a cinema as much as fresh, but not in a meeting room, where the cues were absent.",
+   "Lally et al. (2010): new daily habits took a median of about 66 days to become automatic, with wide individual variation."
+  ],
+  "against": [
+   "Habit strength is often measured by asking people how automatic an action feels, which is an imperfect measure.",
+   "Goals and self-control still matter, especially while forming habits and when old cues cannot be avoided."
+  ],
+  "src": [
+   "Wood & Neal 2007, Psychological Review",
+   "Wood, Quinn & Kashy 2002, Journal of Personality and Social Psychology",
+   "Neal et al. 2011, Personality and Social Psychology Bulletin",
+   "Lally et al. 2010, European Journal of Social Psychology"
+  ]
+ },
+ {
+  "id": "y-rumination",
+  "s": "Rumination means going over the same problems, causes and feelings again and again without moving toward a solution. Longitudinal studies show it predicts the onset and length of depression and anxiety, and experiments show it causes low mood to last longer than a brief distraction does. That combination of prediction and experiment, the method described in [[r-science]], is why the number is 90. It is not higher because some repetitive thinking is useful: concrete problem solving and reflection can help, and part of the link runs the other way, since low mood also produces rumination. The practical response is in [[a-ruminate]].",
+  "for": [
+   "Nolen-Hoeksema (2000): in a community sample, rumination predicted later onset of major depressive episodes and anxiety symptoms.",
+   "Lyubomirsky and Nolen-Hoeksema (1995): dysphoric participants told to ruminate stayed more depressed and solved problems worse than those given a distraction task.",
+   "Rumination-focused cognitive behavioral therapy reduced residual depression in a randomized trial (Watkins et al. 2011)."
+  ],
+  "against": [
+   "Watkins (2008) shows concrete, constructive repetitive thought can aid recovery; the harm comes mainly from abstract, evaluative brooding.",
+   "Much of the evidence is correlational, and depression itself increases rumination, so the causal effect may be smaller than correlations imply."
+  ],
+  "src": [
+   "Nolen-Hoeksema, Wisco & Lyubomirsky 2008, Perspectives on Psychological Science",
+   "Lyubomirsky & Nolen-Hoeksema 1995, Journal of Personality and Social Psychology",
+   "Watkins 2008, Psychological Bulletin"
+  ]
+ },
+ {
+  "id": "y-planning",
+  "s": "An implementation intention links a specific situation to a specific action: \"When I finish breakfast, I will take my pills.\" Forming one hands control to the situation, much as a habit does ([[y-habits]]), so the action starts with less need to remember or decide. A large meta-analysis found a medium to large effect on goal attainment, and field studies show smaller but real gains in health behaviors. It sits at 85 rather than higher because the average effect is likely inflated by publication bias, and effects in real-world settings are usually smaller than in the lab. See [[a-ifthen]].",
+  "for": [
+   "Gollwitzer and Sheeran (2006), meta-analysis of 94 independent tests: if-then plans had a medium to large effect on goal attainment (d = 0.65).",
+   "Milkman et al. (2011): prompting employees to write down the date and time they would get a flu shot raised vaccination by about 4 percentage points.",
+   "Benefits appear across domains including exercise, diet, screening attendance and academic work."
+  ],
+  "against": [
+   "Later, larger studies often find smaller effects than the 2006 meta-analysis, which included many small laboratory studies.",
+   "Plans help with starting actions, but help less when motivation is weak or the goal is not truly wanted."
+  ],
+  "src": [
+   "Gollwitzer & Sheeran 2006, Advances in Experimental Social Psychology",
+   "Gollwitzer 1999, American Psychologist",
+   "Milkman et al. 2011, PNAS"
+  ]
+ },
+ {
+  "id": "y-retrieval",
+  "s": "Two learning methods consistently beat the usual ones. Retrieval practice means pulling information out of memory, by quizzing yourself or doing practice problems, rather than reading it again. Spacing means spreading study over days or weeks instead of massing it in one session. Hundreds of experiments, many in real classrooms, show large gains in long-term retention, which is the kind of tested, repeated evidence described in [[r-science]]. The 95 reflects that convergence. The remaining doubt concerns how far the gains extend to complex skills and transfer, not whether they exist for remembering. See [[a-learn]].",
+  "for": [
+   "Roediger and Karpicke (2006): students who practiced recall remembered much more a week later than those who restudied, though restudying looked better after five minutes.",
+   "Dunlosky et al. (2013) rated practice testing and distributed practice the only two high-utility study techniques; rereading and highlighting were rated low.",
+   "Cepeda et al. (2006), a meta-analysis of the distributed practice literature, found spacing reliably improved retention over massed study."
+  ],
+  "against": [
+   "Gains are largest for factual and conceptual material; evidence for complex problem solving and far transfer is thinner.",
+   "Testing helps most when retrieval succeeds or feedback follows; very hard tests without feedback can help less."
+  ],
+  "src": [
+   "Roediger & Karpicke 2006, Psychological Science",
+   "Dunlosky et al. 2013, Psychological Science in the Public Interest",
+   "Cepeda et al. 2006, Psychological Bulletin"
+  ]
+ },
+ {
+  "id": "y-affectlabel",
+  "s": "Affect labeling means naming what you feel, such as \"anxious\" or \"humiliated\". Brain imaging and lab studies suggest labeling dampens emotional reactions, and people who describe emotions in finer detail tend to cope better with distress. This lies behind [[a-label]]. The number is 75, lower than many psychology claims here, for three reasons: many studies are small, much fMRI and social psychology research has replicated poorly ([[s-replication]]), and the link between emotional precision and coping is mostly correlational. The core lab effect looks reliable, but its size in daily life is uncertain.",
+  "for": [
+   "Lieberman et al. (2007): labeling the emotion in angry or fearful faces reduced amygdala activity compared with other tasks, with increased right ventrolateral prefrontal activity.",
+   "Kircanski et al. (2012): spider-fearful people who labeled their fear during exposure showed lower physiological arousal a week later than those who reappraised or distracted.",
+   "Torre and Lieberman (2018) review evidence that labeling works as implicit emotion regulation across many paradigms."
+  ],
+  "against": [
+   "Most studies are short, in labs, with small samples; real-world effect sizes are not well established.",
+   "Links between emotional granularity and better coping (e.g., Kashdan, Barrett and McKnight 2015) are largely correlational, and labeling can slide into rumination."
+  ],
+  "src": [
+   "Lieberman et al. 2007, Psychological Science",
+   "Torre & Lieberman 2018, Emotion Review",
+   "Kircanski et al. 2012, Psychological Science",
+   "Kashdan, Barrett & McKnight 2015, Current Directions in Psychological Science"
+  ]
+ },
+ {
+  "id": "y-reciprocity",
+  "s": "Reciprocity is the tendency to repay what we receive: help with help, trust with trustworthiness, and harm with retaliation. It appears in every society studied, in economic experiments with real money, and in everyday life, and it is a main reason people cooperate more than pure self-interest predicts ([[y-cooperate]]). The 95 reflects how consistent the finding is. The remaining doubt concerns its limits: individuals differ, some people exploit kindness, and negative reciprocity can escalate into feuds. Many everyday actions rest on it, such as [[a-kind]] and [[a-reliable]].",
+  "for": [
+   "Berg, Dickhaut and McCabe (1995), the trust game: most people sent money to an anonymous partner, and most recipients returned some of it.",
+   "Fehr and Gachter (2000): people paid their own money to punish free riders, which sustained cooperation in public goods games.",
+   "Gouldner (1960) described a norm of reciprocity as found in virtually all value systems."
+  ],
+  "against": [
+   "Reciprocity is conditional and varies; a minority of people consistently exploit cooperators.",
+   "Herrmann, Thoni and Gachter (2008) found antisocial punishment of cooperators in some societies, so returned hostility can undermine cooperation."
+  ],
+  "src": [
+   "Fehr & Gachter 2000, American Economic Review",
+   "Berg, Dickhaut & McCabe 1995, Games and Economic Behavior",
+   "Gouldner 1960, American Sociological Review",
+   "Herrmann, Thoni & Gachter 2008, Science"
+  ]
+ },
+ {
+  "id": "y-listening",
+  "s": "People who ask questions, especially follow-up questions, and who listen without interrupting are liked more and trusted more. A plausible reason is [[y-reciprocity]]: attention is a kind of gift, and it signals care and invites openness in return. Experiments and studies of real conversations, including speed dating, support this. The number is 85, not higher, because the evidence is mostly about short interactions between strangers, and the effect depends on the listening being genuine; questions that feel like an interrogation or a way to steer the talk can backfire. See [[a-listen]].",
+  "for": [
+   "Huang et al. (2017): people told to ask more questions were better liked, and in speed dating, asking more follow-up questions predicted getting second dates.",
+   "Itzchakov and colleagues found high-quality listening led speakers to feel less anxious and defensive and to reflect more on their views.",
+   "Aron et al. (1997): structured, escalating mutual questions produced a sense of closeness between strangers in under an hour."
+  ],
+  "against": [
+   "Most studies involve brief first meetings; less is known about long-term relationships.",
+   "Huang et al. found some question types, such as switching topics, help less, and insincere or excessive questioning can reduce liking."
+  ],
+  "src": [
+   "Huang et al. 2017, Journal of Personality and Social Psychology",
+   "Aron et al. 1997, Personality and Social Psychology Bulletin",
+   "Kluger & Itzchakov 2022, Annual Review of Organizational Psychology and Organizational Behavior"
+  ]
+ },
+ {
+  "id": "y-hedonic",
+  "s": "After most gains, such as a raise or new purchase, and many losses, people's day-to-day happiness drifts back toward its earlier level. This hedonic adaptation means a life aimed only at more pleasure keeps needing more to stand still ([[a-pleasure]]). The evidence comes from long-run panel data and studies of major life events, the kind of testing described in [[r-science]]. It sits at 90 rather than higher because adaptation is often incomplete: unemployment, disability and bereavement can lower well-being for years, and some large positive changes, such as big lottery wins, seem to raise life satisfaction lastingly.",
+  "for": [
+   "Brickman, Coates and Janoff-Bulman (1978): lottery winners were not much happier than controls, and accident victims less unhappy than expected.",
+   "Frederick and Loewenstein (1999) reviewed evidence of adaptation to a wide range of positive and negative changes.",
+   "People adapt quickly to new possessions, which is one reason spending on experiences and others often gives more lasting satisfaction."
+  ],
+  "against": [
+   "Lucas (2007): in large panel studies, adaptation to disability, divorce and unemployment was incomplete, with lasting drops in life satisfaction.",
+   "Lindqvist, Ostling and Cesarini (2020): Swedish lottery winners had higher life satisfaction for years, unlike the small early study."
+  ],
+  "src": [
+   "Brickman, Coates & Janoff-Bulman 1978, Journal of Personality and Social Psychology",
+   "Lucas 2007, Current Directions in Psychological Science",
+   "Frederick & Loewenstein 1999, in Well-Being: The Foundations of Hedonic Psychology",
+   "Lindqvist, Ostling & Cesarini 2020, Review of Economic Studies"
+  ]
+ },
+ {
+  "id": "y-cults",
+  "s": "Studies of coercive groups, from political re-education camps to some religious, therapeutic and commercial movements, find the same toolkit: cutting members off from outside contact, controlling what they read and hear, demanding total commitment, special jargon, and shaming or expelling doubters. These are ways a leader concentrates power and shields it from checks, so the claim follows naturally from [[p-power]]. It sits at 90 rather than higher because the line between a high-control group and a demanding but legitimate community is a matter of degree, and the word \"cult\" has been used unfairly against minority religions. See [[a-loyalty]].",
+  "for": [
+   "Lifton (1961) identified eight features of thought reform, including milieu control, demand for purity, loading the language, and dispensing of existence.",
+   "Schein (1961) described similar coercive persuasion techniques in Chinese prisoner programs.",
+   "Accounts of many later groups describe the same pattern of isolation, information control and punishment of doubt."
+  ],
+  "against": [
+   "Barker (1984) found most people who attended Unification Church workshops did not join, and most who joined later left, challenging strong brainwashing claims.",
+   "Monasteries, militaries and intense startups share some of these features; the techniques alone do not show abuse."
+  ],
+  "src": [
+   "Lifton 1961, Thought Reform and the Psychology of Totalism",
+   "Schein 1961, Coercive Persuasion",
+   "Barker 1984, The Making of a Moonie"
+  ]
+ },
+ {
+  "id": "y-planfallacy",
+  "s": "When people estimate how long their own tasks will take, they usually picture the best case and neglect past delays and interruptions, so they finish late. This is one of the most dependable forms of [[y-overconfidence]], seen in student essays, household chores, software and huge public projects. The 95 reflects that consistency. The small doubt is about scope: people are less optimistic about others' tasks, and very short, routine tasks are sometimes overestimated. The practical fix is to add a buffer based on how long similar tasks took before ([[a-buffer]]).",
+  "for": [
+   "Buehler, Griffin and Ross (1994): students predicted finishing theses in about 34 days on average; they took about 55, and only about 30% finished by their predicted time.",
+   "Flyvbjerg, Holm and Buhl (2002): about 9 in 10 large transport projects exceeded their budgets.",
+   "Kahneman and Tversky (1979) named the planning fallacy, noting that people ignore distributional information about similar past cases."
+  ],
+  "against": [
+   "The bias applies mainly to one's own tasks; observers often predict others' completion times more accurately.",
+   "Roy, Christenfeld and McKenzie (2005) found short tasks are sometimes overestimated, and the bias partly reflects misremembering past durations."
+  ],
+  "src": [
+   "Buehler, Griffin & Ross 1994, Journal of Personality and Social Psychology",
+   "Kahneman & Tversky 1979, TIMS Studies in Management Science",
+   "Flyvbjerg, Holm & Buhl 2002, Journal of the American Planning Association"
+  ]
+ },
+ {
+  "id": "y-offload",
+  "s": "Working memory and memory for future intentions are limited and easily disrupted. Writing things down, setting alarms and keeping a calendar move that load onto the world, so remembering no longer depends on a thought arriving at the right moment. Lab studies and trials of reminder messages show fewer missed intentions, consistent with the evidence standard of [[r-science]]. It sits at 90 because the benefit for forgetting is clear, while \"frees attention\" is less directly measured, and offloading can weaken memory for the stored items themselves. See [[a-calendar]] and [[a-notes]].",
+  "for": [
+   "Risko and Gilbert (2016) review evidence that people offload memory to external aids and that doing so improves performance on memory tasks.",
+   "Thakkar et al. (2016), meta-analysis: text message reminders roughly doubled the odds of taking medication as prescribed in chronic disease.",
+   "Masicampo and Baumeister (2011): making a concrete plan for an unfinished goal reduced its intrusion into unrelated thinking."
+  ],
+  "against": [
+   "People remember offloaded information less well themselves, and lose it if the tool fails or is unavailable.",
+   "Too many reminders and notifications can fragment attention instead of freeing it."
+  ],
+  "src": [
+   "Risko & Gilbert 2016, Trends in Cognitive Sciences",
+   "Thakkar et al. 2016, JAMA Internal Medicine",
+   "Masicampo & Baumeister 2011, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "l-sleepreg",
+  "s": "Expert panels conclude that most adults need at least 7 hours of sleep a night, with 7 to 9 as the usual healthy range. This builds on the stronger finding that regularly sleeping under about six hours harms health ([[l-sleep]]). Newer research adds that going to bed and waking at consistent times matters too, partly because it keeps the body clock aligned. The number is 85, lower than for short sleep alone, because the regularity evidence is mostly observational, people vary, and links between long sleep and poor health are probably driven by illness. See [[a-sleep]].",
+  "for": [
+   "Watson et al. (2015), joint consensus of the American Academy of Sleep Medicine and Sleep Research Society: adults should sleep 7 or more hours regularly.",
+   "Cappuccio et al. (2010), meta-analysis of prospective studies: short sleep was associated with about 12% higher mortality.",
+   "Windred et al. (2024): in UK Biobank accelerometer data, sleep regularity predicted mortality, and more strongly than sleep duration."
+  ],
+  "against": [
+   "Regularity findings are mostly observational; irregular sleep may mark shift work, illness or stress rather than cause harm.",
+   "Needs vary; a few people function well on less, and many shift workers cannot keep regular times."
+  ],
+  "src": [
+   "Watson et al. 2015, Sleep (AASM/SRS consensus)",
+   "Hirshkowitz et al. 2015, Sleep Health (National Sleep Foundation)",
+   "Cappuccio et al. 2010, Sleep",
+   "Windred et al. 2024, Sleep"
+  ]
+ },
+ {
+  "id": "l-strength",
+  "s": "Muscle-strengthening activity, such as lifting weights, resistance bands or body-weight exercises, is linked to lower risk of early death, and it adds benefit on top of aerobic activity like walking or cycling ([[l-exercise]]). With age, strength training maintains muscle, balance and the ability to live independently, and trials show even frail older people gain strength. The figure is 90 rather than higher because the mortality evidence is observational, and benefits seem to level off or reverse at very high volumes, though trials on function are strong. See [[a-strength]].",
+  "for": [
+   "Momma et al. (2022), meta-analysis of cohort studies: 30 to 60 minutes a week of muscle-strengthening activity was associated with 10 to 20% lower mortality from all causes.",
+   "In the same analysis, combining muscle-strengthening with aerobic activity was linked to lower mortality than either alone.",
+   "Fiatarone et al. (1994), randomized trial: frail nursing-home residents in their 80s and 90s gained substantial strength and mobility from resistance training."
+  ],
+  "against": [
+   "Mortality data are observational; people who lift weights may differ in many ways that are hard to adjust for.",
+   "Momma et al. found a J-shaped curve, with no added benefit beyond about an hour a week, though this may reflect confounding."
+  ],
+  "src": [
+   "Momma et al. 2022, British Journal of Sports Medicine",
+   "WHO 2020 guidelines on physical activity and sedentary behaviour",
+   "Fiatarone et al. 1994, New England Journal of Medicine"
+  ]
+ },
+ {
+  "id": "l-fitness",
+  "s": "Cardiorespiratory fitness, how well the heart, lungs and muscles use oxygen during exercise, predicts lifespan strongly. People with low fitness on a treadmill test have several times the death rate of the fittest, a gap as large as or larger than that linked to smoking or diabetes. Fitness is largely built by regular activity ([[l-exercise]]), which is why [[a-move]] is rated so high. The claim is about prediction, which is why it reaches 95; how much of the link is causal is less certain, since fitness also reflects genes and existing illness.",
+  "for": [
+   "Mandsager et al. (2018): among 122,007 patients given treadmill tests, the least fit had about five times the mortality of the most fit, with no upper limit to the benefit.",
+   "Kodama et al. (2009), meta-analysis: each 1 MET higher fitness was associated with about 13% lower all-cause mortality.",
+   "Blair et al. (1989), Aerobics Center Longitudinal Study: low fitness predicted higher mortality after adjusting for other risk factors."
+  ],
+  "against": [
+   "Fitness is partly inherited and partly a sign of existing health, so prediction overstates how much training alone changes risk.",
+   "Most cohorts were referred for testing or were mainly from rich countries, which may limit generalization."
+  ],
+  "src": [
+   "Mandsager et al. 2018, JAMA Network Open",
+   "Kodama et al. 2009, JAMA",
+   "Blair et al. 1989, JAMA"
+  ]
+ },
+ {
+  "id": "l-weight",
+  "s": "Obesity raises the risk of type 2 diabetes, high blood pressure, heart disease, stroke, at least a dozen cancers and early death. The evidence includes large cohorts, genetic studies that point to causation, and trials where weight loss prevents diabetes, the convergence that [[r-science]] calls for. That is why it is graded settled at 95. The uncertainty is mostly about measurement: body mass index is a crude proxy, the healthy range differs between populations, and fitness can offset part of the risk. Recognizing the risk does not justify stigma, which itself harms health. See [[a-weight]].",
+  "for": [
+   "Global BMI Mortality Collaboration (2016): in 239 studies of never-smokers, mortality was lowest at a BMI of 20 to 25 and rose steadily with obesity.",
+   "Lauby-Secretan et al. (2016), IARC working group: sufficient evidence that excess body fat causes cancer at 13 sites.",
+   "Diabetes Prevention Program (2002): lifestyle change producing modest weight loss cut diabetes incidence by 58% in high-risk adults."
+  ],
+  "against": [
+   "BMI misclassifies muscular people and underestimates risk in some groups, such as South Asians, so it is a rough guide.",
+   "Fitness modifies risk substantially; fit people with obesity can have lower mortality than unfit people of normal weight."
+  ],
+  "src": [
+   "Global BMI Mortality Collaboration 2016, The Lancet",
+   "Lauby-Secretan et al. 2016, New England Journal of Medicine",
+   "Diabetes Prevention Program Research Group 2002, New England Journal of Medicine"
+  ]
+ },
+ {
+  "id": "l-bp",
+  "s": "High blood pressure strains arteries, the heart, kidneys and brain, and it causes much of the world's stroke and heart disease. Global Burden of Disease analyses rank high systolic blood pressure first among risk factors for death, ahead of smoking. It is modifiable: lower salt, exercise, less alcohol, weight loss and cheap drugs all lower it, and lowering it reduces deaths in trials, the evidence standard in [[r-science]]. The 95 leaves room only for the fact that rankings depend on how risks are grouped. See [[a-bp]].",
+  "for": [
+   "GBD 2019 Risk Factors Collaborators (2020): high systolic blood pressure was the leading risk factor for deaths worldwide, about 10.8 million in 2019.",
+   "Ettehad et al. (2016), meta-analysis of trials: each 10 mmHg reduction in systolic pressure cut major cardiovascular events by about 20% and deaths by about 13%.",
+   "NCD Risk Factor Collaboration (2021): around 1.3 billion adults aged 30 to 79 had hypertension, and many were undiagnosed or untreated."
+  ],
+  "against": [
+   "Rankings depend on how risks are grouped; combined dietary risks or tobacco can rival it, depending on the analysis.",
+   "GBD attributable deaths are model estimates with wide uncertainty in countries with poor data."
+  ],
+  "src": [
+   "GBD 2019 Risk Factors Collaborators 2020, The Lancet",
+   "Ettehad et al. 2016, The Lancet",
+   "NCD-RisC 2021, The Lancet",
+   "Lewington et al. 2002, The Lancet (Prospective Studies Collaboration)"
+  ]
+ },
+ {
+  "id": "l-screening",
+  "s": "Some screenings find disease early enough that treatment works better. Blood pressure checks catch a silent but treatable killer; stool tests and endoscopy find bowel cancers and precancerous polyps; cervical screening finds precancerous changes. Randomized trials, the strongest test in [[r-science]], show these reduce deaths from the targeted disease. The claim is limited to recommended screenings, which is why it reaches 85. It is not higher because benefits are modest per person, trials rarely show fewer deaths from all causes, and some screening leads to overdiagnosis. See [[a-doctor]].",
+  "for": [
+   "Mandel et al. (1993), Minnesota trial: annual faecal occult blood testing reduced colorectal cancer mortality by about a third over 13 years.",
+   "Sankaranarayanan et al. (2009), cluster trial in rural India: a single round of HPV testing roughly halved deaths from cervical cancer.",
+   "USPSTF gives its highest grade to blood pressure screening in adults and recommends colorectal and cervical screening in defined age ranges."
+  ],
+  "against": [
+   "Bretthauer et al. (2023), meta-analysis: most cancer screening trials showed no significant reduction in all-cause mortality.",
+   "In the NordICC trial (2022), invitation to colonoscopy cut colorectal cancer incidence but did not significantly reduce its mortality in the main analysis."
+  ],
+  "src": [
+   "USPSTF recommendations (blood pressure, colorectal and cervical cancer screening)",
+   "Mandel et al. 1993, New England Journal of Medicine",
+   "Sankaranarayanan et al. 2009, New England Journal of Medicine",
+   "Bretthauer et al. 2023, JAMA Internal Medicine"
+  ]
+ },
+ {
+  "id": "l-sun",
+  "s": "Ultraviolet radiation damages the DNA of skin cells, and it is the main cause of basal cell carcinoma, squamous cell carcinoma and most melanomas. The evidence is settled: mechanism, dose patterns, higher rates in sunny countries among light-skinned people, and a randomized trial of sunscreen, the convergence that [[r-science]] calls for. That is why it reaches 95. Remaining doubt is about details: risk is far lower for people with dark skin, a minority of melanomas, such as those on palms and soles, are not UV-related, and sun also produces vitamin D. See [[a-sun]].",
+  "for": [
+   "IARC classifies solar radiation (1992) and UV-emitting tanning devices (2009) as Group 1, carcinogenic to humans.",
+   "Green et al. (2011), Nambour randomized trial: regular sunscreen use roughly halved new melanomas over about 15 years of follow-up.",
+   "Earlier results of the same trial showed daily sunscreen reduced squamous cell carcinomas."
+  ],
+  "against": [
+   "Skin cancer risk varies hugely by skin type; for people with dark skin, sunburn and UV skin cancer are much rarer.",
+   "The sunscreen melanoma result rests largely on one Australian trial, and some melanomas arise in sun-protected sites."
+  ],
+  "src": [
+   "IARC Monographs Volume 55 (solar and UV radiation)",
+   "Green et al. 2011, Journal of Clinical Oncology",
+   "WHO, ultraviolet radiation and health fact sheets"
+  ]
+ },
+ {
+  "id": "l-supplements",
+  "s": "Large randomized trials of multivitamins, vitamin E, vitamin C, beta-carotene, vitamin D and fish oil in well-nourished adults have mostly found no fall in heart disease, cancer or death, and a few found harm. Supplements help when a deficiency exists or is likely, such as folic acid before pregnancy, iron in deficiency anemia, or B12 for vegans and some older adults. The number is 80, not higher, because many supplement studies are underpowered, one large trial found a small cancer reduction from multivitamins, and the history of failed replications ([[s-replication]]) cuts both ways. See [[a-supplements]].",
+  "for": [
+   "Fortmann et al. (2013), review for the USPSTF: no consistent evidence that multivitamins or single vitamins prevent cardiovascular disease or cancer.",
+   "ATBC (1994) and CARET (1996) trials: beta-carotene supplements increased lung cancer in smokers.",
+   "VITAL (Manson et al. 2019): vitamin D and omega-3 supplements did not reduce cancer or major cardiovascular events."
+  ],
+  "against": [
+   "Physicians' Health Study II (Gaziano et al. 2012): a daily multivitamin modestly reduced total cancer in older male doctors.",
+   "Deficiencies are common in many low-income settings and some groups, where supplementation clearly helps."
+  ],
+  "src": [
+   "Fortmann et al. 2013, Annals of Internal Medicine",
+   "USPSTF 2022, vitamin, mineral and multivitamin supplementation recommendation",
+   "Manson et al. 2019, New England Journal of Medicine (VITAL)"
+  ]
+ },
+ {
+  "id": "s-seatbelt",
+  "s": "In a crash, a seatbelt keeps occupants from hitting the interior or being thrown out of the vehicle, the latter being especially deadly. Road safety agencies estimate that belts cut the risk of death for front-seat occupants by roughly 45 to 60%, depending on vehicle type, with smaller but real gains in rear seats. The evidence combines physics, crash testing and decades of crash data, the convergence that [[r-science]] calls for, and it is why the claim reaches 99. The small doubt concerns the exact size, not the direction. See [[a-seatbelt]].",
+  "for": [
+   "NHTSA: lap and shoulder belts reduce the risk of fatal injury to front-seat car occupants by 45%, and by 60% in light trucks.",
+   "WHO Global Status Report on Road Safety: seatbelts reduce deaths among drivers and front-seat occupants by 45 to 50%, and among rear-seat occupants by about 25%.",
+   "Ejection is far more likely to be fatal, and belted occupants are rarely ejected."
+  ],
+  "against": [
+   "\"Roughly halves\" is an average; the effect varies by crash type, vehicle and seating position.",
+   "Estimates come mainly from observational crash data, where belt users may also drive more carefully."
+  ],
+  "src": [
+   "NHTSA, Traffic Safety Facts: occupant protection",
+   "WHO Global Status Report on Road Safety 2018"
+  ]
+ },
+ {
+  "id": "s-alcohol-harm",
+  "s": "Heavy drinking, regularly several drinks a day or frequent binges, causes liver disease, several cancers, heart disease, stroke, dependence, injuries, violence and road deaths. Alcohol is classed as a cause of cancer, and global studies rank it among the leading risk factors for death in young and middle-aged adults. The evidence rests on mechanism, dose-response data, genetics and trends in whole populations, the convergence that [[r-science]] calls for, which is why it reaches 99. Debate concerns light drinking, not heavy drinking. See [[a-alcohol]].",
+  "for": [
+   "GBD 2016 Alcohol Collaborators (2018): alcohol was the leading risk factor for death and disability among people aged 15 to 49 worldwide.",
+   "Wood et al. (2018), about 600,000 drinkers in 83 studies: all-cause mortality rose with intake above about 100 grams of alcohol a week.",
+   "IARC classifies alcoholic beverages as Group 1 carcinogens, causing cancers of the mouth, throat, oesophagus, liver, colon and breast."
+  ],
+  "against": [
+   "Harm varies with drinking pattern, genetics and context; some heavy drinkers live long, so individual risk is uncertain.",
+   "Definitions of heavy drinking differ across countries, which complicates comparison."
+  ],
+  "src": [
+   "GBD 2016 Alcohol Collaborators 2018, The Lancet",
+   "Wood et al. 2018, The Lancet",
+   "IARC Monographs Volume 100E",
+   "WHO Global Status Report on Alcohol and Health"
+  ]
+ },
+ {
+  "id": "x-index",
+  "s": "An index fund holds all the stocks in a market index at very low cost instead of trying to pick winners. Before costs, active investors as a group must earn the market return, since together they are the market; after fees and trading costs, most must trail it. Competitive markets, as in [[x-markets]], make prices hard to beat consistently. Decades of performance data confirm this, which is why it reaches 90. It is not higher because some managers do outperform, and results vary by market and period. See [[a-index]].",
+  "for": [
+   "SPIVA scorecards: over 15 years, about 90% of US large-cap active funds trailed the S&P 500, and majorities trailed their benchmarks in most other regions.",
+   "Sharpe (1991), the arithmetic of active management: after costs, the average actively managed dollar must underperform the average passive dollar.",
+   "Fama and French (2010): few US funds show returns beyond what luck would produce after fees."
+  ],
+  "against": [
+   "Some managers beat the market over long periods; the problem is identifying them in advance, not that skill never exists.",
+   "In less efficient markets and some periods, active funds do better, and a market dominated by index funds could change these results."
+  ],
+  "src": [
+   "S&P Dow Jones Indices, SPIVA scorecards",
+   "Sharpe 1991, Financial Analysts Journal",
+   "Fama & French 2010, Journal of Finance"
+  ]
+ },
+ {
+  "id": "x-compound",
+  "s": "If invested money earns returns and those returns earn returns, growth is exponential: at a 5% real return, money roughly doubles every 14 years. One unit invested at 25 grows to about 7 by age 65, while the same unit invested at 35 grows to about 4.3. This follows from arithmetic ([[r-math-true]]), so given a positive real return the claim is near certain, which is why it is 99. What is not certain is the return itself: markets can stagnate for long periods, inflation and fees eat returns, and early saving competes with other uses of money. See [[a-save-early]].",
+  "for": [
+   "The arithmetic: 1.05 to the power 40 is about 7.04, and 1.05 to the power 30 is about 4.32, so ten extra years at 5% raise the result by over 60%.",
+   "Dimson, Marsh and Staunton estimate world equities returned roughly 5% a year after inflation over the twentieth century.",
+   "The rule of 72: dividing 72 by the annual percentage return gives the approximate doubling time."
+  ],
+  "against": [
+   "The claim assumes a positive real return; some markets, such as Japan after 1989, delivered poor returns for decades.",
+   "Early in life, money spent on education, health or paying off costly debt can yield more than investing."
+  ],
+  "src": [
+   "Dimson, Marsh & Staunton 2002, Triumph of the Optimists",
+   "Credit Suisse/UBS Global Investment Returns Yearbook"
+  ]
+ },
+ {
+  "id": "x-highinterest",
+  "s": "Credit cards commonly charge around 20% a year or more, and payday loans often cost the equivalent of several hundred percent. Safe investments earn a little above inflation, and even stocks have historically returned only around 5% a year after inflation. Paying off such debt is therefore a guaranteed, tax-free return equal to the interest rate. Because compounding works against borrowers too ([[x-compound]]), balances can grow fast. The arithmetic is simple, which is why this reaches 95. Exceptions are narrow, such as zero-interest promotions or employer matching. See [[a-debt]].",
+  "for": [
+   "CFPB (2013): a typical two-week payday loan with a $15 fee per $100 borrowed equals an annual percentage rate of nearly 400%.",
+   "Average credit card interest rates in many countries are in the high teens to 20s percent a year, far above long-run real stock returns of about 5%.",
+   "Repaying debt yields a risk-free return equal to its interest rate, which no safe investment matches at those levels."
+  ],
+  "against": [
+   "Temporary zero-percent offers and employer retirement matches can outweigh repaying some debt first.",
+   "For very poor households, costly short-term credit may still be better than the alternatives, such as losing a job or a home."
+  ],
+  "src": [
+   "Consumer Financial Protection Bureau 2013, Payday Loans and Deposit Advance Products white paper",
+   "Dimson, Marsh & Staunton 2002, Triumph of the Optimists"
+  ]
+ },
+ {
+  "id": "x-emergency",
+  "s": "Emergency savings are money set aside in a safe, accessible place for job loss, illness or repairs. Without them, a setback forces costly borrowing, missed bills or selling assets at a loss, and problems can cascade. Surveys find large shares of households could not cover a modest surprise expense, and studies link even small cash buffers to less hardship and stress. The number is 85, not higher, because most evidence is observational and hard to separate from income, which is why it rests broadly on [[r-science]] rather than on trials. See [[a-emergency]].",
+  "for": [
+   "Federal Reserve SHED surveys: in recent years roughly a third of US adults said they could not cover a $400 emergency expense using cash or its equivalent.",
+   "Gjertson (2016): among lower-income households, even small emergency savings were associated with less material hardship after income shocks.",
+   "Buffer-stock saving theory (Carroll 1997) explains why households facing uncertain income benefit from holding liquid reserves."
+  ],
+  "against": [
+   "Most studies are correlational; savers may also differ in income, health and planning in ways that reduce hardship.",
+   "Where inflation is high or banking is unsafe, holding cash is costly, and family networks, savings groups or insurance may serve the same role."
+  ],
+  "src": [
+   "Federal Reserve Board, Economic Well-Being of U.S. Households (SHED)",
+   "Gjertson 2016, Journal of Family and Economic Issues",
+   "Carroll 1997, Quarterly Journal of Economics"
+  ]
+ },
+ {
+  "id": "x-edu-return",
+  "s": "Each extra year of schooling raises a person's earnings by roughly 9% on average worldwide, with returns typically higher in poorer countries where skills are scarce. Natural experiments, such as school building programs and compulsory schooling laws, show much of this is causal, not merely that more able people stay in school longer. Skills also drive the productivity growth behind rising living standards ([[x-growth]]). It is 90, not higher, because some of the return may reflect credentials rather than skills, and many school years teach little where quality is poor. See [[a-skills]].",
+  "for": [
+   "Psacharopoulos and Patrinos (2018), across 139 countries: the average private return to a year of schooling is about 9% a year.",
+   "Duflo (2001): a large school construction program in Indonesia raised education and wages, with returns of roughly 7 to 11% per year.",
+   "Card (1999) reviewed natural experiment estimates and found returns as high as or higher than simple comparisons."
+  ],
+  "against": [
+   "Signaling theory (Caplan 2018) argues much of the private return reflects credentials rather than skills, so the social return may be smaller.",
+   "The World Bank's World Development Report 2018 documents a learning crisis: in many places, years in school yield little learning."
+  ],
+  "src": [
+   "Psacharopoulos & Patrinos 2018, Education Economics",
+   "Duflo 2001, American Economic Review",
+   "Card 1999, Handbook of Labor Economics",
+   "World Bank 2018, World Development Report: Learning to Realize Education's Promise"
+  ]
+ },
+ {
+  "id": "x-migration",
+  "s": "The same worker, with the same skills, typically earns several times more in a rich country than at home, because pay depends heavily on the capital, technology and institutions around them ([[x-institutions]]). Researchers call this the place premium. Comparisons of observably similar workers and lotteries for visas, which rule out selection, both find large gains. It is 90, not higher, because gains vary by origin, skills and destination, costs of living and of separation are real, and premiums might shrink if migration were much larger. See [[a-p-migrate]].",
+  "for": [
+   "Clemens, Montenegro and Pritchett (2019): workers with the same observable traits earned several times more in the US than in their origin countries, adjusting for prices.",
+   "McKenzie, Gibson and Stillman (2010): Tongans who won a visa lottery to New Zealand more than tripled their income compared with unsuccessful applicants.",
+   "Large differences persist even after adjusting for education, experience and purchasing power."
+  ],
+  "against": [
+   "Migrants face costs the wage ratio omits: separation from family, discrimination, and credentials that are often not recognized.",
+   "Estimates come from current migration levels; much larger flows might reduce the premium in some sectors."
+  ],
+  "src": [
+   "Clemens, Montenegro & Pritchett 2019, Review of Economics and Statistics",
+   "McKenzie, Gibson & Stillman 2010, Journal of the European Economic Association"
+  ]
+ },
+ {
+  "id": "v-honesty",
+  "s": "The claim is that telling the truth is the right default nearly always, and lying needs a strong reason, such as protecting someone from serious harm. It rests on two foundations: deception usually harms people by distorting their choices, which matters if [[v-good|reducing harm is good]], and trust is returned and built through honest dealing ([[y-reciprocity]]), so lies corrode relationships over time. Nearly all ethical traditions agree. It is 90 rather than higher because many people accept small white lies to spare feelings, while strict Kantians reject lying even to prevent harm. See [[a-honest]].",
+  "for": [
+   "Bok (1978) argues a principle of veracity: lies carry an initial negative weight and must be justified, including from the deceived person's view.",
+   "Major religious and philosophical traditions, including the Ten Commandments, the Buddhist precept of right speech, and Kant, treat honesty as a core duty.",
+   "Discovered deception sharply reduces trust, and trust is slow to rebuild (Schweitzer, Hershey and Bradlow 2006)."
+  ],
+  "against": [
+   "Levine and Schweitzer (2014) found people often judge kind white lies as more moral than harmful truths, suggesting a broader exception than serious harm.",
+   "Kant held lying wrong even to a murderer at the door, so some strict views reject the harm exception."
+  ],
+  "src": [
+   "Bok 1978, Lying: Moral Choice in Public and Private Life",
+   "Kant 1797, On a Supposed Right to Lie from Philanthropy",
+   "Levine & Schweitzer 2014, Journal of Experimental Social Psychology"
+  ]
+ },
+ {
+  "id": "v-selfcare",
+  "s": "If everyone's well-being counts equally ([[v-equal]]), your own counts too; impartiality includes you, it does not exclude you. Looking after your health, rest and finances is therefore legitimate in itself, not a lapse in generosity. There is also a practical point: exhausted, sick or broke people help others less and often need help themselves. Nearly all traditions accept some form of this, which is why it reaches 95. The remaining doubt is about its limits, since \"self-care\" can become a cover for neglecting others. See [[a-selfcare]].",
+  "for": [
+   "Kant held that we have duties to ourselves, including preserving our own health and developing our abilities.",
+   "Schulz and Beach (1999): elderly spousal caregivers who reported strain had about 63% higher mortality over four years than non-caregivers.",
+   "Panagioti et al. (2018), meta-analysis: physician burnout was associated with about twice the odds of patient safety incidents."
+  ],
+  "against": [
+   "Many traditions honor self-sacrifice, and some argue that putting others first, even at a cost to health, can be admirable rather than mistaken.",
+   "\"Self-care\" can be stretched to justify comfort-seeking or withdrawal from real obligations."
+  ],
+  "src": [
+   "Kant 1797, The Metaphysics of Morals (duties to oneself)",
+   "Schulz & Beach 1999, JAMA",
+   "Panagioti et al. 2018, JAMA Internal Medicine"
+  ]
+ },
+ {
+  "id": "v-near",
+  "s": "Most people think a parent who spends on their own child's medicine rather than a stranger's does nothing wrong, and many think they would be wrong to do otherwise. The claim is that close relationships create real extra duties, though these do not license harming or ignoring strangers in great need. Relationships of care are a major source of well-being, so honoring them is part of [[v-good|doing good]]. It sits at 85 because strict impartialists hold that such partiality is only useful, not fundamental, and it sits in some tension with [[v-equal]]. See [[a-dependents]].",
+  "for": [
+   "Williams (1981) argued that a man who saves his wife over a stranger only after checking impartial permission has \"one thought too many\".",
+   "Scheffler (2001) defends special obligations as grounded in valued relationships, while noting they can conflict with fairness to outsiders.",
+   "Confucian ethics, many religious traditions and most legal systems recognize stronger duties to family and dependents."
+  ],
+  "against": [
+   "Godwin and later impartialists, such as Singer, argue that favoring kin is justified only because it tends to produce good outcomes, not as a basic duty.",
+   "Partiality can shade into nepotism and in-group bias, which cause real injustice to outsiders."
+  ],
+  "src": [
+   "Williams 1981, Moral Luck (Persons, Character and Morality)",
+   "Scheffler 2001, Boundaries and Allegiances",
+   "Godwin 1793, Enquiry Concerning Political Justice"
+  ]
+ },
+ {
+  "id": "v-obligation",
+  "s": "Singer's argument: if you could save a drowning child at the cost of ruining your clothes, you must; distance and the presence of other potential helpers do not change the principle. If everyone counts equally ([[v-equal]]) and some charities save lives cheaply ([[v-charity]]), the well off can prevent great suffering at modest cost. The claim is limited to modest cost, which many religious traditions also require through zakat, tithing or tzedakah. It is contested at 75 because some hold that giving is generous but not owed, and others doubt aid works well. See [[a-give]].",
+  "for": [
+   "Singer (1972), Famine, Affluence, and Morality: if we can prevent something very bad without sacrificing anything of comparable importance, we ought to.",
+   "Zakat in Islam, tzedakah in Judaism and tithing in Christianity treat giving to the poor as an obligation, not merely a kindness.",
+   "Evidence that top charities save a life for a few thousand dollars makes the cost of helping modest for many in rich countries."
+  ],
+  "against": [
+   "Libertarians and some Kantians see beneficence as an imperfect duty with wide discretion, not an obligation to give to specific causes.",
+   "Deaton (2013) argues foreign aid can weaken accountable government, so the help may do less good than assumed."
+  ],
+  "src": [
+   "Singer 1972, Philosophy & Public Affairs",
+   "Unger 1996, Living High and Letting Die",
+   "Deaton 2013, The Great Escape"
+  ]
+ }
+]

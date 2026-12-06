@@ -1,0 +1,687 @@
+[
+ {
+  "id": "a-pct",
+  "s": "This means pausing, when a belief starts to settle in, to ask how likely it really is and to put a rough number on it, such as 60% or 95%. The habit follows from treating [[r-degrees|beliefs as degrees of confidence]] and pushes against [[y-overconfidence|routine overconfidence]]. Forecasting research shows that people who think in explicit probabilities and practice become [[y-calibration|better calibrated]]. The number is 90 rather than higher because rating every passing thought is impractical, numbers can feel more precise than they are, and the direct evidence comes mostly from forecasting rather than everyday life.",
+  "how": [
+   "Start with beliefs that affect decisions, money, health, or how you treat someone.",
+   "Use coarse steps (10%, 30%, 50%, 70%, 90%) before trying finer ones.",
+   "Ask what you would expect to see if the belief were false."
+  ],
+  "for": [
+   "In the Good Judgment Project, forecasters who gave explicit probabilities and were trained in probabilistic reasoning outperformed other teams, including professional analysts with access to classified data.",
+   "Across decades of calibration studies, statements people call certain or near certain turn out wrong noticeably more often than their stated confidence implies.",
+   "Mellers et al. 2014 found that about an hour of probability training improved forecasting accuracy across a year-long tournament."
+  ],
+  "against": [
+   "Most beliefs are low stakes; numbering all of them costs attention for little gain, so the habit is best kept for beliefs that guide choices.",
+   "A precise-looking number can create false confidence and anchor later thinking, especially when the evidence behind it is thin."
+  ],
+  "src": [
+   "Tetlock & Gardner 2015, Superforecasting",
+   "Mellers et al. 2014, Psychological Science, forecasting tournament training",
+   "Moore & Healy 2008, The trouble with overconfidence, Psychological Review"
+  ]
+ },
+ {
+  "id": "a-pct-others",
+  "s": "When a friend, a news story, or an expert makes a claim, give it a probability instead of filing it as simply true or false. This extends [[a-pct]] to testimony, and it counters [[y-confirmation|confirmation bias]], which makes us accept agreeable claims whole and reject disagreeable ones whole. A graded response lets you keep what is plausible and discount the rest. It sits at 90 because the logic is strong and the cost is low when done silently, but most everyday statements are true, so habitual suspicion of trivial claims wastes effort and can strain relationships.",
+  "how": [
+   "Ask privately: how would this person know, and how often are claims like this right?",
+   "Separate the speaker's facts from their interpretation and rate each.",
+   "Reserve explicit challenges for claims that matter; nod along to small ones."
+  ],
+  "for": [
+   "Lord, Ross & Lepper 1979 showed people rate the same mixed evidence as stronger when it supports their prior view, a bias that whole acceptance or rejection amplifies.",
+   "Pennycook et al. 2021 found that simply prompting people to consider accuracy improved the quality of news they chose to share.",
+   "Vosoughi, Roy & Aral 2018 found false news spread farther and faster than true news on Twitter, so unweighed acceptance has real costs."
+  ],
+  "against": [
+   "Levine's truth-default research shows that most of what people say is honest; defaulting to belief for ordinary claims is efficient and usually right.",
+   "Voicing \"what percent?\" to everything can come across as distrust, so the habit works best as a private check."
+  ],
+  "src": [
+   "Nickerson 1998, Confirmation bias, Review of General Psychology",
+   "Vosoughi, Roy & Aral 2018, Science",
+   "Levine 2014, Truth-default theory, Journal of Language and Social Psychology"
+  ]
+ },
+ {
+  "id": "a-mindread",
+  "s": "Thoughts like \"she thinks I'm boring\" or \"he did that to spite me\" are guesses that feel like knowledge. Research shows [[y-mindread|people are poor at knowing what specific others think]] and overestimate how much they are noticed and judged. Treating such thoughts as low-probability hypotheses, as in [[a-pct]], and taking people at their word usually improves both accuracy and relationships. It rests at 90 rather than higher because some people do deceive or manipulate, and ignoring a consistent pattern of warning signs can be costly.",
+  "how": [
+   "When you catch an \"they think...\" thought, ask what concrete evidence supports it.",
+   "If it matters, ask the person directly instead of guessing.",
+   "Judge by repeated actions, not one ambiguous look or message."
+  ],
+  "for": [
+   "Gilovich, Medvec & Savitsky 2000: students wearing an embarrassing T-shirt guessed about half of observers noticed; about a quarter actually did.",
+   "Eyal, Steffel & Epley 2018 found across many experiments that imagining another's perspective did not improve accuracy, while asking them did.",
+   "Boothby et al. 2018 found people systematically underestimate how much new conversation partners like them (the liking gap)."
+  ],
+  "against": [
+   "In abusive, exploitative, or high-stakes negotiating relationships, words and intentions can diverge; patterns of action deserve more weight than stated intentions.",
+   "Some people, including many in close relationships, read familiar others reasonably well; the bias is largest with strangers and acquaintances."
+  ],
+  "src": [
+   "Gilovich, Medvec & Savitsky 2000, The spotlight effect, Journal of Personality and Social Psychology",
+   "Eyal, Steffel & Epley 2018, Perspective mistaking, Journal of Personality and Social Psychology",
+   "Boothby et al. 2018, The liking gap, Psychological Science"
+  ]
+ },
+ {
+  "id": "a-feel",
+  "s": "The sense of being sure is produced by the brain somewhat separately from the reasoning that should justify it, so [[y-feel|how true a belief feels is only a weak guide to whether it is true]]. In practice, intense certainty, especially about something emotionally loaded, is a cue to slow down and look at the actual evidence. The number is 85 because confidence is not useless: under good conditions, such as a fair first identification or a skill you have long practice and feedback in, confidence does track accuracy, and constant second-guessing of familiar judgments has its own costs.",
+  "how": [
+   "Notice phrases like \"obviously\" or \"I just know\" in your own thinking.",
+   "Ask what specific evidence you have, apart from the feeling.",
+   "Give extra scrutiny when the conclusion is also what you want or fear."
+  ],
+  "for": [
+   "Talarico & Rubin 2003: people's memories of 9/11 grew less consistent over months while their confidence in them stayed high.",
+   "Neisser & Harsch 1992 found vivid, confident memories of the Challenger disaster often differed substantially from accounts written the day after.",
+   "Calibration research shows that items people rate as 100% certain are wrong a meaningful fraction of the time."
+  ],
+  "against": [
+   "Wixted & Wells 2017 showed that initial eyewitness confidence, collected under fair procedures, is fairly diagnostic of accuracy; confidence can carry real signal.",
+   "Experts in fields with fast, clear feedback (for example, chess or weather forecasting) develop intuitions whose confidence is earned."
+  ],
+  "src": [
+   "Burton 2008, On Being Certain",
+   "Talarico & Rubin 2003, Psychological Science, flashbulb memories",
+   "Wixted & Wells 2017, Psychological Science in the Public Interest"
+  ]
+ },
+ {
+  "id": "a-update",
+  "s": "Good updating means moving your confidence by an amount that matches the evidence: one anecdote shifts a belief slightly, a large well-run study shifts it more, and proof or a reliable direct test can shift it a lot. This is what it means to hold [[r-degrees|beliefs as degrees of confidence]]. People err in both directions, clinging to old views in some settings and overreacting to vivid single cases in others. The number is 90 because the principle is close to a logical requirement; the main limits are that estimating evidence strength is hard and that following every headline invites noise.",
+  "how": [
+   "Before reacting to news, ask how surprising it would be if your belief were false.",
+   "Move in small steps (for example, 60% to 65%) for weak or single-source evidence.",
+   "Allow large shifts only for strong, independent, or direct evidence."
+  ],
+  "for": [
+   "Bayes' theorem prescribes exactly this proportional updating, and forecasting research ties accuracy to it.",
+   "Tetlock & Gardner 2015 report that top forecasters update often, mostly in small increments, rather than rarely in big jumps.",
+   "Edwards 1968 showed people often under-update on accumulating evidence, while base-rate studies show over-reaction to vivid specifics; both errors cost accuracy."
+  ],
+  "against": [
+   "Some evidence really is decisive, such as a reliable test result or a direct observation; insisting on small changes then would be its own error.",
+   "Most people cannot assign likelihood ratios precisely, so the practice is a rough discipline rather than a calculation."
+  ],
+  "src": [
+   "Tetlock & Gardner 2015, Superforecasting",
+   "Edwards 1968, Conservatism in human information processing",
+   "Kahneman 2011, Thinking, Fast and Slow"
+  ]
+ },
+ {
+  "id": "a-baserate",
+  "s": "Before judging a specific case, ask how often things of this kind happen in general: how many startups survive five years, how many positive screening tests are true positives, how long similar projects usually take. Then adjust for what is special about this case. Kahneman and Tversky showed people neglect base rates when given vivid details, and forecasters who start from them are [[y-calibration|better calibrated]]. The number is 90 because the benefit is large and well documented; the main weakness is that choosing the right comparison group is often ambiguous, and strong specific evidence should sometimes override the base rate.",
+  "how": [
+   "Name a reference class: \"projects like this\" or \"people in this situation\".",
+   "Look up or estimate how often the outcome occurs in that class.",
+   "Adjust moderately for specifics; avoid letting a vivid story erase the base rate."
+  ],
+  "for": [
+   "Kahneman & Tversky 1973 showed people judge likelihood by resemblance to a stereotype and largely ignore base rates when a description is given.",
+   "Lovallo & Kahneman 2003 argued the \"outside view\" (comparing with similar past cases) corrects chronic optimism in business forecasts.",
+   "Gigerenzer et al. 2007 documented that many doctors misjudge what a positive screening test means because they neglect disease prevalence."
+  ],
+  "against": [
+   "Koehler 1996 argued base rates are not always ignored and are sometimes unreliable or from a different population, so blind reliance can mislead.",
+   "Choosing the reference class is a judgment call; different reasonable classes can give quite different starting points."
+  ],
+  "src": [
+   "Kahneman 2011, Thinking, Fast and Slow",
+   "Kahneman & Tversky 1973, On the psychology of prediction, Psychological Review",
+   "Lovallo & Kahneman 2003, Delusions of success, Harvard Business Review"
+  ]
+ },
+ {
+  "id": "a-consistent",
+  "s": "If claim A implies claim B, then B is true whenever A is, so B must be at least as probable as A. Checking this follows directly from the [[r-logic|basic laws of logic]] and probability. People break it often: a detailed, vivid scenario feels more likely than the broader claim it is part of. Spotting such conflicts reveals where your confidence is off. The number is 85 rather than higher because full consistency across all beliefs is impossible to check, and small incoherence in unimportant beliefs costs little; the value lies in checking beliefs that guide decisions.",
+  "how": [
+   "When one belief depends on another, write both down with probabilities.",
+   "Check that detailed scenarios get lower numbers than the general claims they include.",
+   "When two beliefs clash, lower one or both rather than ignoring the conflict."
+  ],
+  "for": [
+   "Tversky & Kahneman 1983 (the Linda problem) found most participants rated a conjunction as more probable than one of its parts, a direct logical error.",
+   "Dutch book arguments (Ramsey, de Finetti) show that incoherent probabilities can be exploited to guarantee a loss.",
+   "This site itself is built on the rule: implications between beliefs constrain their probabilities."
+  ],
+  "against": [
+   "Checking every pair of beliefs is computationally impossible; people must pick which links to examine.",
+   "Some apparent inconsistencies reflect vague wording rather than real error, and forcing precision can create false conflicts."
+  ],
+  "src": [
+   "Tversky & Kahneman 1983, Extensional versus intuitive reasoning, Psychological Review",
+   "Kahneman 2011, Thinking, Fast and Slow"
+  ]
+ },
+ {
+  "id": "a-disconfirm",
+  "s": "For beliefs that shape important choices, deliberately build the best argument against them and decide in advance what evidence would change your mind. This counters [[y-confirmation|confirmation bias]], the near-universal tendency to seek agreeable evidence, and guards against the rigidity linked to [[y-dogmatism|dogmatic views]]. Experiments show that generating reasons against a judgment reduces overconfidence and biased reading of evidence. It rests at 85 because the evidence is mostly from lab tasks, the habit takes time, and asking for too many counterarguments can backfire when they are hard to produce.",
+  "how": [
+   "Write two or three of the strongest objections, as an informed opponent would put them.",
+   "Name a specific observation that would lower your confidence by a lot.",
+   "Revisit the list when that kind of evidence appears."
+  ],
+  "for": [
+   "Koriat, Lichtenstein & Fischhoff 1980 found that listing reasons why an answer might be wrong reduced overconfidence.",
+   "Lord, Lepper & Preston 1984 found that instructions to \"consider the opposite\" reduced biased assimilation of evidence more than instructions to be fair.",
+   "Klein's premortem technique (imagining a plan has failed and listing why) is widely used to surface overlooked risks."
+  ],
+  "against": [
+   "Sanna, Schwarz & Stocker 2002 found that asking people for many counterarguments can backfire: struggling to produce them made the original view feel more right.",
+   "For values and commitments that are not mainly empirical, there may be no clear evidence that would settle them."
+  ],
+  "src": [
+   "Nickerson 1998, Confirmation bias, Review of General Psychology",
+   "Lord, Lepper & Preston 1984, Considering the opposite, Journal of Personality and Social Psychology",
+   "Klein 2007, Performing a project premortem, Harvard Business Review"
+  ]
+ },
+ {
+  "id": "a-steelman",
+  "s": "Before arguing, summarize the other view so well that its holder says \"yes, that's it\". This checks that you are responding to what they actually think, slows [[y-confirmation|confirmation bias]], and builds on the broader habit of [[a-listen|listening to understand first]]. People who feel understood are more open to other views, and the summary often reveals that the disagreement is smaller than it seemed. The number is 85 because the evidence comes mostly from studies of listening and conversation rather than tests of this exact step, it takes time, and with bad-faith arguers it can lend undeserved legitimacy.",
+  "how": [
+   "Say \"Let me check I understand: you think... because...\" and ask if that is right.",
+   "Include their strongest reason, not their weakest.",
+   "Only then give your view, starting with any points of agreement."
+  ],
+  "for": [
+   "Kalla & Broockman 2020 found that non-judgmental conversations in which canvassers listened and exchanged stories durably reduced exclusionary attitudes.",
+   "Huang et al. 2017 found that asking more questions, especially follow-up questions, increased how much conversation partners liked the asker.",
+   "Fernbach et al. 2013 found that explaining how a policy works, rather than giving reasons for one's position, moderated extreme views."
+  ],
+  "against": [
+   "With people arguing in bad faith, or in public settings where restating a harmful claim spreads it, a full steelman may do more harm than good.",
+   "A summary given in a superior tone can feel patronizing and backfire."
+  ],
+  "src": [
+   "Dennett 2013, Intuition Pumps and Other Tools for Thinking (Rapoport's rules)",
+   "Kalla & Broockman 2020, American Political Science Review",
+   "Huang et al. 2017, It doesn't hurt to ask, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "a-sources",
+  "s": "Give more weight to sources that are accountable for being wrong: scientific consensus, systematic reviews, and outlets that publish corrections. When [[r-consensus|a large majority of relevant experts agree]] they are usually right, while single studies, especially surprising ones, often [[s-replication|fail to replicate]]. Viral claims and personal stories travel fast but are poorly checked. The number is 85 rather than higher because consensus is sometimes wrong and slow to change, institutions in some countries are captured or underfunded, and anecdotes can be the first sign of a real problem that formal sources have missed.",
+  "how": [
+   "Look for a systematic review or a major guideline before trusting a single study.",
+   "Check whether the source has corrected itself before and how it handles errors.",
+   "Treat a striking claim that only one outlet reports as unconfirmed."
+  ],
+  "for": [
+   "The Open Science Collaboration 2015 reran 100 psychology studies and got statistically significant results in only about 36% of them.",
+   "Vosoughi, Roy & Aral 2018 found false news on Twitter was about 70% more likely to be retweeted than true news.",
+   "Cochrane and similar systematic reviews pool many studies and grade their quality, reducing the weight of any single fluke."
+  ],
+  "against": [
+   "Consensus has been wrong: the medical view that ulcers were mainly caused by stress resisted the bacterial explanation for years before Marshall and Warren won a Nobel Prize in 2005.",
+   "Systematic reviews inherit the biases of the studies they pool, and official sources can be politically pressured."
+  ],
+  "src": [
+   "Open Science Collaboration 2015, Estimating the reproducibility of psychological science, Science",
+   "Vosoughi, Roy & Aral 2018, The spread of true and false news online, Science"
+  ]
+ },
+ {
+  "id": "a-idk",
+  "s": "When you are unsure, say so plainly or give a range (\"probably between 20 and 40\"). This follows from [[y-overconfidence|widespread overconfidence]] and from [[v-honesty|honesty]]: stating more certainty than you have misleads others. Research suggests listeners trust well-calibrated speakers more over time, and that admitting uncertainty costs less credibility than people fear. The number is 90 because the honesty case is strong and the trust evidence is fairly consistent; it is not higher because some settings, like brief first impressions or emergencies, reward confident delivery, and constant hedging can make advice useless.",
+  "how": [
+   "Give your best guess plus a range, rather than either a single number or nothing.",
+   "Say what would help you find out, if you can.",
+   "In emergencies, state the action clearly and the uncertainty briefly."
+  ],
+  "for": [
+   "Tenney et al. 2007 found that when confident witnesses were shown to be wrong, they lost more credibility than less confident ones; calibration beat confidence.",
+   "Van der Bles et al. 2020 found that giving numerical uncertainty ranges had only small effects on trust in the numbers and their source.",
+   "Lichtenstein et al. 1982 and later calibration studies show people's stated certainty routinely exceeds their accuracy."
+  ],
+  "against": [
+   "Anderson et al. 2012 found overconfident people gained status in groups, at least in the short term, so honesty about ignorance can carry social costs.",
+   "Too many caveats can obscure the useful part of an answer; a range is only helpful if it is reasonably narrow."
+  ],
+  "src": [
+   "Tenney, MacCoun, Spellman & Hastie 2007, Psychological Science",
+   "van der Bles et al. 2020, PNAS, communicating uncertainty and trust",
+   "Anderson et al. 2012, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "a-identity",
+  "s": "This means treating your political, religious, or group views as conclusions you reached and could revise, rather than as who you are. When a belief becomes part of identity, contrary evidence feels like an attack, and people defend rather than weigh it. That [[g-birthplace|religion is largely predicted by where one is born]] suggests many such beliefs come from circumstance more than evidence, and [[y-dogmatism|extreme views may be linked to poorer error detection]]. The number is 75 and the grade contested because shared beliefs also give community, meaning, and moral commitment, and loosening them can carry real social costs.",
+  "how": [
+   "Describe yourself by values (\"I care about fairness\") rather than by a position.",
+   "Once a year, ask which of your group's beliefs you would hold if raised elsewhere.",
+   "Keep your community and practices even while you examine particular claims."
+  ],
+  "for": [
+   "Kahan et al. 2017 found that more numerate people were more likely to misread data when the correct answer threatened their political identity.",
+   "Rollwage, Dolan & Fleming 2018 found people with more radical political beliefs showed weaker metacognitive sensitivity, adjusting confidence less after new evidence.",
+   "Cohen, Aronson & Steele 2000 found that affirming unrelated values made people more open to evidence against their views."
+  ],
+  "against": [
+   "Religious participation is linked to better health and lower mortality in large cohorts (for example, Li et al. 2016), so loosening group ties may cost more than it gains for some.",
+   "Strong commitments motivate sacrifice and collective action; constant tentativeness can weaken useful loyalty.",
+   "The dogmatism link is correlational and mostly from Western samples."
+  ],
+  "src": [
+   "Kahan et al. 2017, Motivated numeracy and enlightened self-government, Behavioural Public Policy",
+   "Rollwage, Dolan & Fleming 2018, Current Biology",
+   "Cohen, Aronson & Steele 2000, Personality and Social Psychology Bulletin"
+  ]
+ },
+ {
+  "id": "a-emotion-decide",
+  "s": "In strong anger, fear, or elation, people predictably misjudge risks and their own future preferences, partly because [[m-unconscious|much of what drives behavior is outside awareness]] and [[y-feel|feelings of certainty are a weak guide to truth]]. Waiting a day or until the feeling fades before quitting, buying, sending, or committing lets a calmer view weigh in. Many legal systems build in cooling-off periods for this reason. The number is 80 because emotions also carry useful information, real emergencies cannot wait, and some people use delay to avoid decisions they need to make.",
+  "how": [
+   "Set a rule: no major purchase, resignation, or angry message within 24 hours of strong emotion.",
+   "Write the decision down now, then reread it after sleeping.",
+   "If action is urgent, take the smallest reversible step."
+  ],
+  "for": [
+   "Lerner & Keltner 2001 found fear made people's risk estimates more pessimistic and anger made them more optimistic, independently of the facts.",
+   "Loewenstein 2005 described hot-cold empathy gaps: in one emotional state people mispredict how they will feel and choose in another.",
+   "Laws such as the EU's 14-day withdrawal right for distance purchases reflect broad recognition that heated decisions are often regretted."
+  ],
+  "against": [
+   "Emotions often encode relevant information; fear in a dangerous place or anger at injustice may point to the right action.",
+   "Real emergencies require immediate action, and habitual postponement can become avoidance."
+  ],
+  "src": [
+   "Lerner, Li, Valdesolo & Kassam 2015, Emotion and decision making, Annual Review of Psychology",
+   "Lerner & Keltner 2001, Journal of Personality and Social Psychology",
+   "Loewenstein 2005, Hot-cold empathy gaps, Health Psychology"
+  ]
+ },
+ {
+  "id": "a-attribution",
+  "s": "When someone cuts you off, snaps, or lets you down, first ask what situation might explain it (stress, misunderstanding, missing information) before concluding they are a bad person. Observers tend to over-explain others' behavior by character and under-weight circumstances. This fits [[v-actions|judging actions rather than sorting people into good and evil]] and the view that [[m-determined|choices arise from prior causes]]. The number is 80 because character does predict behavior over time, the bias is smaller in some cultures, and repeatedly excusing harm can keep you in a damaging situation.",
+  "how": [
+   "Before judging, name one plausible situational reason for the behavior.",
+   "Ask a neutral question instead of assuming motive.",
+   "Base judgments of character on repeated patterns, not single incidents."
+  ],
+  "for": [
+   "Jones & Harris 1967 found observers attributed pro-Castro views to essay writers even when told the writers had been assigned their position.",
+   "Gilbert & Malone 1995 reviewed decades of evidence for this correspondence bias and its causes.",
+   "Ross 1977 named the fundamental attribution error and showed it shapes everyday social judgment."
+  ],
+  "against": [
+   "Choi, Nisbett & Norenzayan 1999 found the bias is weaker in East Asian cultures, so the size of the correction needed varies.",
+   "Some people do have stable harmful traits; repeated, consistent harm is good evidence about character and warrants protecting yourself."
+  ],
+  "src": [
+   "Ross 1977, The intuitive psychologist and his shortcomings",
+   "Gilbert & Malone 1995, The correspondence bias, Psychological Bulletin",
+   "Choi, Nisbett & Norenzayan 1999, Psychological Bulletin"
+  ]
+ },
+ {
+  "id": "a-predict",
+  "s": "Write down specific predictions with probabilities (\"70% this project ships by March\"), then score them when the outcome is known. Over time you learn whether your 70% claims come true about 70% of the time. This is the most direct way to train [[y-calibration|calibration, which improves with practice]], and it gives feedback to the habit of [[a-pct|rating beliefs]]. The number is 85 because forecasting and lab studies show real gains, including some transfer across domains; it is not higher because few studies test casual personal practice, and the habit takes persistence many people lack.",
+  "how": [
+   "Keep a simple list: date, prediction, probability, resolution date, outcome.",
+   "Choose questions with clear outcomes within weeks or months.",
+   "Every few months, group predictions by probability and compare with actual hit rates."
+  ],
+  "for": [
+   "Mellers et al. 2014 found that training plus scored practice improved accuracy in a large geopolitical forecasting tournament.",
+   "Carpenter et al. 2019 found that feedback on confidence judgments improved metacognitive accuracy, and the gains transferred to an untrained task.",
+   "Weather forecasters, who get constant scored feedback, are among the best-calibrated professional groups studied."
+  ],
+  "against": [
+   "Personal prediction logs are rarely studied directly; most evidence is from structured tournaments and lab tasks.",
+   "Easy-to-score questions may differ from the hard, slow-resolving questions that matter most in life."
+  ],
+  "src": [
+   "Tetlock & Gardner 2015, Superforecasting",
+   "Mellers et al. 2014, Psychological Science",
+   "Carpenter et al. 2019, Journal of Experimental Psychology: General"
+  ]
+ },
+ {
+  "id": "a-stats",
+  "s": "A few statistical ideas prevent many everyday errors: base rates (how common something is), sample size (small samples swing widely), regression to the mean (extreme results tend to be followed by more ordinary ones), and correlation versus causation. They are the working tools of [[r-science|testing ideas against evidence]] and support [[y-calibration|better-calibrated judgment]]. Brief statistical training improves reasoning about everyday problems. The number is 85 because the benefit is solid and the cost modest; it is not higher because transfer to real decisions is uneven and many people already have more pressing priorities.",
+  "how": [
+   "Learn each concept with one concrete example, such as screening tests for base rates.",
+   "Practice converting percentages into natural frequencies (\"10 out of 1,000\").",
+   "Use free courses or short books rather than formal mathematics."
+  ],
+  "for": [
+   "Fong, Krantz & Nisbett 1986 found that brief training in the law of large numbers improved reasoning about everyday problems, including ones unlike the training examples.",
+   "Gigerenzer & Hoffrage 1995 showed that presenting risks as natural frequencies sharply improved people's ability to interpret test results.",
+   "Gigerenzer et al. 2007 documented widespread statistical misunderstanding among doctors and patients, with real costs to medical decisions."
+  ],
+  "against": [
+   "Gains from short training can be domain-specific and fade without practice.",
+   "Knowing statistics does not remove motivated reasoning; numerate people can misuse data when conclusions threaten their identity."
+  ],
+  "src": [
+   "Fong, Krantz & Nisbett 1986, Cognitive Psychology",
+   "Gigerenzer & Hoffrage 1995, Psychological Review",
+   "Gigerenzer et al. 2007, Psychological Science in the Public Interest"
+  ]
+ },
+ {
+  "id": "a-doc",
+  "s": "Keep a living document, on paper or digital, listing your main beliefs, priorities, and plans, and revise it when evidence or circumstances change. Writing things down [[y-offload|frees memory and attention]], makes it easier to spot conflicts as in [[a-consistent]], and leaves a record of how your thinking changed. The number is only 70 and the grade contested because there is little direct evidence for this specific practice; support comes from research on offloading and plan writing, and some people find such documents burdensome or end up defending what they wrote.",
+  "how": [
+   "Start with one page: top priorities, key beliefs with rough probabilities, current plans.",
+   "Date each revision and keep old versions.",
+   "Review it on a fixed schedule, such as during the weekly review."
+  ],
+  "for": [
+   "Risko & Gilbert 2016 reviewed evidence that storing information externally improves performance and frees mental capacity.",
+   "Masicampo & Baumeister 2011 found that making a specific plan for an unfinished goal reduced intrusive thoughts about it.",
+   "Written records reduce hindsight bias by preserving what you actually believed before outcomes were known."
+  ],
+  "against": [
+   "Writing beliefs down may increase commitment to them, a known effect of public and written commitment, and make revision feel like failure.",
+   "Maintaining a detailed document takes time, and a written plan can become rigid when life needs flexibility."
+  ],
+  "src": [
+   "Risko & Gilbert 2016, Cognitive offloading, Trends in Cognitive Sciences",
+   "Masicampo & Baumeister 2011, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "a-humble",
+  "s": "Intellectual humility means keeping open the real possibility that you are wrong and that others know things you do not, especially in fields where you lack training. Because [[y-overconfidence|most people are more confident than their accuracy justifies]], a standing assumption of possible error usually moves judgment closer to the truth and makes people better listeners. The number is 85 because the case is strong and the risk modest; it is not higher because too much deference leaves people unable to act or easy to mislead, and within real expertise, appropriate confidence helps others.",
+  "how": [
+   "Ask \"what might I be missing?\" before giving an opinion outside your field.",
+   "Seek out someone who knows more and ask them a genuine question.",
+   "Act decisively where you have expertise and feedback; hold back where you don't."
+  ],
+  "for": [
+   "Calibration studies across many populations show stated confidence routinely exceeds accuracy, especially on hard questions.",
+   "Leary et al. 2017 found intellectually humble people evaluated evidence more carefully and were less judgmental of those with different views.",
+   "Tetlock's forecasting work found that open-minded, self-critical forecasters outperformed confident ideologues."
+  ],
+  "against": [
+   "Anderson et al. 2012 found confidence is socially rewarded, so visible humility can cost status and influence.",
+   "Excessive self-doubt can lead people to defer to confident but wrong sources, or to avoid decisions they are well placed to make."
+  ],
+  "src": [
+   "Leary et al. 2017, Cognitive and interpersonal features of intellectual humility, Personality and Social Psychology Bulletin",
+   "Moore & Healy 2008, Psychological Review",
+   "Tetlock 2005, Expert Political Judgment"
+  ]
+ },
+ {
+  "id": "a-meditate",
+  "s": "Daily mindfulness practice means resting attention on breath, sounds, or body sensations and gently returning each time the mind wanders. Over weeks it trains noticing thoughts without being carried off by them, which helps interrupt [[y-rumination|rumination]]. Meta-analyses find [[l-meditation|modest reductions in anxiety, depression, and stress]], similar in size to some other active treatments. The number is 80 because effects are moderate, often no larger than other active activities like exercise, the 10 to 20 minute dose is less tested than longer programs, and a minority of people have unpleasant or destabilizing experiences.",
+  "how": [
+   "Pick a fixed time, such as after waking, and start with 10 minutes.",
+   "Use a free guided recording or simply count breaths from one to ten.",
+   "If practice reliably increases distress, shorten it, open your eyes, or stop and seek guidance."
+  ],
+  "for": [
+   "Goyal et al. 2014 (JAMA Internal Medicine, 47 trials) found moderate evidence that mindfulness programs improve anxiety (effect size about 0.38) and depression (about 0.30) at 8 weeks.",
+   "Kuyken et al. 2016 found mindfulness-based cognitive therapy reduced depressive relapse risk compared with usual care over 60 weeks.",
+   "Galante et al. 2021 found mindfulness programs in non-clinical adults reduced anxiety, depression, and distress compared with no intervention."
+  ],
+  "against": [
+   "Against active comparison conditions such as exercise or relaxation training, mindfulness often shows no clear advantage.",
+   "Farias et al. 2020 estimated adverse effects in about 8% of meditators studied, and Lindahl et al. 2017 documented distressing experiences, mostly with intensive practice."
+  ],
+  "src": [
+   "Goyal et al. 2014, JAMA Internal Medicine, meditation programs meta-analysis",
+   "Kuyken et al. 2016, JAMA Psychiatry, MBCT individual patient data meta-analysis",
+   "Lindahl et al. 2017, The varieties of contemplative experience, PLoS ONE"
+  ]
+ },
+ {
+  "id": "a-senses",
+  "s": "This means briefly shifting attention to what you can see, hear, or feel in the body, for a few breaths, several times a day. It is especially useful when the mind is chasing a pleasure (another scroll, another snack) or fleeing discomfort, given that [[y-hedonic|pleasures fade with adaptation]] and [[y-rumination|repetitive dwelling deepens distress]]. It carries the core skill of [[a-meditate]] into daily life. The number is 75 and the grade contested because brief sense-based resets are an extrapolation from mindfulness research rather than separately tested, though they are cheap and low risk.",
+  "how": [
+   "Link it to frequent cues: unlocking your phone, doorways, or waiting.",
+   "Notice three things: one sight, one sound, one body sensation.",
+   "When craving or avoidance shows up, take three slow breaths before acting."
+  ],
+  "for": [
+   "Killingsworth & Gilbert 2010 found minds wander about 47% of waking time, and people were less happy when wandering than when focused on the present.",
+   "Lindsay & Creswell 2017 argue that monitoring present experience with acceptance is a key active ingredient of mindfulness training.",
+   "Mindfulness programs typically include brief informal practices, and trials of those programs show modest benefits."
+  ],
+  "against": [
+   "No strong trials isolate brief sense-based resets; their benefit is inferred from longer programs and may be smaller.",
+   "For people with trauma or panic, attention to body sensations can sometimes increase distress; outward senses like sight and sound may be safer."
+  ],
+  "src": [
+   "Killingsworth & Gilbert 2010, A wandering mind is an unhappy mind, Science",
+   "Lindsay & Creswell 2017, Monitor and Acceptance Theory, Clinical Psychology Review",
+   "Frederick & Loewenstein 1999, Hedonic adaptation"
+  ]
+ },
+ {
+  "id": "a-decenter",
+  "s": "Decentering means noticing a thought such as \"I'm a failure\" or \"this will go wrong\" as a mental event that arose, rather than as a fact to obey. It does not require arguing with the thought, only stepping back from it. Since [[y-feel|how true a thought feels is a weak guide to its truth]] and [[y-rumination|getting caught in repetitive thought deepens distress]], this stance loosens their grip. It is central to mindfulness-based cognitive therapy and acceptance and commitment therapy. The number is 85 because evidence is consistent across several therapies; some thoughts are accurate warnings that deserve action, and decentering can be misused to avoid real problems.",
+  "how": [
+   "Add \"I'm having the thought that...\" before a harsh or anxious thought.",
+   "Notice the thought, name its type (\"worry\", \"criticism\"), and return to what you were doing.",
+   "Then ask whether it points to a real problem you can act on."
+  ],
+  "for": [
+   "Teasdale et al. 2002 found that greater metacognitive awareness of negative thoughts predicted lower depressive relapse, and that MBCT increased it.",
+   "Bernstein et al. 2015 reviewed evidence that decentering is a common mechanism across several effective psychological treatments.",
+   "A-Tjak et al. 2015 meta-analysis found acceptance and commitment therapy, which trains this stance, effective for anxiety, depression, and other conditions."
+  ],
+  "against": [
+   "Some anxious or self-critical thoughts are accurate and call for change; treating all thoughts as mere events can become avoidance.",
+   "In severe depression or psychosis, decentering is hard to do without guided treatment."
+  ],
+  "src": [
+   "Teasdale et al. 2002, Metacognitive awareness and prevention of relapse in depression, Journal of Consulting and Clinical Psychology",
+   "Bernstein et al. 2015, Decentering and related constructs, Perspectives on Psychological Science",
+   "A-Tjak et al. 2015, Psychotherapy and Psychosomatics, ACT meta-analysis"
+  ]
+ },
+ {
+  "id": "a-label",
+  "s": "When feeling something intense, find the specific word for it, such as disappointed, ashamed, jealous, or afraid of losing something, rather than just \"bad\" or \"stressed\". Experiments show that [[y-affectlabel|putting feelings into precise words reduces their intensity]], and people who distinguish emotions finely tend to regulate them better. The number is 75 because effects are reliable in the lab but often short-lived and modest, the link between emotional granularity and well-being is mostly correlational, and labeling can turn into prolonged analysis of why one feels bad, which resembles rumination.",
+  "how": [
+   "Pause and ask: what exactly am I feeling, and about what?",
+   "Try two or three candidate words and pick the closest.",
+   "Name it briefly, then move on rather than analyzing it at length."
+  ],
+  "for": [
+   "Lieberman et al. 2007 found that labeling the emotion in faces reduced amygdala responses compared with other labeling tasks.",
+   "Kircanski, Lieberman & Craske 2012 found people with spider fear who labeled their feelings during exposure had lower physiological arousal a week later.",
+   "Kashdan, Barrett & McKnight 2015 reviewed evidence that people who differentiate emotions finely cope better with stress."
+  ],
+  "against": [
+   "Lab effects are measured over seconds to days; long-term benefits of everyday labeling are not well tested.",
+   "Dwelling on why one feels bad can increase distress; brief naming differs from extended analysis."
+  ],
+  "src": [
+   "Lieberman et al. 2007, Putting feelings into words, Psychological Science",
+   "Torre & Lieberman 2018, Affect labeling as implicit emotion regulation, Emotion Review",
+   "Kashdan, Barrett & McKnight 2015, Current Directions in Psychological Science"
+  ]
+ },
+ {
+  "id": "a-ruminate",
+  "s": "Rumination is going over the same worry or regret again and again without getting closer to a solution. Because [[y-rumination|it prolongs and deepens low mood and anxiety]], the useful move is to notice the loop and switch: either to one concrete action (\"email the landlord tomorrow at 9\") or to sensory attention. Concrete, specific thinking about a problem tends to help, while abstract \"why me?\" thinking tends to harm. The number is 85 because evidence from experiments and therapy trials is consistent; some reflection is useful, and suppressing thoughts by force can backfire.",
+  "how": [
+   "Ask: is this thought getting me closer to a decision? If not, switch.",
+   "Write one concrete next step with a time, then turn to the present task.",
+   "If loops persist, set a short daily \"worry time\" and postpone worries to it."
+  ],
+  "for": [
+   "Nolen-Hoeksema, Wisco & Lyubomirsky 2008 reviewed evidence that rumination predicts onset and duration of depression and anxiety.",
+   "Nolen-Hoeksema & Morrow 1993 found brief distraction improved depressed mood, while rumination maintained it.",
+   "Watkins et al. 2012 found concreteness training reduced depressive symptoms in a primary care trial; Normann & Morina 2018 found metacognitive therapy, which targets rumination, effective."
+  ],
+  "against": [
+   "Some repetitive thought is constructive problem solving or processing of grief; cutting it off too early can leave issues unresolved.",
+   "Trying hard to stop a thought can make it return more often, so switching attention works better than suppression."
+  ],
+  "src": [
+   "Nolen-Hoeksema, Wisco & Lyubomirsky 2008, Rethinking rumination, Perspectives on Psychological Science",
+   "Watkins 2008, Constructive and unconstructive repetitive thought, Psychological Bulletin",
+   "Normann & Morina 2018, Frontiers in Psychology, metacognitive therapy meta-analysis"
+  ]
+ },
+ {
+  "id": "a-review-day",
+  "s": "A short end-of-day review asks four things: what happened, what you expected, what you learned, and the first task for tomorrow. Comparing outcomes with expectations is a lightweight version of [[a-predict|prediction tracking]], and choosing tomorrow's first task is a small [[y-planning|specific plan]] that eases starting. The number is 70 and the grade contested because direct evidence for a daily personal review is limited; it comes from studies of reflection, debriefs, and pre-sleep planning, and for anxious people a nightly review can turn into rumination before bed.",
+  "how": [
+   "Use the same notebook or app at the same time each evening.",
+   "Keep it under five minutes; bullet points are enough.",
+   "If reviewing stirs worry, end with the next task and stop."
+  ],
+  "for": [
+   "Di Stefano et al. 2014 (Harvard working paper) found call-center trainees who spent 15 minutes reflecting each day performed about 20% better on a final test.",
+   "Tannenbaum & Cerasoli 2013 meta-analysis found structured debriefs improved performance by roughly 20 to 25% on average.",
+   "Scullin et al. 2018 found that writing a to-do list before bed helped people fall asleep faster than writing about completed tasks."
+  ],
+  "against": [
+   "Most evidence concerns team debriefs or work training, not daily personal reviews, so benefits may be smaller.",
+   "A daily ritual adds burden; for many people a weekly review captures most of the value."
+  ],
+  "src": [
+   "Tannenbaum & Cerasoli 2013, Do team and individual debriefs enhance performance?, Human Factors",
+   "Scullin et al. 2018, Journal of Experimental Psychology: General",
+   "Di Stefano, Gino, Pisano & Staats 2014, Learning by thinking, Harvard Business School working paper"
+  ]
+ },
+ {
+  "id": "a-review-week",
+  "s": "A weekly review is a set block of 30 to 60 minutes to look at goals, upcoming appointments, money, and how well last week's plans and predictions held up. Because [[y-planfallacy|people routinely underestimate how long tasks take]], comparing plans with outcomes each week corrects estimates over time, and it is a natural time to set [[y-planning|specific if-then plans]]. Monitoring progress toward goals reliably improves the chance of reaching them. The number is 85 because evidence on progress monitoring and planning is strong; the exact format is untested, and people with little control over their time may gain less.",
+  "how": [
+   "Book a recurring slot, such as Sunday evening or Friday afternoon.",
+   "Use a short checklist: calendar, tasks, money, goals, last week's predictions.",
+   "End by choosing the three most important tasks for the coming week."
+  ],
+  "for": [
+   "Harkin et al. 2016 meta-analysis (138 studies) found that monitoring goal progress improved goal attainment, especially when progress was recorded.",
+   "Buehler, Griffin & Ross 1994 found students' thesis completion took longer on average than even their worst-case predictions.",
+   "Gollwitzer & Sheeran 2006 meta-analysis found specific if-then plans had a medium-to-large effect on goal attainment."
+  ],
+  "against": [
+   "For people with unpredictable work or caregiving duties, an hour of review may be unrealistic; a 15-minute version may serve better.",
+   "Reviewing can become a form of procrastination if it replaces doing."
+  ],
+  "src": [
+   "Harkin et al. 2016, Does monitoring goal progress promote goal attainment?, Psychological Bulletin",
+   "Buehler, Griffin & Ross 1994, Journal of Personality and Social Psychology",
+   "Gollwitzer & Sheeran 2006, Advances in Experimental Social Psychology"
+  ]
+ },
+ {
+  "id": "a-journal",
+  "s": "Writing about painful events or hard choices, usually for 15 to 20 minutes over a few sessions, helps many people organize their thoughts and feelings. Part of the benefit likely comes from [[y-affectlabel|putting feelings into words]], and part from turning a loop of thoughts into a structured account. The number is 65 and the grade contested because meta-analyses find real but small average effects, results vary widely between studies, and some people feel worse at first, especially when writing about recent trauma without support.",
+  "how": [
+   "Write for 15 to 20 minutes on three or four days about the experience and what it means to you.",
+   "Write privately; spelling and structure do not matter.",
+   "If writing leaves you more distressed day after day, stop or switch to writing about what you might do."
+  ],
+  "for": [
+   "Pennebaker & Beall 1986 first showed that writing about traumatic experiences reduced later health-center visits among students.",
+   "Frattaroli 2006 meta-analysis of 146 studies found a small but significant overall benefit (r about 0.08).",
+   "Smyth 1998 meta-analysis found benefits for health and well-being in healthy participants."
+  ],
+  "against": [
+   "The average effect is small and varies widely between studies; some well-designed trials find no benefit.",
+   "Writing about recent trauma can briefly increase distress, and for some people it can feed rumination rather than resolve it."
+  ],
+  "src": [
+   "Pennebaker & Beall 1986, Journal of Abnormal Psychology",
+   "Frattaroli 2006, Experimental disclosure and its moderators, Psychological Bulletin",
+   "Smyth 1998, Journal of Consulting and Clinical Psychology"
+  ]
+ },
+ {
+  "id": "a-dose",
+  "s": "This sets a practical total for meditation and review combined: about 20 to 40 minutes a day, for example 15 minutes of [[a-meditate|meditation]], a 5 minute [[a-review-day|daily review]], and a share of a weekly review. Studies of mindfulness programs find only weak links between the amount of practice and the size of benefit, and the time has other good uses like sleep, exercise, and people. The number is 70 and the grade contested because the specific range is a reasoned estimate rather than a tested dose, and some people benefit from more or need less.",
+  "how": [
+   "Track total minutes for a week to see where you actually are.",
+   "If short on time, prioritize a brief daily meditation and the weekly review.",
+   "Do not raise the total unless the practice is clearly helping."
+  ],
+  "for": [
+   "Parsons et al. 2017 meta-analysis found home mindfulness practice was only modestly associated with better outcomes.",
+   "Most effective trials use daily practice of roughly 10 to 45 minutes, so the range sits within tested doses."
+  ],
+  "against": [
+   "Contemplative traditions and some practitioners report deeper benefits from much longer practice, which short trials cannot detect.",
+   "The range is not directly tested; it combines separate evidence on meditation and reviews."
+  ],
+  "src": [
+   "Parsons et al. 2017, Behaviour Research and Therapy"
+  ]
+ },
+ {
+  "id": "a-intensive",
+  "s": "Silent retreats of many days, fasts of several days, and psychedelics are powerful interventions. They can be meaningful, but they also produce destabilizing experiences for a minority, more so with sleep loss or existing mental health problems. Starting small, going with experienced guidance, protecting [[a-sleep|sleep]], and stopping when things feel wrong lowers the risks while keeping most benefits. The number is 90 because the advice is cautious and low cost; the evidence is that [[l-meditation|meditation's benefits are modest]] while documented harms cluster in intensive practice, and the remaining uncertainty is mainly about how common harms are.",
+  "how": [
+   "Do a one-day or weekend retreat before a long one.",
+   "Choose teachers or settings with screening and support for difficult experiences.",
+   "Tell someone your plan, and stop if you lose sleep or feel unreal or panicky."
+  ],
+  "for": [
+   "Lindahl et al. 2017 documented fear, depersonalization, and other impairing experiences among Western Buddhist meditators, often linked to intensive practice.",
+   "Johnson, Richards & Griffiths 2008 set out safety guidelines for psychedelic research, including screening, preparation, and supervision.",
+   "Prolonged fasting carries medical risks such as dangerous blood sugar in diabetes and refeeding problems after very long fasts."
+  ],
+  "against": [
+   "For many people, intensive practice goes smoothly, and over-caution may deter some from experiences they value.",
+   "Psychedelics are illegal in many countries; guidance cannot remove legal risk."
+  ],
+  "src": [
+   "Lindahl et al. 2017, The varieties of contemplative experience, PLoS ONE",
+   "Johnson, Richards & Griffiths 2008, Human hallucinogen research: guidelines for safety, Journal of Psychopharmacology",
+   "Farias et al. 2020, Adverse events in meditation practices, Acta Psychiatrica Scandinavica"
+  ]
+ },
+ {
+  "id": "a-therapy",
+  "s": "If low mood, anxiety, or compulsions persist for several weeks and interfere with work, relationships, or daily life, it is worth seeking evidence-based treatment. [[l-therapy|Psychotherapy such as CBT helps many people]], and guided self-help or lay-counselor programs extend this where specialists are scarce or costly. The number is 90 because treatment works for many and waiting often lets problems deepen; it is not higher because effects are smaller than early studies suggested, not everyone responds, access and cost vary greatly, and medication is sometimes needed instead or as well.",
+  "how": [
+   "Start with a primary care doctor, a community health service, or a free guided self-help program.",
+   "Ask whether the approach has trial evidence for your problem (for example, CBT or behavioral activation).",
+   "If thoughts of self-harm appear, contact emergency or crisis services immediately."
+  ],
+  "for": [
+   "Cuijpers et al. 2016 meta-analytic update found CBT effective for depression and anxiety disorders, though effects were smaller after correcting for bias.",
+   "NICE 2022 depression guidance recommends psychological therapies such as CBT and behavioral activation as first-line treatments.",
+   "Chibanda et al. 2016 (JAMA) found that lay health workers delivering problem-solving therapy on a \"Friendship Bench\" in Zimbabwe reduced depressive symptoms."
+  ],
+  "against": [
+   "Many people do not respond fully to therapy alone, and therapist quality varies; some need medication or other treatment.",
+   "Cost, waiting lists, and stigma make access hard in many places; the advice is only as useful as the options available."
+  ],
+  "src": [
+   "Cuijpers et al. 2016, World Psychiatry, CBT for depression and anxiety",
+   "NICE 2022, Depression in adults: treatment and management (NG222)",
+   "Chibanda et al. 2016, JAMA, Friendship Bench trial"
+  ]
+ },
+ {
+  "id": "a-overload",
+  "s": "Worsening sleep and pulling back from people and activities are early signs that demands are outrunning capacity. Because [[l-sleep|short sleep harms mood and thinking]], letting overload continue tends to make it worse. Reducing commitments, resting, and simplifying for a while can stop a downward spiral, and if the signs persist, [[a-therapy|evidence-based help]] is the next step. The number is 75 and the grade contested because withdrawal can also signal depression, where cutting back on activity can deepen low mood; the aim is to drop obligations while keeping some rest, enjoyable activity, and contact with people.",
+  "how": [
+   "Drop or postpone the least important commitments first, and tell those affected.",
+   "Protect sleep times and keep at least one enjoyable activity and one social contact.",
+   "If there is no improvement after two to three weeks, seek help."
+  ],
+  "for": [
+   "Baglioni et al. 2011 meta-analysis found that people with insomnia had a substantially raised risk of developing depression later.",
+   "Maslach & Leiter 2016 describe burnout as a response to chronic workload and lack of recovery, improved by reducing demands and increasing control.",
+   "Sleep disturbance and social withdrawal are recognized early warning signs in relapse prevention plans for depression and bipolar disorder."
+  ],
+  "against": [
+   "Behavioral activation research (Ekers et al. 2014) shows that in depression, doing less maintains low mood; rest without valued activity can backfire.",
+   "Many people, such as low-wage workers and caregivers, cannot easily cut commitments; the advice fits those with some control over their time."
+  ],
+  "src": [
+   "Baglioni et al. 2011, Journal of Affective Disorders, insomnia as a predictor of depression",
+   "Maslach & Leiter 2016, Understanding the burnout experience, World Psychiatry",
+   "Ekers et al. 2014, PLoS ONE, behavioural activation meta-analysis"
+  ]
+ }
+]

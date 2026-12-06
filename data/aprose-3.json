@@ -1,0 +1,566 @@
+[
+ {
+  "id": "a-law",
+  "s": "In practice this means following the rules that let strangers cooperate: paying taxes, keeping contracts, obeying traffic and safety law, and using courts, petitions, elections and peaceful protest to change rules you think are wrong. Societies with [[x-institutions|rule of law and inclusive institutions]] tend to be richer and safer, and those institutions depend on most people complying voluntarily. Changing bad laws legally guards against [[p-power|unchecked power]] without the costs of disorder. The figure is 90 and not higher because laws can be unjust, and history honours some who broke them openly, such as civil rights protesters. The qualifier \"reasonably just\" matters.",
+  "how": [
+   "Keep tax records through the year and file on time, using free official help if available.",
+   "When a law seems wrong, write to representatives, join an advocacy group, or support a legal challenge.",
+   "Learn the rules that affect daily life: traffic, tenancy, employment, and local permits."
+  ],
+  "for": [
+   "Acemoglu and Robinson link lasting prosperity to inclusive institutions that enforce rules impartially; their work shared the 2024 economics Nobel.",
+   "Tyler found people obey law mainly because they see it as legitimate and fairly applied, so each person's compliance supports the system's legitimacy.",
+   "Taxes fund public goods such as roads, schools, courts and public health that individuals cannot buy alone."
+  ],
+  "against": [
+   "Some laws are unjust or applied unequally; King's Letter from Birmingham Jail defends open, nonviolent law breaking when legal routes are blocked.",
+   "Under repressive governments, obeying can mean complicity, and legal channels for change may not exist.",
+   "Many minor rules are trivial or outdated, and strict literal compliance with every one is neither expected nor always useful."
+  ],
+  "src": [
+   "Acemoglu and Robinson 2012, Why Nations Fail",
+   "Tyler 1990, Why People Obey the Law",
+   "King 1963, Letter from Birmingham Jail"
+  ]
+ },
+ {
+  "id": "a-vote",
+  "s": "This means voting in elections you are eligible for, and deciding by checking what policies have actually done and what candidates did in office, not only which side your group backs. [[p-democracy|Democracies tend to deliver better outcomes]], and they work only if citizens take part. Because [[p-voters|most voters know little about policy details]], a little research has real value. The chance one vote decides a national election is tiny, so the case rests on small expected benefits across many people and on voting as a civic habit. That is why the figure is 85: it is good advice for most, but its individual payoff is modest and debated.",
+  "how": [
+   "Register early and put election dates and polling locations in your calendar.",
+   "Before voting, read a nonpartisan voter guide and one record of each candidate's past votes or actions.",
+   "Ask what result a policy produced where it was tried, not who supports it."
+  ],
+  "for": [
+   "Acemoglu, Naidu, Restrepo and Robinson 2019 estimated that democratization raises GDP per capita by about 20 percent over roughly 25 years.",
+   "Gerber, Green and Larimer 2008 showed turnout responds to social norms: a mailer revealing neighbours' voting raised turnout by about 8 percentage points.",
+   "Gelman, Silver and Edlin 2012 estimated a decisive-vote chance near 1 in 60 million in US presidential elections, small but multiplied by effects on millions."
+  ],
+  "against": [
+   "A single vote almost never changes a result, so the time may matter more elsewhere for some people.",
+   "Brennan argues uninformed or partisan voting can harm others, and that abstaining is better than voting badly.",
+   "In elections that are not free or fair, voting may legitimize a regime rather than constrain it."
+  ],
+  "src": [
+   "Gerber, Green and Larimer 2008, American Political Science Review",
+   "Gelman, Silver and Edlin 2012, Economic Inquiry",
+   "Brennan 2011, The Ethics of Voting"
+  ]
+ },
+ {
+  "id": "a-community",
+  "s": "This means belonging to at least one group that meets regularly and expects you back: a congregation, sports club, choir, mutual aid group, union or civic association. Regular contact protects against [[l-lonely|chronic loneliness]], a serious health risk, and [[g-attend|religious attendance]] in particular is linked with longer life, though that link is partly selection. Non-religious groups likely give much of the same benefit through routine contact and shared purpose. The figure is 75 because the evidence is mostly observational, some groups are controlling or exclusionary, and people already rich in family and friendship may gain less from adding a formal group.",
+  "how": [
+   "Pick one group that meets at least monthly and attend four times before judging it.",
+   "Offer to take a small role, such as setting up chairs or keeping a list.",
+   "Leave any group that discourages outside friendships or punishes questions."
+  ],
+  "for": [
+   "Holt-Lunstad and colleagues 2010, a meta-analysis of 148 studies, found stronger social relationships linked with about 50 percent higher odds of survival.",
+   "Li, Stampfer, Williams and VanderWeele 2016 found women attending religious services more than weekly had about 33 percent lower mortality over 16 years.",
+   "Putnam documented that falling membership in clubs and associations tracked declining social trust and civic engagement in the United States."
+  ],
+  "against": [
+   "Most evidence is observational; healthier, more sociable people are more likely to join groups in the first place.",
+   "High-control groups can isolate members and do harm; see [[a-loyalty]].",
+   "For people with heavy care duties or demanding jobs, adding a group may cost more than it returns."
+  ],
+  "src": [
+   "Holt-Lunstad, Smith and Layton 2010, PLoS Medicine",
+   "Li et al. 2016, JAMA Internal Medicine",
+   "Putnam 2000, Bowling Alone"
+  ]
+ },
+ {
+  "id": "a-manners",
+  "s": "This means noticing what people around you expect, in greetings, punctuality, dress, eating and speaking, and broadly matching it, especially as a guest or newcomer. Because [[y-reciprocity|people return the treatment they receive]], small signs of respect earn goodwill and trust at low cost, while breaches can close doors at work or in a community. The figure is 80 and not higher because some norms are arbitrary or exclusionary, conformity can be used to police people unfairly, and sometimes breaking a norm openly is how a society improves. Most of the time, though, matching local etiquette is cheap courtesy.",
+  "how": [
+   "Before an event or trip, ask a host or search what dress and greetings are expected.",
+   "When unsure, watch what others do first and follow the more formal option.",
+   "If you break a norm by accident, apologize briefly and adjust."
+  ],
+  "for": [
+   "Gelfand and colleagues 2011, surveying 33 nations, showed societies differ widely in how strongly they enforce norms, so reading the local level matters.",
+   "Porath and Erez 2007 found that experiencing rudeness reduced performance on cognitive tasks and helpfulness in experiments.",
+   "First impressions form quickly and shape later judgments, so appearance and manners affect hiring, service and trust."
+  ],
+  "against": [
+   "Some dress and etiquette norms enforce class, gender or ethnic hierarchies, and following them can reinforce unfairness.",
+   "Constant conformity can suppress honest self-expression and cultural diversity.",
+   "Costs of formal dress or norms can fall hard on people with low incomes or disabilities."
+  ],
+  "src": [
+   "Gelfand et al. 2011, Differences between tight and loose cultures, Science",
+   "Porath and Erez 2007, Journal of Applied Psychology"
+  ]
+ },
+ {
+  "id": "a-work",
+  "s": "This means meeting deadlines, telling the truth about progress and problems, doing work that holds up when checked, and making handoffs, documentation and requests easy for others. It extends [[a-reliable|keeping commitments]] into the workplace. Because [[y-reciprocity|cooperation is reciprocated]], colleagues who are helped tend to help back, and reputation for reliability compounds over a career. The figure is 90: it fits nearly every job and culture, and the main exceptions are abusive or exploitative workplaces, or employers who reward visibility over quality, where effort is better spent on leaving or setting limits.",
+  "how": [
+   "Tell people early when a deadline is at risk, with a new realistic date.",
+   "Check your own work once before handing it over, as if you were the receiver.",
+   "Write short notes so the next person can pick up your task without asking."
+  ],
+  "for": [
+   "Barrick and Mount 1991 found conscientiousness, which includes dependability and diligence, predicted job performance across all occupational groups studied.",
+   "Grant found helpful \"givers\" are overrepresented among top performers when they also protect their own time from takers.",
+   "Trust within teams is consistently linked with better coordination and lower turnover in organizational research."
+  ],
+  "against": [
+   "Some workplaces reward self-promotion more than quality, so honest, quiet work can go unrecognized without some visibility.",
+   "Making colleagues' jobs easier can slide into absorbing everyone's work and burning out; set limits.",
+   "Honesty about problems can carry real risk where whistleblowers are punished."
+  ],
+  "src": [
+   "Barrick and Mount 1991, Personnel Psychology",
+   "Grant 2013, Give and Take"
+  ]
+ },
+ {
+  "id": "a-contracts",
+  "s": "This means reading what you sign or agree to, at least for anything with real money, duration or rights at stake: leases, loans, job offers, insurance, phone plans, medical bills. It also means asking for verbal promises to be put in writing. Because [[y-overconfidence|people are more confident than accurate]], we assume terms are what we expect, and memories of spoken deals drift. Written terms protect both sides. The figure is 90, not higher, because reading every click-through agreement is impossible; the practical rule is to read carefully in proportion to the stakes.",
+  "how": [
+   "Before signing, search the document for fees, penalties, renewal, cancellation and interest rates.",
+   "After a phone or verbal agreement, send a short email or message restating what was agreed.",
+   "For large contracts, ask a knowledgeable friend, union or legal aid service to review."
+  ],
+  "for": [
+   "Bakos, Marotta-Wurgler and Trossen 2014 found only about 1 or 2 in 1,000 online shoppers opened the licence terms at all.",
+   "Consumer protection agencies such as the US CFPB and FTC repeatedly report complaints about hidden fees, auto-renewals and unexpected loan terms.",
+   "Written records settle disputes far more reliably than memory, which is known to shift over time."
+  ],
+  "against": [
+   "McDonald and Cranor 2008 estimated reading every privacy policy encountered would take about 200 hours a year, so selective reading is rational.",
+   "Many standard-form contracts are non-negotiable, so reading them changes little unless you are willing to walk away.",
+   "Asking for everything in writing can feel distrustful in some cultures and relationships."
+  ],
+  "src": [
+   "Bakos, Marotta-Wurgler and Trossen 2014, Journal of Legal Studies",
+   "McDonald and Cranor 2008, The Cost of Reading Privacy Policies"
+  ]
+ },
+ {
+  "id": "a-scams",
+  "s": "Anyone who calls, texts, emails or messages you unexpectedly and asks for a password, a one-time code, a gift card, a crypto payment or a bank transfer should be treated as a likely scammer, even if they claim to be your bank, a government agency, a relative or tech support. Hang up and contact the organization or person through a number or address you already trust. This applies [[a-pct-others|asking how likely a claim is to be true]] to the caller's story. The figure is 95 because the cost of checking is a few minutes, the losses avoided are large, and legitimate organizations accept verification.",
+  "how": [
+   "Hang up, then call the number printed on your card, bill or the official website.",
+   "Never read out a one-time code; real staff do not need it.",
+   "Agree a family code word for urgent calls that ask for money."
+  ],
+  "for": [
+   "The FTC reported US consumers lost about 12.5 billion dollars to fraud in 2024, with impostor scams the most reported category.",
+   "FBI IC3 annual reports show billions in losses each year from investment, business email and tech support scams, with older adults losing the most.",
+   "Banks and tax agencies in many countries state publicly that they never ask for passwords or codes by phone or text."
+  ],
+  "against": [
+   "Occasionally a genuine fraud department calls first; calling back on an official number handles this at small cost.",
+   "Rigid suspicion can make people miss real urgent messages, so verification should be quick, not refusal."
+  ],
+  "src": [
+   "FTC Consumer Sentinel Network Data Book",
+   "FBI Internet Crime Complaint Center (IC3) annual reports"
+  ]
+ },
+ {
+  "id": "a-trust",
+  "s": "This means giving more credence to institutions that have been right before, publish their data and methods, admit and correct errors, and are open to audit, and less to those that hide information or have repeatedly misled. It avoids two errors: blind faith, which invites abuse, and blanket cynicism, which throws away useful knowledge such as [[r-consensus|strong expert consensus]]. [[p-transparency|Transparency measurably reduces corruption]], so it is a fair signal of trustworthiness. The figure is 80 because judging track records takes effort, institutions vary greatly by country and field, and people can misread evidence in either direction.",
+  "how": [
+   "Ask: what has this body predicted or promised before, and how did it turn out?",
+   "Prefer institutions that publish data, correct errors publicly and face independent audits.",
+   "Separate trust in one agency or outlet from trust in all institutions."
+  ],
+  "for": [
+   "Reinikka and Svensson 2005 found that publishing school grant amounts in Ugandan newspapers sharply raised the share of funds that reached schools.",
+   "Olken 2007 found that raising the likelihood of government audits in Indonesian villages reduced missing road funds.",
+   "The Edelman Trust Barometer and Pew surveys show trust in institutions varies widely across countries and groups, so reflexive trust or distrust misfits many cases."
+  ],
+  "against": [
+   "Ordinary people rarely have time or expertise to audit track records, so some reliance on proxies or reputation is unavoidable.",
+   "Transparent institutions can still be wrong, and opaque ones can sometimes be competent.",
+   "Calls to \"calibrate\" trust can be exploited to manufacture doubt about well-supported findings."
+  ],
+  "src": [
+   "Reinikka and Svensson 2005, Journal of the European Economic Association",
+   "Olken 2007, Journal of Political Economy",
+   "Edelman Trust Barometer"
+  ]
+ },
+ {
+  "id": "a-news",
+  "s": "This means choosing a few outlets with [[a-sources|track records and correction processes]], perhaps across different viewpoints, and checking them at fixed times such as once a day, rather than scrolling algorithmic feeds that reward anger. Outrage spreads fastest online, and heavy exposure to distressing coverage raises stress without making people better informed. Whether [[p-socialpolar|social media drives polarization]] is unsettled, but the case here does not depend on it. The figure is 75 because the evidence on feeds and well-being is mixed, journalists and some professionals need constant updates, and in fast emergencies real-time news can matter.",
+  "how": [
+   "Choose two or three outlets, including one with a different editorial slant, and bookmark them.",
+   "Read news at one or two set times and turn off breaking news alerts.",
+   "Before sharing an angry post, check whether a reliable outlet reports it."
+  ],
+  "for": [
+   "Rathje, Van Bavel and van der Linden 2021 found each word about the political out-group raised the odds of a post being shared by about two thirds.",
+   "Allcott and colleagues 2020 found deactivating Facebook for four weeks modestly raised well-being and reduced political polarization, while slightly lowering news knowledge.",
+   "Holman, Garfin and Silver 2014 found six or more daily hours of media coverage of the Boston bombings linked with more acute stress than being present."
+  ],
+  "against": [
+   "Several large studies find small or no causal effects of social media feeds on polarization, so the benefit may be modest.",
+   "Fixed-time checking can miss urgent local news such as disasters; keep official emergency alerts on.",
+   "Choosing \"reliable\" sources can become choosing agreeable ones; Pew finds trust in outlets splits sharply by political group."
+  ],
+  "src": [
+   "Rathje, Van Bavel and van der Linden 2021, PNAS",
+   "Allcott, Braghieri, Eichmeyer and Gentzkow 2020, American Economic Review",
+   "Holman, Garfin and Silver 2014, PNAS"
+  ]
+ },
+ {
+  "id": "a-speech",
+  "s": "This means saying what you think when you disagree, while attacking ideas rather than people, and defending the right of others, including opponents, to speak without legal punishment or mob harassment. Societies where [[p-speech|speech is protected]] can correct errors because bad ideas are argued down rather than hidden, and the same protection shields whichever side is out of power. Respectful tone keeps people listening. The figure is 85 because limits exist, such as incitement to violence, threats, fraud and harassment, and because speaking up can carry real costs at work or under repressive governments.",
+  "how": [
+   "Restate the other person's view in a way they would accept before disagreeing.",
+   "Criticize the argument, not the person's character or group.",
+   "When someone is shouted down for a view you dislike, say they should be heard anyway."
+  ],
+  "for": [
+   "Mill argued that silenced opinions may be true, and that even false ones sharpen understanding of the truth.",
+   "Janis's case studies of groupthink linked suppressed dissent to major policy failures.",
+   "Experiments by Nemeth and colleagues found that authentic dissent in groups led to more thorough and original problem solving."
+  ],
+  "against": [
+   "Many legal traditions, including most of Europe, restrict hate speech, arguing that some speech silences or endangers minorities.",
+   "Defending speech in principle can be used as cover for organized harassment or disinformation campaigns.",
+   "Under authoritarian rule, open disagreement can mean prison; private caution may be wiser."
+  ],
+  "src": [
+   "Mill 1859, On Liberty",
+   "Janis 1972, Victims of Groupthink",
+   "Universal Declaration of Human Rights, Article 19"
+  ]
+ },
+ {
+  "id": "a-loyalty",
+  "s": "This means treating demands for unquestioning obedience, punishment of doubt, cutting ties with outsiders, or control over what you may read as warning signs, whether they come from a political leader, employer, movement, therapist, online community or religious group. These are [[y-cults|recognizable techniques of high-control groups]], and [[p-power|unchecked power tends to be abused]]. Healthy groups, religious or secular, tolerate questions. The figure is 85 because the advice is sound and the costs of ignoring it can be severe, but some settings, such as military units or emergency teams, legitimately need fast obedience within limits.",
+  "how": [
+   "Ask: can members question leaders openly without punishment or shunning?",
+   "Keep friendships and information sources outside any group you join.",
+   "If leaving would cost you all your relationships, treat that as a red flag."
+  ],
+  "for": [
+   "Milgram's obedience experiments found about two thirds of participants delivered what they believed were dangerous shocks when instructed by an authority.",
+   "Lifton's study of thought reform identified milieu control, loyalty demands and punishment of doubt as core features of coercive groups.",
+   "Historical cases of mass atrocity and corporate fraud repeatedly involved cultures where questioning leaders was punished."
+  ],
+  "against": [
+   "Some loyalty is valuable; communities, teams and families rely on members not leaving at the first difficulty.",
+   "Labels like \"cult\" can be used unfairly against minority religions or unpopular groups.",
+   "Constant suspicion of every group can isolate people and weaken useful commitment."
+  ],
+  "src": [
+   "Milgram 1963, Journal of Abnormal and Social Psychology",
+   "Lifton 1961, Thought Reform and the Psychology of Totalism"
+  ]
+ },
+ {
+  "id": "a-bystander",
+  "s": "If someone collapses, is being attacked, is in danger in water or traffic, or is clearly in distress, act: help directly if you can do so safely, or call emergency services and tell nearby people exactly what to do. Groups often wait for someone else to move, so a single clear action matters. [[v-good|Reducing suffering without greater harm is good]], and a call costs little. The figure is 90, not higher, because direct help can be dangerous without training or in violent situations, and in such cases calling for help, staying nearby and being a witness is the right choice.",
+  "how": [
+   "Point at one person and say: \"You, call emergency services now.\"",
+   "Learn basic first aid and CPR, and know your local emergency number.",
+   "If confronting an attacker is unsafe, call for help, record details and stay nearby."
+  ],
+  "for": [
+   "Darley and Latane 1968 found 85 percent of people alone helped during a staged seizure, but only 31 percent when they believed four others could hear.",
+   "Fischer and colleagues 2011, a meta-analysis spanning decades of studies, found the bystander effect is weaker in clearly dangerous emergencies.",
+   "Philpot and colleagues 2020, using real CCTV footage from three countries, found at least one bystander intervened in about nine of ten public conflicts."
+  ],
+  "against": [
+   "Untrained intervention can worsen some injuries or put the helper at risk of violence.",
+   "Fear of legal liability or police involvement can make direct help risky for some people, though many countries have Good Samaritan protections.",
+   "Some situations that look like distress are not, and unwanted intervention can embarrass or harm."
+  ],
+  "src": [
+   "Darley and Latane 1968, Journal of Personality and Social Psychology",
+   "Fischer et al. 2011, Psychological Bulletin",
+   "Philpot et al. 2020, American Psychologist"
+  ]
+ },
+ {
+  "id": "a-early",
+  "s": "This means planning to arrive five to ten minutes before an appointment, interview or meeting starts. Because [[y-planfallacy|people routinely underestimate how long tasks take]], including travel, aiming for exactly on time usually means arriving late. A small buffer absorbs traffic or a lost room and makes [[a-reliable|being reliable]] easy. The figure is 75 because norms of punctuality vary widely across cultures and occasions; at some social events arriving early is awkward, and some people already over-plan to the point of wasting time or feeling anxious.",
+  "how": [
+   "Look up travel time, then add a buffer of about a quarter of it.",
+   "Set a leave-now alarm rather than an arrival alarm.",
+   "Bring something to read or review so early minutes are not wasted."
+  ],
+  "for": [
+   "Buehler, Griffin and Ross 1994 found students predicted thesis completion in about 34 days on average but took about 56.",
+   "Lateness to meetings is associated with lower meeting satisfaction and effectiveness in organizational studies, and it costs the time of everyone waiting.",
+   "Early arrival lowers stress from rushing and gives time to prepare or find the right place."
+  ],
+  "against": [
+   "Levine's cross-cultural research shows punctuality norms differ greatly; in some places and social settings arriving early is impolite.",
+   "Habitual very early arrival wastes time, and for anxious people the rule can become another source of pressure.",
+   "For tasks you do often with predictable timing, the planning fallacy is weaker and a buffer adds little."
+  ],
+  "src": [
+   "Buehler, Griffin and Ross 1994, Journal of Personality and Social Psychology",
+   "Levine 1997, A Geography of Time"
+  ]
+ },
+ {
+  "id": "a-selfcare",
+  "s": "This means protecting enough sleep, health care, food, rest and financial stability to keep functioning, even when others need you. [[v-selfcare|Caring for yourself is legitimate and makes you better able to help]]: exhausted, ill or broke people make worse decisions and eventually cannot help anyone. This is the familiar airline rule of putting on your own oxygen mask first. The figure is 90 because the principle is well supported, but the phrase can be stretched to excuse neglecting real duties, and in emergencies or poverty people sometimes rightly sacrifice their own comfort for a short time.",
+  "how": [
+   "Keep a sleep floor, such as seven hours, that you protect except in true emergencies.",
+   "Schedule your own medical checkups as firmly as appointments for others.",
+   "Build a small savings buffer before taking on new financial help for others."
+  ],
+  "for": [
+   "Pinquart and Sorensen 2003, a meta-analysis, found caregivers have higher stress and depression and worse physical health than non-caregivers.",
+   "Van Dongen and colleagues 2003 found two weeks of six-hour nights impaired attention about as much as one to two nights without sleep.",
+   "Mani and colleagues 2013 found financial strain measurably reduced cognitive performance, consistent with scarcity crowding out good decisions."
+  ],
+  "against": [
+   "\"Self-care\" can be used to justify withdrawing from obligations or consumer spending that does not improve functioning.",
+   "In acute crises, such as caring for a newborn or a dying parent, temporary self-sacrifice may be right.",
+   "Many people lack the money or time to protect these basics; the advice can sound hollow without support systems."
+  ],
+  "src": [
+   "Pinquart and Sorensen 2003, Psychology and Aging",
+   "Van Dongen et al. 2003, Sleep",
+   "Mani et al. 2013, Poverty impedes cognitive function, Science"
+  ]
+ },
+ {
+  "id": "a-dependents",
+  "s": "This means that when people rely on you for care, such as young children, a sick partner or frail parents, meeting their needs comes before hobbies, ambitions or optional spending. Most moral traditions and legal systems recognize [[v-near|special obligations to dependents]], and the people concerned often have no one else. Childhood neglect has lasting effects on health and development. The figure is 95 because the case is nearly universal, but obligations are not unlimited: caregivers also need to [[a-selfcare|stay functional]], and duties to an abusive relative may be weaker or may be met through others.",
+  "how": [
+   "List who depends on you and what each needs weekly, then schedule those first.",
+   "Arrange backup care with family, neighbours or services before you need it.",
+   "Make a will and name guardians if children depend on you."
+  ],
+  "for": [
+   "The Adverse Childhood Experiences study (Felitti and colleagues 1998) linked childhood neglect and abuse to higher risk of many adult diseases.",
+   "Nearly every legal system imposes duties of support on parents, and many on adult children toward needy parents.",
+   "The UN Convention on the Rights of the Child, ratified by nearly every country, sets out children's claims to care and protection."
+  ],
+  "against": [
+   "Caregiving with no limits can harm the carer's health and, eventually, the dependent.",
+   "Obligations to relatives who were abusive are contested, and many people reasonably meet them through paid or public care.",
+   "Some optional goals, such as education or a better job, can serve dependents in the long run."
+  ],
+  "src": [
+   "Felitti et al. 1998, American Journal of Preventive Medicine",
+   "UN Convention on the Rights of the Child 1989"
+  ]
+ },
+ {
+  "id": "a-harm",
+  "s": "This means never seriously injuring, defrauding, exploiting or endangering others for your own gain, whether money, status, convenience or pleasure. It follows from two near-certain claims: [[v-suffering|intense suffering is bad]] and [[v-equal|everyone's suffering counts equally]], so your benefit cannot outweigh someone's serious harm just because it is yours. It is among the most widely shared moral rules across cultures and religions. The figure is 99 and not 100 only because edge cases exist: self-defence, fair competition that leaves rivals worse off, and choices where every option harms someone.",
+  "how": [
+   "Before a gain, ask who bears the cost and whether they agreed to it.",
+   "Refuse work or deals that depend on deceiving or endangering others.",
+   "If you have harmed someone, admit it and repair what you can."
+  ],
+  "for": [
+   "Curry, Mullins and Whitehouse 2019 found cooperative behaviours such as helping one's group and respecting others' property were rated morally good in every one of 60 societies with data.",
+   "Prohibitions on murder, theft and fraud appear in essentially every legal code and religious tradition.",
+   "Societies with low violence and fraud have higher trust and prosperity, consistent with Acemoglu and Robinson's institutional findings."
+  ],
+  "against": [
+   "What counts as \"serious\" harm is disputed, for example in hard bargaining or business competition.",
+   "Self-defence and defence of others can require harming an attacker; the rule targets harm for self-benefit, not protection."
+  ],
+  "src": [
+   "Curry, Mullins and Whitehouse 2019, Current Anthropology",
+   "Universal Declaration of Human Rights 1948"
+  ]
+ },
+ {
+  "id": "a-golden",
+  "s": "This means imagining yourself in the other person's place, with their needs and preferences, and treating them as you would want to be treated there. Versions appear in Confucian, Jewish, Christian, Islamic, Hindu and Buddhist teaching and in secular ethics. It is close to [[v-veil|choosing rules without knowing who you will be]], and it follows from [[v-equal|everyone counting equally]]. The figure is 95 because it is among the best-supported guides to fair conduct, but taken literally it can mislead: others may want different things than you, so the better reading is to treat people as they would reasonably want.",
+  "how": [
+   "Before acting, ask: how would I see this if I were on the receiving end?",
+   "Ask what the other person wants rather than assuming it matches your taste.",
+   "Apply the same standard to strangers and rivals as to friends."
+  ],
+  "for": [
+   "The rule appears independently in Confucius (Analects 15.24), Hillel (Talmud, Shabbat 31a), Matthew 7:12, the hadith collections and the Mahabharata.",
+   "Rawls 1971 and Harsanyi both modelled fair rules as those chosen without knowing one's own position, a formal relative of the golden rule.",
+   "Axelrod's tournaments found cooperative, reciprocating strategies like tit-for-tat performed best over repeated interactions."
+  ],
+  "against": [
+   "Kant objected that the rule cannot ground duties to oneself or justify punishment, since no criminal wishes to be punished.",
+   "Tastes differ, so treating others as you would like can impose your preferences; ask instead of assuming."
+  ],
+  "src": [
+   "Confucius, Analects 15.24",
+   "Rawls 1971, A Theory of Justice",
+   "Axelrod 1984, The Evolution of Cooperation"
+  ]
+ },
+ {
+  "id": "a-give",
+  "s": "This means that after essentials and an [[a-emergency|emergency fund]] are in place, you set a fixed percentage, such as 1, 5 or 10 percent of income, and give it regularly to causes that do a lot of good. The case rests on [[v-obligation|the duty of the well off to help those in extreme poverty]] and on evidence that [[l-giving|giving can raise the giver's happiness]]. A fixed rule beats waiting to feel generous. Many traditions already practise this, such as tithing and zakat. The figure is 75 because both supporting beliefs are contested, the happiness effect is modest, and people with low or unstable incomes may rightly give time instead.",
+  "how": [
+   "Pick a percentage you can sustain and set up an automatic monthly donation.",
+   "Raise the percentage by one point when your income rises.",
+   "Review where it goes once a year using an evaluator such as GiveWell."
+  ],
+  "for": [
+   "Singer 1972 argued that if we can prevent something very bad without sacrificing anything comparably important, we ought to.",
+   "GiveWell estimates its top charities save a life for roughly a few thousand dollars, so modest giving can have large effects.",
+   "Dunn, Aknin and Norton 2008 found people randomly assigned to spend money on others reported higher happiness than those who spent it on themselves."
+  ],
+  "against": [
+   "Later preregistered replications found smaller prosocial spending effects than early studies.",
+   "Some philosophers reject a strong duty to give, holding that charity is admirable but optional.",
+   "For people with low incomes or debt, saving and paying off high-interest debt may do more good first."
+  ],
+  "src": [
+   "Singer 1972, Famine, Affluence, and Morality",
+   "Dunn, Aknin and Norton 2008, Science",
+   "GiveWell cost-effectiveness analyses"
+  ]
+ },
+ {
+  "id": "a-effective",
+  "s": "This means comparing charities by what they achieve per unit of money, such as lives saved, illness prevented or income raised, using independent evaluators where possible, rather than giving by brand recognition or emotional appeal alone. Because [[v-charity|some charities do many times more good per dollar]], this choice can matter more than how much you give. The figure is 85 because the principle is well supported, but measurement favours easily counted outcomes, some valuable work such as advocacy or research is hard to evaluate, and giving to a local community you know can have its own value.",
+  "how": [
+   "Check a charity on an independent evaluator such as GiveWell or a national charity regulator.",
+   "Ask what outcome the charity produces and what it costs per unit.",
+   "Split giving if you like: most to proven programmes, some to causes close to you."
+  ],
+  "for": [
+   "Ord 2013, using the Disease Control Priorities dataset, found the most cost-effective global health interventions were thousands of times more effective than the least.",
+   "GiveWell's analyses estimate a few thousand dollars per life saved for top charities, far below typical charity costs per outcome.",
+   "Randomized trials of interventions such as malaria nets and deworming let donors compare impact directly."
+  ],
+  "against": [
+   "Hard-to-measure causes, such as policy reform or rights advocacy, may do great good but score poorly on per-dollar metrics.",
+   "Cost-effectiveness estimates carry large uncertainty and change as evidence updates.",
+   "Many religious and community traditions value giving to those near you, which builds trust and reciprocity."
+  ],
+  "src": [
+   "Ord 2013, The Moral Imperative toward Cost-Effectiveness in Global Health",
+   "GiveWell cost-effectiveness analyses",
+   "MacAskill 2015, Doing Good Better"
+  ]
+ },
+ {
+  "id": "a-animals",
+  "s": "This means choosing, where you can, food and products that cause less animal suffering: fewer animal products from intensive confinement systems, more plant foods, or higher-welfare sources. It rests on the near-consensus that [[v-animals|animal suffering matters]] and the more contested view that [[v-factory|factory farming is a very large moral problem]]. Reducing is easier than eliminating and still counts. The figure is 75 because individual impact on production is uncertain, nutrition and access vary, and pastoral, subsistence or low-income communities may have few alternatives.",
+  "how": [
+   "Replace animal products in a few meals a week with beans, lentils, tofu or other plant proteins.",
+   "When buying animal products, choose higher-welfare or pasture-raised sources if affordable.",
+   "Cut chicken and farmed fish first, since more animals are involved per kilogram."
+  ],
+  "for": [
+   "FAO data show over 70 billion land animals are slaughtered for food each year, most raised in intensive systems.",
+   "Poore and Nemecek 2018 found meat, aquaculture, eggs and dairy use about 83 percent of farmland but provide 18 percent of calories.",
+   "Major dietetic associations state that well-planned vegetarian diets are healthy for most people."
+  ],
+  "against": [
+   "Supply responds to demand only partly, so one person's choices may change little actual production.",
+   "Animal foods are key nutrition sources for many low-income and pastoral communities.",
+   "Views on animals' moral status differ across religions and philosophies, and the scale claim in [[v-factory]] is contested."
+  ],
+  "src": [
+   "Poore and Nemecek 2018, Science",
+   "FAO FAOSTAT livestock data",
+   "EAT-Lancet Commission 2019"
+  ]
+ },
+ {
+  "id": "a-future",
+  "s": "This means not wasting food, energy, water and materials without need, disposing of rubbish properly, and leaving parks, public toilets, shared kitchens and campsites as you would like to find them. [[v-future|Future generations matter]], and [[s-human|human emissions drive warming]], so waste has costs beyond the present. Visible care also sets norms that others follow. The figure is 80 because the individual effect of small actions is often modest, some green habits matter far less than a few big choices, and attention can be better spent on large decisions like housing, transport and voting.",
+  "how": [
+   "Carry a bag and bottle, and buy food you will actually eat.",
+   "Leave shared spaces cleaner than you found them.",
+   "Focus effort on large items: heating, cooling, transport and flights."
+  ],
+  "for": [
+   "Keizer, Lindenberg and Steg 2008 found that visible disorder such as litter and graffiti roughly doubled rates of littering and other norm violations.",
+   "Ostrom showed communities can manage shared resources well when members follow and enforce care norms.",
+   "IPCC assessments find demand-side changes in consumption could cut emissions substantially in some sectors."
+  ],
+  "against": [
+   "Individual waste reduction is small compared with policy and industry choices, and focus on it can distract from those.",
+   "Some low-waste choices cost time or money that people with low incomes do not have.",
+   "Some popular habits, like reusing plastic bags, matter far less than a single flight or car choice."
+  ],
+  "src": [
+   "Keizer, Lindenberg and Steg 2008, Science",
+   "Ostrom 1990, Governing the Commons",
+   "IPCC AR6 Working Group III"
+  ]
+ },
+ {
+  "id": "a-volunteer",
+  "s": "This means giving some time on a regular schedule, such as an hour a week or a few hours a month, to helping people directly: tutoring, mentoring, visiting isolated people, serving at a food bank or helping a neighbour. It can [[l-purpose|add a sense of purpose]] and, like [[l-giving|giving money]], may raise the helper's well-being. The figure is 70 because most health evidence is observational, healthier people volunteer more, some volunteering does little good, and people with heavy care or work loads may help more by giving money or meeting existing duties.",
+  "how": [
+   "Pick one regular commitment that fits your schedule and skills.",
+   "Prefer roles with a clear need, such as tutoring or visiting isolated older people.",
+   "Stop or change roles if the organization cannot use your time well."
+  ],
+  "for": [
+   "Okun, Yeung and Brown 2013, a meta-analysis, found volunteering in older adults linked with about a quarter lower mortality after adjusting for health and other factors.",
+   "Mogilner, Chance and Norton 2012 found that spending time helping others made people feel they had more time, not less.",
+   "Mentoring programmes such as Big Brothers Big Sisters showed modest gains for youth in randomized evaluations."
+  ],
+  "against": [
+   "Observational links between volunteering and health are partly reverse causation: healthy, connected people volunteer more.",
+   "Some short-term volunteering, such as poorly run volunteer tourism, can burden host communities.",
+   "For high earners, donating money may achieve more than the same hours volunteered."
+  ],
+  "src": [
+   "Okun, Yeung and Brown 2013, Psychology and Aging",
+   "Mogilner, Chance and Norton 2012, Psychological Science"
+  ]
+ },
+ {
+  "id": "a-repay",
+  "s": "This means paying back loans on time, returning favours, and telling the people who helped you, by word, note or deed, that it mattered. Because [[y-reciprocity|people return the treatment they receive]], honoured debts sustain trust, credit and future help, and unpaid ones damage relationships and reputations. Expressing gratitude also benefits the one who expresses it. The figure is 90 because the advice fits almost everyone, with exceptions for predatory or fraudulent debts, favours used as manipulation, and people who have exploited you.",
+  "how": [
+   "List debts and promises owed, and set dates to settle each.",
+   "Send a short thank-you message within a day of real help.",
+   "Once a year, write to someone who shaped your life and tell them how."
+  ],
+  "for": [
+   "Seligman and colleagues 2005 found a gratitude visit, delivering a thank-you letter in person, raised happiness for about a month.",
+   "Algoe's research found expressed gratitude strengthens relationships by signalling that the helper is valued.",
+   "Credit records in most countries track repayment, and default raises future borrowing costs or blocks access."
+  ],
+  "against": [
+   "Some debts are predatory or illegal, and paying them before essentials can harm families; seek debt advice.",
+   "Cialdini showed reciprocity can be exploited by salespeople and manipulators who give small favours to extract large ones.",
+   "Gratitude exercises have smaller effects in some later studies and should not be forced."
+  ],
+  "src": [
+   "Seligman et al. 2005, American Psychologist",
+   "Algoe 2012, Social and Personality Psychology Compass",
+   "Cialdini 1984, Influence"
+  ]
+ },
+ {
+  "id": "a-balance",
+  "s": "This means a simple order of priorities: first [[a-selfcare|secure your own basics]], then [[a-dependents|meet your duties to those who rely on you]], then split what is left of your time and money between your own growth and helping others, for example by [[a-give|giving a fixed share]]. A rule prevents both burnout from endless giving and drift into pure self-interest. The figure is 70 because the ordering is sensible, but the right split differs greatly by person, income and moral tradition, and no rule settles exactly how much surplus to give away.",
+  "how": [
+   "Write your current split of spare hours and money between growth and helping.",
+   "Pick a target ratio, such as 80 to 20, and review it yearly.",
+   "Increase the helping share as income and free time rise."
+  ],
+  "for": [
+   "Caregiver research, such as Pinquart and Sorensen 2003, shows that neglecting one's own basics harms both carer and cared-for.",
+   "Many traditions use fixed proportions, such as tithing, zakat and the Giving What We Can pledge, which makes giving sustainable.",
+   "Precommitment rules reduce reliance on willpower and protect against both guilt and drift."
+  ],
+  "against": [
+   "Some moral views, such as Singer's, imply giving far more than a modest share of surplus.",
+   "Others hold that personal projects deserve more weight than any fixed rule allows.",
+   "The line between basics and surplus is fuzzy and easy to move in one's own favour."
+  ],
+  "src": [
+   "Singer 1972, Famine, Affluence, and Morality",
+   "Pinquart and Sorensen 2003, Psychology and Aging",
+   "Giving What We Can pledge"
+  ]
+ }
+]

@@ -1,0 +1,690 @@
+[
+ {
+  "id": "a-smoke",
+  "s": "This means never starting, and if you already smoke, making quitting your top health priority, however old you are and however many times you have tried before. Smoking [[s-smoking|causes lung cancer]] as well as heart disease, stroke, and chronic lung disease, and it kills up to half of long-term users. Quitting pays off at every age: in the British Doctors Study, even stopping at 60 gained about three years of life. The number sits at near certainty because the harms are huge, well established, and reversible in large part; the small remainder covers edge cases rather than any real doubt about the harm.",
+  "how": [
+   "Set a quit date within the next two weeks and tell people close to you.",
+   "Use proven aids: nicotine replacement, varenicline, or cytisine where available, plus a quitline or counseling.",
+   "If you slip, treat it as practice; most people who quit for good needed several attempts."
+  ],
+  "for": [
+   "Doll et al. 2004: British doctors who smoked died about 10 years earlier than non-smokers; quitting at 60, 50, 40, or 30 gained about 3, 6, 9, or 10 years.",
+   "WHO: tobacco kills more than 8 million people a year, including about 1.3 million non-smokers exposed to second-hand smoke.",
+   "Cochrane reviews find that nicotine replacement therapy and varenicline each substantially raise long-term quit rates compared with placebo."
+  ],
+  "against": [
+   "Quitting can bring weight gain, irritability, and low mood for weeks; these costs are real, though far smaller than the risks of continuing.",
+   "For people who cannot give up nicotine, switching completely to non-combustible products such as vaping is likely much less harmful, though not risk-free."
+  ],
+  "src": [
+   "Doll et al. 2004, Mortality in relation to smoking: 50 years' observations on male British doctors, BMJ",
+   "WHO tobacco fact sheet",
+   "US Surgeon General 2020, Smoking Cessation"
+  ]
+ },
+ {
+  "id": "a-alcohol",
+  "s": "In practice: keep drinking light and occasional, or skip it; avoid binges; and never drive or operate machinery after drinking. [[s-alcohol-harm|Heavy drinking]] is clearly harmful, and drink driving endangers others as well as yourself, so those parts of the advice are near certain. The idea that light drinking protects the heart is weaker than it once looked ([[s-alcohol]], about 60%), which removes the main health argument for regular moderate drinking. The number is 90 rather than higher because the harm from very light drinking is small, and some people value its social role enough that an occasional drink is a reasonable choice.",
+  "how": [
+   "Decide your limit before you go out, and alternate alcoholic drinks with water or soft drinks.",
+   "Keep several alcohol-free days each week.",
+   "Arrange a sober driver, public transport, or a taxi before you start drinking."
+  ],
+  "for": [
+   "GBD 2016 Alcohol Collaborators (Lancet 2018): alcohol caused about 2.8 million deaths in 2016, and the level of drinking that minimized overall health loss was zero.",
+   "Stockwell et al. 2016 meta-analysis: after correcting for flawed comparison groups, low-volume drinkers showed no lower mortality than lifelong abstainers.",
+   "The WHO cancer agency classifies alcohol as a Group 1 carcinogen; breast cancer risk rises even at low intake."
+  ],
+  "against": [
+   "The absolute risk from one or two drinks a week is very small, and some analyses still find slightly lower heart disease risk at low intake.",
+   "Moderate drinking is woven into social and religious life in many cultures, and abstaining can carry social costs there."
+  ],
+  "src": [
+   "GBD 2016 Alcohol Collaborators, Lancet 2018",
+   "Stockwell et al. 2016, Journal of Studies on Alcohol and Drugs",
+   "WHO Global status report on alcohol and health"
+  ]
+ },
+ {
+  "id": "a-drugs",
+  "s": "This means not using recreational drugs, and being especially wary of opioids and of any pill or powder not dispensed by a pharmacy, since street supplies are often contaminated with fentanyl or other potent substances. For people who do use, the harm reduction parts (never using alone, never mixing depressants such as opioids, alcohol, and benzodiazepines) prevent many deaths. The rating rests on [[r-science|toxicology and overdose data]], not moral judgment. It is 90 rather than higher because risks vary hugely between substances, and some, used rarely and carefully, cause less harm than heavy drinking. Anyone already dependent should see [[a-p-addiction]].",
+  "how": [
+   "If you use, carry naloxone where available and make sure someone nearby knows how to give it.",
+   "Use drug checking services or test strips where legal, and start with a small dose.",
+   "Never combine opioids, alcohol, benzodiazepines, or other sedatives."
+  ],
+  "for": [
+   "CDC: US drug overdose deaths exceeded 100,000 a year in 2021 and 2022, driven mainly by illicitly made fentanyl.",
+   "Combining opioids with alcohol or benzodiazepines sharply raises the risk of fatal breathing suppression.",
+   "WHO 2014 guidance recommends naloxone for people likely to witness an overdose, because many overdoses happen with others nearby who could respond."
+  ],
+  "against": [
+   "Nutt, King and Phillips 2010 rated alcohol as more harmful overall than several illegal drugs, so a blanket rule can misjudge relative risk.",
+   "Psilocybin and MDMA have shown promise in supervised clinical trials, though this does not make unsupervised use safe."
+  ],
+  "src": [
+   "CDC National Center for Health Statistics, drug overdose deaths data",
+   "Nutt, King & Phillips 2010, Drug harms in the UK: a multicriteria decision analysis, Lancet",
+   "WHO 2014, Community management of opioid overdose"
+  ]
+ },
+ {
+  "id": "a-gamble",
+  "s": "Gambling here means betting money on outcomes you cannot control: casinos, lotteries, sports betting, slot machines, and similar. Operators set the odds so that players lose on average; that is [[r-math-true|arithmetic]], not opinion, and no betting system turns a negative expected value positive over many bets. Treating gambling as paid entertainment means setting a small budget you can afford to lose and stopping when it is gone. The number is 90 rather than higher because occasional small bets are harmless for most people; the danger lies mainly in chasing losses and in the minority who develop gambling disorder.",
+  "how": [
+   "Set a fixed entertainment budget before you start, and leave cards and savings access at home.",
+   "Never chase losses or borrow money to gamble.",
+   "If you notice losing control, use self-exclusion schemes, deposit limits, or blocking software."
+  ],
+  "for": [
+   "House edges are built in: a European roulette wheel returns about 97.3% of stakes over time, an American wheel about 94.7%.",
+   "Lotteries pay out much less in prizes than they take in, since part of the revenue funds operators and governments.",
+   "The Lancet Public Health Commission on gambling (2024) documents harms to finances, mental health, and families, growing with online betting."
+  ],
+  "against": [
+   "Some games such as poker involve real skill, and a few players profit, though mostly at other players' expense.",
+   "Small social bets among friends rarely cause harm and can be a pleasant shared activity."
+  ],
+  "src": [
+   "Lancet Public Health Commission on gambling, 2024",
+   "American Psychiatric Association, DSM-5 criteria for gambling disorder"
+  ]
+ },
+ {
+  "id": "a-environment",
+  "s": "This means shaping your surroundings so the easy path is the good one: keeping snacks out of sight, charging the phone in another room, laying out running shoes, or making savings automatic. Because [[y-habits|much behavior is cued by context]], changing the context changes behavior more reliably than trying harder. The idea does not depend on [[y-depletion|ego depletion]], which has largely failed replication; in-the-moment willpower is simply unreliable. The number is 85 rather than higher because the effect of any single nudge is often modest, and published estimates are inflated by publication bias.",
+  "how": [
+   "Remove one frequent temptation from easy reach at home and at work.",
+   "Make the good option the default: automatic savings, a filled water bottle, a packed gym bag.",
+   "Add friction to unwanted habits, such as logging out of apps or moving them off the home screen."
+  ],
+  "for": [
+   "Wood and Neal 2007 and later work: habits are triggered by context cues, often regardless of current intentions.",
+   "Madrian and Shea 2001: automatic enrollment in a US retirement savings plan sharply raised participation among new employees.",
+   "Hofmann et al. 2012: people high in self-control reported meeting fewer temptations, rather than winning more battles against them."
+  ],
+  "against": [
+   "Maier et al. 2022 found little evidence for nudges overall after adjusting for publication bias, so specific tricks may do less than claimed.",
+   "Not everyone controls their surroundings; shared housing, poverty, or rigid workplaces limit how much can be rearranged."
+  ],
+  "src": [
+   "Wood & Neal 2007, A new look at habits and the habit-goal interface, Psychological Review",
+   "Thaler & Sunstein 2008, Nudge",
+   "Madrian & Shea 2001, Quarterly Journal of Economics",
+   "Hofmann et al. 2012, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "a-habit",
+  "s": "This means tying a new behavior to something you already do every day (after brushing your teeth, two minutes of stretching) and starting with a version so small that skipping it would feel silly. Repeating a behavior in a stable context makes it increasingly automatic, as [[y-habits]] describes, and a fixed cue works like an [[y-planning|if-then plan]]. The number is 85 rather than higher because habit formation takes longer than popular claims suggest and varies widely between people, and tiny starts only pay off if they are later scaled up.",
+  "how": [
+   "Pick an anchor you never skip, such as morning coffee, and do the new habit right after it.",
+   "Start with a two-minute version and grow it only once it feels automatic.",
+   "Track repetitions on a calendar; if you miss a day, simply resume the next."
+  ],
+  "for": [
+   "Lally et al. 2010: automaticity for a new daily behavior took a median of 66 days, ranging from 18 to 254, and single missed days did not derail progress.",
+   "Gardner, Lally and Wardle 2012 review: repeating a behavior in a consistent context is the core mechanism of habit formation.",
+   "Wood and Neal: habits are triggered by context cues, so stable cues produce more reliable behavior than motivation alone."
+  ],
+  "against": [
+   "Starting very small can stall at a token level that brings little real benefit.",
+   "Fixed routines suit people with predictable days; shift workers, carers, and frequent travelers may need flexible cues instead."
+  ],
+  "src": [
+   "Lally et al. 2010, European Journal of Social Psychology",
+   "Gardner, Lally & Wardle 2012, Making health habitual, British Journal of General Practice",
+   "Wood & Rünger 2016, Psychology of Habit, Annual Review of Psychology"
+  ]
+ },
+ {
+  "id": "a-ifthen",
+  "s": "This means turning a vague goal (exercise more) into a plan that names the situation and the response: when I get home on Monday, Wednesday, and Friday, I will change and walk for 20 minutes. Spelling out when and where hands the start of the action to the situation, so it relies less on remembering or deciding in the moment. The belief that [[y-planning|if-then plans raise follow-through]] is well supported. The number is 85 rather than higher because real-world effects are smaller than laboratory ones, and plans cannot supply motivation a person lacks.",
+  "how": [
+   "Write the plan as: when [situation], I will [action] at [place].",
+   "Add a backup plan for the likeliest obstacle: if it rains, I will walk indoors.",
+   "Put the plan in your calendar or next to the cue so you see it."
+  ],
+  "for": [
+   "Gollwitzer and Sheeran 2006: a meta-analysis of 94 studies found a medium to large effect of implementation intentions on goal attainment (d about 0.65).",
+   "Milkman et al. 2011: prompting employees to write down the date and time they planned to get a flu shot raised vaccination by about 4 percentage points.",
+   "Effects appear across many domains, including health behaviors, studying, and attending appointments."
+  ],
+  "against": [
+   "Effect sizes likely shrink after accounting for publication bias and messy real-world settings, as with many behavioral interventions.",
+   "Plans help with starting, not with goals you do not really hold; they cannot replace motivation, time, or money."
+  ],
+  "src": [
+   "Gollwitzer & Sheeran 2006, Advances in Experimental Social Psychology",
+   "Milkman et al. 2011, PNAS"
+  ]
+ },
+ {
+  "id": "a-pleasure",
+  "s": "This means savoring good food, music, sex, travel, or rest without guilt, while not making the pursuit of the next pleasure the main organizing aim of your life. Because people [[y-hedonic|adapt to most gains]], pleasure-seeking tends to need ever more to feel the same. [[l-relationships|Close relationships]] and a [[l-purpose|sense of purpose]] predict lasting well-being and health better. The number is 70 because the evidence is largely correlational, what counts as purpose varies across people and cultures, and some people, especially those who overwork or deny themselves, need more pleasure, not less.",
+  "how": [
+   "Slow down and savor pleasures you already have instead of escalating them.",
+   "Each week, put time into at least one relationship and one meaningful project.",
+   "Notice when a pleasure has turned into a compulsion, and cut back there first."
+  ],
+  "for": [
+   "Brickman, Coates and Janoff-Bulman 1978: lottery winners were not much happier than comparison participants some time after winning.",
+   "Harvard Study of Adult Development: the warmth of relationships predicted later health and happiness better than wealth or fame.",
+   "Hill and Turiano 2014: greater purpose in life predicted lower mortality over 14 years, after adjusting for other factors."
+  ],
+  "against": [
+   "Adaptation is incomplete: Lucas and others found lasting drops in well-being after disability or unemployment, so circumstances and pleasures still matter.",
+   "Pleasure and meaning overlap heavily, and splitting them neatly is partly a philosophical choice rather than a finding."
+  ],
+  "src": [
+   "Brickman, Coates & Janoff-Bulman 1978, Journal of Personality and Social Psychology",
+   "Diener, Lucas & Scollon 2006, Beyond the hedonic treadmill, American Psychologist",
+   "Hill & Turiano 2014, Psychological Science",
+   "Waldinger & Schulz 2023, The Good Life"
+  ]
+ },
+ {
+  "id": "a-mistakes",
+  "s": "This means saying plainly when you got something wrong, repairing what you can, and learning the lesson, without drawn out self-punishment. It applies the view that people are [[m-compat|responsible for their choices]] while [[v-actions|judging the action rather than the whole person]], including yourself. Quick admission keeps small errors from growing and preserves trust, while harsh self-blame tends to produce hiding and defensiveness. The number is 85 rather than higher because admissions can carry legal or job risks in some settings, and the evidence on self-compassion, though promising, comes mostly from short-term studies.",
+  "how": [
+   "Name the mistake specifically, take responsibility, and say what you will do to fix it.",
+   "Ask what to change so it does not happen again, then let it go.",
+   "Talk to yourself as you would to a friend who made the same error."
+  ],
+  "for": [
+   "Tangney and colleagues: guilt focused on a specific behavior predicts making amends, while shame about the whole self predicts hiding and defensiveness.",
+   "Breines and Chen 2012: people prompted toward self-compassion after a failure studied longer and were more motivated to improve.",
+   "Kachalia et al. 2010: a hospital program of disclosing errors and offering compensation was followed by fewer claims and lower legal costs."
+  ],
+  "against": [
+   "In legal disputes, admissions can be used against you; get advice before admitting liability in serious matters.",
+   "Some workplaces punish admitted errors, so the personal cost can be real where blame cultures persist."
+  ],
+  "src": [
+   "Tangney, Stuewig & Mashek 2007, Moral emotions and moral behavior, Annual Review of Psychology",
+   "Breines & Chen 2012, Personality and Social Psychology Bulletin",
+   "Kachalia et al. 2010, Annals of Internal Medicine"
+  ]
+ },
+ {
+  "id": "a-tidy",
+  "s": "This means keeping your home orderly enough that you can find things, cook, rest, and leave on time without hunting for keys or papers. Fixed places for frequently used items turn finding them into a [[y-habits|context-cued habit]] rather than a memory task. The number is 65 because the direct evidence is thin: studies link cluttered, stressful homes with worse mood, but the direction of cause is unclear, and the benefit depends heavily on the person. Excessive tidying costs time, and moderate mess does no harm to many people.",
+  "how": [
+   "Give keys, wallet, and important documents one fixed spot near the door.",
+   "Spend ten minutes a day resetting the main rooms.",
+   "If space is tight, let go of items you have not used in a year."
+  ],
+  "for": [
+   "Saxbe and Repetti 2010: women who described their homes as cluttered showed flatter daily cortisol patterns and more depressed mood over the day.",
+   "McMains and Kastner 2011: multiple visual stimuli compete for attention in the visual cortex, so clutter can make focusing harder.",
+   "Fixed storage places reduce time lost searching for things, a small but daily cost."
+  ],
+  "against": [
+   "Vohs, Redden and Rahinel 2013 found a messy room prompted more creative ideas, while a tidy one prompted more conventional choices.",
+   "Tidiness standards vary by culture and person; pressure to keep a perfect home can itself cause stress and conflict."
+  ],
+  "src": [
+   "Saxbe & Repetti 2010, Personality and Social Psychology Bulletin",
+   "McMains & Kastner 2011, Journal of Neuroscience",
+   "Vohs, Redden & Rahinel 2013, Psychological Science"
+  ]
+ },
+ {
+  "id": "a-hygiene",
+  "s": "This means washing hands with soap and water before eating or preparing food and after using the toilet, plus basic personal care such as bathing, clean clothes, and dental hygiene. Germ theory and a long record of [[r-science|controlled studies]] show that hand washing interrupts the spread of diarrheal and respiratory infections, which still kill many people worldwide, especially young children. The number is 95 because the evidence is strong and the cost is tiny; the remaining doubt concerns overdoing it, such as excessive washing that damages skin, rather than the basic practice.",
+  "how": [
+   "Wash with soap for about 20 seconds, covering the backs of hands, between fingers, and nails.",
+   "Use alcohol-based hand rub when soap and water are not available.",
+   "Keep soap by every sink, including in the kitchen."
+  ],
+  "for": [
+   "Curtis and Cairncross 2003 review: hand washing with soap was associated with roughly 42 to 47 percent lower risk of diarrheal disease.",
+   "Aiello et al. 2008 meta-analysis: hand hygiene interventions reduced gastrointestinal illness by about 31% and respiratory illness by about 21%.",
+   "WHO and national health agencies recommend hand washing as a core measure for preventing infection."
+  ],
+  "against": [
+   "Antibacterial soaps add no benefit over plain soap at home; in 2016 the US FDA banned triclosan and similar agents from consumer hand washes.",
+   "Excessive washing can cause dermatitis, and compulsive washing can be a sign of obsessive compulsive disorder."
+  ],
+  "src": [
+   "Curtis & Cairncross 2003, Lancet Infectious Diseases",
+   "Aiello et al. 2008, American Journal of Public Health",
+   "WHO guidelines on hand hygiene"
+  ]
+ },
+ {
+  "id": "a-listen",
+  "s": "This means treating a conversation first as a chance to learn what the other person thinks and feels: asking open questions, letting them finish, and checking your understanding (so you are saying...) before offering advice or disagreement. It rests on the finding that [[y-listening|people like and trust attentive listeners]] and on the plain fact that [[r-others|others have inner lives]] as rich as yours. Understanding first also makes your own view more accurate and better received. The number is 90 because the evidence is consistent, though summaries can feel formulaic and sometimes people just want a quick answer.",
+  "how": [
+   "Ask at least one follow-up question before sharing your own view.",
+   "Summarize what you heard in a sentence and ask whether you got it right.",
+   "Stop planning your reply while the other person is still talking."
+  ],
+  "for": [
+   "Huang et al. 2017: in conversations and speed dates, people who asked more questions, especially follow-up questions, were liked more.",
+   "Itzchakov, Kluger and colleagues: speakers who were listened to well became less defensive and more open to considering other views.",
+   "Marvel et al. 1999: physicians redirected patients' opening statements after about 23 seconds on average, often before all concerns were raised."
+  ],
+  "against": [
+   "Too many questions can feel like an interrogation, and norms for directness, silence, and turn-taking differ across cultures.",
+   "In emergencies or simple practical exchanges, a quick answer is more useful than careful summarizing."
+  ],
+  "src": [
+   "Huang et al. 2017, It doesn't hurt to ask, Journal of Personality and Social Psychology",
+   "Kluger & Itzchakov 2022, The power of listening at work, Annual Review of Organizational Psychology and Organizational Behavior",
+   "Marvel et al. 1999, JAMA"
+  ]
+ },
+ {
+  "id": "a-honest",
+  "s": "This means not saying things you believe are false, including convenient small lies, while keeping your right to privacy: you can say you would rather not talk about something. It follows from the view that [[v-honesty|honesty is right in almost all situations]], with deception reserved for preventing serious harm. A record of truthfulness builds trust that is slow to rebuild once lost, and lies tend to require further lies. The number is 90 rather than higher because tactful white lies sometimes protect feelings at little cost, and in rare cases, such as hiding someone from a violent pursuer, lying is right.",
+  "how": [
+   "When tempted to lie, choose a true alternative: decline to answer, or share an honest but kind part.",
+   "Deliver hard truths with care: in private, specific, and focused on what can change.",
+   "If you have lied, correct it soon rather than building on it."
+  ],
+  "for": [
+   "Mayer, Davis and Schoorman 1995: integrity, including telling the truth and keeping one's word, is one of the core bases of trust.",
+   "DePaulo et al. 1996 diary studies: people reported lying in roughly one in five social interactions and rated those interactions as less pleasant and intimate.",
+   "Research by Vrij and colleagues shows lying is cognitively harder than telling the truth, since a liar must track and maintain a false story."
+  ],
+  "against": [
+   "Levine and Schweitzer found that prosocial lies told to benefit another person can increase trust, so kind white lies are not always harmful.",
+   "Blunt honesty without tact can wound, and cultures differ in how much indirectness counts as polite rather than deceptive."
+  ],
+  "src": [
+   "Mayer, Davis & Schoorman 1995, Academy of Management Review",
+   "DePaulo et al. 1996, Lying in everyday life, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "a-kind",
+  "s": "This means basic warmth and respect toward everyone: greeting, thanking, being patient, and not treating waiters, cleaners, or strangers worse than people with status. It follows from the view that [[v-equal|everyone's well-being matters equally]], and it pays off because [[y-reciprocity|people return the treatment they receive]], so courtesy builds goodwill across a lifetime of encounters. Kindness also tends to lift the mood of the person who gives it. The number is 95 because the costs are small and the benefits broad; the main caveat is that kindness should never mean tolerating abuse or exploitation.",
+  "how": [
+   "Say please and thank you, and use people's names where it is welcome.",
+   "Treat service staff with the same courtesy you would show an employer.",
+   "Do one small, unasked kindness each day."
+  ],
+  "for": [
+   "Curry et al. 2018 meta-analysis: performing acts of kindness gave a small to medium boost to the giver's well-being.",
+   "Dunn, Aknin and Norton 2008: spending money on others raised happiness more than spending it on oneself.",
+   "Reciprocity is among the most robust findings in social science, observed across cultures and in economic games."
+  ],
+  "against": [
+   "Kindness without boundaries can slide into people-pleasing or invite exploitation by those who do not reciprocate.",
+   "Some effects, such as the size of the well-being boost from giving, look smaller in replications than in early studies."
+  ],
+  "src": [
+   "Curry et al. 2018, Journal of Experimental Social Psychology",
+   "Dunn, Aknin & Norton 2008, Science",
+   "Fehr & Gächter 2000, Fairness and retaliation: the economics of reciprocity, Journal of Economic Perspectives"
+  ]
+ },
+ {
+  "id": "a-names",
+  "s": "This means learning names on first meeting, noticing something the person cares about (a child starting school, a sick parent, a project), and asking about it next time. Being remembered signals that someone matters, which fits the finding that [[y-listening|attentive interest builds liking and trust]]. Since memory is unreliable, [[y-offload|writing it down]], for example in a phone contact note, is a practical aid rather than a trick. The number is 80 because direct evidence that this specific habit improves relationships is limited, and notes can feel calculating if they replace genuine interest.",
+  "how": [
+   "Repeat a name aloud when you hear it, and use it once during the conversation.",
+   "Afterward, add a line to their contact entry: where you met and one thing they care about.",
+   "Before seeing them again, glance at the note and ask a follow-up question."
+  ],
+  "for": [
+   "Huang et al. 2017: follow-up questions, which depend on remembering what someone said, were the type of question most linked to being liked.",
+   "Carmody and Lewis 2006: hearing one's own name activates attention and self-related brain regions more than hearing other names.",
+   "Risko and Gilbert 2016: moving information into external reminders reliably reduces forgetting compared with relying on memory."
+  ],
+  "against": [
+   "Keeping notes on people can feel intrusive if discovered, and may raise data protection issues in work settings.",
+   "Some people, including those with face blindness or memory difficulties, find names very hard; asking again honestly is fine."
+  ],
+  "src": [
+   "Huang et al. 2017, Journal of Personality and Social Psychology",
+   "Risko & Gilbert 2016, Cognitive offloading, Trends in Cognitive Sciences",
+   "Carmody & Lewis 2006, Brain Research"
+  ]
+ },
+ {
+  "id": "a-initiate",
+  "s": "This means not waiting to be invited: sending the first message, proposing a specific next meeting, and following up after someone shares news. Many people hold back, each assuming the other is less interested than they really are, so friendships fade by default. Taking initiative counters [[l-lonely|loneliness]], which carries real health risk, and [[y-reciprocity|reciprocity]] means warmth offered is usually returned. The number is 80 because some people will not respond, norms about who should reach out differ across cultures and hierarchies, and long one-sided effort is a sign to invest elsewhere.",
+  "how": [
+   "Each week, message one person you have not seen in a while.",
+   "End each meeting by proposing a concrete next date.",
+   "When someone shares news, follow up within a few days to ask how it went."
+  ],
+  "for": [
+   "Liu, Rim, Min and Min 2022: people consistently underestimated how much others appreciated being unexpectedly reached out to.",
+   "Boothby et al. 2018: after conversations, people underestimated how much their partner liked them, a bias called the liking gap.",
+   "Hall 2019: moving from acquaintance to casual friend took roughly 50 hours together, and to close friend over 200, so someone has to arrange the time."
+  ],
+  "against": [
+   "Persistent initiative toward someone who never reciprocates can become intrusive; respect clear signs of disinterest.",
+   "Most of these studies use Western, often student, samples, so the size of the effects elsewhere is less certain."
+  ],
+  "src": [
+   "Liu, Rim, Min & Min 2022, The surprise of reaching out, Journal of Personality and Social Psychology",
+   "Boothby et al. 2018, The liking gap in conversations, Psychological Science",
+   "Hall 2019, How many hours does it take to make a friend?, Journal of Social and Personal Relationships"
+  ]
+ },
+ {
+  "id": "a-friends",
+  "s": "This means seeing friends and family face to face on a regular rhythm, such as a weekly meal or walk, and guarding that time against work and screens. [[l-relationships|Close relationships]] are among the strongest predictors of happiness and long life, and [[l-lonely|chronic loneliness]] raises mortality risk. In-person contact offers touch, shared activity, and fuller attention that messages lack. The number is 90 rather than higher because much of the evidence is observational, the quality of relationships matters more than their quantity, and time with harmful relatives may do more harm than good.",
+  "how": [
+   "Set a recurring date with close friends or family, such as a weekly meal.",
+   "Put social time in your calendar first, then fit other tasks around it.",
+   "Combine time together with things you already do: walking, cooking, exercise, worship, or errands."
+  ],
+  "for": [
+   "Holt-Lunstad, Smith and Layton 2010: across 148 studies and about 308,000 people, stronger social relationships were linked to roughly 50% higher odds of survival.",
+   "Holt-Lunstad et al. 2015: loneliness and social isolation were associated with about 26% and 29% higher mortality.",
+   "Harvard Study of Adult Development: people most satisfied with their relationships at 50 were the healthiest at 80."
+  ],
+  "against": [
+   "Healthier people find it easier to socialize, so part of the association runs from health to relationships rather than the reverse.",
+   "For people with abusive or very conflictual families, time with chosen friends may matter more than family contact."
+  ],
+  "src": [
+   "Holt-Lunstad, Smith & Layton 2010, PLoS Medicine",
+   "Holt-Lunstad et al. 2015, Perspectives on Psychological Science",
+   "Waldinger & Schulz 2023, The Good Life"
+  ]
+ },
+ {
+  "id": "a-forgive",
+  "s": "This means saying sorry promptly and sincerely when you cause harm, and letting go of resentment toward people who wrong you, while still learning from what happened. Forgiving is not the same as trusting: someone who keeps causing harm can be forgiven and still kept at a distance. Since [[y-reciprocity|people return the treatment they receive]], apology and forgiveness tend to restore cooperation, and [[v-actions|judging the act rather than the person]] makes both easier. The number is 80 because forgiveness can be used to pressure victims, and in ongoing relationships too much forgiveness can allow repeated harm.",
+  "how": [
+   "Apologize specifically: name what you did, acknowledge its effect, and offer to repair it.",
+   "When resentment returns, recall the other person's full humanity rather than replaying the offense.",
+   "Decide about trust separately: forgiving someone does not oblige you to give them access again."
+  ],
+  "for": [
+   "Witvliet, Ludwig and Vander Laan 2001: rehearsing grudges raised heart rate, blood pressure, and negative emotion compared with imagining forgiving responses.",
+   "Wade et al. 2014 meta-analysis: forgiveness interventions increased forgiveness and reduced depression and anxiety.",
+   "Axelrod's tournaments of the repeated prisoner's dilemma: the most successful strategies retaliated against defection but forgave quickly."
+  ],
+  "against": [
+   "McNulty 2011: among newlyweds, more forgiving spouses faced continued psychological aggression from their partners, so forgiveness can enable harm.",
+   "Pressure to forgive quickly can silence victims of serious wrongs; forgiveness is a choice, not an obligation."
+  ],
+  "src": [
+   "Witvliet, Ludwig & Vander Laan 2001, Psychological Science",
+   "Wade et al. 2014, Journal of Consulting and Clinical Psychology",
+   "McNulty 2011, Personality and Social Psychology Bulletin",
+   "Axelrod 1984, The Evolution of Cooperation"
+  ]
+ },
+ {
+  "id": "a-anger",
+  "s": "This means noticing anger rising and delaying words or actions until your body settles: step away, breathe slowly, and return to the issue later. It applies the broader rule to [[a-emotion-decide|postpone decisions made in strong emotion]]. Anger narrows attention, increases risk-taking, and makes hurtful things easy to say and hard to take back. The number is 85 rather than higher because anger can signal a real injustice that needs addressing, the pause can turn into permanent avoidance, and in emergencies there is no time to wait.",
+  "how": [
+   "Agree on a signal with people close to you for pausing a conflict, and say when you will return.",
+   "During the pause, slow your breathing or walk; avoid venting that rehearses the anger.",
+   "Come back within a day and raise the issue calmly and specifically."
+  ],
+  "for": [
+   "Bushman 2002: venting by hitting a punching bag while thinking about the provoker increased anger and aggression compared with doing nothing.",
+   "Kjærvik and Bushman 2024 meta-analysis: activities that lower arousal, such as slow breathing and relaxation, reduced anger, while arousing ones did not.",
+   "Gottman's couple research: physiological flooding during conflict predicts escalation, and short breaks to calm down help."
+  ],
+  "against": [
+   "Habitually suppressing emotion is linked to worse social functioning (Gross and John 2003), so the pause must lead back to the issue.",
+   "When someone faces immediate danger or injustice, a strong, quick response can be appropriate."
+  ],
+  "src": [
+   "Bushman 2002, Personality and Social Psychology Bulletin",
+   "Kjærvik & Bushman 2024, Clinical Psychology Review",
+   "Gross & John 2003, Journal of Personality and Social Psychology",
+   "Gottman & Silver 1999, The Seven Principles for Making Marriage Work"
+  ]
+ },
+ {
+  "id": "a-feedback",
+  "s": "This means describing what someone did and its effect (the report had three errors, and the client noticed) rather than who they are (you are careless), saying it one to one, and suggesting what would work better. Praise for good work can be shared in front of others. It applies the view that [[v-actions|actions, not people, are the right target of judgment]]. Criticism aimed at the person, or delivered publicly, tends to trigger shame and defensiveness, so the message gets lost. The number is 80 because cultures and individuals differ, some people dislike public praise, and safety problems sometimes need correcting on the spot.",
+  "how": [
+   "Describe the specific behavior, its effect, and what you would like instead.",
+   "Give criticism in private and soon after the event.",
+   "Ask before praising someone publicly if you think they may dislike the attention."
+  ],
+  "for": [
+   "Kluger and DeNisi 1996 meta-analysis: feedback improved performance on average, but over a third of effects were negative, especially when feedback drew attention to the self rather than the task.",
+   "Tangney's research: shame about the whole self predicts defensiveness and anger, while guilt about a specific act predicts repair."
+  ],
+  "against": [
+   "Some people and cultures prefer modesty and find public praise embarrassing, while some workplaces expect criticism to be given openly.",
+   "Separating act from person is harder with long-repeated behavior, which can reasonably say something about character."
+  ],
+  "src": [
+   "Kluger & DeNisi 1996, Psychological Bulletin",
+   "Tangney, Stuewig & Mashek 2007, Annual Review of Psychology"
+  ]
+ },
+ {
+  "id": "a-consent",
+  "s": "This means not touching, photographing, or pressing closeness on people who have not clearly agreed, and stopping when someone hesitates, pulls back, or says no, including partners and relatives. It also covers personal space, privacy, and belongings. It follows from [[v-equal|equal moral worth]]: each person decides about their own body. Physical and sexual violations cause lasting harm, while asking costs little. The number is 99 because the principle is nearly universal; the small remainder covers ordinary greeting customs, caring for young children, and emergencies such as helping an unconscious person, where explicit consent is not possible.",
+  "how": [
+   "When unsure, ask, and treat silence or hesitation as no.",
+   "Check in again as situations change; agreeing once is not agreeing to everything.",
+   "Follow local greeting customs, but let the other person set the level of contact."
+  ],
+  "for": [
+   "WHO estimates that about one in three women worldwide experience physical or sexual violence in their lifetime, most often from a partner.",
+   "Sexual violence is strongly linked to later depression, post-traumatic stress, and other health problems in survivors.",
+   "Most legal systems treat touching without consent as assault, and sexual contact without consent as a serious crime."
+  ],
+  "against": [
+   "Customs around greeting kisses, handshakes, and touch differ widely, so what counts as clear consent depends partly on context.",
+   "Emergency care, and care of young children or people who cannot communicate, requires acting in their interest without explicit agreement."
+  ],
+  "src": [
+   "WHO 2021, Violence against women prevalence estimates 2018",
+   "WHO 2013, Responding to intimate partner violence and sexual violence against women: clinical and policy guidelines"
+  ]
+ },
+ {
+  "id": "a-partner",
+  "s": "This means, if you seek a long-term partner, weighting kindness, honesty, and compatible core values above looks, status, or early chemistry, and then continuing to invest attention, appreciation, and time together. Because [[l-relationships|close relationships]] strongly predict health and happiness, few choices matter more. Kindness ranks among the traits people across cultures most want in a mate. The number is 85 rather than higher because partner traits explain less of relationship quality than how a couple treat each other day to day, and a good single life is fully possible.",
+  "how": [
+   "Watch how a prospective partner treats service staff, family, and people they disagree with.",
+   "Discuss children, money, religion, and where to live before committing.",
+   "Protect regular time together and express appreciation often."
+  ],
+  "for": [
+   "Buss 1989, a study of 37 cultures: kindness and intelligence ranked among the most desired traits in a mate for both sexes.",
+   "Gottman's research: contempt and criticism predict divorce, while stable couples keep a high ratio of positive to negative interactions.",
+   "Robles et al. 2014 meta-analysis: higher marital quality was associated with better physical health."
+  ],
+  "against": [
+   "Joel et al. 2020, analyzing 43 datasets: actual similarity between partners predicted little; perceptions of each other's commitment and appreciation mattered most.",
+   "Many people have arranged marriages or limited choice of partner, and no amount of investment should keep someone in an abusive relationship."
+  ],
+  "src": [
+   "Buss 1989, Behavioral and Brain Sciences",
+   "Gottman 1994, What Predicts Divorce?",
+   "Robles et al. 2014, Psychological Bulletin",
+   "Joel et al. 2020, PNAS"
+  ]
+ },
+ {
+  "id": "a-parent",
+  "s": "This means combining affection and responsiveness with clear, consistent limits and a safe home, what researchers call authoritative parenting. Discipline should rely on explanation, natural consequences, and time-outs rather than hitting, shaming, or threats. Severe [[y-aces|childhood adversity]], including harsh punishment and violence at home, raises the risk of illness in adulthood. The number is 90 rather than higher because most parenting studies are observational, genes shared by parents and children inflate some associations, and the best mix of warmth and control differs somewhat across cultures.",
+  "how": [
+   "Give warm attention every day: play, talk, and praise effort and kindness.",
+   "Set a few clear rules, explain them, and apply consequences calmly and consistently.",
+   "When you are about to lose your temper, step away briefly before responding."
+  ],
+  "for": [
+   "Gershoff and Grogan-Kaylor 2016 meta-analysis of about 160,000 children: spanking was linked to 13 of 17 harmful outcomes and to no beneficial ones.",
+   "Baumrind's research and later studies link warm, firm parenting to better social and school outcomes than authoritarian or permissive styles.",
+   "Felitti et al. 1998: adults reporting more adverse childhood experiences had higher rates of heart disease, depression, substance misuse, and other illness."
+  ],
+  "against": [
+   "Most evidence is correlational, and genetic confounding means some outcomes credited to parenting partly reflect inherited traits.",
+   "Chao 1994 and later work suggest strict parenting carries different meanings and effects in some cultures."
+  ],
+  "src": [
+   "Gershoff & Grogan-Kaylor 2016, Journal of Family Psychology",
+   "Baumrind 1966, Effects of authoritative parental control on child behavior, Child Development",
+   "Felitti et al. 1998, American Journal of Preventive Medicine"
+  ]
+ },
+ {
+  "id": "a-abuse",
+  "s": "This means treating violence, threats, stalking, or coercive control (monitoring you, isolating you from friends, controlling money) as serious, and putting safety ahead of keeping the relationship. Because the time of leaving can be especially dangerous, getting help to plan it is often wiser than leaving alone and suddenly. [[v-suffering|Intense suffering is bad]], and children exposed to violence carry lasting [[y-aces|health risks]]. The number is 95 because the harm of staying is severe and well documented; real obstacles such as money, housing, children, or immigration status change how and when to leave, not whether.",
+  "how": [
+   "In immediate danger, call your local emergency number or get to a safe public place.",
+   "Contact a domestic violence hotline, shelter, or trusted doctor for confidential help making a safety plan.",
+   "Keep ID, money, medicines, and key phone numbers ready, and use a device the abuser cannot monitor."
+  ],
+  "for": [
+   "WHO estimates that about a quarter of ever-partnered women have experienced physical or sexual violence from a partner; men can be victims too.",
+   "Campbell et al. 2003: an abuser's access to a gun, prior threats with a weapon, and separation from a highly controlling partner sharply raised the risk of partner homicide.",
+   "Felitti et al. 1998: growing up with violence at home was among the childhood adversities linked to worse adult health."
+  ],
+  "against": [
+   "Leaving abruptly without a plan can raise danger, so the advice is to get help to leave safely, not to leave at any cost.",
+   "Support services vary greatly between countries, and in some places shelters, police protection, or legal remedies are scarce."
+  ],
+  "src": [
+   "WHO 2021, Violence against women prevalence estimates 2018",
+   "Campbell et al. 2003, Risk factors for femicide in abusive relationships, American Journal of Public Health",
+   "Felitti et al. 1998, American Journal of Preventive Medicine"
+  ]
+ },
+ {
+  "id": "a-gossip",
+  "s": "This means not passing on unflattering stories, rumors, or mockery about people who are not present, and keeping talk about absent people to what you would say in front of them. Since [[y-reciprocity|people return the treatment they receive]], those who hear you speak badly of others reasonably expect the same, so trust erodes. The number is 70 because much gossip is harmless social news, and some negative information, like warning a friend about a dishonest landlord or an abusive colleague, protects others; the rule targets spite and speculation, not honest warnings.",
+  "how": [
+   "Before passing on a story, ask whether it is true, necessary, and kind.",
+   "When talk turns cruel, change the subject or say something fair about the absent person.",
+   "Raise problems directly with the person, or with someone who can act on them."
+  ],
+  "for": [
+   "Skowronski et al. 1998: listeners tended to attribute the negative traits a speaker described in others to the speaker, an effect called spontaneous trait transference.",
+   "Robbins and Karan 2020: people gossiped about 52 minutes a day, but most of it was neutral, so avoiding the negative part is a small change.",
+   "Many ethical and religious traditions, including Jewish teaching on lashon hara and Islamic teaching on backbiting, warn against speaking ill of absent people."
+  ],
+  "against": [
+   "Feinberg et al. 2012: prosocial gossip warned others about selfish people and encouraged cooperation, so some negative talk is useful.",
+   "Dunbar argues gossip is a main way humans bond and learn social norms; a rigid rule could leave a person out of the loop."
+  ],
+  "src": [
+   "Skowronski, Carlston, Mae & Crawford 1998, Journal of Personality and Social Psychology",
+   "Robbins & Karan 2020, Social Psychological and Personality Science",
+   "Feinberg, Willer, Stellar & Keltner 2012, Journal of Personality and Social Psychology",
+   "Dunbar 2004, Gossip in evolutionary perspective, Review of General Psychology"
+  ]
+ },
+ {
+  "id": "a-reliable",
+  "s": "This means doing what you said you would, when you said you would, and telling people early if something will slip so they can adjust. Reliability is the visible form of integrity, and since [[y-reciprocity|people return the treatment they receive]], dependable people are trusted and given more. Because tasks usually [[a-buffer|take longer than expected]], keeping commitments often means promising less and building in slack. The number is 90 because the benefits are broad and the costs small; the exceptions are commitments that turn out to be harmful, and settings where time norms are looser.",
+  "how": [
+   "Write every commitment down in one system the moment you make it.",
+   "Plan to arrive ten minutes early and add buffer to travel times.",
+   "If you will be late or miss a deadline, tell the person as soon as you know."
+  ],
+  "for": [
+   "Mayer, Davis and Schoorman 1995: integrity, including keeping one's word, is one of three core bases of trust, alongside ability and benevolence.",
+   "Buehler, Griffin and Ross 1994: people routinely underestimate how long tasks will take, so buffers are needed to keep commitments.",
+   "Barrick and Mount 1991: conscientiousness, which includes dependability, predicted job performance across occupational groups."
+  ],
+  "against": [
+   "Norms about punctuality differ between cultures and settings (Levine 1997, A Geography of Time), so strict timekeeping is not valued everywhere.",
+   "Keeping a commitment that has turned out to be harmful or wrong is not a virtue; renegotiating openly is better."
+  ],
+  "src": [
+   "Mayer, Davis & Schoorman 1995, Academy of Management Review",
+   "Buehler, Griffin & Ross 1994, Journal of Personality and Social Psychology",
+   "Barrick & Mount 1991, Personnel Psychology"
+  ]
+ },
+ {
+  "id": "a-respond",
+  "s": "This means answering messages from close friends, family, and key colleagues within roughly a day, even if only to say you will reply properly later. It is a small daily form of [[a-reliable|keeping commitments]]: silence leaves people uncertain and can read as indifference. It sits in tension with [[a-notif|turning off notifications]], a tension resolved by checking messages at set times rather than instantly. The number is 70 because the one-day window is a convention, not a research finding; norms vary by relationship and culture, and constant availability costs focus.",
+  "how": [
+   "Check messages two or three times a day at set times.",
+   "If a full reply needs time, send a quick acknowledgment and say when you will respond.",
+   "Let your closest contacts reach you through a priority setting for real urgency."
+  ],
+  "for": [
+   "Kushlev and Dunn 2015: checking email only three times a day lowered daily stress compared with checking freely.",
+   "Liu et al. 2022: people underestimate how much others value being contacted, suggesting timely replies are appreciated.",
+   "Reis and colleagues: perceived partner responsiveness is a central predictor of closeness and relationship satisfaction."
+  ],
+  "against": [
+   "Expectations of quick replies can create pressure and anxiety, and some relationships work well with slower, longer messages.",
+   "For people in demanding jobs or caring roles, a one-day standard for everyone may be unrealistic."
+  ],
+  "src": [
+   "Kushlev & Dunn 2015, Checking email less frequently reduces stress, Computers in Human Behavior",
+   "Reis, Clark & Holmes 2004, Perceived partner responsiveness as an organizing construct in the study of intimacy and closeness"
+  ]
+ },
+ {
+  "id": "a-compromise",
+  "s": "This means, when you disagree, first asking what each side actually needs, naming the goals you share, and looking for a solution that serves both before arguing to win. It builds on [[a-steelman|restating the other view fairly]] and on [[y-reciprocity|reciprocity]]: cooperation invites cooperation, while a contest invites resistance. Solutions built around both sides' interests often leave everyone better off than simply splitting the difference. The number is 80 rather than higher because compromise is wrong when the other side acts in bad faith, when basic rights or safety are at stake, or when the same person always gives way.",
+  "how": [
+   "Ask what the other person needs and why before proposing solutions.",
+   "Name a shared goal out loud, such as both wanting the children to be safe.",
+   "List several options together before choosing one."
+  ],
+  "for": [
+   "De Dreu, Weingart and Kwon 2000 meta-analysis: negotiators with cooperative motives reached more integrative, mutually beneficial agreements.",
+   "Fisher and Ury's interest-based negotiation, from the Harvard Negotiation Project, is widely used in mediation and diplomacy.",
+   "Gottman found that about two thirds of couples' conflicts are recurring, so lasting couples manage them through compromise rather than winning."
+  ],
+  "against": [
+   "Splitting the difference with an unreasonable or exploitative party rewards extreme demands.",
+   "People with less power often end up compromising more, so constant compromise can entrench unfairness."
+  ],
+  "src": [
+   "De Dreu, Weingart & Kwon 2000, Journal of Personality and Social Psychology",
+   "Fisher & Ury 1981, Getting to Yes",
+   "Gottman & Silver 1999, The Seven Principles for Making Marriage Work"
+  ]
+ },
+ {
+  "id": "a-recover",
+  "s": "This means that if parties, long meetings, or family visits leave you drained, planning quiet time afterward is a normal way to restore energy, not a social failing. It is a small, routine version of [[a-overload|cutting back when overloaded]]. Even sociable people show fatigue some hours after very outgoing behavior, and rest after demanding periods supports mood and functioning. The number is 75 because the research is limited, and withdrawal can shade into avoidance: if quiet time grows while life shrinks, or social situations bring dread, anxiety or low mood may need attention.",
+  "how": [
+   "Block an hour of quiet time after big social events.",
+   "Tell people kindly that you are recharging, not upset with them.",
+   "If you notice yourself skipping most invitations, rebuild contact gradually."
+  ],
+  "for": [
+   "Leikas and Ilmarinen 2017: acting extraverted brought immediate mood gains but was followed by more fatigue about three hours later.",
+   "Sonnentag and colleagues: psychological detachment and relaxation after demanding periods predict better well-being and less exhaustion.",
+   "Introversion is a normal, partly heritable personality trait, not a disorder."
+  ],
+  "against": [
+   "Avoiding social situations maintains social anxiety, and withdrawal is a common sign of depression, so recovery should not become a reason to stop seeing people.",
+   "Epley and Schroeder 2014: commuters asked to talk with strangers enjoyed it more than they predicted, so people often underestimate social benefits."
+  ],
+  "src": [
+   "Leikas & Ilmarinen 2017, Journal of Personality",
+   "Sonnentag & Fritz 2007, Journal of Occupational Health Psychology",
+   "Epley & Schroeder 2014, Mistakenly seeking solitude, Journal of Experimental Psychology: General"
+  ]
+ },
+ {
+  "id": "a-presence",
+  "s": "This means keeping phones out of sight during meals, conversations, and time with children, and paying attention to one person at a time instead of half-listening while scrolling. It builds on the finding that [[y-listening|attentive listening builds liking and trust]]. Experiments suggest that phone use during shared time lowers enjoyment and the sense of connection. The number is 75 because some key findings, especially that a phone's mere presence harms conversation, have not replicated consistently, and phones sometimes enrich time together through photos, maps, or calls with absent relatives.",
+  "how": [
+   "Put phones in a bag or another room during meals and visits.",
+   "If you must check something, say why and put it away afterward.",
+   "In groups, turn toward and look at whoever is speaking."
+  ],
+  "for": [
+   "Dwyer, Kushlev and Dunn 2018: diners with phones on the table enjoyed meals with friends less and felt more distracted.",
+   "Przybylski and Weinstein 2013: a phone present during a meaningful conversation reduced reported closeness and trust.",
+   "Kushlev and Dunn's studies link phone use during social interaction with feeling less socially connected."
+  ],
+  "against": [
+   "Replications of the mere-presence effect have been mixed, so the harm may be smaller than first reported.",
+   "Carers, on-call workers, and parents may need to stay reachable, so a strict no-phone rule does not fit everyone."
+  ],
+  "src": [
+   "Przybylski & Weinstein 2013, Journal of Social and Personal Relationships",
+   "Dwyer, Kushlev & Dunn 2018, Journal of Experimental Social Psychology"
+  ]
+ }
+]

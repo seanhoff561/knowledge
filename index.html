@@ -9,43 +9,54 @@
   --bg:#0e0f11;--bg2:#141619;--bg3:#1b1e22;--bg4:#23262b;
   --line:#23262b;--line2:#2f333a;
   --ink:#e7e6e1;--ink2:#b8bbc0;--mut:#80868f;--mut2:#5d636b;
-  --blue:#5aaae8;--warm:#e87650;--gold:#c9a14a;
+  --blue:#5aaae8;--warm:#e87650;--gold:#c9a14a;--green:#7cc99a;
   --serif:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --top:52px;
   color-scheme:dark;
 }
+body[data-mode="a"]{--top:93px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 ::selection{background:#2d4a63}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:52px;padding:0 20px;background:rgba(14,15,17,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:20;background:rgba(14,15,17,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px;height:52px;padding:0 20px}
 .brand{font-family:var(--serif);font-size:20px;letter-spacing:.2px;flex:none}
-.brand i{font-style:normal;color:var(--blue)}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
-nav::-webkit-scrollbar{display:none}
-nav a{padding:6px 10px;border-radius:6px;color:var(--mut);font-size:14px;white-space:nowrap}
-nav a:hover{color:var(--ink)}
-nav a.on{color:var(--ink);background:var(--bg3)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;padding:2px;flex:none}
+.seg a{padding:3px 11px;border-radius:7px;font-size:13.5px;color:var(--mut)}
+.seg a:hover{color:var(--ink)}
+.seg a.on{background:var(--ink);color:var(--bg);font-weight:500}
+.navr{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.navr::-webkit-scrollbar{display:none}
+.navr a{padding:6px 10px;border-radius:6px;color:var(--mut);font-size:14px;white-space:nowrap}
+.navr a:hover{color:var(--ink)}
+.navr a.on{color:var(--ink);background:var(--bg3)}
+.sub{display:none;align-items:center;height:40px;padding:0 14px;border-top:1px solid var(--line)}
+body[data-mode="a"] .sub{display:flex}
+.sub .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin:0 8px 0 6px;flex:none}
+.sub .mo{display:none}
 .view{display:none}
 .view.on{display:block}
 .mut{color:var(--mut)}
 .loading{padding:80px 20px;text-align:center;color:var(--mut)}
 
-/* intro */
-.intro{max-width:700px;margin:0 auto;padding:64px 22px 96px}
+/* intro + section pages */
+.intro{max-width:700px;margin:0 auto;padding:60px 22px 96px}
 .intro h1{font-family:var(--serif);font-weight:400;font-size:48px;line-height:1.05;margin:0 0 10px;letter-spacing:-.5px}
 .intro .lede{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--ink2);margin:0 0 36px}
 .intro h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:48px 0 14px}
 .intro p{font-size:16.5px;line-height:1.72;color:var(--ink2);margin:0 0 16px}
 .intro p b{color:var(--ink);font-weight:600}
+.intro p a,.lk{color:var(--ink);border-bottom:1px solid var(--mut2)}
 .pull{border-left:2px solid var(--blue);padding:4px 0 4px 18px;margin:28px 0}
 .pull p{color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;margin:0}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat b{display:block;font-size:22px;font-weight:500;color:var(--ink)}
 .stat span{font-size:12.5px;color:var(--mut)}
-.stat.ok b{color:#7cc99a}
+.stat.ok b{color:var(--green)}
 .start{display:block;margin:8px 0 0;padding:22px 22px 20px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);transition:border-color .15s}
 .start:hover{border-color:var(--blue)}
 .start .k{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
@@ -71,10 +82,72 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 .dots{display:flex;flex-wrap:wrap;gap:3px}
 .dots i{width:7px;height:7px;border-radius:50%;display:block}
 .foot{margin-top:56px;font-size:13px;color:var(--mut)}
+.secg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+
+.sec{max-width:860px;margin:0 auto;padding:40px 22px 100px}
+.sec h1{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.1;margin:0 0 8px}
+.sec .lede{font-family:var(--serif);font-size:19px;color:var(--ink2);margin:0 0 18px;line-height:1.45}
+.sec .ip{font-size:16px;line-height:1.7;color:var(--ink2);margin:0 0 8px;max-width:720px}
+.sec h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:44px 0 12px}
+.sec h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:34px 0 4px}
+.sec h3 + .cd{color:var(--mut);font-size:13.5px;margin:0 0 8px}
+.ap{display:inline-flex;gap:6px;align-items:baseline;max-width:100%;padding:2px 9px;margin:3px 4px 0 0;border:1px solid var(--line2);border-radius:999px;font-size:12.5px;color:var(--ink2);background:var(--bg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap:hover{border-color:var(--mut2);color:var(--ink)}
+.ap b{font-weight:600;font-variant-numeric:tabular-nums}
+.aps{display:flex;flex-wrap:wrap;margin-top:4px}
+.loop{margin:0;padding:0;list-style:none;counter-reset:l}
+.loop li{counter-increment:l;display:grid;grid-template-columns:30px 1fr;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.loop li::before{content:counter(l);width:24px;height:24px;border-radius:50%;background:var(--bg3);border:1px solid var(--line2);color:var(--ink2);font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.loop .x{color:var(--ink);font-size:15.5px}
+.tbl{border-top:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tr .k{color:var(--ink);font-weight:500;font-size:14.5px}
+.tr .k small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.tr .v{color:var(--ink2);font-size:15px}
+.tr.no .k{color:var(--warm)}
+.ladder{margin:0;padding:0;list-style:none;counter-reset:d}
+.ladder li{counter-increment:d;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line)}
+.ladder li::before{content:counter(d);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:8px;background:var(--bg3);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink)}
+.ladder .k{color:var(--ink);font-weight:500}
+.ladder .v{color:var(--ink2);font-size:14.5px}
+.note{color:var(--mut);font-size:13.5px;margin-top:10px}
+.tl{border-left:1px solid var(--line2);margin-left:62px}
+.ts{position:relative;padding:10px 0 14px 22px}
+.ts::before{content:"";position:absolute;left:-5px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--blue)}
+.ts .tm{position:absolute;left:-62px;top:10px;width:48px;text-align:right;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.ts .k{color:var(--ink);font-weight:500}
+.ts .v{color:var(--ink2);font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:16px 16px 14px}
+.card .k{font-weight:500;color:var(--ink);margin-bottom:3px}
+.card .v{color:var(--ink2);font-size:14px}
+.card.hi{border-color:#5e4a26;background:#17140f}
+.mflow{margin:0;padding:0;list-style:none;counter-reset:m}
+.mflow li{counter-increment:m;display:grid;grid-template-columns:28px 180px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.mflow li::before{content:counter(m);color:var(--mut2);font-size:12.5px}
+.mflow .k{color:var(--ink);font-weight:500;font-size:14.5px}
+.mflow .v{color:var(--ink2);font-size:14px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0 6px}
+.plist a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-size:14px;color:var(--ink2)}
+.plist a:hover{border-color:var(--line2);color:var(--ink)}
+.place{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);padding:22px 22px 10px;margin:18px 0;scroll-margin-top:calc(var(--top) + 14px)}
+.place h3{margin:0 0 4px}
+.place .who{color:var(--mut);font-size:13.5px}
+.place .pd{color:var(--ink2);margin:8px 0 6px;font-size:15px}
+.stp{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+.stp li{counter-increment:s;position:relative;padding:0 0 18px 40px}
+.stp li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1.5px solid var(--blue);color:var(--ink);font-size:12.5px;display:flex;align-items:center;justify-content:center;z-index:1}
+.stp li::after{content:"";position:absolute;left:13px;top:26px;bottom:0;width:1px;background:var(--line2)}
+.stp li:last-child::after{display:none}
+.stp .k{color:var(--ink);font-weight:500;line-height:26px}
+.stp .v{color:var(--ink2);font-size:14.5px}
+.stp .end::before{content:"→";border-color:var(--green);color:var(--green)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%{box-shadow:0 0 0 2px var(--blue)}100%{box-shadow:0 0 0 2px transparent}}
 
 /* index */
 .ix{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1180px;margin:0 auto}
-.fl{position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow-y:auto;padding:22px 18px 40px 22px;border-right:1px solid var(--line);scrollbar-width:thin}
+.fl{position:sticky;top:var(--top);align-self:start;height:calc(100vh - var(--top));overflow-y:auto;padding:22px 18px 40px 22px;border-right:1px solid var(--line);scrollbar-width:thin}
 .fl h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:20px 0 8px}
 .fl h4:first-child{margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
@@ -92,10 +165,11 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 .sel{background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;outline:none}
 #ftog{display:none;background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:8px 12px}
 .cnt{font-size:13px;color:var(--mut);margin:14px 0 6px}
-.gh{position:sticky;top:52px;z-index:2;background:var(--bg);padding:26px 0 8px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px}
+.gh{position:sticky;top:var(--top);z-index:2;background:var(--bg);padding:26px 0 8px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .gh:first-child{padding-top:6px}
 .gh b{font-family:var(--serif);font-weight:400;font-size:21px}
 .gh span{color:var(--mut);font-size:13px}
+.gh em{font-style:normal;color:var(--mut2);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:11px 4px;border-bottom:1px solid var(--line);align-items:start}
 .row:hover{background:var(--bg2)}
 .row:hover .rt{color:#fff}
@@ -108,43 +182,45 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 .empty{padding:50px 0;color:var(--mut)}
 
 /* graph */
-#v-graph.on{height:calc(100vh - 52px);height:calc(100dvh - 52px);position:relative;overflow:hidden}
+#v-graph.on{height:calc(100vh - var(--top));height:calc(100dvh - var(--top));position:relative;overflow:hidden}
 #gwrap{position:absolute;inset:0}
-#gsvg{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
-#gsvg:active{cursor:grabbing}
+#gwrap svg{display:block;width:100%;height:100%;cursor:grab;touch-action:none;position:absolute;inset:0}
+#gwrap svg:active{cursor:grabbing}
 .e{stroke-width:1;fill:none}
 .e-imp{stroke:#7f95ab;stroke-opacity:.5}
 .e-bld{stroke:#4f5660;stroke-opacity:.55}
 .e-ex,.e-not{stroke:#e87650;stroke-opacity:.6;stroke-dasharray:3 3}
 .e-con{stroke:#c9a14a;stroke-opacity:.5;stroke-dasharray:1 3}
-#gsvg.no-imp .e-imp,#gsvg.no-bld .e-bld,#gsvg.no-ex .e-ex,#gsvg.no-ex .e-not,#gsvg.no-con .e-con{display:none}
+.e-ab{stroke:#6d7f74;stroke-opacity:.35}
+svg.no-imp .e-imp,svg.no-bld .e-bld,svg.no-ex .e-ex,svg.no-ex .e-not,svg.no-con .e-con,svg.no-ab .e-ab,svg.no-ab .n.nbel,svg.no-ab .nl.nbel{display:none}
 .n{stroke:var(--bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s}
-.nl{fill:var(--ink2);pointer-events:none;display:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
-#gsvg.zl .nl{display:block}
-.cl{fill:var(--ink2);font-size:13px;cursor:pointer;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;letter-spacing:.02em}
+.n.nbel{fill-opacity:.55;stroke:#0e0f11}
+.nl{fill:var(--ink2);pointer-events:none;display:none;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}
+svg.zl .nl{display:block}
+.cl{fill:var(--ink2);cursor:pointer;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;letter-spacing:.02em}
 .cl:hover,.cl.on{fill:#fff}
-#gsvg.hl .n:not(.on){opacity:.12}
-#gsvg.hl .e:not(.on){stroke-opacity:.04}
-#gsvg.hl .e.on{stroke-opacity:.95;stroke-width:1.5}
-#gsvg.hl .nl.on{display:block;fill:#fff}
-#gsvg .n.dim{opacity:.1}
-#gsvg .e.dim{stroke-opacity:.03}
-#gsvg .nl.dim{display:none}
+svg.hl .n:not(.on){opacity:.12}
+svg.hl .e:not(.on){stroke-opacity:.04}
+svg.hl .e.on{stroke-opacity:.95;stroke-width:1.5}
+svg.hl .nl.on{display:block;fill:#fff}
+svg .n.dim{opacity:.1}
+svg .e.dim{stroke-opacity:.03}
+svg .nl.dim{display:none}
 .n.foc{stroke:#fff;stroke-width:2}
-.gctl{position:absolute;left:16px;top:14px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 32px)}
+.gctl{position:absolute;left:16px;top:14px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 32px);z-index:2}
 .gctl .chip{background:rgba(14,15,17,.85)}
 .gctl .chip.on{background:var(--ink)}
 .gctl .chip i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px;position:relative;top:-1px}
-.glg{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--mut);background:rgba(14,15,17,.85);padding:8px 10px;border-radius:8px;width:230px}
+.glg{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--mut);background:rgba(14,15,17,.85);padding:8px 10px;border-radius:8px;width:240px;z-index:2}
 .glg .scale{height:6px;margin:4px 0}
-.ghint{position:absolute;right:16px;bottom:14px;font-size:12px;color:var(--mut2);text-align:right;max-width:280px}
+.ghint{position:absolute;right:16px;bottom:14px;font-size:12px;color:var(--mut2);text-align:right;max-width:280px;z-index:2}
 .gerr{padding:80px 20px;text-align:center;color:var(--mut)}
 
-/* spectrum */
+/* line */
 .sp{max-width:1100px;margin:0 auto;padding:30px 24px 80px}
 .vh h1{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 6px}
 .vh p{color:var(--ink2);margin:0 0 6px;max-width:720px}
-.sax{position:sticky;top:52px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:block;margin-top:18px}
+.sax{position:sticky;top:var(--top);z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:block;margin-top:18px}
 .sax text{fill:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums}
 .srow{border-bottom:1px solid var(--line);padding:10px 0 4px}
 .sl{font-size:13.5px;color:var(--ink2)}
@@ -160,13 +236,13 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 
 /* yours */
 .yo{max-width:760px;margin:0 auto;padding:30px 22px 90px}
-.card{border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:22px;margin:22px 0}
-.card .k{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
-.card .s{font-family:var(--serif);font-size:23px;line-height:1.35;margin:8px 0 16px}
+.rcard{border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:22px;margin:22px 0}
+.rcard .k{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.rcard .s{font-family:var(--serif);font-size:23px;line-height:1.35;margin:8px 0 16px}
 .slider{display:flex;align-items:center;gap:12px}
 .slider input[type=range]{flex:1;accent-color:var(--blue)}
 .num{width:78px;background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums}
-.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font-weight:500;font-size:14px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font-weight:500;font-size:14px;display:inline-block}
 .btn.g{background:transparent;color:var(--ink2);border:1px solid var(--line2)}
 .btn:hover{filter:brightness(1.1)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
@@ -179,10 +255,9 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 .dv b{font-weight:500}
 .bad{padding:12px 14px;border:1px solid #4a2c22;background:#1a1311;border-radius:8px;margin:8px 0;color:var(--ink2);font-size:14.5px}
 .bad a{color:var(--ink);border-bottom:1px solid var(--mut2)}
-.good{color:#7cc99a}
 
 /* article panel */
-#panel{position:fixed;top:52px;right:0;bottom:0;width:min(600px,100%);background:var(--bg2);border-left:1px solid var(--line2);z-index:30;overflow-y:auto;transform:translateX(102%);transition:transform .22s ease,visibility .22s;visibility:hidden;box-shadow:-20px 0 40px rgba(0,0,0,.35);overscroll-behavior:contain}
+#panel{position:fixed;top:var(--top);right:0;bottom:0;width:min(620px,100%);background:var(--bg2);border-left:1px solid var(--line2);z-index:30;overflow-y:auto;transform:translateX(102%);transition:transform .22s ease,visibility .22s;visibility:hidden;box-shadow:-20px 0 40px rgba(0,0,0,.35);overscroll-behavior:contain}
 #panel.open{transform:none;visibility:visible}
 .ph{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:10px 14px 10px 26px;background:rgba(20,22,25,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .crumb{font-size:13px;color:var(--mut);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -191,6 +266,7 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 .ib:hover{background:var(--bg4);color:var(--ink)}
 .ib.off{opacity:.25;pointer-events:none}
 .art{padding:22px 26px 60px}
+.art .part{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);margin-bottom:8px}
 .art h1{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.28;margin:0 0 18px;letter-spacing:-.2px}
 .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .bp{font-size:44px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
@@ -210,7 +286,7 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 .tag.g-U{border-color:#4a3f5e;color:#b9a6dd}
 .mean{font-size:13px;color:var(--mut);margin:6px 0 0;line-height:1.5}
 .sum{font-family:var(--serif);font-size:18px;line-height:1.66;color:var(--ink);margin:22px 0 0}
-.art a.bl,.reveal a.bl{color:#8cc3ee;border-bottom:1px solid rgba(140,195,238,.3)}
+.art a.bl,.reveal a.bl,.sec a.bl{color:#8cc3ee;border-bottom:1px solid rgba(140,195,238,.3)}
 .art a.bl:hover{border-bottom-color:#8cc3ee}
 .art h3{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:30px 0 10px}
 .ev{margin:0;padding:0;list-style:none}
@@ -218,6 +294,9 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 .ev li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%}
 .ev.for li::before{background:var(--blue)}
 .ev.ag li::before{background:var(--warm)}
+.how{margin:0;padding:0;list-style:none;counter-reset:h}
+.how li{counter-increment:h;position:relative;padding:7px 0 7px 32px;color:var(--ink);font-size:15px}
+.how li::before{content:counter(h);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:6px;background:var(--bg4);color:var(--ink2);font-size:12px;display:flex;align-items:center;justify-content:center}
 .cg{margin:0 0 14px}
 .cg .h{font-size:13px;color:var(--ink2);margin:0 0 4px}
 .cg .h span{color:var(--mut2)}
@@ -225,8 +304,12 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 .cx:hover{background:var(--bg3)}
 .cx .pp{font-variant-numeric:tabular-nums;font-weight:500;font-size:14px}
 .cx .t{font-size:14.5px;color:var(--ink);line-height:1.45}
-.cx .ok{font-size:11.5px;color:#7cc99a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cx .t i{font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);margin-right:6px}
+.cx .ok{font-size:11.5px;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cx .ok.x{color:var(--warm)}
+.used a{display:block;padding:6px 8px;border-radius:6px;color:var(--ink2);font-size:14px}
+.used a:hover{background:var(--bg3);color:var(--ink)}
+.used a span{color:var(--mut2)}
 .src{margin:0;padding-left:20px;color:var(--ink2);font-size:14px}
 .src li{padding:3px 0}
 .mine{margin-top:6px}
@@ -246,36 +329,47 @@ nav a.on{color:var(--ink);background:var(--bg3)}
   #ftog{display:block}
   .ixm{padding:16px 16px 80px}
 }
-@media (max-width:700px){
+@media (max-width:760px){
+  :root,body[data-mode="a"]{--top:93px}
   .top{padding:0 12px;gap:10px}
-  #panel{top:0;width:100%;border-left:0}
+  .top .navr{display:none}
+  .sub{display:flex}
+  .sub .mo{display:block}
+  .sub .lbl{display:none}
+  .sub .dv{width:1px;height:18px;background:var(--line2);margin:0 6px;flex:none}
+  #panel{top:0;width:100%;border-left:0;z-index:40}
   .art{padding:18px 18px 60px}
   .art h1{font-size:24px}
   .ph{padding-left:18px}
   .intro{padding:40px 18px 80px}
   .intro h1{font-size:38px}
+  .sec{padding:30px 16px 80px}
+  .sec h1{font-size:30px}
   .defs{grid-template-columns:1fr;gap:2px 0}
   .defs dd{margin-bottom:10px}
   .drow{grid-template-columns:1fr}
   .dv{text-align:left}
+  .tr{grid-template-columns:1fr}
+  .mflow li{grid-template-columns:24px 1fr}
+  .mflow .v{grid-column:2}
   .ghint{display:none}
   .gh span{display:none}
   .sp{padding:24px 14px 80px}
   .yo{padding:24px 16px 80px}
+  .place{padding:18px 16px 6px}
 }
+@media (min-width:761px){ .sub .dv{display:none} }
 </style>
 </head>
-<body>
-<header class="top">
-  <a class="brand" href="#intro">beliefs</a>
-  <nav id="nav">
-    <a href="#intro" data-v="intro">Introduction</a>
-    <a href="#index" data-v="index">Index</a>
-    <a href="#graph" data-v="graph">Graph</a>
-    <a href="#spectrum" data-v="spectrum">Spectrum</a>
-    <a href="#yours" data-v="yours">Yours</a>
-  </nav>
-</header>
+<body data-mode="b">
+<div class="hdr">
+  <header class="top">
+    <a class="brand" href="#intro">beliefs</a>
+    <div class="seg"><a href="#intro" data-m="b">Beliefs</a><a href="#acting" data-m="a">Acting</a></div>
+    <nav class="navr" id="nav"></nav>
+  </header>
+  <nav class="sub navr" id="sub"></nav>
+</div>
 
 <main id="main">
   <section id="v-intro" class="view"><div class="loading">Loading…</div></section>
@@ -305,23 +399,22 @@ nav a.on{color:var(--ink);background:var(--bg3)}
 
   <section id="v-graph" class="view">
     <div id="gwrap">
-      <svg id="gsvg"></svg>
       <div class="gctl" id="gctl"></div>
       <div class="glg">
-        <div>Colour: probability true</div>
+        <div>Colour: probability</div>
         <div class="scale"></div>
         <div class="scalel"><span>0%</span><span>50%</span><span>100%</span></div>
-        <div style="margin-top:4px">Size: number of connections</div>
+        <div style="margin-top:4px" id="glgx">Size: number of connections</div>
       </div>
       <div class="ghint">Hover a point to trace its links. Click to read it. Click a category name to isolate it. Scroll to zoom.</div>
     </div>
   </section>
 
-  <section id="v-spectrum" class="view">
+  <section id="v-line" class="view">
     <div class="sp">
       <div class="vh">
-        <h1>Spectrum</h1>
-        <p>Every belief, one line per category, placed by how likely it is. The scale is in log-odds, so 90% → 99% → 99.9% get equal room: each step means ten times more confidence. Hover for the statement, click to read it.</p>
+        <h1>Line</h1>
+        <p id="lineP"></p>
         <label class="tg" id="smineL"><input type="checkbox" id="smine"> Show my own estimates as rings</label>
       </div>
       <div id="spec"></div>
@@ -329,9 +422,10 @@ nav a.on{color:var(--ink);background:var(--bg3)}
   </section>
 
   <section id="v-yours" class="view"><div class="yo" id="yo"></div></section>
+  <section id="v-sec" class="view"><div class="sec" id="secb"></div></section>
 </main>
 
-<aside id="panel" aria-label="Belief"></aside>
+<aside id="panel" aria-label="Article"></aside>
 <div id="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -345,14 +439,16 @@ const store = {
   set(k, v) { try { localStorage.setItem('beliefs.' + k, JSON.stringify(v)); } catch (e) {} }
 };
 
-let D, B = {}, ORDER = [], CAT = {}, OUT = {}, INC = {}, NB = {}, DEG = {}, CONS = [], NLINKS = 0;
+let D, B = {}, CAT = {}, SEC = {}, OUT = {}, INC = {}, NB = {}, DEG = {}, USED = {}, NLINKS = {b: 0, a: 0, ab: 0};
+const ORD = {b: [], a: []}, CATS = {b: [], a: []}, CONS = {b: [], a: []};
 let mine = store.get('mine', {});
 const saveMine = () => store.set('mine', mine);
 
 const GN = {E: 'Settled', S: 'Supported', C: 'Contested', U: 'Open'};
-const KN = {empirical: 'Empirical', historical: 'Historical', philosophical: 'Philosophical', moral: 'Moral', forecast: 'Forecast'};
-const PL = {empirical: 'probability true', historical: 'probability it happened', philosophical: 'credence', moral: 'expected agreement on reflection', forecast: 'probability it happens'};
+const KN = {empirical: 'Empirical', historical: 'Historical', philosophical: 'Philosophical', moral: 'Moral', forecast: 'Forecast', action: 'Action'};
+const PL = {empirical: 'probability true', historical: 'probability it happened', philosophical: 'credence', moral: 'expected agreement on reflection', forecast: 'probability it happens', action: 'probability it helps'};
 const BANDS = [['under 1%', 0, 1], ['1–10', 1, 10], ['10–40', 10, 40], ['40–60', 40, 60], ['60–90', 60, 90], ['90–99', 90, 99], ['99+', 99, 101]];
+const NOUN = {b: ['belief', 'beliefs'], a: ['action', 'actions']};
 
 const fmt = p => p >= 99.95 ? '>99.9%' : p <= 0.05 ? '<0.1%' : (p < 1 || p > 99) ? (+p.toFixed(1)) + '%' : Math.round(p) + '%';
 const lg = p => { const q = Math.min(Math.max(p / 100, 1e-5), 1 - 1e-5); return Math.log(q / (1 - q)); };
@@ -363,9 +459,13 @@ function pc(p) {
   return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
 }
 const short = t => String(t).replace(/\.$/, '');
+const clip = (t, n) => { t = short(t); return t.length > n ? t.slice(0, n - 2).replace(/[\s,;:]+\S*$/, '') + '…' : t; };
 const plain = s => String(s || '').replace(/\[\[([A-Za-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, txt) => txt || (B[id] ? short(B[id].t) : id));
 const linkify = s => esc(s).replace(/\[\[([A-Za-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, txt) =>
   B[id] ? `<a class="bl" href="#${id}">${txt || esc(short(B[id].t))}</a>` : (txt || esc(id)));
+const pill = id => B[id] ? `<a class="ap" href="#${id}"><b style="color:${pc(B[id].p)}">${fmt(B[id].p)}</b>${esc(clip(B[id].t, 46))}</a>` : '';
+const pills = ids => `<div class="aps">${(ids || []).map(pill).join('')}</div>`;
+const catLabel = b => b.part === 'a' ? `${SEC[CAT[b.c].sec].n} · ${CAT[b.c].n}` : CAT[b.c].n;
 function oddsText(u, p) {
   const d = lg(u) - lg(p), r = Math.exp(Math.abs(d));
   if (r < 1.3) return 'close to this document';
@@ -396,115 +496,172 @@ function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e)
 function hideTip() { tip.hidden = true; }
 function tipFor(id, more) {
   const b = B[id];
-  let h = `<div class="tp" style="color:${pc(b.p)}">${fmt(b.p)}</div><div class="tt">${esc(b.t)}</div><div class="tm">${esc(CAT[b.c].n)} · ${GN[b.g]}${myP(id) != null ? ' · you: ' + fmt(myP(id)) : ''}</div>`;
+  let h = `<div class="tp" style="color:${pc(b.p)}">${fmt(b.p)}</div><div class="tt">${esc(b.t)}</div><div class="tm">${b.part === 'a' ? 'Action · ' : ''}${esc(catLabel(b))} · ${GN[b.g]}${myP(id) != null ? ' · you: ' + fmt(myP(id)) : ''}</div>`;
   if (more && b.s) { const s = plain(b.s); h += `<div class="tx">${esc(s.length > 190 ? s.slice(0, 187).replace(/\s+\S*$/, '') + '…' : s)}</div>`; }
   return h;
 }
 document.addEventListener('pointerover', e => {
   if (e.pointerType !== 'mouse') return;
-  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a');
+  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a, a.ap');
   if (!a) return;
   const id = (a.getAttribute('href') || '').slice(1);
   if (B[id]) showTip(e, tipFor(id, true));
 });
 document.addEventListener('pointermove', e => { if (!tip.hidden) moveTip(e); });
 document.addEventListener('pointerout', e => {
-  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a, .sd');
+  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a, .sd, a.ap');
   if (a && !a.contains(e.relatedTarget)) hideTip();
 });
 
 /* ---------- data ---------- */
 fetch('data/beliefs.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(err => {
-  $('#v-intro').innerHTML = '<div class="loading">Could not load the belief data (' + esc(err.message) + ').</div>';
+  $('#v-intro').innerHTML = '<div class="loading">Could not load the data (' + esc(err.message) + ').</div>';
   $('#v-intro').classList.add('on');
 });
 
 function init(data) {
   D = data;
-  for (const c of D.cats) CAT[c.id] = c;
-  for (const it of D.items) { B[it.id] = it; ORDER.push(it.id); OUT[it.id] = []; INC[it.id] = []; NB[it.id] = new Set(); }
+  for (const s of D.sections || []) SEC[s.id] = s;
+  for (const c of D.cats) { CAT[c.id] = c; CATS[c.part || 'b'].push(c); }
+  for (const it of D.items) { it.part = CAT[it.c].part || 'b'; B[it.id] = it; ORD[it.part].push(it.id); OUT[it.id] = []; INC[it.id] = []; NB[it.id] = new Set(); }
   for (const it of D.items) for (const [t, o] of (it.r || [])) {
     if (!B[o]) continue;
-    OUT[it.id].push([t, o]); INC[o].push([t, it.id]); NLINKS++;
+    OUT[it.id].push([t, o]); INC[o].push([t, it.id]);
     NB[it.id].add(o); NB[o].add(it.id);
-    if (t === 'imp' || t === 'ex' || t === 'not') CONS.push([t, it.id, o]);
+    const k = it.part === B[o].part ? it.part : 'ab';
+    NLINKS[k]++;
+    if ((t === 'imp' || t === 'ex' || t === 'not') && k !== 'ab') CONS[k].push([t, it.id, o]);
   }
-  for (const id of ORDER) DEG[id] = NB[id].size;
-  $$('.scale').forEach(() => {});
-  buildIntro();
+  for (const id in B) DEG[id] = NB[id].size;
+  buildUsed();
+  buildIntros();
   buildFilters();
   window.addEventListener('hashchange', route);
   route();
 }
+function addUsed(id, label, hash, scroll) { if (!B[id]) return; (USED[id] = USED[id] || []).push({label, hash, scroll}); }
+function buildUsed() {
+  for (const s of D.sections || []) {
+    (s.loop || []).forEach(([t, id]) => addUsed(id, `${s.n} · the core loop`, s.id, 'x-loop'));
+    (s.core || []).forEach(([t, id]) => addUsed(id, `${s.n} · the short version`, s.id, 'x-core'));
+    (s.dose || []).forEach(([k, v, ids]) => ids.forEach(id => addUsed(id, `${s.n} · how much practice: ${k}`, s.id, 'x-dose')));
+    (s.ladder || []).forEach(([k, v, ids], i) => ids.forEach(id => addUsed(id, `Priority ladder · ${i + 1}. ${k}`, s.id, 'x-ladder')));
+  }
+  const S = D.schedule || {};
+  (S.daily || []).forEach(([tm, k, v, ids], i) => ids.forEach(id => addUsed(id, `Schedule · daily ${tm} ${k}`, 'schedule', 'sd-' + i)));
+  if (S.always) S.always[2].forEach(id => addUsed(id, 'Schedule · throughout the day', 'schedule', 'sd-always'));
+  ['weekly', 'monthly', 'yearly', 'automate'].forEach(p => (S[p] || []).forEach(([k, v, ids], i) => ids.forEach(id => addUsed(id, `Schedule · ${p === 'automate' ? 'automation' : p}: ${k}`, 'schedule', `s-${p}-${i}`))));
+  if (S.minimum) S.minimum[2].forEach(id => addUsed(id, 'Schedule · minimum version', 'schedule', 's-min'));
+  (S.money || []).forEach(([k, v, ids], i) => ids.forEach(id => addUsed(id, `Schedule · money order ${i + 1}: ${k}`, 'schedule', 's-money')));
+  (D.places || []).forEach(p => p.stages.forEach((st, i) => st.a.forEach(id => addUsed(id, `${p.n} · step ${i + 1}: ${st.n}`, 'places', 'pl-' + p.id))));
+}
 
 /* ---------- routing ---------- */
-const VIEWS = ['intro', 'index', 'graph', 'spectrum', 'yours'];
-let view = null, openId = null, pendingFocus = null;
+const ROUTES = {
+  intro: ['b', 'intro'], index: ['b', 'index'], graph: ['b', 'graph'], line: ['b', 'line'], spectrum: ['b', 'line'], yours: ['b', 'yours'],
+  acting: ['a', 'intro'], 'acting-index': ['a', 'index'], 'acting-graph': ['a', 'graph'], 'acting-line': ['a', 'line'], 'acting-yours': ['a', 'yours'],
+  metacognition: ['a', 'sec'], behavior: ['a', 'sec'], organization: ['a', 'sec'], schedule: ['a', 'sec'], places: ['a', 'sec']
+};
+const hashOf = (m, v) => m === 'b' ? v : (v === 'intro' ? 'acting' : 'acting-' + v);
+const VIEWS = ['intro', 'index', 'graph', 'line', 'yours', 'sec'];
+let mode = null, view = null, secId = null, curHash = 'intro', openId = null, pendingFocus = null, pendingScroll = null;
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  let v = view;
-  if (VIEWS.includes(h)) { v = h; openId = null; }
-  else if (B[h]) { openId = h; if (!v) v = 'index'; }
-  else { v = 'intro'; openId = null; }
+  let m = mode, v = view, s = secId;
+  if (ROUTES[h]) { [m, v] = ROUTES[h]; s = v === 'sec' ? h : null; openId = null; curHash = h; }
+  else if (B[h]) { openId = h; if (!v) { m = B[h].part; v = 'index'; curHash = hashOf(m, v); } }
+  else { m = 'b'; v = 'intro'; s = null; openId = null; curHash = 'intro'; }
   hideTip();
-  if (v !== view) showView(v);
-  else if (v === 'index') renderList();
-  else if (v === 'yours') renderYours();
-  else if (v === 'graph' && pendingFocus) { G && G.focus(pendingFocus); pendingFocus = null; }
+  const changed = m !== mode || v !== view || s !== secId;
+  if (changed) { mode = m; view = v; secId = s; showView(); }
+  else if (!openId) refreshView();
   renderPanel();
+  if (pendingScroll && !openId) doScroll();
 }
-function showView(v) {
-  view = v;
-  for (const x of VIEWS) $('#v-' + x).classList.toggle('on', x === v);
-  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+function doScroll() {
+  const el = document.getElementById(pendingScroll); pendingScroll = null;
+  if (!el) return;
+  const top = parseFloat(getComputedStyle(document.body).getPropertyValue('--top')) || 52;
+  window.scrollTo(0, el.getBoundingClientRect().top + scrollY - top - 14);
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+function renderNav() {
+  document.body.dataset.mode = mode;
+  $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode));
+  const items = [['intro', 'Introduction'], ['index', 'Index'], ['graph', 'Graph'], ['line', 'Line'], ['yours', 'Yours']]
+    .map(([v, l]) => [hashOf(mode, v), l, v]);
+  const navHtml = cls => items.map(([h, l, v]) => `<a href="#${h}" class="${cls}${view === v ? ' on' : ''}">${l}</a>`).join('');
+  $('#nav').innerHTML = navHtml('');
+  const secs = mode === 'a' ? (D.sections || []).map(s => `<a href="#${s.id}" class="${secId === s.id ? 'on' : ''}">${esc(s.n.split(',')[0])}</a>`).join('') : '';
+  $('#sub').innerHTML = navHtml('mo') + (secs ? `<span class="dv mo"></span><span class="lbl">Sections</span>${secs}` : '');
+  const on = $('#sub a.on'); if (on && on.scrollIntoView && innerWidth <= 760) on.scrollIntoView({block: 'nearest', inline: 'center'});
+}
+function showView() {
+  renderNav();
+  for (const x of VIEWS) $('#v-' + x).classList.toggle('on', x === view);
   if (!openId) window.scrollTo(0, 0);
-  if (v === 'index') renderList();
-  if (v === 'graph') { buildGraph(); if (pendingFocus && G) { G.focus(pendingFocus); pendingFocus = null; } }
-  if (v === 'spectrum') drawSpec();
-  if (v === 'yours') renderYours();
+  refreshView();
+}
+function refreshView() {
+  if (view === 'intro') { $('#v-intro').innerHTML = INTRO[mode]; }
+  if (view === 'index') { syncFilters(); renderList(); }
+  if (view === 'graph') { showGraph(); if (pendingFocus && G[mode]) { G[mode].focus(pendingFocus); pendingFocus = null; } }
+  if (view === 'line') drawSpec();
+  if (view === 'yours') renderYours();
+  if (view === 'sec') renderSection();
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]');
-  if (c && c.tagName === 'A') { F.cats = [c.dataset.cat]; F.q = ''; $('#q').value = ''; saveF(); syncChips(); if (view === 'index' && !openId) { renderList(); window.scrollTo(0, 0); } }
+  if (c && c.tagName === 'A') {
+    const cm = CAT[c.dataset.cat].part || 'b', f = F[cm];
+    f.cats = [c.dataset.cat]; f.secs = []; f.q = ''; $('#q').value = ''; saveF();
+    if (mode === cm && view === 'index' && !openId) { syncFilters(); renderList(); window.scrollTo(0, 0); }
+  }
   const g = e.target.closest('[data-graph]');
-  if (g) { e.preventDefault(); pendingFocus = g.dataset.graph; location.hash = 'graph'; }
-  if (e.target.closest('#pclose')) { location.hash = view || 'index'; }
+  if (g) { e.preventDefault(); const id = g.dataset.graph; pendingFocus = id; location.hash = hashOf(B[id].part, 'graph'); }
+  const sc = e.target.closest('[data-scroll]');
+  if (sc) { pendingScroll = sc.dataset.scroll; if (sc.getAttribute('href') === '#' + curHash && !openId) { e.preventDefault(); doScroll(); } }
+  if (e.target.closest('#pclose')) location.hash = curHash;
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && openId) location.hash = view || 'index';
+  if (e.key === 'Escape' && openId) location.hash = curHash;
   if (e.key === '/' && view === 'index' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); }
 });
 
-/* ---------- intro ---------- */
-function buildIntro() {
-  const n = ORDER.length;
-  const ok = CONS.filter(([t, a, b]) => check(t, a, b, docP, 1e-9)).length;
-  const first = B['r-sim'] || B[ORDER[0]];
-  const thread = ORDER.filter(id => B[id].c === first.c && id !== first.id).slice(0, 6);
-  const grades = {E: 0, S: 0, C: 0, U: 0}; ORDER.forEach(id => grades[B[id].g]++);
-  $('#v-intro').innerHTML = `<div class="intro">
+/* ---------- introductions ---------- */
+const INTRO = {};
+function buildIntros() {
+  const n = ORD.b.length, na = ORD.a.length;
+  const ok = CONS.b.filter(([t, a, b]) => check(t, a, b, docP, 1e-9)).length;
+  const first = B['r-sim'] || B[ORD.b[0]];
+  const thread = ORD.b.filter(id => B[id].c === first.c && id !== first.id).slice(0, 6);
+  const grades = {E: 0, S: 0, C: 0, U: 0}; ORD.b.forEach(id => grades[B[id].g]++);
+  const catCards = part => CATS[part].map(c => { const ids = ORD[part].filter(id => B[id].c === c.id).sort((a, b) => B[a].p - B[b].p);
+    return `<a class="catc" href="#${hashOf(part, 'index')}" data-cat="${c.id}"><div class="n">${esc(c.n)}</div><div class="d">${esc(c.d)}</div><div class="dots">${ids.map(id => `<i style="background:${pc(B[id].p)}"></i>`).join('')}</div></a>`; }).join('');
+  const linkDefs = `<dl class="defs">
+  <dt>Implies</dt><dd>If A is true, B must be. So A can never be more likely than B.</dd>
+  <dt>Excludes</dt><dd>A and B cannot both be true. So their numbers add to at most 100%.</dd>
+  <dt>Opposite</dt><dd>Exactly one of A and B is true. So their numbers add to exactly 100%.</dd>
+  <dt>Rests on</dt><dd>A is supported by B. If you doubt B, you should doubt A more.</dd>
+  <dt>Tension</dt><dd>Evidence for one counts somewhat against the other.</dd></dl>`;
+
+  INTRO.b = `<div class="intro">
 <h1>beliefs</h1>
 <p class="lede">The questions that matter most, each with an honest number, and every number connected to the others.</p>
-
 <p>Everyone lives by a set of beliefs: whether there is a God, how the world came to be, what makes a society work, what is right, what the future holds. Most of us hold them as all-or-nothing, absorbed from family, friends, and the mood of the moment, and we rarely check whether they fit together or what the evidence says.</p>
-<p>This document tries to do the opposite. It states ${n} of the most important claims plainly, gives each one a <b>probability of being true</b>, and shows the evidence and reasoning behind every number: the strongest case for, the strongest case against, and the more basic beliefs each one rests on.</p>
-
+<p>This document tries to do the opposite. It states ${n} of the most important claims plainly, gives each one a <b>probability of being true</b>, and shows the evidence and reasoning behind every number: the strongest case for, the strongest case against, and the more basic beliefs each one rests on. A second part, <a href="#acting">Acting</a>, turns these beliefs into ${na} actions for everyday life.</p>
 <h2>Why it matters</h2>
 <p><b>Numbers instead of yes and no.</b> “Probably” hides a lot. A claim at 60% and a claim at 99.9% deserve very different confidence, and treating both as simply “true” is how careful people end up confidently wrong. Numbers make beliefs comparable, checkable, and correctable, and they let you change your mind a little instead of all at once.</p>
 <p><b>Beliefs come in chains.</b> If you are fairly sure of something, you cannot be less sure of what it logically requires. Every belief here links to what it rests on, what it implies, and what it rules out, and that arithmetic is checked automatically. The chains move in small steps, so no number depends on a leap.</p>
 <p><b>Evidence over identity.</b> On the hardest questions people tend to believe what their group believes. The aim here is the view an informed, impartial person would reach by weighing everything consistently, and it is laid out so you can see exactly where you would part ways with it and why.</p>
-
 <div class="pull"><p>Treat this as a reference point, not a creed. The numbers are estimates from current evidence and will be wrong in places. But if your own confidence on a question strays far from the number here, in either direction, take that gap seriously: try to keep your personal doubts and certainties within reach of this document, and move away from it only for a reason that would persuade someone who did not share your starting point.</p></div>
-
 <p>Doubt and conviction are often driven by fear, hope, loneliness, or loyalty rather than evidence. That is human, and nothing to be ashamed of. Having a careful, explicit baseline is what lets you notice when it is happening.</p>
-
 <div class="stats">
   <div class="stat"><b>${n}</b><span>beliefs</span></div>
-  <div class="stat"><b>${NLINKS}</b><span>links between them</span></div>
-  <div class="stat ok"><b>${ok} / ${CONS.length}</b><span>logical constraints satisfied</span></div>
-  <div class="stat"><b>${D.cats.length}</b><span>categories</span></div>
+  <div class="stat"><b>${NLINKS.b}</b><span>links between them</span></div>
+  <div class="stat ok"><b>${ok} / ${CONS.b.length}</b><span>logical constraints satisfied</span></div>
+  <div class="stat"><b>${CATS.b.length}</b><span>categories</span></div>
 </div>
-
 <h2>Start here</h2>
 <a class="start" href="#${first.id}">
   <div class="k">The first question</div>
@@ -513,84 +670,160 @@ function buildIntro() {
 </a>
 <p style="margin-top:16px">It is a good place to begin because it questions everything at once. Follow the thread and it leads, one small step at a time, through what we can know, what minds are, whether there is a God, how the universe and life began, what happened in history, and how to live and govern well.</p>
 <ol class="thread">${thread.map(id => `<li><a href="#${id}"><span class="pp" style="color:${pc(B[id].p)}">${fmt(B[id].p)}</span><span class="tx">${esc(B[id].t)}</span></a></li>`).join('')}</ol>
-
 <h2>Reading the numbers</h2>
 <div class="scale"></div>
 <div class="scalel"><span>almost certainly false</span><span>a coin flip</span><span>almost certainly true</span></div>
 <p style="margin-top:16px">A number means slightly different things for different kinds of claim:</p>
-<dl class="defs">${Object.keys(KN).map(k => `<dt>${KN[k]}</dt><dd>${esc(D.kinds[k] || '')}</dd>`).join('')}</dl>
+<dl class="defs">${['empirical', 'historical', 'philosophical', 'moral', 'forecast'].map(k => `<dt>${KN[k]}</dt><dd>${esc(D.kinds[k] || '')}</dd>`).join('')}</dl>
 <p style="margin-top:18px">Each belief also has a grade for how firm the evidence is, separate from how likely it is. A claim can be 50% and settled (a fair coin) or 50% and wide open.</p>
 <dl class="defs">${Object.keys(GN).map(g => `<dt>${GN[g]} <span class="mut">(${grades[g]})</span></dt><dd>${esc((D.grades[g] || '').replace(/^[^:]*:\s*/, ''))}</dd>`).join('')}</dl>
-
 <h2>How the links work</h2>
-<dl class="defs">
-  <dt>Implies</dt><dd>If A is true, B must be. So A can never be more likely than B.</dd>
-  <dt>Excludes</dt><dd>A and B cannot both be true. So their numbers add to at most 100%.</dd>
-  <dt>Opposite</dt><dd>Exactly one of A and B is true. So their numbers add to exactly 100%.</dd>
-  <dt>Rests on</dt><dd>A is supported by B. If you doubt B, you should doubt A more.</dd>
-  <dt>Tension</dt><dd>Evidence for one counts somewhat against the other.</dd>
-</dl>
-<p style="margin-top:16px">The <a href="#graph" style="color:var(--ink);border-bottom:1px solid var(--mut2)">graph</a> shows all of these at once. In <a href="#yours" style="color:var(--ink);border-bottom:1px solid var(--mut2)">Yours</a> you can enter your own numbers, see where you disagree most, and check whether your own beliefs are consistent with each other.</p>
-
+${linkDefs}
+<p style="margin-top:16px">The <a href="#graph">graph</a> shows all of these at once, and the <a href="#line">line</a> places every belief on one scale. In <a href="#yours">Yours</a> you can enter your own numbers, see where you disagree most, and check whether your own beliefs are consistent with each other.</p>
 <h2>Categories</h2>
-<div class="cats">${D.cats.map(c => { const ids = ORDER.filter(id => B[id].c === c.id).sort((a, b) => B[a].p - B[b].p);
-  return `<a class="catc" href="#index" data-cat="${c.id}"><div class="n">${esc(c.n)}</div><div class="d">${esc(c.d)}</div><div class="dots">${ids.map(id => `<i style="background:${pc(B[id].p)}"></i>`).join('')}</div></a>`; }).join('')}</div>
-
+<div class="cats">${catCards('b')}</div>
 <p class="foot">Estimates reflect evidence available as of December 2026. Every article lists its sources and what would change its number.</p>
+</div>`;
+
+  const okA = CONS.a.filter(([t, a, b]) => check(t, a, b, docP, 1e-9)).length;
+  const aGrades = {E: 0, S: 0, C: 0, U: 0}; ORD.a.forEach(id => aGrades[B[id].g]++);
+  const core = ['a-pct', 'a-sleep', 'a-move', 'a-kind', 'a-money-order'];
+  INTRO.a = `<div class="intro">
+<h1>acting</h1>
+<p class="lede">What to actually do, every day, if the beliefs are roughly right. Each action has a number, and each number rests on evidence you can inspect.</p>
+<p>Beliefs only matter if they change what we do. This part takes the evidence from <a href="#intro">Beliefs</a> and turns it into ${na} concrete actions: how to think, how to treat people, how to deal with organizations and governments, what to eat, how to move and sleep for a long life, how to handle money and time, how to use technology, and how to balance your own good against everyone else's. Together they work as a set of laws for daily life, each with a stated degree of confidence instead of a command.</p>
+<h2>What the numbers mean</h2>
+<p>Every action has a <b>probability that it helps</b>: the chance that, for most people it applies to, following it leaves them and others better off than not following it. “Never seriously harm others to benefit yourself” sits near 99%. “Meditate 10 to 20 minutes a day” sits around 80%, because the benefits are real but modest and do not suit everyone. Each action also has an evidence grade, a short how-to, the evidence for it, the honest exceptions, and links down to the beliefs it rests on. Open any belief and you will find, at the end, the actions that follow from it.</p>
+<div class="pull"><p>Use this the way you would use good advice from someone who has read all the research and has no stake in your choices. If your own habits stray far from an action with a high number, that gap is worth examining. If you have a specific, evidence-based reason it does not fit you, you are probably right, and the article will usually say so.</p></div>
+<h2>How to use it</h2>
+<p><b>1. Start with the mind.</b> <a href="#metacognition">Metacognition</a> is the foundation: ask “percent true?” about every belief you form or hear, stop guessing what others are thinking, and train attention with a little meditation and regular review.</p>
+<p><b>2. Learn the order of priorities.</b> When things compete, the <a href="#organization" data-scroll="x-ladder">priority ladder</a> says what comes first: moral limits, then safety, basic needs, duties, stability, health, relationships, a clear mind, growth, contribution, and enjoyment.</p>
+<p><b>3. Find your starting point.</b> <a href="#places">Places, poverty, and upbringing</a> lays out step-by-step paths from 14 common situations, from extreme rural poverty to life inside a high-control group, toward a stable routine.</p>
+<p><b>4. Adopt the schedule.</b> The <a href="#schedule">Schedule</a> turns the actions into a day, a week, a month, and a year, and says how to automate most of it. Start with the minimum version and add to it.</p>
+<p><b>5. Behave well.</b> <a href="#behavior">Behavior</a> covers conduct in private and in public: honesty, listening, kindness, keeping commitments, and what we owe others.</p>
+<div class="stats">
+  <div class="stat"><b>${na}</b><span>actions</span></div>
+  <div class="stat"><b>${NLINKS.ab}</b><span>links to beliefs</span></div>
+  <div class="stat"><b>${NLINKS.a}</b><span>links between actions</span></div>
+  <div class="stat"><b>${(D.places || []).length}</b><span>starting situations</span></div>
+</div>
+<h2>The five most important</h2>
+<ol class="thread">${core.filter(id => B[id]).map(id => `<li><a href="#${id}"><span class="pp" style="color:${pc(B[id].p)}">${fmt(B[id].p)}</span><span class="tx">${esc(B[id].t)}</span></a></li>`).join('')}</ol>
+<h2>Sections</h2>
+<div class="secg">${(D.sections || []).map(s => `<a class="catc" href="#${s.id}"><div class="n">${esc(s.n)}</div><div class="d" style="margin-bottom:0">${esc(s.d)}</div></a>`).join('')}</div>
+<h2>Reading the numbers</h2>
+<div class="scale"></div>
+<div class="scalel"><span>probably harmful</span><span>a toss-up</span><span>almost always helps</span></div>
+<p style="margin-top:16px">Grades work as for beliefs: <b>Settled</b> (${aGrades.E}) means strong, converging evidence; <b>Supported</b> (${aGrades.S}) means good evidence with some debate about size or scope; <b>Contested</b> (${aGrades.C}) means the evidence is thinner or experts disagree.</p>
+<p>These are general guidance for most people, not medical, legal, or financial advice for your particular case. Where your situation is unusual, the articles say what to watch for, and a professional who knows you should have the last word.</p>
+<h2>Categories</h2>
+<div class="cats">${catCards('a')}</div>
+<p class="foot">The <a href="#acting-graph">graph</a> shows how actions rest on beliefs. The <a href="#acting-line">line</a> ranks every action by how likely it is to help. In <a href="#acting-yours">Yours</a> you can rate them yourself.</p>
 </div>`;
 }
 
+/* ---------- section pages ---------- */
+function catRows(cid) {
+  const c = CAT[cid];
+  return `<h3 id="c-${cid}">${esc(c.n)}</h3><div class="cd">${esc(c.d)} · <a class="lk" href="#acting-index" data-cat="${cid}">open in index</a></div>` + ORD.a.filter(id => B[id].c === cid).map(id => rowHtml(id, false)).join('');
+}
+function renderSection() {
+  const s = SEC[secId]; if (!s) return;
+  let h = `<h1>${esc(s.n)}</h1><p class="lede">${esc(s.d)}</p><p class="ip">${esc(s.intro || '')}</p>`;
+  if (s.loop) h += `<h2 id="x-loop">The core loop</h2><ol class="loop">${s.loop.map(([t, id]) => `<li><div><div class="x">${esc(t)}</div>${pills([id])}</div></li>`).join('')}</ol>`;
+  if (s.dose) h += `<h2 id="x-dose">How much practice</h2><div class="tbl">${s.dose.map(([k, v, ids]) => `<div class="tr${k === 'Never' ? ' no' : ''}"><div class="k">${esc(k)}</div><div class="v">${esc(v)}${pills(ids)}</div></div>`).join('')}</div>`;
+  if (s.core) h += `<h2 id="x-core">The short version</h2><ol class="loop">${s.core.map(([t, id]) => `<li><div><div class="x">${esc(t)}</div>${pills([id])}</div></li>`).join('')}</ol>`;
+  if (s.ladder) h += `<h2 id="x-ladder">Priority ladder</h2><ol class="ladder">${s.ladder.map(([k, v, ids]) => `<li><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>${pills(ids)}</li>`).join('')}</ol><p class="note">${esc(s.ladder_note || '')}</p>`;
+  if (secId === 'schedule') h += scheduleHtml();
+  if (secId === 'places') h += placesHtml();
+  const cs = CATS.a.filter(c => c.sec === secId);
+  if (cs.length) h += `<h2>${secId === 'places' ? 'Situation-specific actions' : 'All actions in this section'}</h2>` + cs.map(c => catRows(c.id)).join('');
+  if (secId === 'schedule') h += `<p class="note" style="margin-top:30px">The schedule draws on actions from every section. Their full articles are in the <a class="lk" href="#acting-index">index</a>.</p>`;
+  $('#secb').innerHTML = h;
+}
+function scheduleHtml() {
+  const S = D.schedule || {};
+  const cards = (key, cls) => `<div class="cards">${(S[key] || []).map(([k, v, ids], i) => `<div class="card${cls || ''}" id="s-${key}-${i}"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>${pills(ids)}</div>`).join('')}</div>`;
+  let h = `<h2>Daily</h2><div class="tl">${(S.daily || []).map(([tm, k, v, ids], i) => `<div class="ts" id="sd-${i}"><span class="tm">${esc(tm)}</span><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>${pills(ids)}</div>`).join('')}</div>`;
+  if (S.always) h += `<div class="card" id="sd-always" style="margin-top:14px"><div class="k">${esc(S.always[0])}</div><div class="v">${esc(S.always[1])}</div>${pills(S.always[2])}</div>`;
+  h += `<h2>Weekly</h2>${cards('weekly')}<h2>Monthly</h2>${cards('monthly')}<h2>Yearly</h2>${cards('yearly')}`;
+  if (S.minimum) h += `<h2>The minimum version</h2><div class="card hi" id="s-min"><div class="k">${esc(S.minimum[0])}</div><div class="v">${esc(S.minimum[1])}</div>${pills(S.minimum[2])}</div>`;
+  h += `<h2>Automate it</h2><p class="ip">Set these up once, and most of the schedule runs itself.</p>${cards('automate')}`;
+  if (S.money) h += `<h2 id="s-money">Where each month's money goes</h2><p class="ip">Fill each step before moving to the next. This is the money version of the <a class="lk" href="#organization" data-scroll="x-ladder">priority ladder</a>.</p><ol class="mflow">${S.money.map(([k, v, ids]) => `<li><div class="k">${esc(k)}</div><div class="v">${esc(v)}${pills(ids)}</div></li>`).join('')}</ol>`;
+  h += `<p class="note" style="margin-top:18px">Not starting from a stable life? See <a class="lk" href="#places">Places, poverty, and upbringing</a> for the path from where you are to here.</p>`;
+  return h;
+}
+function placesHtml() {
+  const P = D.places || [];
+  let h = `<h2>Find your starting point</h2><div class="plist">${P.map(p => `<a href="#places" data-scroll="pl-${p.id}">${esc(p.n)}</a>`).join('')}</div>`;
+  h += P.map(p => `<div class="place" id="pl-${p.id}"><h3>${esc(p.n)}</h3><div class="who">${esc(p.who)}</div><p class="pd">${esc(p.d)}</p><ol class="stp">${p.stages.map(st => `<li><div class="k">${esc(st.n)}</div><div class="v">${esc(st.t)}</div>${pills(st.a)}</li>`).join('')}<li class="end"><div class="k"><a class="lk" href="#schedule">The full schedule</a></div></li></ol></div>`).join('');
+  return h;
+}
+
 /* ---------- index ---------- */
-const F = Object.assign({cats: [], kinds: [], grades: [], bands: [], sort: 'chain', q: ''}, store.get('f', {}));
-F.q = '';
-const saveF = () => store.set('f', {cats: F.cats, kinds: F.kinds, grades: F.grades, bands: F.bands, sort: F.sort});
+const F = {};
+for (const m of ['b', 'a']) F[m] = Object.assign({cats: [], kinds: [], grades: [], bands: [], secs: [], sort: 'chain'}, store.get('f' + m, {}), {q: ''});
+const saveF = () => { for (const m of ['b', 'a']) { const f = F[m]; store.set('f' + m, {cats: f.cats, kinds: f.kinds, grades: f.grades, bands: f.bands, secs: f.secs, sort: f.sort}); } };
+let filtMode = null;
 function buildFilters() {
-  const cnt = (key, val) => ORDER.filter(id => B[id][key] === val).length;
-  const sec = (title, key, opts) => `<h4>${title}</h4><div class="chips" data-key="${key}">${opts.map(([v, l, n]) => `<button class="chip" data-v="${esc(v)}">${esc(l)}${n != null ? `<span class="c">${n}</span>` : ''}</button>`).join('')}</div>`;
-  $('#fl').innerHTML =
-    sec('Category', 'cats', D.cats.map(c => [c.id, c.n, cnt('c', c.id)])) +
-    sec('Probability', 'bands', BANDS.map((b, i) => [String(i), b[0], ORDER.filter(id => B[id].p >= b[1] && B[id].p < b[2]).length])) +
-    sec('Evidence', 'grades', Object.keys(GN).map(g => [g, GN[g], cnt('g', g)])) +
-    sec('Kind', 'kinds', Object.keys(KN).map(k => [k, KN[k], cnt('k', k)])) +
-    `<button class="clr" id="fclr">Clear all filters</button>`;
   $('#fl').addEventListener('click', e => {
-    const b = e.target.closest('.chip');
-    if (b) { const key = b.parentNode.dataset.key, v = b.dataset.v, arr = F[key], i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); }
-    else if (e.target.id === 'fclr') { F.cats = []; F.kinds = []; F.grades = []; F.bands = []; F.q = ''; $('#q').value = ''; }
+    const f = F[mode], b = e.target.closest('.chip');
+    if (b) { const key = b.parentNode.dataset.key, v = b.dataset.v, arr = f[key], i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); }
+    else if (e.target.id === 'fclr') { f.cats = []; f.kinds = []; f.grades = []; f.bands = []; f.secs = []; f.q = ''; $('#q').value = ''; }
     else return;
     saveF(); syncChips(); renderList();
   });
-  $('#sort').value = F.sort;
-  $('#sort').addEventListener('change', e => { F.sort = e.target.value; saveF(); renderList(); });
-  $('#q').addEventListener('input', e => { F.q = e.target.value; renderList(); });
+  $('#sort').addEventListener('change', e => { F[mode].sort = e.target.value; saveF(); renderList(); });
+  $('#q').addEventListener('input', e => { F[mode].q = e.target.value; renderList(); });
   $('#ftog').addEventListener('click', () => $('#fl').classList.toggle('open'));
+}
+function syncFilters() {
+  if (filtMode !== mode) {
+    filtMode = mode;
+    const ids = ORD[mode], cnt = (key, val) => ids.filter(id => B[id][key] === val).length;
+    const sec = (title, key, opts) => `<h4>${title}</h4><div class="chips" data-key="${key}">${opts.map(([v, l, n]) => `<button class="chip" data-v="${esc(v)}">${esc(l)}${n != null ? `<span class="c">${n}</span>` : ''}</button>`).join('')}</div>`;
+    $('#fl').innerHTML =
+      (mode === 'a' ? sec('Section', 'secs', (D.sections || []).filter(s => CATS.a.some(c => c.sec === s.id)).map(s => [s.id, s.n.split(',')[0], ids.filter(id => CAT[B[id].c].sec === s.id).length])) : '') +
+      sec('Category', 'cats', CATS[mode].map(c => [c.id, c.n, cnt('c', c.id)])) +
+      sec(mode === 'a' ? 'Probability it helps' : 'Probability', 'bands', BANDS.map((b, i) => [String(i), b[0], ids.filter(id => B[id].p >= b[1] && B[id].p < b[2]).length])) +
+      sec('Evidence', 'grades', Object.keys(GN).map(g => [g, GN[g], cnt('g', g)]).filter(x => x[2])) +
+      (mode === 'b' ? sec('Kind', 'kinds', ['empirical', 'historical', 'philosophical', 'moral', 'forecast'].map(k => [k, KN[k], cnt('k', k)])) : '') +
+      `<button class="clr" id="fclr">Clear all filters</button>`;
+    $('#q').placeholder = mode === 'a' ? 'Search actions and reasoning' : 'Search beliefs and reasoning';
+  }
+  $('#sort').value = F[mode].sort;
+  $('#sort option[value="hi"]').textContent = mode === 'a' ? 'Most helpful first' : 'Most likely first';
+  $('#sort option[value="lo"]').textContent = mode === 'a' ? 'Least certain to help first' : 'Least likely first';
+  $('#q').value = F[mode].q;
   syncChips();
 }
 function syncChips() {
-  $$('#fl .chips').forEach(g => { const arr = F[g.dataset.key]; $$('.chip', g).forEach(c => c.classList.toggle('on', arr.includes(c.dataset.v))); });
-  const n = F.cats.length + F.kinds.length + F.grades.length + F.bands.length;
+  const f = F[mode];
+  $$('#fl .chips').forEach(g => { const arr = f[g.dataset.key]; $$('.chip', g).forEach(c => c.classList.toggle('on', arr.includes(c.dataset.v))); });
+  const n = f.cats.length + f.kinds.length + f.grades.length + f.bands.length + f.secs.length;
   $('#ftog').textContent = n ? `Filters (${n})` : 'Filters';
 }
 function filtered() {
-  const words = F.q.toLowerCase().split(/\s+/).filter(Boolean);
-  return ORDER.filter(id => {
+  const f = F[mode], words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+  return ORD[mode].filter(id => {
     const b = B[id];
-    if (F.cats.length && !F.cats.includes(b.c)) return false;
-    if (F.kinds.length && !F.kinds.includes(b.k)) return false;
-    if (F.grades.length && !F.grades.includes(b.g)) return false;
-    if (F.bands.length && !F.bands.some(i => b.p >= BANDS[i][1] && b.p < BANDS[i][2])) return false;
-    if (words.length) { const hay = (b.t + ' ' + plain(b.s) + ' ' + CAT[b.c].n + ' ' + b.id).toLowerCase(); if (!words.every(w => hay.includes(w))) return false; }
+    if (f.cats.length && !f.cats.includes(b.c)) return false;
+    if (f.secs.length && !f.secs.includes(CAT[b.c].sec)) return false;
+    if (f.kinds.length && !f.kinds.includes(b.k)) return false;
+    if (f.grades.length && !f.grades.includes(b.g)) return false;
+    if (f.bands.length && !f.bands.some(i => b.p >= BANDS[i][1] && b.p < BANDS[i][2])) return false;
+    if (words.length) { const hay = (b.t + ' ' + plain(b.s) + ' ' + (b.how || []).join(' ') + ' ' + catLabel(b) + ' ' + b.id).toLowerCase(); if (!words.every(w => hay.includes(w))) return false; }
     return true;
   });
 }
 function rowHtml(id, showCat) {
   const b = B[id], col = pc(b.p), m = myP(id);
-  const meta = [showCat ? esc(CAT[b.c].n) : null, GN[b.g], KN[b.k], m != null ? `<span class="y">you: ${fmt(m)}</span>` : null].filter(Boolean).join(' · ');
+  const meta = [showCat ? esc(catLabel(b)) : null, GN[b.g], b.part === 'b' ? KN[b.k] : null, m != null ? `<span class="y">you: ${fmt(m)}</span>` : null].filter(Boolean).join(' · ');
   return `<a class="row" href="#${id}"><div><div class="rp" style="color:${col}">${fmt(b.p)}</div><span class="rb"><i style="width:${Math.max(2, b.p)}%;background:${col}"></i></span></div><div><div class="rt">${esc(b.t)}</div><div class="rm">${meta}</div></div></a>`;
 }
 function renderList() {
   let ids = filtered();
-  const S = F.sort, idx = new Map(ORDER.map((id, i) => [id, i]));
+  const S = F[mode].sort, idx = new Map(ORD[mode].map((id, i) => [id, i]));
   const cmp = {
     chain: (a, b) => idx.get(a) - idx.get(b),
     hi: (a, b) => B[b].p - B[a].p || idx.get(a) - idx.get(b),
@@ -604,15 +837,15 @@ function renderList() {
     }
   }[S] || ((a, b) => idx.get(a) - idx.get(b));
   ids.sort(cmp);
-  const nm = Object.keys(mine).length;
-  $('#cnt').textContent = (ids.length === ORDER.length ? `${ids.length} beliefs` : `${ids.length} of ${ORDER.length} beliefs`) + (S === 'dis' && !nm ? ' · you have not given any estimates yet (see Yours)' : '');
+  const nm = ORD[mode].filter(id => myP(id) != null).length, [one, many] = NOUN[mode];
+  $('#cnt').textContent = (ids.length === ORD[mode].length ? `${ids.length} ${many}` : `${ids.length} of ${ORD[mode].length} ${many}`) + (S === 'dis' && !nm ? ' · you have not given any estimates yet (see Yours)' : '');
   let h = '';
   if (!ids.length) h = '<div class="empty">Nothing matches these filters.</div>';
   else if (S === 'chain') {
-    for (const c of D.cats) {
+    for (const c of CATS[mode]) {
       const g = ids.filter(id => B[id].c === c.id);
       if (!g.length) continue;
-      h += `<div class="gh"><b>${esc(c.n)}</b><span>${esc(c.d)}</span></div>` + g.map(id => rowHtml(id, false)).join('');
+      h += `<div class="gh">${c.sec ? `<em>${esc(SEC[c.sec].n.split(',')[0])}</em>` : ''}<b>${esc(c.n)}</b><span>${esc(c.d)}</span></div>` + g.map(id => rowHtml(id, false)).join('');
     }
   } else h = ids.map(id => rowHtml(id, true)).join('');
   $('#list').innerHTML = h;
@@ -622,49 +855,55 @@ function renderList() {
 const panel = $('#panel');
 function renderPanel() {
   if (!openId) { panel.classList.remove('open'); return; }
-  const id = openId, b = B[id], cat = CAT[b.c], i = ORDER.indexOf(id);
-  const prev = ORDER[i - 1], next = ORDER[i + 1];
+  const id = openId, b = B[id], cat = CAT[b.c], part = b.part, order = ORD[part], i = order.indexOf(id);
+  const prev = order[i - 1], next = order[i + 1];
   const X = p => ((Math.min(7.6, Math.max(-7.6, lg(p))) + 7.6) / 15.2 * 100).toFixed(2);
   const tks = [0.1, 1, 10, 50, 90, 99, 99.9];
   const m = myP(id);
-
-  const line = (oid, okTxt, okv) => `<a class="cx" href="#${oid}"><span class="pp" style="color:${pc(B[oid].p)}">${fmt(B[oid].p)}</span><span class="t">${esc(B[oid].t)}</span>${okTxt ? `<span class="ok${okv === false ? ' x' : ''}">${okTxt}</span>` : '<span></span>'}</a>`;
+  const tagOf = o => B[o].part !== part ? `<i>${B[o].part === 'a' ? 'action' : 'belief'}</i>` : '';
+  const line = (oid, okTxt, okv) => `<a class="cx" href="#${oid}"><span class="pp" style="color:${pc(B[oid].p)}">${fmt(B[oid].p)}</span><span class="t">${tagOf(oid)}${esc(B[oid].t)}</span>${okTxt ? `<span class="ok${okv === false ? ' x' : ''}">${okTxt}</span>` : '<span></span>'}</a>`;
   const groups = [];
   const outT = t => OUT[id].filter(r => r[0] === t).map(r => r[1]);
   const inT = t => INC[id].filter(r => r[0] === t).map(r => r[1]);
   const uniq = a => Array.from(new Set(a));
-  const g1 = outT('bld'); if (g1.length) groups.push(['Rests on', 'what this belief depends on', g1.map(o => line(o))]);
+  const g1 = outT('bld'); if (g1.length) groups.push(['Rests on', part === 'a' ? 'the beliefs and actions this depends on' : 'what this belief depends on', g1.map(o => line(o))]);
   const g2 = outT('imp'); if (g2.length) groups.push(['Implies', 'if this is true, these must be too', g2.map(o => { const v = b.p <= B[o].p + 1e-9; return line(o, `${v ? '✓' : '✗'} ${fmt(b.p)} ≤ ${fmt(B[o].p)}`, v); })]);
   const g3 = inT('imp'); if (g3.length) groups.push(['Implied by', 'each of these would make this true', g3.map(o => { const v = B[o].p <= b.p + 1e-9; return line(o, `${v ? '✓' : '✗'} ${fmt(B[o].p)} ≤ ${fmt(b.p)}`, v); })]);
   const g4 = uniq(outT('not').concat(inT('not'))); if (g4.length) groups.push(['Opposite of', 'exactly one is true, so they sum to 100%', g4.map(o => { const v = Math.abs(b.p + B[o].p - 100) < 1e-6; return line(o, `${v ? '✓' : '✗'} sum ${+(b.p + B[o].p).toFixed(3)}%`, v); })]);
   const g5 = uniq(outT('ex').concat(inT('ex'))); if (g5.length) groups.push(['Excludes', 'cannot both be true, so they sum to at most 100%', g5.map(o => { const v = b.p + B[o].p <= 100 + 1e-9; return line(o, `${v ? '✓' : '✗'} sum ${+(b.p + B[o].p).toFixed(3)}%`, v); })]);
   const g6 = uniq(outT('con').concat(inT('con'))); if (g6.length) groups.push(['In tension with', 'evidence for one weighs against the other', g6.map(o => line(o))]);
-  const g7 = inT('bld'); if (g7.length) groups.push(['Supports', 'beliefs that rest on this one', g7.map(o => line(o))]);
+  const g7 = inT('bld').filter(o => B[o].part === part); if (g7.length) groups.push(['Supports', part === 'a' ? 'actions that build on this one' : 'beliefs that rest on this one', g7.map(o => line(o))]);
+  const acts = part === 'b' ? inT('bld').filter(o => B[o].part === 'a').sort((x, y) => B[y].p - B[x].p) : [];
+  const used = USED[id] || [];
 
   panel.innerHTML = `<div class="ph">
-  <a class="crumb" href="#index" data-cat="${b.c}">${esc(cat.n)} · ${i + 1} of ${ORDER.length}</a>
-  <a class="ib${prev ? '' : ' off'}" href="#${prev || ''}" title="Previous in reasoning order" aria-label="Previous">‹</a>
-  <a class="ib${next ? '' : ' off'}" href="#${next || ''}" title="Next in reasoning order" aria-label="Next">›</a>
+  <a class="crumb" href="#${hashOf(part, 'index')}" data-cat="${b.c}">${esc(catLabel(b))} · ${i + 1} of ${order.length}</a>
+  <a class="ib${prev ? '' : ' off'}" href="#${prev || ''}" title="Previous" aria-label="Previous">‹</a>
+  <a class="ib${next ? '' : ' off'}" href="#${next || ''}" title="Next" aria-label="Next">›</a>
   <button class="ib" id="pclose" title="Close (Esc)" aria-label="Close">×</button>
 </div>
 <article class="art">
+  <div class="part">${part === 'a' ? 'Action' : 'Belief'}</div>
   <h1>${esc(b.t)}</h1>
   <div class="big"><span class="bp" style="color:${pc(b.p)}">${fmt(b.p)}</span><span class="bl">${PL[b.k] || 'probability true'}</span></div>
   <div class="trk"><div class="ln"></div>${tks.map(t => `<div class="tk" style="left:${X(t)}%"></div>`).join('')}<div class="mk" style="left:${X(b.p)}%;background:${pc(b.p)}"></div>${m != null ? `<div class="my" id="pmy" style="left:${X(m)}%" title="You"></div>` : '<div class="my" id="pmy" style="display:none"></div>'}</div>
   <div class="trkl">${tks.map(t => `<span style="left:${X(t)}%">${t}</span>`).join('')}</div>
-  <div class="tags"><span class="tag" title="${esc(D.kinds[b.k] || '')}">${KN[b.k]}</span><span class="tag g-${b.g}" title="${esc(D.grades[b.g] || '')}">${GN[b.g]}</span><span class="tag" title="Links to other beliefs">${DEG[id]} connection${DEG[id] === 1 ? '' : 's'}</span></div>
+  <div class="tags"><span class="tag" title="${esc(D.kinds[b.k] || '')}">${KN[b.k] || b.k}</span><span class="tag g-${b.g}" title="${esc(D.grades[b.g] || '')}">${GN[b.g]}</span><span class="tag" title="Links to other items">${DEG[id]} connection${DEG[id] === 1 ? '' : 's'}</span></div>
   <p class="mean">${esc(D.kinds[b.k] || '')}</p>
   ${b.s ? `<p class="sum">${linkify(b.s)}</p>` : ''}
+  ${b.how && b.how.length ? `<h3>How to do it</h3><ol class="how">${b.how.map(x => `<li>${linkify(x)}</li>`).join('')}</ol>` : ''}
   ${b.for && b.for.length ? `<h3>Evidence for</h3><ul class="ev for">${b.for.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : ''}
-  ${b.against && b.against.length ? `<h3>Against, and what remains uncertain</h3><ul class="ev ag">${b.against.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : ''}
+  ${b.against && b.against.length ? `<h3>${part === 'a' ? 'Exceptions, risks, and what remains uncertain' : 'Against, and what remains uncertain'}</h3><ul class="ev ag">${b.against.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : ''}
   ${groups.length ? `<h3>Logical connections</h3>` + groups.map(([h, sub, items]) => `<div class="cg"><div class="h">${h} <span>· ${sub}</span></div>${items.join('')}</div>`).join('') : ''}
+  ${acts.length ? `<h3>What to do about it</h3><div class="cg"><div class="h">Actions that rest on this belief</div>${acts.map(o => line(o)).join('')}</div>` : ''}
+  ${used.length ? `<h3>Where it fits</h3><div class="used">${used.map(u => `<a href="#${u.hash}" data-scroll="${u.scroll}">${esc(u.label)} <span>→</span></a>`).join('')}</div>` : ''}
   ${b.src && b.src.length ? `<h3>Sources</h3><ol class="src">${b.src.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
   <h3>Your estimate</h3>
   <div class="mine">
     <div class="slider"><input type="range" id="pmr" min="0" max="100" step="1" value="${m != null ? Math.round(m) : 50}" aria-label="Your estimate"><input class="num" id="pmn" type="number" min="0" max="100" step="0.1" value="${m != null ? m : ''}" placeholder="—" aria-label="Your estimate in percent"><button class="btn g" id="pmc">Clear</button></div>
     <div class="cmp" id="pmcmp"></div>
   </div>
-  <div class="pact"><a class="btn g" href="#graph" data-graph="${id}">Show in graph</a><a class="btn g" href="#index" data-cat="${b.c}">More in ${esc(cat.n)}</a></div>
+  <div class="pact"><a class="btn g" href="#${hashOf(part, 'graph')}" data-graph="${id}">Show in graph</a><a class="btn g" href="#${hashOf(part, 'index')}" data-cat="${b.c}">More in ${esc(cat.n)}</a></div>
 </article>`;
   panel.classList.add('open');
   panel.scrollTop = 0;
@@ -681,7 +920,8 @@ function renderPanel() {
   upd();
 }
 function userConflicts(id) {
-  const bad = CONS.filter(([t, a, b]) => (a === id || b === id) && check(t, a, b, myP, 0.5) === false);
+  const all = CONS.b.concat(CONS.a);
+  const bad = all.filter(([t, a, b]) => (a === id || b === id) && check(t, a, b, myP, 0.5) === false);
   if (!bad.length) return '';
   return `<br><span style="color:var(--warm)">Inconsistent with your own numbers:</span> ` + bad.map(([t, a, b]) => conflictText(t, a, b)).join(' ');
 }
@@ -693,23 +933,35 @@ function conflictText(t, a, b) {
 }
 
 /* ---------- graph ---------- */
-let G = null;
-function buildGraph() {
-  if (G) { G.resize(); return; }
-  if (!window.d3) { $('#gwrap').innerHTML = '<div class="gerr">The graph needs a library that could not be loaded. Check your connection and reload.</div>'; return; }
-  const svgEl = $('#gsvg'), svg = d3.select(svgEl);
+const G = {};
+function showGraph() {
+  $$('#gwrap svg').forEach(s => s.style.display = s.dataset.m === mode ? '' : 'none');
+  $('#glgx').textContent = mode === 'a' ? 'Size: connections · faint inner points: beliefs the actions rest on' : 'Size: number of connections';
+  if (G[mode]) { G[mode].controls(); G[mode].resize(); return; }
+  if (!window.d3) { $('#gwrap').insertAdjacentHTML('beforeend', '<div class="gerr">The graph needs a library that could not be loaded. Check your connection and reload.</div>'); return; }
+  G[mode] = makeGraph(mode);
+}
+function makeGraph(M) {
+  const svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svgEl.dataset.m = M; $('#gwrap').prepend(svgEl);
+  const svg = d3.select(svgEl);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const nodes = ORDER.map(id => ({id, c: B[id].c, p: B[id].p, deg: DEG[id]}));
+  const main = ORD[M];
+  const inner = M === 'a' ? Array.from(new Set(main.flatMap(id => OUT[id].map(r => r[1]).filter(o => B[o].part === 'b')))) : [];
+  const ids = main.concat(inner), inSet = new Set(ids);
+  const nodes = ids.map(id => ({id, c: B[id].c, p: B[id].p, deg: DEG[id], bel: M === 'a' && B[id].part === 'b'}));
   const links = [];
-  for (const id of ORDER) for (const [t, o] of OUT[id]) links.push({source: id, target: o, t});
-  const cats = D.cats.map(c => c.id), R = 520, cpos = {};
+  for (const id of main) for (const [t, o] of OUT[id]) if (inSet.has(o)) links.push({source: id, target: o, t: B[o].part !== B[id].part ? 'ab' : t});
+  const cats = CATS[M].map(c => c.id), R = 520, cpos = {};
   cats.forEach((c, i) => { const a = i / cats.length * 2 * Math.PI - Math.PI / 2; cpos[c] = [R * Math.cos(a), R * Math.sin(a)]; });
-  nodes.forEach(n => { n.x = cpos[n.c][0] + (rnd() - .5) * 60; n.y = cpos[n.c][1] + (rnd() - .5) * 60; n.r = 3.6 + Math.sqrt(n.deg) * 1.7; });
+  if (M === 'a') CATS.b.forEach((c, i) => { const a = i / CATS.b.length * 2 * Math.PI - Math.PI / 2 + .2; cpos[c.id] = [170 * Math.cos(a), 170 * Math.sin(a)]; });
+  nodes.forEach(n => { n.x = cpos[n.c][0] + (rnd() - .5) * 60; n.y = cpos[n.c][1] + (rnd() - .5) * 60; n.r = n.bel ? 2.5 + Math.sqrt(n.deg) * .8 : 3.6 + Math.sqrt(n.deg) * 1.7; });
+  const same = l => l.source.c === l.target.c;
   const sim = d3.forceSimulation(nodes).randomSource(rnd)
-    .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.source.c === l.target.c ? 30 : 120).strength(l => l.source.c === l.target.c ? .3 : .015))
-    .force('charge', d3.forceManyBody().strength(-42).distanceMax(220))
-    .force('x', d3.forceX(d => cpos[d.c][0]).strength(.13))
-    .force('y', d3.forceY(d => cpos[d.c][1]).strength(.13))
+    .force('link', d3.forceLink(links).id(d => d.id).distance(l => same(l) ? 30 : 120).strength(l => same(l) ? .3 : .012))
+    .force('charge', d3.forceManyBody().strength(d => d.bel ? -14 : -42).distanceMax(220))
+    .force('x', d3.forceX(d => cpos[d.c][0]).strength(d => d.bel ? .2 : .13))
+    .force('y', d3.forceY(d => cpos[d.c][1]).strength(d => d.bel ? .2 : .13))
     .force('col', d3.forceCollide(d => d.r + 2.5))
     .stop();
   for (let i = 0; i < 450; i++) sim.tick();
@@ -719,13 +971,12 @@ function buildGraph() {
     .attr('class', d => 'e e-' + d.t)
     .attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
   const ng = root.append('g').selectAll('circle').data(nodes).join('circle')
-    .attr('class', 'n').attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => d.r).attr('fill', d => pc(d.p));
+    .attr('class', d => 'n' + (d.bel ? ' nbel' : '')).attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => d.r).attr('fill', d => pc(d.p));
   const lab = root.append('g').selectAll('text').data(nodes).join('text')
-    .attr('class', 'nl').attr('x', d => d.x + d.r + 3).attr('y', d => d.y + 3)
-    .text(d => { const t = short(B[d.id].t); return t.length > 52 ? t.slice(0, 50).replace(/\s+\S*$/, '') + '…' : t; });
-  // category labels placed outside each cluster
+    .attr('class', d => 'nl' + (d.bel ? ' nbel' : '')).attr('x', d => d.x + d.r + 3).attr('y', d => d.y + 3)
+    .text(d => clip(B[d.id].t, 52));
   const cl = cats.map(c => {
-    const ns = nodes.filter(n => n.c === c); const cx = d3.mean(ns, n => n.x), cy = d3.mean(ns, n => n.y);
+    const ns = nodes.filter(n => n.c === c && !n.bel); const cx = d3.mean(ns, n => n.x), cy = d3.mean(ns, n => n.y);
     const len = Math.hypot(cx, cy) || 1, ux = cx / len, uy = cy / len;
     const ext = d3.max(ns, n => (n.x - cx) * ux + (n.y - cy) * uy + n.r);
     return {c, x: cx + ux * (ext + 16), y: cy + uy * (ext + 16) + (uy > .3 ? 8 : 0), ux};
@@ -747,14 +998,14 @@ function buildGraph() {
   function fit(dur) {
     const w = svgEl.clientWidth, h = svgEl.clientHeight; if (!w || !h) return;
     const narrow = w < 640, Mx = narrow ? 62 : 150, My = narrow ? 70 : 40;
-    cg.text(d => narrow ? CAT[d.c].n.split(/,| &/)[0] : CAT[d.c].n);
+    cg.text(d => narrow ? CAT[d.c].n.split(/,| &| and/)[0] : CAT[d.c].n);
     const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
     const x0 = d3.min(xs), x1 = d3.max(xs), y0 = d3.min(ys), y1 = d3.max(ys);
     const s = Math.min((w - 2 * Mx) / (x1 - x0), (h - 2 * My - 40) / (y1 - y0));
     const t = d3.zoomIdentity.translate(w / 2 - s * (x0 + x1) / 2, h / 2 + 10 - s * (y0 + y1) / 2).scale(s);
     (dur ? svg.transition().duration(dur) : svg).call(zoom.transform, t);
   }
-  const nbOf = id => { const s = new Set(NB[id]); s.add(id); return s; };
+  const nbOf = id => { const s = new Set([...NB[id]].filter(x => inSet.has(x))); s.add(id); return s; };
   function highlight(id) {
     if (!id) { svgEl.classList.remove('hl'); ng.classed('on', false); eg.classed('on', false); lab.classed('on', false); return; }
     const s = nbOf(id);
@@ -768,23 +1019,31 @@ function buildGraph() {
   cg.on('click', (e, d) => { e.stopPropagation(); catF = catF === d.c ? null : d.c; applyCat(); });
   svg.on('click', () => { if (focusId || catF) { focusId = null; catF = null; ng.classed('foc', false); applyCat(); highlight(null); } });
   function applyCat() {
+    const nbr = new Set();
+    if (catF) nodes.filter(n => n.c === catF).forEach(n => nbOf(n.id).forEach(x => nbr.add(x)));
     cg.classed('on', d => d.c === catF);
-    ng.classed('dim', d => catF && d.c !== catF); lab.classed('dim', d => catF && d.c !== catF);
+    ng.classed('dim', d => catF && d.c !== catF && !(d.bel && nbr.has(d.id))); lab.classed('dim', d => catF && d.c !== catF);
     eg.classed('dim', d => catF && d.source.c !== catF && d.target.c !== catF);
   }
-  // edge toggles
-  const ET = [['imp', 'Implies', '#7f95ab'], ['bld', 'Rests on', '#6b737e'], ['ex', 'Excludes', '#e87650'], ['con', 'Tension', '#c9a14a']];
-  const hidden = new Set(store.get('gedges', []));
-  $('#gctl').innerHTML = ET.map(([t, l, c]) => `<button class="chip" data-e="${t}"><i style="border-color:${c}"></i>${l}</button>`).join('') + `<button class="chip" id="gfit">Reset view</button>`;
-  const syncE = () => { ET.forEach(([t]) => { svgEl.classList.toggle('no-' + t, hidden.has(t)); $(`#gctl [data-e="${t}"]`).classList.toggle('on', !hidden.has(t)); }); };
-  $('#gctl').addEventListener('click', e => {
-    const b = e.target.closest('[data-e]');
-    if (b) { const t = b.dataset.e; hidden.has(t) ? hidden.delete(t) : hidden.add(t); store.set('gedges', Array.from(hidden)); syncE(); }
-    if (e.target.closest('#gfit')) { userZoomed = false; focusId = null; catF = null; ng.classed('foc', false); applyCat(); highlight(null); fit(400); }
-  });
-  syncE();
-  new ResizeObserver(() => { if (!userZoomed) fit(0); }).observe(svgEl);
-  G = {
+  const ET = M === 'a'
+    ? [['ab', 'Rests on a belief', '#6d7f74'], ['bld', 'Builds on an action', '#6b737e'], ['con', 'Tension', '#c9a14a']]
+    : [['imp', 'Implies', '#7f95ab'], ['bld', 'Rests on', '#6b737e'], ['ex', 'Excludes', '#e87650'], ['con', 'Tension', '#c9a14a']];
+  const hidden = new Set(store.get('gedges' + M, []));
+  const syncE = () => ET.forEach(([t]) => { svgEl.classList.toggle('no-' + t, hidden.has(t)); const b = $(`#gctl [data-e="${t}"]`); if (b) b.classList.toggle('on', !hidden.has(t)); });
+  function controls() {
+    $('#gctl').innerHTML = ET.map(([t, l, c]) => `<button class="chip" data-e="${t}"><i style="border-color:${c}"></i>${l}</button>`).join('') + `<button class="chip" id="gfit">Reset view</button>`;
+    $('#gctl').onclick = e => {
+      const b = e.target.closest('[data-e]');
+      if (b) { const t = b.dataset.e; hidden.has(t) ? hidden.delete(t) : hidden.add(t); store.set('gedges' + M, Array.from(hidden)); syncE(); }
+      if (e.target.closest('#gfit')) { userZoomed = false; focusId = null; catF = null; ng.classed('foc', false); applyCat(); highlight(null); fit(400); }
+    };
+    syncE();
+  }
+  controls();
+  new ResizeObserver(() => { if (!userZoomed && mode === M) fit(0); }).observe(svgEl);
+  fit(0);
+  return {
+    controls,
     resize() { if (!userZoomed) fit(0); },
     focus(id) {
       const n = nodes.find(x => x.id === id); if (!n) return;
@@ -794,24 +1053,26 @@ function buildGraph() {
       svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(w / 2 - s * n.x, h / 2 - s * n.y).scale(s));
     }
   };
-  fit(0);
 }
 
-/* ---------- spectrum ---------- */
+/* ---------- line ---------- */
 const smine = $('#smine');
 smine.checked = store.get('smine', true);
 smine.addEventListener('change', () => { store.set('smine', smine.checked); drawSpec(); });
 function drawSpec() {
   const wrap = $('#spec'), W = wrap.clientWidth;
+  $('#lineP').textContent = mode === 'a'
+    ? 'Every action, one line per category, placed by how likely it is to help. The scale is in log-odds, so 90% → 99% → 99.9% get equal room: each step means ten times more confidence. Hover for the action, click to read it.'
+    : 'Every belief, one line per category, placed by how likely it is. The scale is in log-odds, so 90% → 99% → 99.9% get equal room: each step means ten times more confidence. Hover for the statement, click to read it.';
   if (!W) return;
-  $('#smineL').style.display = Object.keys(mine).length ? '' : 'none';
+  $('#smineL').style.display = ORD[mode].some(id => myP(id) != null) ? '' : 'none';
   const L = lg(0.05), H = lg(99.95), m = 16;
   const X = p => m + (Math.min(H, Math.max(L, lg(p))) - L) / (H - L) * (W - 2 * m);
   const ticks = [0.1, 1, 10, 50, 90, 99, 99.9];
   let h = `<svg class="sax" width="${W}" height="30">${ticks.map(t => `<text x="${X(t)}" y="19" text-anchor="middle">${t}%</text>`).join('')}</svg>`;
   const r = W < 500 ? 4.5 : 5.5, gap = 2 * r + 1.5;
-  for (const c of D.cats) {
-    const ids = ORDER.filter(id => B[id].c === c.id).sort((a, b) => B[a].p - B[b].p);
+  for (const c of CATS[mode]) {
+    const ids = ORD[mode].filter(id => B[id].c === c.id).sort((a, b) => B[a].p - B[b].p);
     const last = {}, pos = [];
     for (const id of ids) {
       const x = X(B[id].p);
@@ -823,7 +1084,7 @@ function drawSpec() {
     const lvs = pos.map(p => p[2]), lo = Math.min(0, ...lvs), hi = Math.max(0, ...lvs);
     const rh = (hi - lo) * gap + 2 * r + 12, Y = lv => (lv - lo) * gap + r + 6;
     const show = smine.checked;
-    h += `<div class="srow"><div class="sl">${esc(c.n)}<span>${ids.length}</span></div><svg width="${W}" height="${rh}">` +
+    h += `<div class="srow"><div class="sl">${c.sec ? esc(SEC[c.sec].n.split(',')[0]) + ' · ' : ''}${esc(c.n)}<span>${ids.length}</span></div><svg width="${W}" height="${rh}">` +
       ticks.map(t => `<line class="sg${t === 50 ? ' mid' : ''}" x1="${X(t)}" x2="${X(t)}" y1="0" y2="${rh}"/>`).join('') +
       pos.map(([id, x, lv]) => { const u = myP(id); return show && u != null ? `<line class="sml" x1="${x}" x2="${X(u)}" y1="${Y(lv)}" y2="${Y(lv)}"/>` : ''; }).join('') +
       pos.map(([id, x, lv]) => `<circle class="sd" data-id="${id}" cx="${x.toFixed(1)}" cy="${Y(lv)}" r="${r}" fill="${pc(B[id].p)}"/>`).join('') +
@@ -835,48 +1096,50 @@ function drawSpec() {
 $('#spec').addEventListener('pointerover', e => { const c = e.target.closest('.sd'); if (c && e.pointerType === 'mouse') showTip(e, tipFor(c.dataset.id, true)); });
 $('#spec').addEventListener('click', e => { const c = e.target.closest('.sd'); if (c) { hideTip(); location.hash = c.dataset.id; } });
 let specW = 0;
-new ResizeObserver(() => { const w = $('#spec').clientWidth; if (w && w !== specW && view === 'spectrum') { specW = w; drawSpec(); } }).observe($('#spec'));
+new ResizeObserver(() => { const w = $('#spec').clientWidth; if (w && w !== specW && view === 'line') { specW = w; drawSpec(); } }).observe($('#spec'));
 
 /* ---------- yours ---------- */
-let rateId = null, revealed = false;
+const RATE = {b: {id: null, rev: false}, a: {id: null, rev: false}};
 function renderYours() {
-  const rated = ORDER.filter(id => myP(id) != null);
-  if (!rateId || (myP(rateId) != null && !revealed)) rateId = ORDER.find(id => myP(id) == null) || null;
+  const O = ORD[mode], R = RATE[mode], [one, many] = NOUN[mode];
+  const rated = O.filter(id => myP(id) != null);
+  if (!R.id || (myP(R.id) != null && !R.rev)) R.id = O.find(id => myP(id) == null) || null;
+  const nextId = () => { const i = O.indexOf(R.id); return O.slice(i + 1).concat(O.slice(0, i)).find(id => myP(id) == null) || null; };
   const card = () => {
-    if (!rateId) return `<div class="card"><div class="k">All done</div><div class="s">You have given a number for every belief.</div><p class="mut">Change any of them from its article.</p></div>`;
-    const b = B[rateId], v = myP(rateId);
-    return `<div class="card" id="rc">
-      <div class="k">${esc(CAT[b.c].n)} · ${KN[b.k]} · ${rated.length} of ${ORDER.length} given</div>
+    if (!R.id) return `<div class="rcard"><div class="k">All done</div><div class="s">You have given a number for every ${one}.</div><p class="mut">Change any of them from its article.</p></div>`;
+    const b = B[R.id], v = myP(R.id);
+    return `<div class="rcard">
+      <div class="k">${esc(catLabel(b))} · ${rated.length} of ${O.length} given</div>
       <div class="s">${esc(b.t)}</div>
-      <div class="slider"><input type="range" id="rr" min="0" max="100" step="1" value="${v != null ? Math.round(v) : 50}" aria-label="Your estimate"${revealed ? ' disabled' : ''}><input class="num" id="rn" type="number" min="0" max="100" step="0.1" value="${v != null ? v : 50}" aria-label="Your estimate in percent"${revealed ? ' disabled' : ''}></div>
-      ${revealed ? `<div class="reveal">You said <b style="color:${pc(v)}">${fmt(v)}</b>. This document says <b style="color:${pc(b.p)}">${fmt(b.p)}</b>: ${oddsText(v, b.p)}. <a class="bl" href="#${rateId}">Read the reasoning</a>.${userConflicts(rateId)}</div>
+      <div class="slider"><input type="range" id="rr" min="0" max="100" step="1" value="${v != null ? Math.round(v) : 50}" aria-label="Your estimate"${R.rev ? ' disabled' : ''}><input class="num" id="rn" type="number" min="0" max="100" step="0.1" value="${v != null ? v : 50}" aria-label="Your estimate in percent"${R.rev ? ' disabled' : ''}></div>
+      ${R.rev ? `<div class="reveal">You said <b style="color:${pc(v)}">${fmt(v)}</b>. This document says <b style="color:${pc(b.p)}">${fmt(b.p)}</b>: ${oddsText(v, b.p)}. <a class="bl" href="#${R.id}">Read the reasoning</a>.${userConflicts(R.id)}</div>
         <div class="btns"><button class="btn" id="rnext">Next</button></div>`
       : `<div class="btns"><button class="btn" id="rsave">Save and reveal</button><button class="btn g" id="rskip">Skip</button><span class="mut" style="font-size:13px">The document's number stays hidden until you commit.</span></div>`}
     </div>`;
   };
-  const bad = CONS.filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false);
+  const bad = CONS[mode].filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false);
   const dis = rated.map(id => [id, Math.abs(lg(myP(id)) - lg(B[id].p))]).filter(x => x[1] > Math.log(1.3)).sort((a, b) => b[1] - a[1]).slice(0, 30);
-  const checked = CONS.filter(([t, a, b]) => myP(a) != null && myP(b) != null).length;
+  const checked = CONS[mode].filter(([t, a, b]) => myP(a) != null && myP(b) != null).length;
   $('#yo').innerHTML = `<div class="vh"><h1>Yours</h1>
-    <p>Give your own number for each belief, before you see this document's. Nothing leaves this browser. The point is not to agree, but to find out exactly where you disagree, and whether your own beliefs are consistent with each other.</p></div>
+    <p>${mode === 'a' ? 'For each action, give your own estimate of how likely it is to help most people, before you see this document\'s. Nothing leaves this browser. Where you disagree, read the article: either you know something it does not, or it is worth changing what you do.' : 'Give your own number for each belief, before you see this document\'s. Nothing leaves this browser. The point is not to agree, but to find out exactly where you disagree, and whether your own beliefs are consistent with each other.'}</p></div>
     ${card()}
     <div class="stats">
       <div class="stat"><b>${rated.length}</b><span>estimates given</span></div>
       <div class="stat"><b>${dis.length}</b><span>clear disagreements</span></div>
-      <div class="stat${checked && !bad.length ? ' ok' : ''}"><b>${checked ? checked - bad.length + ' / ' + checked : '—'}</b><span>of your logical constraints satisfied</span></div>
+      ${CONS[mode].length ? `<div class="stat${checked && !bad.length ? ' ok' : ''}"><b>${checked ? checked - bad.length + ' / ' + checked : '—'}</b><span>of your logical constraints satisfied</span></div>` : ''}
     </div>
     ${bad.length ? `<div class="yh">Your own inconsistencies</div><p class="mut" style="margin:0 0 6px;font-size:14px">These are not disagreements with this document. They are places where your numbers contradict each other, whatever the truth is.</p>${bad.map(([t, a, b]) => `<div class="bad">${conflictText(t, a, b)}</div>`).join('')}` : ''}
     ${dis.length ? `<div class="yh">Where you disagree most</div>${dis.map(([id]) => `<a class="drow" href="#${id}"><span>${esc(B[id].t)}</span><span class="dv">you <b style="color:${pc(myP(id))}">${fmt(myP(id))}</b> · doc <b style="color:${pc(B[id].p)}">${fmt(B[id].p)}</b></span></a>`).join('')}` : ''}
-    ${rated.length ? `<div class="btns" style="margin-top:34px"><button class="btn g" id="yclr">Clear all my estimates</button></div>` : ''}`;
+    ${rated.length ? `<div class="btns" style="margin-top:34px"><button class="btn g" id="yclr">Clear my ${many} estimates</button></div>` : ''}`;
   const rr = $('#rr'), rn = $('#rn');
-  if (rr && !revealed) {
+  if (rr && !R.rev) {
     rr.addEventListener('input', () => { rn.value = rr.value; });
     rn.addEventListener('input', () => { rr.value = Math.round(+rn.value); });
-    $('#rsave').addEventListener('click', () => { const v = Math.max(0, Math.min(100, +rn.value)); if (isNaN(v)) return; mine[rateId] = v; saveMine(); revealed = true; renderYours(); });
-    $('#rskip').addEventListener('click', () => { const i = ORDER.indexOf(rateId); rateId = ORDER.slice(i + 1).concat(ORDER.slice(0, i)).find(id => myP(id) == null) || null; renderYours(); });
+    $('#rsave').addEventListener('click', () => { const v = Math.max(0, Math.min(100, +rn.value)); if (isNaN(v)) return; mine[R.id] = v; saveMine(); R.rev = true; renderYours(); });
+    $('#rskip').addEventListener('click', () => { R.id = nextId(); renderYours(); });
   }
-  const nx = $('#rnext'); if (nx) nx.addEventListener('click', () => { revealed = false; const i = ORDER.indexOf(rateId); rateId = ORDER.slice(i + 1).concat(ORDER.slice(0, i)).find(id => myP(id) == null) || null; renderYours(); });
-  const yc = $('#yclr'); if (yc) yc.addEventListener('click', () => { if (confirm('Clear all of your estimates? This cannot be undone.')) { mine = {}; saveMine(); rateId = null; revealed = false; renderYours(); } });
+  const nx = $('#rnext'); if (nx) nx.addEventListener('click', () => { R.rev = false; R.id = nextId(); renderYours(); });
+  const yc = $('#yclr'); if (yc) yc.addEventListener('click', () => { if (confirm(`Clear all of your ${many} estimates? This cannot be undone.`)) { O.forEach(id => delete mine[id]); saveMine(); R.id = null; R.rev = false; renderYours(); } });
 }
 }
 </script>

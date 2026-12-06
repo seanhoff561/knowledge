@@ -1,0 +1,818 @@
+[
+ {
+  "id": "a-sleep",
+  "s": "In practice this means giving yourself an 8 to 9 hour window in bed, sleeping and waking at similar times every day, weekends included, and keeping the bedroom dark, quiet, and cool. Regularly sleeping under about six hours harms health, mood, and thinking ([[l-sleep]]), and most adults need 7 to 9 hours at regular times ([[l-sleepreg]]). Expert panels agree on the range, and the cost of trying is small. The number is not 99 because individual needs vary a little, shift workers and new parents cannot fully control their timing, and much of the evidence on duration is observational.",
+  "how": [
+   "Pick a fixed wake time and count back about 8 hours to set your bedtime.",
+   "Use blackout curtains or an eye mask, and earplugs or steady background noise if needed.",
+   "Keep the room cool with lighter bedding or ventilation rather than heating it."
+  ],
+  "for": [
+   "Watson et al. 2015, the AASM and Sleep Research Society consensus, concluded that adults should regularly sleep 7 or more hours a night for optimal health.",
+   "Hirshkowitz et al. 2015 (National Sleep Foundation) recommended 7 to 9 hours for adults aged 18 to 64 and 7 to 8 hours for those 65 and older.",
+   "Cappuccio et al. 2010 meta-analysis of prospective studies linked habitually short sleep to about 12 percent higher mortality.",
+   "Windred et al. 2024 (UK Biobank, wrist-worn sensors) found irregular sleep timing predicted higher mortality, even after accounting for sleep duration."
+  ],
+  "against": [
+   "Long sleep is also linked to higher mortality, probably because of underlying illness; spending extra time in bed to force more sleep can worsen insomnia.",
+   "Shift workers, carers, and parents of infants often cannot keep consistent times; for them, protecting total sleep and naps matters more than regularity.",
+   "Persistent insomnia usually needs CBT for insomnia, not just better habits, and loud snoring with daytime sleepiness may signal sleep apnea."
+  ],
+  "src": [
+   "Watson et al. 2015, AASM/SRS consensus statement on adult sleep duration",
+   "Hirshkowitz et al. 2015, National Sleep Foundation sleep duration recommendations",
+   "Cappuccio et al. 2010, Sleep, meta-analysis of sleep duration and mortality",
+   "Windred et al. 2024, Sleep, sleep regularity and mortality in UK Biobank"
+  ]
+ },
+ {
+  "id": "a-winddown",
+  "s": "This means dimming lights and putting phones, laptops, and TV aside roughly an hour before bed, and doing something calm instead: reading on paper, stretching, a bath, prayer, or quiet conversation. Bright evening light delays the body clock, and engaging content keeps the mind alert, both of which work against the regular sleep described in [[l-sleepreg]]. The number is only 70 because the effects of ordinary screen use on sleep are usually small, often minutes, and some people relax well with a gentle show. It is a cheap, low-risk experiment, most worth trying for people who struggle to fall asleep. See also [[a-phone-bed]].",
+  "how": [
+   "Set a phone alarm 60 minutes before bedtime as your signal to start winding down.",
+   "Switch to dim, warm lamps in the evening instead of bright overhead lights.",
+   "Charge your phone outside the bedroom and keep a paper book by the bed."
+  ],
+  "for": [
+   "Chang et al. 2015 (PNAS): reading on a light-emitting e-reader before bed, compared with a printed book, delayed melatonin, lengthened time to fall asleep, and reduced next-morning alertness.",
+   "Light is the main signal that sets the human circadian clock, and bright evening light shifts it later, a well-established finding in circadian physiology.",
+   "CBT for insomnia, recommended as first-line treatment by the American College of Physicians (Qaseem et al. 2016), includes sleep hygiene and pre-bed routines alongside other components."
+  ],
+  "against": [
+   "Large studies of everyday screen use find modest links with sleep, and some of the link may run the other way: people reach for phones because they cannot sleep.",
+   "Sleep hygiene advice on its own has weak evidence as a treatment for insomnia; it helps most as part of full CBT for insomnia.",
+   "Some people fall asleep easily after a calm show or audiobook, and a strict screen ban can add worry about sleep."
+  ],
+  "src": [
+   "Chang et al. 2015, PNAS, evening use of light-emitting e-readers",
+   "Qaseem et al. 2016, American College of Physicians guideline on chronic insomnia"
+  ]
+ },
+ {
+  "id": "a-caffeine",
+  "s": "Caffeine blocks adenosine, the chemical that builds sleep pressure, and it lingers: its half-life averages around five hours in adults, with wide variation. For someone going to bed at 11 pm, this means no coffee, strong tea, energy drinks, or cola after about 3 pm. Laboratory studies show that afternoon caffeine shortens and lightens sleep even when people do not notice, undermining the sleep that [[l-sleepreg]] describes. The number is 80, not higher, because sensitivity varies greatly with genetics, habit, pregnancy, and medication, and some people sleep well after a later cup.",
+  "how": [
+   "Set a daily caffeine cutoff about eight hours before your usual bedtime.",
+   "Switch afternoon drinks to decaf, caffeine-free herbal tea, or water.",
+   "Check labels: some sodas, chocolate, pain relievers, and pre-workout drinks contain caffeine."
+  ],
+  "for": [
+   "Drake et al. 2013: 400 mg of caffeine taken even 6 hours before bed reduced objectively measured sleep by more than an hour.",
+   "Gardiner et al. 2023 meta-analysis (Sleep Medicine Reviews) estimated that a typical cup of coffee should be drunk at least about 8.8 hours before bed to avoid losing sleep.",
+   "Caffeine clearance slows markedly in pregnancy and with some medications, including oral contraceptives, so effects can last much longer than people expect."
+  ],
+  "against": [
+   "Caffeine metabolism varies widely with genetics and smoking; some people clear it quickly and see little effect on their sleep.",
+   "Many studies used large doses in small samples, so one small afternoon tea may matter little.",
+   "For shift workers and long-distance drivers, well-timed caffeine can improve safety, which may outweigh some lost sleep."
+  ],
+  "src": [
+   "Drake et al. 2013, Journal of Clinical Sleep Medicine, caffeine 0, 3, or 6 hours before bed",
+   "Gardiner et al. 2023, Sleep Medicine Reviews, meta-analysis of caffeine and sleep"
+  ]
+ },
+ {
+  "id": "a-move",
+  "s": "This means about 30 minutes of brisk walking, cycling, or similar activity on five days a week, or shorter, harder sessions such as running, adding up to at least 150 minutes, with more giving extra benefit. Regular activity lowers the risk of early death and improves mood ([[l-exercise]]), and fitness is among the strongest predictors of lifespan ([[l-fitness]]). The evidence spans hundreds of cohorts, trials on risk factors, and clear biological mechanisms, and nearly everyone can do some version of it. It is 98 rather than 100 because some conditions need tailored plans and the mortality evidence is mostly observational.",
+  "how": [
+   "Schedule three to five sessions a week in your calendar like appointments.",
+   "Choose something you enjoy, such as brisk walking, cycling, dancing, or swimming.",
+   "Start where you are and add 5 to 10 minutes a week until you reach the target."
+  ],
+  "for": [
+   "WHO 2020 guidelines recommend 150 to 300 minutes of moderate or 75 to 150 minutes of vigorous activity a week for adults, noting additional benefits beyond this.",
+   "Arem et al. 2015 (661,137 adults): meeting the minimum was linked to 31 percent lower mortality, and 3 to 5 times the minimum to about 39 percent lower.",
+   "Mandsager et al. 2018 (122,007 treadmill tests): low cardiorespiratory fitness carried mortality risk comparable to or greater than smoking or diabetes, with no upper limit of benefit observed."
+  ],
+  "against": [
+   "Most mortality evidence is observational; healthier people exercise more, so part of the measured benefit reflects reverse causation and confounding.",
+   "People with heart disease, recent surgery, or pregnancy complications should get advice on intensity before starting vigorous exercise.",
+   "Benefits level off above about 3 to 5 times the minimum, so going far beyond it is optional."
+  ],
+  "src": [
+   "WHO 2020 guidelines on physical activity and sedentary behaviour",
+   "Arem et al. 2015, JAMA Internal Medicine, leisure-time activity dose-response",
+   "Mandsager et al. 2018, JAMA Network Open, cardiorespiratory fitness and mortality"
+  ]
+ },
+ {
+  "id": "a-strength",
+  "s": "This means working the major muscle groups against resistance on at least two days a week, with weights, resistance bands, bodyweight moves like squats and push-ups, or heavy physical work. Strength training lowers the risk of early death and preserves function with age beyond aerobic exercise ([[l-strength]]), and it protects against falls and frailty later in life ([[a-p-older]]). The number is 90 because the mortality evidence is mostly observational and the benefit seems to level off or even shrink at high volumes, while the functional benefits shown in trials are solid. With sensible progression, injury risk is low.",
+  "how": [
+   "Do 6 to 8 exercises covering legs, hips, back, chest, shoulders, and core.",
+   "Use a load you can lift 8 to 15 times with good form, and increase it gradually.",
+   "Use bodyweight or household objects if gyms are costly or far away."
+  ],
+  "for": [
+   "WHO 2020 guidelines recommend muscle-strengthening activities of moderate or greater intensity on 2 or more days a week for all adults.",
+   "Momma et al. 2022 meta-analysis (BJSM): 30 to 60 minutes a week of muscle-strengthening activity was associated with about 10 to 20 percent lower mortality, cardiovascular disease, and cancer.",
+   "Fiatarone et al. 1990 (JAMA): eight weeks of high-intensity strength training substantially increased strength in frail adults in their nineties."
+  ],
+  "against": [
+   "Momma et al. found a J-shaped curve: above about an hour a week, the mortality benefit stopped growing and appeared to shrink, though data at high volumes are thin.",
+   "Observational studies cannot fully separate the effect of lifting from the fact that healthier, wealthier people are more likely to lift.",
+   "People with uncontrolled high blood pressure, recent injuries, or severe osteoporosis may need guidance on technique and load."
+  ],
+  "src": [
+   "WHO 2020 guidelines on physical activity and sedentary behaviour",
+   "Momma et al. 2022, British Journal of Sports Medicine, muscle-strengthening meta-analysis",
+   "Fiatarone et al. 1990, JAMA, strength training in nonagenarians"
+  ]
+ },
+ {
+  "id": "a-steps",
+  "s": "This means breaking up long sitting with short walks, taking stairs, walking for errands, and aiming for roughly 7,000 or more steps across the day, a level many people can reach without formal exercise. It complements, rather than replaces, structured activity ([[a-move]]). More daily movement is linked to lower mortality ([[l-exercise]]), and large step-count studies find most of the benefit arrives below the popular 10,000 figure. The number is 85 because the evidence is observational, steps are a rough proxy for intensity, and people with disabilities or physically demanding jobs need different targets.",
+  "how": [
+   "Stand up and move for a few minutes after every hour of sitting.",
+   "Walk or cycle for short trips, and take phone calls on foot.",
+   "Use a phone or watch to learn your baseline, then add about 1,000 steps a day."
+  ],
+  "for": [
+   "Paluch et al. 2022 (Lancet Public Health, 15 cohorts, about 47,000 adults): mortality fell with more steps, leveling off around 6,000 to 8,000 a day over age 60 and 8,000 to 10,000 below it.",
+   "Ekelund et al. 2016 (Lancet, over one million people): about 60 to 75 minutes of moderate activity a day appeared to remove the excess mortality linked to long sitting time.",
+   "WHO 2020 guidelines advise adults to limit sedentary time and replace it with physical activity of any intensity."
+  ],
+  "against": [
+   "All step-count evidence is observational; people who are already ill walk less, which can inflate the apparent benefit.",
+   "Step counts miss cycling, swimming, and intensity; someone who trains hard several times a week may be well protected with fewer steps.",
+   "Wheelchair users and people with limited mobility need other measures, and the target should never become a source of shame."
+  ],
+  "src": [
+   "Paluch et al. 2022, Lancet Public Health, daily steps and mortality",
+   "Ekelund et al. 2016, Lancet, sitting time, physical activity and mortality",
+   "WHO 2020 guidelines on physical activity and sedentary behaviour"
+  ]
+ },
+ {
+  "id": "a-plants",
+  "s": "This means building most meals around vegetables, fruit, beans and lentils, whole grains, nuts, and olive or other unsaturated oils, with fish, poultry, eggs, dairy, or other protein in moderate amounts. Such diets lower disease risk ([[l-diet]]), and the pattern fits many cuisines, from Mediterranean to South Asian to West African. The evidence combines large cohorts, a major randomized trial, and global estimates ranking poor diet among the top causes of death. It is 90 rather than higher because nutrition research is noisy, the ideal proportions are uncertain, and cost and access limit choices for many people.",
+  "how": [
+   "Fill about half your plate with vegetables and fruit at most meals.",
+   "Swap refined grains for whole grains, and eat beans or lentils several times a week.",
+   "Keep nuts, fruit, or plain yogurt on hand as default snacks."
+  ],
+  "for": [
+   "Estruch et al. 2018 PREDIMED (NEJM): a Mediterranean diet with extra-virgin olive oil or nuts cut major cardiovascular events by about 30 percent compared with a reduced-fat control diet.",
+   "GBD 2017 Diet Collaborators (Lancet 2019): dietary risks were linked to about 11 million deaths in 2017, led by high sodium and low intake of whole grains and fruit.",
+   "Cohort meta-analyses consistently link higher intake of vegetables, fruit, whole grains, legumes, and nuts with lower cardiovascular disease and mortality."
+  ],
+  "against": [
+   "PREDIMED was retracted and republished in 2018 after randomization problems at some sites; the reanalysis found similar results but lowered confidence.",
+   "Most diet evidence is observational, and people who eat well also tend to differ in income, exercise, and smoking.",
+   "Fresh produce, fish, and olive oil are costly or unavailable in many places; beans, lentils, local vegetables, and frozen produce give much of the benefit."
+  ],
+  "src": [
+   "Estruch et al. 2018, NEJM, PREDIMED (republished)",
+   "GBD 2017 Diet Collaborators, Lancet 2019",
+   "WHO healthy diet fact sheet"
+  ]
+ },
+ {
+  "id": "a-upf",
+  "s": "This means making packaged snacks, sweets, fast food, sugary sodas and juices, and processed meats such as bacon, ham, and sausages occasional foods rather than daily ones. Diets high in ultra-processed food lead people to eat more and gain weight ([[l-upf]]), and excess weight raises the risk of diabetes, heart disease, and cancer ([[l-weight]]). Processed meat is also a recognized cause of colorectal cancer. The number is 85 because the ultra-processed category is broad, some processed foods such as wholegrain bread or plain yogurt are fine, and the strongest trial is small and short.",
+  "how": [
+   "Replace sugary drinks with water, or tea and coffee with little or no sugar.",
+   "Choose foods with short ingredient lists made of things you recognize.",
+   "Keep processed meat an occasional item, not a daily sandwich filling."
+  ],
+  "for": [
+   "Hall et al. 2019 (Cell Metabolism): on an ultra-processed diet, inpatients ate about 500 more calories a day and gained about 0.9 kg in two weeks, compared with an unprocessed diet.",
+   "IARC 2015 classified processed meat as carcinogenic to humans; each 50 g eaten daily was linked to about 18 percent higher colorectal cancer risk.",
+   "WHO 2015 guideline recommends keeping free sugars below 10 percent of energy intake, and ideally below 5 percent."
+  ],
+  "against": [
+   "The NOVA ultra-processed category lumps very different foods together; some, like wholegrain bread or fortified cereals, are not clearly harmful.",
+   "Hall's trial had 20 participants over four weeks, and long-term randomized trials are lacking.",
+   "For people short on money or time, processed foods may be the affordable option; partial swaps still help."
+  ],
+  "src": [
+   "Hall et al. 2019, Cell Metabolism, ultra-processed diet inpatient trial",
+   "IARC Monographs volume 114 (2015), red and processed meat",
+   "WHO 2015 guideline on sugars intake for adults and children"
+  ]
+ },
+ {
+  "id": "a-protein",
+  "s": "This means including a protein source, such as beans, lentils, tofu, eggs, dairy, fish, or meat, at most meals, so that daily intake reaches at least the standard 0.8 g per kg of body weight, and somewhat more, around 1.0 to 1.2 g, for older adults. Combined with strength training, enough protein helps preserve the muscle that protects function with age ([[l-strength]], [[a-strength]]). The number is 75 because most adults in richer countries already eat enough, the benefit without exercise is modest, and people with kidney disease may need less.",
+  "how": [
+   "Include a palm-sized protein source in each main meal.",
+   "Spread protein across the day rather than eating most of it at dinner.",
+   "Pair protein with strength training, which drives most muscle gains."
+  ],
+  "for": [
+   "The PROT-AGE study group (Bauer et al. 2013) recommended 1.0 to 1.2 g of protein per kg daily for healthy adults over 65.",
+   "Morton et al. 2018 meta-analysis (BJSM): protein supplementation modestly increased gains in muscle mass and strength from resistance training, with little extra benefit above about 1.6 g per kg.",
+   "Low protein intake is common among frail older adults and people with limited food access, the groups at highest risk of muscle loss."
+  ],
+  "against": [
+   "Most adults in high-income countries already exceed the recommended intake, so this changes little for them.",
+   "People with chronic kidney disease are often advised to limit protein and should follow medical advice.",
+   "High-protein diets built on red and processed meat may carry their own risks; plant and fish sources avoid this."
+  ],
+  "src": [
+   "Bauer et al. 2013, PROT-AGE study group, JAMDA",
+   "Morton et al. 2018, British Journal of Sports Medicine, protein supplementation meta-analysis"
+  ]
+ },
+ {
+  "id": "a-water",
+  "s": "This means choosing water, from the tap where it is safe or otherwise boiled or filtered, as your everyday drink instead of soda, juice, or sweetened tea, and drinking enough that thirst is rare and urine is pale. The main benefit is what water replaces: sugary drinks add calories without filling you up, part of the pattern behind [[l-upf]]. Water needs vary with heat, activity, and body size, and healthy adults can mostly trust thirst. The number is 80 because evidence on hydration itself is thin, the benefit is mostly indirect, and unsweetened tea, coffee, and milk also count.",
+  "how": [
+   "Carry a refillable bottle and keep water within reach at work.",
+   "Drink a glass with each meal, and more in hot weather or during exercise.",
+   "Boil, filter, or treat water where the tap supply is not safe."
+  ],
+  "for": [
+   "Malik et al. 2010 meta-analysis (Diabetes Care): high intake of sugar-sweetened drinks was associated with about 26 percent higher risk of type 2 diabetes.",
+   "EFSA 2010 set adequate total water intakes of about 2.0 litres a day for women and 2.5 litres for men, from food and drinks combined.",
+   "WHO 2015 sugars guidance identifies sugary drinks as a major source of free sugars that should be limited."
+  ],
+  "against": [
+   "The popular eight-glasses rule has no strong evidence; food and other drinks supply much of daily water.",
+   "Older adults have weaker thirst and may need to drink on a schedule, while endurance athletes who overdrink risk dangerously low blood sodium.",
+   "Where safe water is unavailable, boiled tea or other treated drinks may be safer than untreated water."
+  ],
+  "src": [
+   "Malik et al. 2010, Diabetes Care, sugar-sweetened beverages and type 2 diabetes",
+   "EFSA 2010, Scientific Opinion on Dietary Reference Values for water",
+   "WHO 2015 guideline on sugars intake for adults and children"
+  ]
+ },
+ {
+  "id": "a-weight",
+  "s": "This means keeping weight in a range that does not harm your health, mainly through eating patterns and activity, and, if obesity is already causing problems such as diabetes, joint pain, or high blood pressure, discussing every option with a doctor, including medication and surgery. Obesity strongly raises the risk of disease and early death ([[l-weight]]), and GLP-1 drugs now produce large, sustained weight loss while taken ([[s-glp1]]). The number is 85 because weight is hard to change, BMI is a crude measure that varies by ethnicity, and weight stigma can itself harm health.",
+  "how": [
+   "Check weight or waist size monthly so you notice gradual change early.",
+   "Change habits you can sustain, such as fewer sugary drinks and smaller default portions.",
+   "If obesity affects your health, ask a doctor about medication, structured programs, or surgery."
+  ],
+  "for": [
+   "Wilding et al. 2021 STEP-1 (NEJM): semaglutide 2.4 mg produced an average 14.9 percent weight loss at 68 weeks, versus 2.4 percent with placebo.",
+   "Lincoff et al. 2023 SELECT (NEJM): semaglutide reduced major cardiovascular events by 20 percent in people with overweight or obesity and heart disease but no diabetes.",
+   "Diabetes Prevention Program (Knowler et al. 2002): modest weight loss through lifestyle change cut diabetes incidence by 58 percent in high-risk adults."
+  ],
+  "against": [
+   "Most weight returns after GLP-1 drugs are stopped; they are costly or unavailable for many, and side effects include nausea and gallbladder problems.",
+   "BMI misclassifies some muscular people and understates risk in many Asian populations, which is why WHO suggested lower cutoffs there.",
+   "Pressure to lose weight can trigger disordered eating; people with past eating disorders may do better focusing on health behaviors than on the scale."
+  ],
+  "src": [
+   "Wilding et al. 2021, NEJM, STEP-1 trial of semaglutide",
+   "Lincoff et al. 2023, NEJM, SELECT trial",
+   "Knowler et al. 2002, NEJM, Diabetes Prevention Program"
+  ]
+ },
+ {
+  "id": "a-supplements",
+  "s": "This means not taking multivitamins, antioxidants, or other supplements by default, and using them when there is a known or likely deficiency: folic acid when planning pregnancy, vitamin B12 on a vegan diet, iron for diagnosed deficiency, or vitamin D with little sun exposure. For people without a deficiency, most supplements do not reduce disease or death ([[l-supplements]]), and some, such as high-dose beta-carotene in smokers, have caused harm. The number is 80 because the main cost is usually just money, and deficiencies are common in some groups and regions where targeted supplements clearly help.",
+  "how": [
+   "Ask a doctor or pharmacist whether a specific supplement fits your situation.",
+   "Test for suspected deficiencies, such as vitamin D, iron, or B12, rather than guessing.",
+   "Prefer products with independent quality testing, since supplement regulation is weak in many countries."
+  ],
+  "for": [
+   "Fortmann et al. 2013 (USPSTF evidence review): vitamin and mineral supplements showed little or no benefit for preventing cardiovascular disease or cancer in healthy adults.",
+   "USPSTF 2022 recommends against beta-carotene and vitamin E supplements for preventing heart disease or cancer, and finds insufficient evidence for multivitamins.",
+   "Manson et al. 2019 VITAL trial (NEJM): vitamin D supplements did not lower the incidence of invasive cancer or major cardiovascular events."
+  ],
+  "against": [
+   "Some supplements clearly help specific groups: folic acid before and in early pregnancy prevents neural tube defects, as the USPSTF recommends.",
+   "In regions with widespread deficiency, such as iodine or vitamin A, supplementation and food fortification save lives.",
+   "Most trials tested well-fed adults in rich countries, so their null results may not apply everywhere."
+  ],
+  "src": [
+   "Fortmann et al. 2013, Annals of Internal Medicine, USPSTF evidence review",
+   "USPSTF 2022, vitamin, mineral, and multivitamin supplementation recommendation",
+   "Manson et al. 2019, NEJM, VITAL trial"
+  ]
+ },
+ {
+  "id": "a-doctor",
+  "s": "This means having one doctor, nurse, or clinic that knows your history, and following the check-ups and screenings recommended in your country for your age and sex, such as blood pressure checks, cervical and colorectal cancer screening, and diabetes testing. Recommended screenings reduce deaths ([[l-screening]]), and continuity of care catches silent problems like high blood pressure ([[a-bp]]) early. The number is 90 rather than higher because routine general health checks for everyone show little mortality benefit, some screening leads to overdiagnosis, and access and cost vary widely between countries.",
+  "how": [
+   "Register with a local clinic or doctor and save their contact details in your phone.",
+   "Look up your national screening schedule and add due dates to your calendar.",
+   "Bring a written list of questions and current medications to each visit."
+  ],
+  "for": [
+   "Starfield, Shi and Macinko 2005 (Milbank Quarterly): countries and areas with stronger primary care have better health outcomes, often at lower cost.",
+   "Randomized trials show colorectal cancer screening reduces deaths from that cancer, and cervical screening prevents many cervical cancer deaths; the USPSTF recommends both for eligible ages.",
+   "Basu et al. 2019 (JAMA Internal Medicine): a higher supply of primary care physicians was associated with longer life expectancy across US counties."
+  ],
+  "against": [
+   "Krogsbøll et al. 2019 Cochrane review: general health checks for unselected adults did not reduce overall or cardiovascular mortality.",
+   "Some screening, such as PSA testing for prostate cancer, can lead to overdiagnosis and harmful treatment, so it needs an informed choice.",
+   "Where affordable care is lacking, regular visits may be impossible; community health workers and pharmacy blood pressure checks can fill part of the gap."
+  ],
+  "src": [
+   "Starfield, Shi and Macinko 2005, Milbank Quarterly, contribution of primary care",
+   "Krogsbøll et al. 2019, Cochrane review of general health checks",
+   "US Preventive Services Task Force screening recommendations"
+  ]
+ },
+ {
+  "id": "a-bp",
+  "s": "This means checking your blood pressure at least every year or two, more often if it is raised, and keeping it below the target your local guidelines set, often around 130/80 or 140/90 mmHg depending on country and risk. Less salt, more activity, less alcohol, and weight loss help, and medication is cheap and effective when they are not enough. High blood pressure is the leading modifiable risk factor for death worldwide ([[l-bp]]) and usually causes no symptoms, so knowing the number matters. The number is 90 because overtreatment can cause dizziness and falls in frail older adults.",
+  "how": [
+   "Measure at a clinic, pharmacy, or with a validated home cuff, seated and rested.",
+   "Cut salt by cooking more at home and limiting salty processed foods.",
+   "If prescribed medication, take it daily and recheck after a few weeks."
+  ],
+  "for": [
+   "GBD 2019 Risk Factors Collaborators: high systolic blood pressure was the leading risk factor for death worldwide, linked to about 10.8 million deaths that year.",
+   "Ettehad et al. 2016 (Lancet meta-analysis): each 10 mmHg drop in systolic pressure cut major cardiovascular events by about 20 percent and all-cause mortality by about 13 percent.",
+   "WHO 2023 global report on hypertension: about 1.3 billion adults have hypertension, and close to half do not know it."
+  ],
+  "against": [
+   "Very low targets can cause dizziness, falls, and kidney problems in frail older adults, so targets should be individualized.",
+   "Single readings vary; white-coat effects can lead to unneeded treatment unless confirmed by repeated or home readings.",
+   "Thresholds differ between guidelines and countries, which can confuse people about when to act."
+  ],
+  "src": [
+   "GBD 2019 Risk Factors Collaborators, Lancet 2020",
+   "Ettehad et al. 2016, Lancet, blood pressure lowering meta-analysis",
+   "WHO 2023 Global report on hypertension"
+  ]
+ },
+ {
+  "id": "a-vax",
+  "s": "This means following your country's vaccination schedule for children and adults, including boosters such as tetanus, and the vaccines offered for your age, health, pregnancy, or travel, such as influenza, pneumococcal, shingles, or HPV. Approved childhood vaccines are safe and their benefits far outweigh their risks ([[s-vaccines]]), and COVID-19 vaccines substantially reduced severe illness and death ([[s-mrna]]). Vaccination also protects people who cannot be vaccinated. The number is 95 rather than 99 because value differs across vaccines, ages, and places, some vaccines such as influenza are only moderately effective, and rare serious side effects do occur.",
+  "how": [
+   "Keep a vaccination record and check it against your national schedule.",
+   "Ask at each check-up whether any vaccines are due for your age or health.",
+   "Check travel vaccine needs several weeks before visiting another region."
+  ],
+  "for": [
+   "Shattock et al. 2024 (Lancet): global immunization efforts over the past 50 years are estimated to have saved about 154 million lives, mostly of infants.",
+   "Watson et al. 2022 (Lancet Infectious Diseases): COVID-19 vaccines prevented an estimated 14.4 million deaths in their first year.",
+   "Smallpox was eradicated through vaccination, and WHO credits measles vaccination with preventing tens of millions of deaths."
+  ],
+  "against": [
+   "Some vaccines carry rare serious risks, such as myocarditis after mRNA vaccines, mainly in young men, or allergic reactions; schedules weigh these against benefits by age.",
+   "Influenza vaccine effectiveness varies by season and is often well under 60 percent.",
+   "Schedules differ between countries, and a vaccine recommended in one place may not be needed in another."
+  ],
+  "src": [
+   "Shattock et al. 2024, Lancet, contribution of vaccination to global health",
+   "Watson et al. 2022, Lancet Infectious Diseases, deaths averted by COVID-19 vaccination",
+   "WHO immunization schedules and position papers"
+  ]
+ },
+ {
+  "id": "a-sun",
+  "s": "This means using broad-spectrum sunscreen of SPF 30 or more, plus hats, shade, and clothing, when you will be in strong sun for a long time, and avoiding sunburn entirely. Ultraviolet light causes most skin cancers, and protection reduces the risk ([[l-sun]]). Benefits are largest for people with fair skin, in sunny or high-altitude places, and for outdoor workers. The number is 90 rather than higher because people with darker skin have much lower skin cancer risk, some everyday sun has benefits such as vitamin D, and the trial evidence for sunscreen comes mainly from one Australian study.",
+  "how": [
+   "Check the daily UV index, and protect yourself when it is 3 or higher.",
+   "Apply sunscreen generously and reapply every two hours and after swimming or sweating.",
+   "Use hats, long sleeves, and shade in midday sun; they do not wash off."
+  ],
+  "for": [
+   "Green et al. 2011 (Nambour trial, Australia): adults assigned to daily sunscreen use developed about half as many new melanomas over the following decade as those using it at their discretion.",
+   "IARC classifies solar ultraviolet radiation as carcinogenic to humans (Group 1).",
+   "Hughes et al. 2013 (Annals of Internal Medicine): in the same Australian trial, daily sunscreen use slowed visible skin aging."
+  ],
+  "against": [
+   "People with dark skin have far lower skin cancer risk, so the benefit for them is smaller, though burns still matter.",
+   "Strict sun avoidance can contribute to vitamin D deficiency; short exposures or supplements address this.",
+   "Evidence that sunscreen prevents melanoma rests largely on one trial, and some people stay in the sun longer because they feel protected."
+  ],
+  "src": [
+   "Green et al. 2011, Journal of Clinical Oncology, Nambour sunscreen trial",
+   "IARC Monographs volume 55, solar and ultraviolet radiation",
+   "Hughes et al. 2013, Annals of Internal Medicine, sunscreen and skin aging",
+   "WHO Global Solar UV Index guide"
+  ]
+ },
+ {
+  "id": "a-seatbelt",
+  "s": "This means buckling up on every trip, in front and back seats, using proper child seats, wearing a helmet on motorcycles, bicycles, and scooters, and never driving when drowsy, after alcohol or drugs, or while using a phone. A seatbelt roughly halves the risk of death in a serious crash ([[s-seatbelt]]), and road crashes kill more than a million people a year worldwide. The cost is a few seconds, and the benefit is large and backed by decades of crash data. It is 99 rather than 100 only because rare crashes occur where restraints do not help. See also [[a-alcohol]].",
+  "how": [
+   "Make buckling up before the engine starts a fixed habit, and require it of every passenger.",
+   "Put your phone on do-not-disturb and out of reach before you drive.",
+   "Pull over to rest, or switch drivers, as soon as you feel drowsy."
+  ],
+  "for": [
+   "NHTSA: lap and shoulder belts reduce the risk of fatal injury to front-seat car occupants by about 45 percent, and by about 60 percent in light trucks.",
+   "Liu et al. Cochrane review (2008): motorcycle helmets reduce the risk of death by about 42 percent and of head injury by about 69 percent.",
+   "WHO Global Status Report on Road Safety 2023: about 1.19 million people die on the world's roads each year.",
+   "Redelmeier and Tibshirani 1997 (NEJM): using a phone while driving was associated with about four times the risk of a crash."
+  ],
+  "against": [
+   "Belts can cause injuries such as chest bruising in crashes, but these are minor compared with the injuries they prevent.",
+   "Evidence for bicycle helmets comes mainly from case-control studies and is weaker than for seatbelts, though most reviews still find large reductions in head injury.",
+   "A few people have medical reasons that complicate belt use and should get specific advice rather than skip it."
+  ],
+  "src": [
+   "NHTSA, lives saved and effectiveness estimates for seat belts",
+   "Liu et al. 2008, Cochrane review of helmets for preventing injury in motorcycle riders",
+   "WHO Global Status Report on Road Safety 2023",
+   "Redelmeier and Tibshirani 1997, NEJM, cellular telephone calls and collisions"
+  ]
+ },
+ {
+  "id": "a-teeth",
+  "s": "This means brushing twice a day for about two minutes with fluoride toothpaste, spitting rather than rinsing afterwards, cleaning between teeth with floss or interdental brushes, and seeing a dentist at the interval they recommend for you. Fluoride reduces tooth decay ([[s-fluoride]]), and untreated decay is the most common health condition in the world. Gum disease and tooth loss affect eating, speech, comfort, and confidence. The number is 90 because the evidence for fluoride toothpaste is strong, while evidence for flossing and fixed check-up intervals is weaker, and dental care is costly or scarce in many places.",
+  "how": [
+   "Brush morning and night with toothpaste containing about 1,000 to 1,500 ppm fluoride.",
+   "Clean between your teeth once a day with floss or interdental brushes.",
+   "Spit out toothpaste after brushing but do not rinse, so fluoride stays on the teeth."
+  ],
+  "for": [
+   "Walsh et al. Cochrane review (2019): toothpastes with at least 1,000 ppm fluoride prevent more tooth decay than non-fluoride toothpaste.",
+   "Global Burden of Disease studies find untreated decay in permanent teeth is the most common health condition worldwide.",
+   "Worthington et al. Cochrane review (2019): flossing or interdental brushes added to toothbrushing may reduce gum inflammation, though the evidence is low certainty."
+  ],
+  "against": [
+   "Evidence for flossing is low certainty, and the best check-up interval is unclear; low-risk adults may need visits less often than every six months.",
+   "Dental care is expensive or unavailable for many people; daily fluoride brushing delivers much of the benefit at low cost.",
+   "Young children should use only a smear or pea-sized amount of toothpaste, supervised, to avoid swallowing too much fluoride."
+  ],
+  "src": [
+   "Walsh et al. 2019, Cochrane review of fluoride toothpastes of different concentrations",
+   "Worthington et al. 2019, Cochrane review of home oral hygiene for gum disease",
+   "WHO Global Oral Health Status Report 2022"
+  ]
+ },
+ {
+  "id": "a-mental",
+  "s": "This means noticing when mood, anxiety, sleep, appetite, drinking, or thoughts change for weeks and get in the way of work or relationships, and getting help early, from a doctor, counselor, helpline, or trusted community or religious figure, as you would for chest pain. Effective treatments exist, especially psychotherapy such as CBT ([[l-therapy]]), and acting before problems become severe tends to work better ([[a-therapy]]). The number is 85 because ordinary sadness and stress do not always need treatment, access and stigma differ greatly across countries, and some treatments help only modestly.",
+  "how": [
+   "Learn the warning signs: weeks of low mood, withdrawal, poor sleep, or thoughts of self-harm.",
+   "Save your local crisis line number and know where to book a first appointment.",
+   "Ask someone you trust to tell you if they notice you changing."
+  ],
+  "for": [
+   "Meta-analyses by Cuijpers and colleagues show CBT and other psychotherapies are effective for depression and anxiety, with moderate effect sizes.",
+   "Kessler et al. 2005: half of all lifetime mental disorders begin by age 14 and three quarters by age 24, often years before any treatment.",
+   "WHO estimates that depression affects about 280 million people worldwide and is a leading cause of disability."
+  ],
+  "against": [
+   "Treating normal grief or stress as a disorder can lead to unnecessary treatment; many low periods resolve on their own.",
+   "Cuijpers and colleagues have shown that publication bias and low-quality trials inflate some estimates of therapy's effect.",
+   "In many countries services are scarce, expensive, or stigmatized, so self-help, peer support, and primary care may be the realistic first steps."
+  ],
+  "src": [
+   "Kessler et al. 2005, Archives of General Psychiatry, age of onset of mental disorders",
+   "Cuijpers et al., meta-analyses of psychotherapy for depression",
+   "WHO depressive disorder fact sheet"
+  ]
+ },
+ {
+  "id": "a-homesafe",
+  "s": "This means having working smoke alarms on every floor and testing them monthly, and keeping medicines, cleaning products, pesticides, and any firearms locked away from children and from anyone at risk of self-harm, with guns unloaded and ammunition stored separately. Where more people own guns, more die from guns, especially by suicide ([[p-guns]]), and putting time and distance between a crisis and a lethal method also matters for pesticides and medicines. The steps are cheap and the harms they prevent are severe. The number is 95 because the storage evidence is observational and some owners weigh rapid access for self-defense differently.",
+  "how": [
+   "Test smoke alarms monthly and replace batteries yearly or when they chirp.",
+   "Store medicines and chemicals in a locked cupboard, in their original containers.",
+   "Keep firearms unloaded in a locked safe, with ammunition locked separately."
+  ],
+  "for": [
+   "Grossman et al. 2005 (JAMA): keeping guns locked, unloaded, and with ammunition stored separately was each associated with substantially lower risk of youth firearm suicide and unintentional injury.",
+   "NFPA analyses find home fire death rates are much lower in homes with working smoke alarms, and most home fire deaths occur where alarms are missing or not working.",
+   "Gunnell et al. 2007: after Sri Lanka banned the most toxic pesticides, suicide rates fell sharply, showing that restricting lethal means saves lives."
+  ],
+  "against": [
+   "Gun storage evidence is observational; households that store guns safely may differ in other ways.",
+   "Some owners keep a firearm for self-defense and see locked storage as too slow; quick-access lockboxes are a compromise.",
+   "Alarms that sound during cooking are often disabled; better placement or photoelectric alarms reduce nuisance alarms."
+  ],
+  "src": [
+   "Grossman et al. 2005, JAMA, gun storage practices and youth suicide and unintentional injury",
+   "NFPA, Smoke Alarms in US Home Fires",
+   "Gunnell et al. 2007, International Journal of Epidemiology, pesticide regulation and suicide in Sri Lanka"
+  ]
+ },
+ {
+  "id": "a-basics",
+  "s": "This means treating costly anti-aging pills, infusions, scans, and gadgets with caution, and putting effort first into the habits with strong evidence: not smoking, regular exercise, enough sleep, a mostly whole-food diet, a healthy weight, controlled blood pressure, and close relationships. Most supplements do not reduce disease or death ([[l-supplements]]), and medicine substantially slowing aging by 2060 is judged unlikely ([[f-aging]]). Large cohorts link the basics to over a decade of extra life. The number is 85 because some new treatments are expensive yet proven, and skepticism should not keep people from them.",
+  "how": [
+   "Before buying a longevity product, look for randomized human trials with real health outcomes.",
+   "Rank your effort: smoking, activity, sleep, diet, weight, blood pressure, and relationships first.",
+   "Discuss promising new drugs with a doctor rather than buying them online."
+  ],
+  "for": [
+   "Li et al. 2018 (Circulation): adults with five low-risk lifestyle factors had about 14 more years of life expectancy at age 50 for women and about 12 for men.",
+   "Holt-Lunstad et al. 2010 meta-analysis: stronger social relationships were associated with about 50 percent higher odds of survival over follow-up.",
+   "No randomized trial has shown that popular longevity supplements, such as resveratrol or NAD precursors, extend human life."
+  ],
+  "against": [
+   "Some proven treatments are expensive, such as GLP-1 drugs; price alone is not a reason to doubt a product.",
+   "Research on drugs that may slow aging is ongoing, and skepticism should stay open to new trial results.",
+   "The basics are harder for people facing poverty, disability, or unsafe neighborhoods, and the advice should not blame them for those limits."
+  ],
+  "src": [
+   "Li et al. 2018, Circulation, low-risk lifestyle factors and life expectancy",
+   "Holt-Lunstad et al. 2010, PLoS Medicine, social relationships and mortality"
+  ]
+ },
+ {
+  "id": "a-money-order",
+  "s": "This means directing money in a sensible order: first food, housing, and safety; then minimum payments to avoid penalties; then a small emergency fund; then paying off expensive debt; then a fuller emergency fund; then long-term saving; then extra wants and giving. Each step protects the next: high-interest debt costs more than investments earn ([[x-highinterest]]), emergency savings keep setbacks from becoming crises ([[x-emergency]]), and early investing compounds ([[x-compound]]). The number is 85 because this is a rule of thumb that must adapt to employer matches, family and religious obligations, and local safety nets.",
+  "how": [
+   "Write the steps down and mark which one you are on now.",
+   "Send any extra money to the current step until it is done, then move on.",
+   "If an employer matches retirement contributions, contribute enough to get the full match early."
+  ],
+  "for": [
+   "Credit card rates in many countries exceed 20 percent a year, so repaying them is a guaranteed return no safe investment matches.",
+   "Federal Reserve SHED surveys: roughly a third of US adults say they could not cover a 400 dollar emergency expense with cash or its equivalent.",
+   "CFPB research on payday loans shows that people without savings often borrow at annual rates near 400 percent after a shock, then roll the loans over."
+  ],
+  "against": [
+   "An employer retirement match is often worth more than paying down moderate-interest debt, so many advisers place it earlier in the order.",
+   "Many people give a fixed share first as a religious or moral commitment, such as tithing or zakat; that is compatible with this order if essentials are met.",
+   "Where public health care and unemployment insurance are strong, a smaller emergency fund may be enough."
+  ],
+  "src": [
+   "Federal Reserve, Survey of Household Economics and Decisionmaking (SHED)",
+   "CFPB 2014, Data Point: Payday Lending"
+  ]
+ },
+ {
+  "id": "a-budget",
+  "s": "This means recording or automatically categorizing what you spend, then once a month comparing it with income and goals, and adjusting. It need not be detailed: knowing your main categories and whether you saved anything is enough for most people. Moving money tracking out of memory into a tool, whether an app, a spreadsheet, or a notebook, reduces forgetting and surprises ([[y-offload]]), and the review fits naturally into [[a-review-week|a regular weekly review]]. The number is 85 because evidence that budgeting itself changes outcomes is modest, and some people with simple, automated finances do fine without tracking.",
+  "how": [
+   "Use a banking app, spreadsheet, or notebook to log or auto-categorize spending.",
+   "Put a 30-minute money review in your calendar once a month.",
+   "Pick one category that surprised you and set a limit for next month."
+  ],
+  "for": [
+   "Harkin et al. 2016 meta-analysis (Psychological Bulletin): monitoring progress toward a goal raised the chance of reaching it, especially when progress was recorded.",
+   "Karlan et al. 2016 (Management Science): simple reminders to save increased savings in field experiments in Bolivia, Peru, and the Philippines.",
+   "Kaiser et al. 2022 (Journal of Financial Economics) meta-analysis of randomized trials: financial education improves financial behaviors, with effects similar to other education programs."
+  ],
+  "against": [
+   "Fernandes, Lynch and Netemeyer 2014 found financial education explains very little of financial behavior, and its effects fade over time.",
+   "Detailed tracking can feel burdensome or anxious; automatic saving may reach the same result with less effort.",
+   "For people whose income barely covers essentials, tracking reveals little room to cut; income support matters more."
+  ],
+  "src": [
+   "Harkin et al. 2016, Psychological Bulletin, monitoring goal progress",
+   "Karlan et al. 2016, Management Science, reminders to save",
+   "Kaiser et al. 2022, Journal of Financial Economics, financial education meta-analysis",
+   "Fernandes, Lynch and Netemeyer 2014, Management Science"
+  ]
+ },
+ {
+  "id": "a-emergency",
+  "s": "This means building, over time, savings equal to three to six months of essential costs, such as rent, food, utilities, and minimum debt payments, kept in a safe savings account you can reach within days, not invested in shares. It covers job loss, illness, or repairs without new debt. Emergency savings lower financial stress and keep setbacks from turning into crises ([[x-emergency]]). The number is 90 because the full target can take years on a low income, people with very stable incomes or strong public safety nets may need less, and the self-employed may need more.",
+  "how": [
+   "Start with a small goal, such as one month of essentials.",
+   "Set an automatic transfer to a separate savings account on payday.",
+   "After using the fund, refill it before resuming other goals."
+  ],
+  "for": [
+   "Federal Reserve SHED surveys find that adults who cannot cover a small emergency with cash would often borrow, sell something, or be unable to pay at all.",
+   "CFPB 2017 research on financial well-being found that savings were strongly associated with higher financial well-being across income levels.",
+   "CFPB 2014: typical payday loans carry annual rates near 400 percent, so having cash on hand avoids some of the most expensive borrowing."
+  ],
+  "against": [
+   "Cash loses value to inflation, so holding far more than needed has a real cost.",
+   "Where unemployment insurance, public health care, or extended family support are strong, three months may be plenty.",
+   "On very low incomes, saving months of expenses may be unrealistic, though even a small buffer helps."
+  ],
+  "src": [
+   "Federal Reserve, Survey of Household Economics and Decisionmaking (SHED)",
+   "CFPB 2017, Financial well-being in America",
+   "CFPB 2014, Data Point: Payday Lending"
+  ]
+ },
+ {
+  "id": "a-debt",
+  "s": "This means putting every spare amount, after essentials, minimum payments, and a small cash buffer, toward credit card balances, payday loans, and other debts charging high interest, before investing beyond any employer match. High-interest debt costs more than almost any safe investment earns ([[x-highinterest]]), so repaying a card charging 25 percent is like earning a guaranteed 25 percent. This follows from arithmetic rather than opinion. The number is 95 because people need a small emergency buffer to avoid borrowing again, and an employer match can be worth taking first. If debts feel unmanageable, see [[a-p-debttrap]].",
+  "how": [
+   "List every debt with its interest rate, and keep paying the minimum on all of them.",
+   "Put all extra money toward the highest-rate debt, then the next highest.",
+   "Stop adding new balances, for example by removing saved cards from shopping sites."
+  ],
+  "for": [
+   "CFPB 2014: a typical two-week payday loan fee of 15 dollars per 100 borrowed equals an annual rate of almost 400 percent, and most loans are rolled over or renewed.",
+   "Federal Reserve G.19 data show average US credit card interest rates around 20 percent in recent years, far above long-run real stock returns.",
+   "Gal and McShane 2012 (Journal of Marketing Research): paying off whole accounts one at a time predicted eventually clearing debt, showing motivation matters too."
+  ],
+  "against": [
+   "Paying the smallest balance first costs more interest than paying the highest rate first, but may help some people stay motivated.",
+   "Low-rate debts, such as many mortgages or subsidized student loans, do not need priority over investing.",
+   "Without a small cash buffer, the next emergency often goes straight back on the card."
+  ],
+  "src": [
+   "CFPB 2014, Data Point: Payday Lending",
+   "Federal Reserve G.19 Consumer Credit release",
+   "Gal and McShane 2012, Journal of Marketing Research"
+  ]
+ },
+ {
+  "id": "a-index",
+  "s": "This means putting money you will not need for many years into broad, low-fee funds that hold a whole market, ideally across many countries, and not selling when prices fall. Over long periods, low-cost index funds beat most active funds and stock pickers after fees ([[x-index]]), and staying invested lets compounding work ([[x-compound]]). The number is 90 rather than higher because markets can stay down for a decade or more, good index funds are scarce or costly in some countries, and money needed within a few years belongs in safer assets. Fund types and tax treatment differ by country.",
+  "how": [
+   "Choose a global or broad-market index fund with annual fees well below 0.5 percent.",
+   "Set a mix of shares and bonds you could hold through a 30 to 50 percent fall.",
+   "Check prices rarely, and rebalance about once a year."
+  ],
+  "for": [
+   "S&P SPIVA scorecards: over 15-year periods, roughly 9 in 10 actively managed US large-cap funds trailed the S&P 500, with similar patterns in many other markets.",
+   "Barber and Odean 2000 (Journal of Finance): the households that traded most earned 11.4 percent a year versus 17.9 percent for the market, mainly because of trading costs.",
+   "Bogle, Common Sense on Mutual Funds: fund costs compound over decades, so lower fees reliably leave investors with more."
+  ],
+  "against": [
+   "Japan's main stock index took about 34 years to regain its 1989 peak, so a single-country index can stay down for decades.",
+   "Market-cap indexes can become concentrated in a few large companies or one country; global diversification reduces this.",
+   "In some countries index funds are hard to buy, costly, or taxed poorly, so the best local option may differ."
+  ],
+  "src": [
+   "S&P Dow Jones Indices, SPIVA scorecards",
+   "Barber and Odean 2000, Journal of Finance, Trading is hazardous to your wealth",
+   "Bogle 1999, Common Sense on Mutual Funds"
+  ]
+ },
+ {
+  "id": "a-save-early",
+  "s": "This means starting to put money aside for the long term as soon as you have a regular income, even in small amounts, and making it happen automatically on payday so it does not depend on willpower. Money invested at a positive real return grows exponentially, so years of growth matter more than the size of early contributions ([[x-compound]]). Automation is among the best-tested tools in behavioral economics; see [[a-autopay]]. The number is 90 because people with high-interest debt or no emergency fund should deal with those first, and very low incomes may not allow it yet.",
+  "how": [
+   "Set an automatic transfer to savings or investments for the day after payday.",
+   "Join any workplace retirement plan, at least up to the employer match.",
+   "Raise your contribution by one percentage point each time your pay rises."
+  ],
+  "for": [
+   "Madrian and Shea 2001 (QJE): automatic enrollment raised 401(k) participation among new hires from about 37 percent to 86 percent.",
+   "Thaler and Benartzi 2004, Save More Tomorrow: committing future raises to saving lifted average saving rates from about 3.5 to 13.6 percent over 40 months.",
+   "At a 7 percent real return, money doubles about every 10 years, so a sum invested at 25 grows about 16-fold by 65, versus about 4-fold if invested at 45."
+  ],
+  "against": [
+   "Defaults can anchor people at a low rate: Madrian and Shea found many automatically enrolled workers stayed at the low default contribution.",
+   "For young people, investing in education and skills may pay more than early saving.",
+   "Saving while carrying high-interest debt usually loses money; pay that debt off first."
+  ],
+  "src": [
+   "Madrian and Shea 2001, Quarterly Journal of Economics, automatic enrollment",
+   "Thaler and Benartzi 2004, Journal of Political Economy, Save More Tomorrow"
+  ]
+ },
+ {
+  "id": "a-spend-less",
+  "s": "This means keeping regular spending below income and, once essentials and high-interest debt are handled, saving at least 10 to 20 percent of income for emergencies and long-term goals, counting any employer or pension contributions. Living below your means is the only way to build savings, and early saving compounds ([[x-compound]]). The 10 to 20 percent range is a common planning benchmark, not a law. The number is 85 because people on low incomes may be unable to save that much, generous public pensions in some countries reduce the need, and oversaving at the cost of health or family can backfire.",
+  "how": [
+   "Treat savings as the first bill, moved automatically when pay arrives.",
+   "Review your three largest costs, usually housing, transport, and food, for savings.",
+   "Count employer and pension contributions toward your target."
+  ],
+  "for": [
+   "Spending less than you earn is an accounting requirement for building wealth: without a surplus, no investment skill can help.",
+   "Thaler and Benartzi 2004 showed ordinary workers reached saving rates above 13 percent when increases were tied to future raises.",
+   "Emergency savings built from a regular surplus lower financial stress and the chance that a setback becomes a crisis."
+  ],
+  "against": [
+   "On low incomes, saving 10 percent may mean skimping on food, health, or education, which can cost more later.",
+   "OECD Pensions at a Glance shows public pensions replace very different shares of earnings across countries, so needed private saving varies widely.",
+   "Some people oversave out of anxiety and miss spending on health, family, and experiences that matter."
+  ],
+  "src": [
+   "Thaler and Benartzi 2004, Journal of Political Economy, Save More Tomorrow",
+   "OECD, Pensions at a Glance"
+  ]
+ },
+ {
+  "id": "a-insure",
+  "s": "This means insuring against losses that would ruin you, such as major medical bills, long-term disability, lawsuits, losing your home, or a serious car crash, and covering small losses yourself by skipping extended warranties, gadget insurance, and very low deductibles. Insurers charge more than they expect to pay out, so insurance makes sense mainly where a loss is too big to absorb, while an emergency fund handles the rest ([[x-emergency]]). The number is 85 because public systems in many countries already cover health or disability, private cover can be unavailable or poor value, and needs differ widely by country.",
+  "how": [
+   "List the losses that would wipe you out, and check what public systems already cover.",
+   "Choose higher deductibles or excesses, and pay small claims from savings.",
+   "Get life insurance if others depend on your income; skip extended warranties."
+  ],
+  "for": [
+   "Finkelstein et al. 2012 Oregon Health Insurance Experiment (QJE): gaining coverage nearly eliminated catastrophic out-of-pocket medical spending and reduced financial strain.",
+   "Dobkin et al. 2018 (American Economic Review): hospital admissions led to lasting income losses and, among the uninsured, large increases in unpaid medical bills.",
+   "WHO and World Bank monitoring of financial protection finds out-of-pocket health spending pushes many millions of people into poverty each year."
+  ],
+  "against": [
+   "In countries with universal public health care or strong disability benefits, private cover may add little.",
+   "Insurance markets in many low-income countries are thin, and policies can have exclusions that make them poor value, so the terms need careful reading.",
+   "Young people without dependents or assets may need little beyond health and liability cover."
+  ],
+  "src": [
+   "Finkelstein et al. 2012, Quarterly Journal of Economics, Oregon Health Insurance Experiment",
+   "Dobkin et al. 2018, American Economic Review, economic consequences of hospital admissions",
+   "WHO and World Bank, Global Monitoring Report on Financial Protection in Health"
+  ]
+ },
+ {
+  "id": "a-lifestyle",
+  "s": "This means that when you get a raise, a bonus, or finish paying off a debt, you first send a good share of the extra to savings or giving, and only then let spending rise. People adapt quickly to higher living standards, so the extra happiness from a bigger lifestyle fades ([[y-hedonic]]), while saved money keeps compounding ([[x-compound]]). Lower fixed costs also make job loss or a career change less frightening. The number is 80 because people whose current lifestyle is genuinely tight should improve it, and some spending, on health, safer housing, or time, does raise well-being.",
+  "how": [
+   "Decide in advance what share of each raise goes to savings, such as half.",
+   "Increase automatic transfers on the day the raise takes effect.",
+   "Wait a month before committing to new recurring costs such as higher rent or a car loan."
+  ],
+  "for": [
+   "Brickman, Coates and Janoff-Bulman 1978: lottery winners were not much happier than comparison groups some time later, an early demonstration of hedonic adaptation.",
+   "Thaler and Benartzi 2004, Save More Tomorrow: tying saving increases to future raises lifted saving rates from about 3.5 to 13.6 percent without cutting take-home pay.",
+   "Lower fixed costs reduce the income needed to stay afloat, so an emergency fund of a given size lasts longer."
+  ],
+  "against": [
+   "Killingsworth 2021 found well-being keeps rising with income, so some lifestyle improvement is a reasonable use of higher pay.",
+   "The Brickman lottery study was small, and later research shows adaptation is often incomplete.",
+   "On low incomes, spending a raise on food, housing, or health is often the right priority."
+  ],
+  "src": [
+   "Brickman, Coates and Janoff-Bulman 1978, Journal of Personality and Social Psychology",
+   "Thaler and Benartzi 2004, Journal of Political Economy, Save More Tomorrow",
+   "Killingsworth 2021, PNAS, experienced well-being and income"
+  ]
+ },
+ {
+  "id": "a-speculate",
+  "s": "This means keeping rent, emergency, and retirement money away from day trading, leveraged bets, speculative crypto tokens, forex schemes, pyramid or multi-level marketing offers, and investments whose returns you cannot explain. Most people who try to beat the market do worse than low-cost index funds ([[x-index]]), and many get-rich-quick offers are scams, which is why [[a-scams]] urges verifying unexpected approaches through official channels. The number is 90 because a small sum you can afford to lose may be fine as entertainment, and starting a business is risky yet often worthwhile.",
+  "how": [
+   "Ask: can I explain how this makes money, and what happens if it fails?",
+   "Limit any speculative bet to a small sum you could lose entirely.",
+   "Treat guaranteed high returns, pressure to act fast, and recruiting others as warning signs."
+  ],
+  "for": [
+   "Chague, De-Losso and Giovannetti 2019: of Brazilians who day-traded futures for more than 300 days, about 97 percent lost money.",
+   "Barber, Lee, Liu and Odean 2014: in Taiwan, fewer than 1 percent of day traders were able to earn predictable profits net of fees.",
+   "FTC 2024: US consumers reported losing over 10 billion dollars to fraud in 2023, with investment scams the largest category."
+  ],
+  "against": [
+   "Some speculative assets made early buyers rich, so caution can look costly in hindsight, though survivorship bias hides the many who lost.",
+   "Entrepreneurship and new ventures are risky but drive growth; the rule concerns money you need, not all risk.",
+   "The line between investing and speculating is fuzzy, and small, diversified positions in new assets may be reasonable for some."
+  ],
+  "src": [
+   "Chague, De-Losso and Giovannetti 2019, Day trading for a living?",
+   "Barber, Lee, Liu and Odean 2014, The cross-section of speculator skill: evidence from day trading",
+   "FTC Consumer Sentinel Network Data Book 2023"
+  ]
+ },
+ {
+  "id": "a-taxadv",
+  "s": "This means using the accounts your country offers that reduce or defer tax on saving, such as 401(k)s and IRAs in the US, ISAs and workplace pensions in the UK, RRSPs and TFSAs in Canada, superannuation in Australia, or the PPF and NPS in India, and taking any employer match. Tax relief raises the effective return, so compounding works on more money ([[x-compound]]). The number is 85 because withdrawal rules can lock money away, tax rules change, some plans charge high fees, and for low earners the benefit may be small or reduce means-tested support.",
+  "how": [
+   "Learn which tax-advantaged accounts exist in your country and their yearly limits.",
+   "Contribute at least enough to get any employer match, since it is an immediate return.",
+   "Choose low-cost funds inside the account, and check fees each year."
+  ],
+  "for": [
+   "An employer match of 50 or 100 percent on contributions is an instant return that no ordinary investment offers.",
+   "Madrian and Shea 2001 (QJE): automatic enrollment raised participation in a workplace retirement plan from about 37 to 86 percent among new hires.",
+   "UK workplace pension automatic enrolment, phased in from 2012, sharply raised the share of eligible employees saving in a pension, according to UK government statistics."
+  ],
+  "against": [
+   "Money in retirement accounts may be locked until a set age, with penalties for early withdrawal, so emergency savings should come first.",
+   "Tax rules change, and future tax rates on withdrawals may be higher than expected.",
+   "For low earners the tax saving may be small, and in some countries savings can reduce means-tested benefits."
+  ],
+  "src": [
+   "Madrian and Shea 2001, Quarterly Journal of Economics, automatic enrollment",
+   "UK Department for Work and Pensions, workplace pension participation statistics",
+   "OECD, Pensions at a Glance"
+  ]
+ },
+ {
+  "id": "a-experiences",
+  "s": "This means that, once needs and savings are covered, you tilt spare spending toward shared activities, trips, learning, and events; toward buying time, such as paying for a chore you dislike; and toward gifts and giving, rather than more possessions. People adapt quickly to objects ([[y-hedonic]]), and spending on others tends to raise happiness more than spending on yourself ([[l-giving]]). The number is 70 because many studies are small, short, or based on self-report, some effects shrank in larger studies, and goods that enable experiences, like a bicycle or instrument, blur the line.",
+  "how": [
+   "Before a purchase, ask whether it will create time with people or a lasting memory.",
+   "If you can afford it, pay for one disliked chore and use the time well.",
+   "Set aside a small monthly amount for gifts, shared meals, or giving."
+  ],
+  "for": [
+   "Van Boven and Gilovich 2003 (JPSP): people reported that experiential purchases made them happier than material ones.",
+   "Dunn, Aknin and Norton 2008 (Science): people assigned to spend money on others reported greater happiness than those who spent it on themselves.",
+   "Whillans et al. 2017 (PNAS): spending money to buy time was linked to higher life satisfaction across several countries, supported by a small experiment.",
+   "Dunn, Gilbert and Wilson 2011 reviewed this research and drew similar principles for spending money well."
+  ],
+  "against": [
+   "The advantage of experiences appears smaller for people with lower incomes, for whom material goods often meet real needs.",
+   "Many findings rest on small samples and self-reports, and some prosocial spending effects have been smaller in larger, preregistered studies.",
+   "Discretionary spending choices matter little if saving and basic needs are not yet covered."
+  ],
+  "src": [
+   "Van Boven and Gilovich 2003, Journal of Personality and Social Psychology",
+   "Dunn, Aknin and Norton 2008, Science, spending money on others",
+   "Whillans et al. 2017, PNAS, buying time promotes happiness",
+   "Dunn, Gilbert and Wilson 2011, Journal of Consumer Psychology"
+  ]
+ },
+ {
+  "id": "a-will",
+  "s": "This means that once someone depends on you, or you own a home, savings, or a business, you make a valid will under your local law, name guardians for young children, and keep beneficiary designations on pensions, insurance, and accounts current, reviewing them after marriage, divorce, births, or deaths. Without them, default inheritance rules decide, which can leave a partner or child unprotected and spark family conflict. It is part of meeting obligations to those who depend on you ([[a-dependents]]). The number is 80 because simple estates may pass smoothly under default rules, and some legal systems fix inheritance shares regardless.",
+  "how": [
+   "Use a lawyer, notary, or reputable will service that follows your country's legal formalities.",
+   "Name guardians for minor children and an executor you trust.",
+   "Review beneficiaries on pensions, insurance, and bank accounts after any major life change."
+  ],
+  "for": [
+   "In many jurisdictions, beneficiary designations on pensions and life insurance take precedence over a will, so outdated forms can send money to a former partner.",
+   "Without a will, intestacy rules decide; in England and Wales, for example, unmarried partners inherit nothing automatically under these rules.",
+   "In many countries a will is the main way parents can say who should raise their children if both die."
+  ],
+  "against": [
+   "In many civil-law countries and under Islamic inheritance rules, fixed shares for relatives limit what a will can change.",
+   "For people with few assets and no dependents, default rules may work fine, and the cost may not be worth it yet.",
+   "Homemade wills that miss legal formalities can be invalid and create the disputes they were meant to prevent."
+  ],
+  "src": [
+   "UK government guidance: Make a will (gov.uk)",
+   "UK government guidance: Inheritance if there is no will (gov.uk)"
+  ]
+ }
+]
