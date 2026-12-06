@@ -1,0 +1,917 @@
+[
+ {
+  "id": "c-bigbang",
+  "s": "The claim is that the observable universe was once far hotter and denser than today and has been expanding and cooling ever since. It does not say what, if anything, came before or caused that state. Three independent lines of evidence agree: distant galaxies recede faster the farther away they are, a nearly perfect thermal glow (the cosmic microwave background) fills the sky, and the measured amounts of hydrogen, helium and deuterium match what a hot early universe would forge. Resting on [[r-science|the reliability of scientific testing]] and [[c-laws|uniform physical laws]], it is close to certain; the remaining 1% covers deep surprises in how we read distant light.",
+  "for": [
+   "Hubble (1929) and later surveys show galaxy recession speeds rising in proportion to distance, as uniform expansion predicts.",
+   "The cosmic microwave background, found by Penzias and Wilson in 1965, has an almost perfect blackbody spectrum (COBE FIRAS, 1990).",
+   "Big Bang nucleosynthesis predicts about 25% helium by mass, matching measurements in old, chemically pristine gas.",
+   "Light from distant quasars shows the background radiation was hotter in the past, as expansion requires."
+  ],
+  "against": [
+   "The 'Hubble tension' between early- and late-universe expansion measurements may signal missing physics, though not a failure of the hot, dense origin itself.",
+   "Old stars contain about three times less lithium-7 than predicted, an unresolved puzzle.",
+   "Steady-state and plasma cosmologies remain possible in principle but have failed to explain the background radiation's spectrum."
+  ],
+  "src": [
+   "Hubble 1929, PNAS",
+   "Penzias & Wilson 1965, Astrophysical Journal",
+   "Planck Collaboration 2018 results (A&A 2020)"
+  ]
+ },
+ {
+  "id": "c-age",
+  "s": "This claims the time since the hot, dense phase of [[c-bigbang|the Big Bang]] is 13.7 to 13.9 billion years. Planck's map of the cosmic microwave background, fit with the standard cosmological model, gives 13.787 billion years with an uncertainty of about 20 million years. Ages of the oldest stars and globular clusters, roughly 12 to 13.5 billion years, are consistent, since the universe must be older than its stars. The probability is lower than for the Big Bang itself because the age depends on the model: if the unresolved 'Hubble tension' reflects new physics, the inferred age could move outside this narrow window.",
+  "for": [
+   "Planck Collaboration (2018): 13.787 plus or minus 0.020 billion years under the standard Lambda-CDM model.",
+   "WMAP and ground-based microwave experiments such as ACT and SPT give consistent values near 13.8 billion years.",
+   "The oldest stars and globular clusters date to roughly 12 to 13.5 billion years, younger than the universe as required."
+  ],
+  "against": [
+   "Distance-ladder measurements (Riess et al. 2022) give a Hubble constant near 73 km/s/Mpc versus Planck's 67; taken at face value, that implies a younger universe.",
+   "Proposed fixes such as early dark energy can lower the inferred age by several hundred million years."
+  ],
+  "src": [
+   "Planck Collaboration 2018 results VI (A&A 2020)",
+   "Riess et al. 2022, Astrophysical Journal Letters"
+  ]
+ },
+ {
+  "id": "c-laws",
+  "s": "This means the laws and constants of physics measured on Earth also hold in distant galaxies and at earlier cosmic times. It cannot be proved without [[r-induction|trusting that observed regularities continue]], but it is tested constantly: spectral lines from quasars billions of light-years away show the same atomic physics, and any change in the fine-structure constant over cosmic time is limited to a few parts per million. Almost all of cosmology, including [[c-age|dating the universe]], depends on it. The 2% allows for slow drifts in constants or for laws that change in regimes we have not yet probed.",
+  "for": [
+   "Quasar absorption spectra limit any change in the fine-structure constant to a few parts per million over billions of years.",
+   "The Oklo natural nuclear reactor in Gabon, active about 2 billion years ago, shows nuclear physics then matched today's closely (Shlyakhter 1976).",
+   "Distant supernovae fade on the same radioactive decay timescales seen in laboratories, once cosmic time dilation is corrected."
+  ],
+  "against": [
+   "Webb et al. (2011) reported a possible spatial dipole in the fine-structure constant; later analyses have not confirmed it, but serious data raised it.",
+   "Dark matter and dark energy could reflect laws that differ at large scales rather than unseen substances."
+  ],
+  "src": [
+   "Uzan 2011, Living Reviews in Relativity",
+   "Shlyakhter 1976, Nature",
+   "Webb et al. 2011, Physical Review Letters"
+  ]
+ },
+ {
+  "id": "c-gr",
+  "s": "The claim is limited: general relativity has passed every precision test of gravity performed so far, from laboratory clocks to colliding black holes. Whether it is the final theory is a separate question (see [[c-incomplete]]). Tests include Mercury's orbit, the bending of light, gravitational time dilation corrected for daily in GPS, binary pulsar orbital decay, gravitational waves, and images of black hole shadows. Because the statement is about test results to date, it is near certain. The 1% covers anomalies such as galaxy rotation speeds, which most physicists attribute to [[c-darkmatter|dark matter]] but which could instead mean the theory breaks down.",
+  "for": [
+   "The Hulse-Taylor binary pulsar's orbit decays as GR predicts from gravitational-wave emission, to within about 0.2%.",
+   "LIGO's detection of merging black holes (Abbott et al. 2016) matched GR waveforms; GW170817 showed gravity travels at light speed.",
+   "Cassini radio tracking (Bertotti et al. 2003) confirmed the predicted Shapiro time delay to about 1 part in 100,000.",
+   "Event Horizon Telescope images of M87* (2019) and Sagittarius A* (2022) show shadows of the predicted size."
+  ],
+  "against": [
+   "Galaxy rotation and cluster dynamics disagree with GR plus visible matter; GR survives only if dark matter exists.",
+   "GR predicts singularities inside black holes and at the Big Bang, where it is expected to fail."
+  ],
+  "src": [
+   "Will 2014, Living Reviews in Relativity",
+   "Abbott et al. 2016, Physical Review Letters",
+   "Event Horizon Telescope Collaboration 2019, ApJ Letters"
+  ]
+ },
+ {
+  "id": "c-qm",
+  "s": "Quantum mechanics, and the quantum field theories built on it, predict how atoms, molecules, light and subatomic particles behave. The claim concerns its predictions, not which interpretation of the theory is correct. It is among the best-tested ideas in science: the electron's magnetic moment is calculated and measured to agree to about a part in a trillion, and transistors, lasers and MRI scanners are designed with it. Experiments since the 1980s have ruled out local hidden-variable alternatives. Given [[c-laws|uniform physical laws]], it is near certain within its tested domain; the small remainder allows for failure where gravity matters.",
+  "for": [
+   "Theory and measurement of the electron's magnetic moment (Fan et al. 2023) agree to roughly one part in a trillion.",
+   "Loophole-free Bell tests (Hensen et al. 2015) confirm correlations no local hidden-variable theory can reproduce; Nobel Prize 2022.",
+   "Semiconductors, lasers, atomic clocks and MRI scanners work as quantum calculations predict."
+  ],
+  "against": [
+   "The measurement problem is unresolved, and objective-collapse models predict small deviations that experiments are still testing.",
+   "No quantum theory of gravity is confirmed, so behavior at the smallest scales and highest energies is unknown."
+  ],
+  "src": [
+   "Aspect, Dalibard & Roger 1982, Physical Review Letters",
+   "Hensen et al. 2015, Nature",
+   "Fan et al. 2023, Physical Review Letters"
+  ]
+ },
+ {
+  "id": "c-incomplete",
+  "s": "This says that [[c-gr|general relativity]] and [[c-qm|quantum mechanics]], each extremely successful, cannot both be the final word. No accepted theory combines them, yet black hole interiors and the first instant of the Big Bang need both at once. Physicists widely agree on this, and dark matter, dark energy and the excess of matter over antimatter mark further gaps in current theory. The probability is not higher because it remains possible that gravity is fundamentally classical, or that a direct quantization of general relativity behaves well at all energies, in which case no deeper framework would be required.",
+  "for": [
+   "Quantizing general relativity in the standard way gives a non-renormalizable theory whose predictions break down at high energies.",
+   "Hawking's 1975 prediction of black hole radiation created the information paradox, which needs both theories and remains unresolved.",
+   "The Standard Model does not include dark matter or explain the observed matter-antimatter imbalance."
+  ],
+  "against": [
+   "Asymptotic safety (Weinberg 1979) proposes that quantized gravity may be well behaved at all energies without a new theory.",
+   "Oppenheim (2023) and others propose that gravity may stay classical while matter is quantum, which future experiments could test.",
+   "No experiment has detected any quantum-gravity effect, so the need is so far theoretical."
+  ],
+  "src": [
+   "Hawking 1975, Communications in Mathematical Physics",
+   "Rovelli 2004, Quantum Gravity (Cambridge University Press)",
+   "Oppenheim 2023, Physical Review X"
+  ]
+ },
+ {
+  "id": "c-darkmatter",
+  "s": "The claim is that roughly 85% of the matter in the universe is something that neither emits nor absorbs light and is not made of ordinary atoms. If [[c-gr|general relativity]] holds at galactic scales, several independent observations require it: galaxies rotate too fast for their visible mass, clusters bend light too strongly, and the pattern in the cosmic microwave background needs extra matter that does not interact with light. The number is not higher because no dark matter particle has been detected after decades of searches, and modified-gravity theories such as MOND fit galaxy rotation well, though they struggle with clusters and the early universe.",
+  "for": [
+   "Galaxy rotation curves (Rubin & Ford 1970 and later) stay flat far beyond the visible stars.",
+   "In the Bullet Cluster (Clowe et al. 2006), lensing mass is separated from the hot gas that holds most ordinary matter.",
+   "Planck data put ordinary matter at about 5% of the cosmic energy budget and all matter near 31%.",
+   "Big Bang nucleosynthesis independently caps ordinary matter far below the total mass measured."
+  ],
+  "against": [
+   "Direct-detection experiments such as LZ and XENONnT have found no dark matter particles.",
+   "MOND (Milgrom 1983) predicted the tight link between galaxies' visible mass and rotation speed with one parameter, which dark matter models must reproduce after the fact."
+  ],
+  "src": [
+   "Rubin & Ford 1970, Astrophysical Journal",
+   "Clowe et al. 2006, ApJ Letters",
+   "Planck Collaboration 2018 results",
+   "Milgrom 1983, Astrophysical Journal"
+  ]
+ },
+ {
+  "id": "c-ftl",
+  "s": "The claim is that no object, signal or usable information can travel through space faster than light in a vacuum. It follows from relativity, part of [[c-gr|general relativity's]] tested framework: anything that could signal faster than light could, in some reference frame, send messages into the past and create causal paradoxes. Quantum entanglement produces correlations at a distance but provably cannot carry messages. The number is not higher because physics is [[c-incomplete|known to be incomplete]], and general relativity itself allows speculative shortcuts such as wormholes or warp bubbles, though these seem to need exotic negative energy that may not exist.",
+  "for": [
+   "Accelerators push protons to more than 99.9999% of light speed but never past it, as relativity predicts.",
+   "The no-signalling theorem shows entanglement cannot transmit information.",
+   "Gamma rays from neutron-star merger GW170817 arrived 1.7 seconds after its gravitational waves, after about 130 million years of travel.",
+   "The 2011 OPERA report of faster-than-light neutrinos was traced to a loose fiber-optic cable."
+  ],
+  "against": [
+   "Alcubierre (1994) found a general-relativity solution allowing effective faster-than-light travel, if negative energy density can exist.",
+   "A future theory of quantum gravity could change the causal structure of spacetime at small scales in ways we cannot predict."
+  ],
+  "src": [
+   "Einstein 1905, Annalen der Physik",
+   "Alcubierre 1994, Classical and Quantum Gravity",
+   "Abbott et al. 2017, ApJ Letters (GW170817)"
+  ]
+ },
+ {
+  "id": "c-finetune",
+  "s": "This claims that for several constants, such as the cosmological constant, the strength of the strong force and the ratios of particle masses, small changes would prevent stable stars, atoms or carbon chemistry. It concerns how outcomes depend on constants, assuming [[c-laws|the same laws]] with different values; it does not say why the values are as they are, whether by [[g-creator|design]], chance or a multiverse. Many physicists of all worldviews accept some version. It is not higher because results depend on which constants are varied together, nobody knows the range of possible values, and some studies find life-permitting universes across wider ranges than early claims suggested.",
+  "for": [
+   "Weinberg (1987) showed the cosmological constant must lie in a narrow range, far below naive estimates, for galaxies to form.",
+   "Hoyle's 1953 prediction of a carbon-12 energy level showed carbon production in stars is sensitive to nuclear physics.",
+   "Barnes (2012) reviews dozens of constraints from particle physics and cosmology, many with narrow life-permitting windows."
+  ],
+  "against": [
+   "Adams (2019) finds stars and chemistry possible across broad ranges of several constants, suggesting earlier claims were overstated.",
+   "Without a known space of possible laws or a probability measure over constants, 'improbable' values may be ill-defined (McGrew, McGrew & Vestrup 2001).",
+   "Varying one constant at a time can miss compensating changes in others."
+  ],
+  "src": [
+   "Barnes 2012, Publications of the Astronomical Society of Australia",
+   "Adams 2019, Physics Reports",
+   "Rees 1999, Just Six Numbers",
+   "Weinberg 1987, Physical Review Letters"
+  ]
+ },
+ {
+  "id": "c-multiverse",
+  "s": "The claim is that other universes, regions with their own histories and perhaps different constants, exist beyond our observable universe. Several theories predict them: eternal inflation produces endless bubble universes, string theory allows a vast landscape of possible vacua, and the many-worlds reading of quantum mechanics implies branching worlds. A multiverse would also explain [[c-finetune|apparent fine-tuning]] as a selection effect. But none of these theories is confirmed, [[c-incomplete|deeper physics]] is unknown, and other universes may be untestable in principle. That supports a substantial but minority credence.",
+  "for": [
+   "Eternal inflation (Vilenkin 1983; Linde 1986) produces many causally separate bubble universes in many inflation models.",
+   "String theory appears to allow an enormous number of vacuum states with different low-energy physics (Susskind 2003).",
+   "Everett's 1957 relative-state formulation, now called many-worlds, is held by a substantial minority of physicists.",
+   "Weinberg's 1987 anthropic bound anticipated a small but non-zero cosmological constant, later observed."
+  ],
+  "against": [
+   "Ellis and Silk (2014) argue that untestable multiverse claims fall outside empirical science.",
+   "Inflation lacks a confirmed mechanism, and the 'measure problem' makes multiverse predictions ill-defined.",
+   "Searches for imprints of bubble collisions in the microwave background have found nothing."
+  ],
+  "src": [
+   "Linde 1986, Physics Letters B",
+   "Susskind 2003, The Anthropic Landscape of String Theory (arXiv)",
+   "Ellis & Silk 2014, Nature",
+   "Tegmark 2003, Scientific American"
+  ]
+ },
+ {
+  "id": "c-life",
+  "s": "This claims that living organisms, even simple microbes, exist or have existed somewhere in the observable universe beyond Earth. The case is mostly about numbers: perhaps 10^22 or more stars, most with planets, many rocky planets in habitable zones, and the fact that [[e-abiogenesis|life on Earth arose from ordinary chemistry]], apparently early. But we have a single example and no idea how improbable the origin of life is; if it requires an extremely rare chemical accident, even that many chances might not be enough. No life has yet been found elsewhere, so the estimate is likely but far from settled.",
+  "for": [
+   "Kepler data suggest a substantial fraction of Sun-like stars host rocky planets in their habitable zones (Bryson et al. 2021).",
+   "Amino acids, nucleobases and other organic molecules occur in meteorites such as Murchison and in interstellar clouds.",
+   "Life on Earth appears within roughly the first billion years, perhaps much sooner, hinting that its origin may not be extremely hard."
+  ],
+  "against": [
+   "Spiegel and Turner (2012) show early life on Earth is weak evidence, since observers could only arise where life started early.",
+   "Sandberg, Drexler and Ord (2018) argue that uncertainty about abiogenesis spans so many orders of magnitude that being alone is a serious possibility.",
+   "No biosignature has yet been confirmed beyond Earth."
+  ],
+  "src": [
+   "Bryson et al. 2021, Astronomical Journal",
+   "Spiegel & Turner 2012, PNAS",
+   "Sandberg, Drexler & Ord 2018, Dissolving the Fermi Paradox (arXiv)"
+  ]
+ },
+ {
+  "id": "c-life-solar",
+  "s": "This claims that some living thing exists now, or once did, on another body in our solar system, such as microbes in ancient Martian lakes or in the subsurface oceans of Europa or Enceladus. Several places had or still have liquid water, energy sources and organic chemistry. But every candidate signal so far, from Viking's 1976 experiments to a 2025 'potential biosignature' in a Mars rock, has plausible non-biological explanations. Because it [[c-life|requires life beyond Earth at all]] and depends on how easily [[e-abiogenesis|life starts]], the probability stays well below even, though future sample returns and missions could move it sharply.",
+  "for": [
+   "Ancient Mars had long-lived lakes; Curiosity found organic molecules in 3-billion-year-old Gale Crater mudstones (Eigenbrode et al. 2018).",
+   "Enceladus's plumes contain water, salts, organics and phosphates (Postberg et al. 2023), pointing to a habitable ocean.",
+   "Perseverance's 'Cheyava Falls' rock shows mineral and organic patterns NASA called a potential biosignature (Hurowitz et al. 2025)."
+  ],
+  "against": [
+   "Viking's labeled-release results and the ALH84001 meteorite's claimed microfossils (McKay et al. 1996) were later judged likely non-biological.",
+   "Mars lost most of its atmosphere and surface water early, and its surface is irradiated and oxidizing.",
+   "Reports of phosphine on Venus (Greaves et al. 2020) were challenged on data processing and alternative chemistry."
+  ],
+  "src": [
+   "McKay et al. 1996, Science",
+   "Eigenbrode et al. 2018, Science",
+   "Postberg et al. 2023, Nature",
+   "Hurowitz et al. 2025, Nature"
+  ]
+ },
+ {
+  "id": "c-intel",
+  "s": "The claim is that at least one other civilization able to build technology such as radio exists in the Milky Way right now. It requires [[c-life|life elsewhere]], then intelligence and technology, and then that such a civilization overlaps with us in time. Each step is deeply uncertain: on Earth, technology took about 4 billion years and arose in one lineage out of millions. The Fermi paradox adds weight: decades of searches have found no signals and no sign of the galaxy-wide expansion a long-lived civilization might show. The galaxy's size keeps this from being negligible, but the estimate is low.",
+  "for": [
+   "The Milky Way holds roughly 100 to 400 billion stars, with billions of rocky planets in habitable zones.",
+   "Many Earth-like planets are billions of years older than Earth, leaving time for civilizations to arise.",
+   "SETI searches have covered only a small fraction of possible frequencies, directions and signal types."
+  ],
+  "against": [
+   "Hart (1975) argued one expanding civilization could spread across the galaxy in a few million years, yet we see no trace.",
+   "Sandberg, Drexler and Ord (2018) find a large probability that we are alone in the galaxy once uncertainty is modeled honestly.",
+   "Breakthrough Listen and earlier SETI surveys have found no confirmed technosignature."
+  ],
+  "src": [
+   "Hart 1975, Quarterly Journal of the Royal Astronomical Society",
+   "Sandberg, Drexler & Ord 2018, Dissolving the Fermi Paradox (arXiv)",
+   "Webb 2015, If the Universe Is Teeming with Aliens... Where Is Everybody? (2nd ed.)"
+  ]
+ },
+ {
+  "id": "c-ufo",
+  "s": "The claim is that some unidentified aerial phenomena are spacecraft built by extraterrestrials that have come to Earth. It requires [[c-life|life elsewhere]], travel between stars over distances that take decades to millennia if [[c-ftl|nothing outruns light]], and visitors who appear repeatedly yet leave no unambiguous physical evidence. Official reviews of thousands of reports find most are balloons, drones, aircraft, birds, satellites or sensor artifacts, with a remainder lacking enough data to classify. Unexplained is not the same as alien. Some puzzling military cases and sincere witnesses keep it above zero, but it is very unlikely.",
+  "for": [
+   "Some cases, such as the 2004 USS Nimitz encounter, involve trained pilots and multiple sensors and remain officially unexplained.",
+   "In 2023, former intelligence official David Grusch testified to Congress that the US holds recovered non-human craft, though he offered no public evidence."
+  ],
+  "against": [
+   "AARO's 2024 historical report found no evidence that any UAP sighting involved extraterrestrial technology.",
+   "NASA's 2023 independent study found most reports explainable and identified poor data quality as the main obstacle.",
+   "Despite billions of phone cameras, no clear, verifiable footage or physical artifact of alien craft has emerged."
+  ],
+  "src": [
+   "Condon 1969, Scientific Study of Unidentified Flying Objects",
+   "ODNI 2021, Preliminary Assessment: Unidentified Aerial Phenomena",
+   "AARO 2024, Report on the Historical Record of U.S. Government Involvement with UAP, Vol. 1",
+   "NASA UAP Independent Study Team 2023"
+  ]
+ },
+ {
+  "id": "c-forever",
+  "s": "This forecasts that cosmic expansion, which has been speeding up for about 5 billion years, will never reverse into a collapse. It builds on [[c-bigbang|the expanding universe]] and on the 1998 discovery that expansion is accelerating, attributed to dark energy. If dark energy is a constant, as in the standard model, expansion continues forever. The probability is not higher because nobody knows what dark energy is, and 2024 to 2025 DESI results hint that it may be weakening; some evolving models eventually allow slowing or even recollapse. A forecast with no end date also can never be fully confirmed.",
+  "for": [
+   "Supernova surveys (Riess et al. 1998; Perlmutter et al. 1999) showed expansion is accelerating; Nobel Prize 2011.",
+   "Microwave background, galaxy clustering and supernova data jointly fit dark energy making up about 69% of the cosmic energy budget.",
+   "Space is measured to be very nearly flat, so matter alone cannot halt expansion."
+  ],
+  "against": [
+   "DESI's 2025 analysis prefers evolving dark energy at roughly 3 to 4 sigma in some data combinations.",
+   "If dark energy decays and turns negative, some models predict an eventual 'big crunch'."
+  ],
+  "src": [
+   "Riess et al. 1998, Astronomical Journal",
+   "Perlmutter et al. 1999, Astrophysical Journal",
+   "DESI Collaboration 2025, DR2 BAO results"
+  ]
+ },
+ {
+  "id": "e-flat",
+  "s": "This is the claim that Earth is a flat disc or plane rather than a near-sphere. It conflicts with observations anyone can repeat, which is why [[r-senses|careful observation]] counts so heavily against it. Ancient Greeks measured Earth's curvature, ships disappear hull-first over the horizon, lunar eclipses show a round shadow, and time zones and seasons follow from a tilted, rotating globe. People have circled it and photographed it from space. Accepting a flat Earth would require coordinated deception by millions of pilots, sailors, engineers and scientists across rival nations. The probability is effectively zero.",
+  "for": [
+   "Over short distances the ground looks flat, and few people check curvature for themselves.",
+   "Proponents cite long-distance sightings that seem to show too little curvature; atmospheric refraction explains these."
+  ],
+  "against": [
+   "Eratosthenes estimated Earth's circumference around 240 BCE from shadow angles in two Egyptian cities.",
+   "The Magellan-Elcano expedition circled the Earth in 1519 to 1522; GPS and satellite orbits depend on a spherical Earth.",
+   "Photographs from Apollo 8 (1968) onward, and continuous satellite imagery, show a globe."
+  ],
+  "src": [
+   "Garwood 2007, Flat Earth: The History of an Infamous Idea",
+   "Russell 1991, Inventing the Flat Earth"
+  ]
+ },
+ {
+  "id": "e-age",
+  "s": "The claim is that Earth formed about 4.54 billion years ago, with an uncertainty under 1%. Radiometric dating measures the decay of unstable isotopes such as uranium into lead, at rates measured in laboratories that, given [[c-laws|uniform physical laws]], have not changed. Meteorites, Moon rocks and Earth's oldest minerals give consistent ages from several independent decay systems. The result also fits [[c-bigbang|an older, expanding universe]] and models of the Sun. The small remainder covers only a systematic error shared by every method, which the cross-checks make very unlikely.",
+  "for": [
+   "Patterson (1956) dated meteorites and Earth's lead to about 4.55 billion years, a value still accepted.",
+   "Calcium-aluminum-rich inclusions in meteorites date to 4.567 billion years (Connelly et al. 2012), the start of the solar system.",
+   "Jack Hills zircons in Australia are about 4.4 billion years old (Wilde et al. 2001).",
+   "Independent decay systems (uranium-lead, samarium-neodymium, rubidium-strontium) give concordant ages."
+  ],
+  "against": [
+   "Radiometric dating assumes closed systems and known starting conditions; single samples can mislead, so results rest on many cross-checked samples.",
+   "Earth's 'formation' is fuzzy, since accretion took tens of millions of years."
+  ],
+  "src": [
+   "Patterson 1956, Geochimica et Cosmochimica Acta",
+   "Dalrymple 1991, The Age of the Earth",
+   "Connelly et al. 2012, Science",
+   "Wilde et al. 2001, Nature"
+  ]
+ },
+ {
+  "id": "e-young",
+  "s": "This is the young-Earth creationist view that Earth is under 10,000 years old, usually based on adding up the genealogies in Genesis. It cannot be true if [[e-age|Earth is about 4.5 billion years old]], which rests on many independent clocks. Annual layers in Greenland ice count back about 60,000 years, Antarctic ice spans about 800,000, tree-ring chronologies exceed 12,000 years, and radiometric methods agree with each other. Compressing this into 10,000 years would require decay rates to speed up enormously, releasing enough heat to melt the crust. The low number also reflects the low credence that [[g-scripture|any scripture is inerrant in every claim]].",
+  "for": [
+   "Archbishop Ussher (1650) dated creation to 4004 BCE using biblical genealogies, a reading many believers have held.",
+   "The RATE project (2005) argued helium retained in zircons implies accelerated nuclear decay; geologists dispute its data and assumptions."
+  ],
+  "against": [
+   "Greenland ice cores contain about 60,000 counted annual layers, and Antarctic cores span roughly 800,000 years (EPICA 2004).",
+   "Independent radiometric systems, meteorites and Moon rocks consistently point to about 4.5 billion years.",
+   "Many Christian, Jewish and Muslim traditions accept an old Earth, so the evidence does not force a choice against faith."
+  ],
+  "src": [
+   "Dalrymple 1991, The Age of the Earth",
+   "EPICA community members 2004, Nature",
+   "Vardiman, Snelling & Chaffin (eds.) 2005, Radioisotopes and the Age of the Earth, Vol. II"
+  ]
+ },
+ {
+  "id": "e-plates",
+  "s": "The claim is that Earth's outer shell is broken into rigid plates that move a few centimeters a year, carrying continents with them. Over [[e-age|billions of years]], such small motions add up to thousands of kilometers. Wegener proposed continental drift in 1912 from matching coastlines, fossils and rock formations; in the 1960s, seafloor spreading supplied the mechanism, and today GPS measures the motion directly. It is near certain. The open questions concern details, such as when plate tectonics began and what mainly drives the plates, not whether continents move.",
+  "for": [
+   "Magnetic stripes on the seafloor are symmetric around mid-ocean ridges, recording field reversals as new crust forms (Vine & Matthews 1963).",
+   "GPS and satellite laser ranging measure plate speeds of roughly 2 to 10 cm per year.",
+   "Ocean floor grows older with distance from ridges and nowhere exceeds about 200 million years.",
+   "Earthquakes and volcanoes cluster along plate boundaries."
+  ],
+  "against": [
+   "When modern-style plate tectonics began, perhaps 3 or more billion years ago, is still debated, as is the balance of forces driving plates."
+  ],
+  "src": [
+   "Wegener 1915, The Origin of Continents and Oceans",
+   "Vine & Matthews 1963, Nature",
+   "Kearey, Klepeis & Vine 2009, Global Tectonics"
+  ]
+ },
+ {
+  "id": "e-abiogenesis",
+  "s": "The claim is that the first living cells on Earth arose from non-living molecules through ordinary chemistry, without design or outside intervention. No complete pathway has been shown, so this rests on partial results plus inference. Experiments have produced amino acids, nucleotides and catalytic RNA under plausible early-Earth conditions, and life appears early in [[e-age|Earth's long history]]. Questions once thought to need special explanation, such as the chemistry of living matter, have repeatedly yielded to natural ones, and [[r-occam|preferring simpler explanations]] favors chemistry. The 15% reflects large unsolved steps, such as the origin of the genetic code, and the possibility of a [[g-creator|creator's]] role.",
+  "for": [
+   "Miller (1953) produced amino acids from simple gases and electric sparks; later reanalysis of his samples found over 20.",
+   "Powner, Gerland and Sutherland (2009) made activated ribonucleotides under plausible prebiotic conditions.",
+   "RNA can both store information and catalyze reactions, supporting an 'RNA world' stage (Gilbert 1986).",
+   "Wohler's 1828 synthesis of urea showed living matter is made by ordinary chemistry."
+  ],
+  "against": [
+   "No experiment has yet produced a self-sustaining, evolving system from scratch; chirality, the genetic code and early membranes remain open.",
+   "Meyer (2009) argues the information in the first replicators is too improbable for unguided chemistry; most biologists reject the inference.",
+   "Life could have begun elsewhere and reached Earth (panspermia), which keeps a natural origin but moves it."
+  ],
+  "src": [
+   "Miller 1953, Science",
+   "Powner, Gerland & Sutherland 2009, Nature",
+   "Gilbert 1986, Nature",
+   "Meyer 2009, Signature in the Cell"
+  ]
+ },
+ {
+  "id": "e-evolution",
+  "s": "The claim is that today's species descend with modification from earlier forms over billions of years, through natural processes including mutation, natural selection and genetic drift. Given [[e-age|an old Earth]], it is supported by independent, converging evidence: the ordered fossil record, nested patterns in DNA, shared anatomy, the geographic spread of species, and change observed directly in laboratories and the wild. It is near certain and underpins [[e-common|common ancestry]]. Live scientific debates concern mechanisms and rates, such as the relative roles of selection and drift, not whether evolution happened. The tiny remainder covers radical error in biology's shared framework.",
+  "for": [
+   "Transitional fossils such as Tiktaalik (Daeschler, Shubin & Jenkins 2006) were found in rocks of the age evolution predicted.",
+   "Lenski's E. coli experiment, running since 1988, documented a new ability to use citrate evolving (Blount, Borland & Lenski 2008).",
+   "Peter and Rosemary Grant measured natural selection reshaping Galapagos finch beaks within years after droughts.",
+   "DNA similarities across species form a nested tree that matches anatomy and the fossil order."
+  ],
+  "against": [
+   "Behe (1996) argued some molecular systems are irreducibly complex; biologists have proposed stepwise pathways for most of his examples.",
+   "How much evolution is driven by selection versus neutral drift (Kimura 1968) is genuinely debated."
+  ],
+  "src": [
+   "Darwin 1859, On the Origin of Species",
+   "Coyne 2009, Why Evolution Is True",
+   "Grant & Grant 2002, Science",
+   "Blount, Borland & Lenski 2008, PNAS"
+  ]
+ },
+ {
+  "id": "e-common",
+  "s": "This claims that every known organism, from bacteria to humans, descends from one ancestral population, called LUCA (the last universal common ancestor). Building on [[e-evolution|evolution]], the evidence is that all known life uses nearly the same genetic code, the same DNA and RNA chemistry, the same set of about 20 amino acids, and shares hundreds of core genes. These are arbitrary features best explained by inheritance. A formal statistical test (Theobald 2010) strongly favored one common ancestry over multiple origins. The small doubt comes from horizontal gene transfer, which blurs early lineages, and from whether LUCA was one species or a mixed community.",
+  "for": [
+   "Nearly all life uses the same genetic code and the same left-handed amino acids, arbitrary choices best explained by common descent.",
+   "Theobald (2010) found universal common ancestry vastly more probable than models of independent origins.",
+   "Weiss et al. (2016) reconstructed about 355 protein families likely present in LUCA."
+  ],
+  "against": [
+   "Widespread horizontal gene transfer among early microbes (Doolittle 1999) makes a single tree, and so a single ancestor, harder to define.",
+   "Woese (1998) suggested the earliest stage was a communal gene pool rather than one ancestral organism.",
+   "Other origins may have occurred and left no surviving descendants, which is why the claim is limited to known life."
+  ],
+  "src": [
+   "Theobald 2010, Nature",
+   "Weiss et al. 2016, Nature Microbiology",
+   "Doolittle 1999, Science",
+   "Woese 1998, PNAS"
+  ]
+ },
+ {
+  "id": "e-apes",
+  "s": "The claim is that humans, chimpanzees, bonobos, gorillas and orangutans descend from shared ancestors; humans and chimpanzees last shared one roughly 6 to 8 million years ago. It applies [[e-evolution|evolution]] to our own lineage. Human and chimpanzee genomes differ by only about 1.2% at aligned single bases, share viral insertions at the same positions, and human chromosome 2 shows the fused ends of two ancestral ape chromosomes. A rich fossil record of hominins, from Ardipithecus to Homo erectus, fills in the path. Only a radical error across genetics and paleontology could overturn it.",
+  "for": [
+   "Human chromosome 2 contains an end-to-end fusion site and a vestigial second centromere (IJdo et al. 1991).",
+   "The chimpanzee genome (2005) differs from ours by about 1.2% in aligned single-base substitutions.",
+   "Endogenous retroviruses sit at identical positions in human and chimpanzee genomes, a pattern expected from shared ancestry.",
+   "Fossils such as Australopithecus afarensis ('Lucy', about 3.2 million years old) combine ape-like and human-like anatomy, including upright walking."
+  ],
+  "against": [
+   "Details of the branching, such as whether Sahelanthropus is on the human line, and the exact split dates remain debated.",
+   "Some believers hold that humans were specially created; this is a theological position that the genetic evidence does not support."
+  ],
+  "src": [
+   "Chimpanzee Sequencing and Analysis Consortium 2005, Nature",
+   "IJdo et al. 1991, PNAS",
+   "Johanson & White 1979, Science"
+  ]
+ },
+ {
+  "id": "e-africa",
+  "s": "The claim is that our species arose in Africa, with the earliest recognizable Homo sapiens fossils about 300,000 years old, and that some populations later spread worldwide, mostly within the last 70,000 years. It builds on [[e-apes|shared ape ancestry]] and Africa's long hominin record. Fossils from Jebel Irhoud in Morocco and Omo Kibish in Ethiopia, and human genetic diversity that is greatest in Africa, support it. The number is not higher because new finds could shift the date, modern traits may have emerged gradually across linked African populations rather than at one time and place, and a few fossils outside Africa are debated.",
+  "for": [
+   "Jebel Irhoud fossils in Morocco, dated to about 315,000 years (Hublin et al. 2017), show early modern facial features.",
+   "Omo Kibish remains in Ethiopia are at least 230,000 years old (Vidal et al. 2022).",
+   "Mitochondrial DNA (Cann, Stoneking & Wilson 1987) and whole genomes place the deepest human lineages and most diversity in Africa."
+  ],
+  "against": [
+   "A skull fragment from Apidima, Greece, may be a modern human about 210,000 years old (Harvati et al. 2019), though this is contested.",
+   "If modern traits arose piecemeal across many African populations, both 'first' and the 300,000-year date become fuzzy.",
+   "Non-Africans carry about 2% Neanderthal DNA (Green et al. 2010), so the spread involved interbreeding, not pure replacement."
+  ],
+  "src": [
+   "Hublin et al. 2017, Nature",
+   "Vidal et al. 2022, Nature",
+   "Cann, Stoneking & Wilson 1987, Nature",
+   "Stringer 2016, Philosophical Transactions of the Royal Society B"
+  ]
+ },
+ {
+  "id": "e-birds",
+  "s": "The claim is that birds are a surviving branch of theropod dinosaurs, the group that includes Velociraptor and Tyrannosaurus, so in evolutionary terms birds are dinosaurs. It applies [[e-evolution|evolution]] to an unusually well-documented transition. Since Archaeopteryx in 1861, and especially since the 1990s, many feathered non-bird dinosaurs have been found, mostly in China. Birds share with theropods hollow bones, wishbones, three-fingered hands, air-sac breathing, brooding behavior and eggshell structure, and analyses of anatomy consistently place birds inside theropods. A few specialists dissent, which keeps the number just short of near certainty.",
+  "for": [
+   "Sinosauropteryx (1996) and Microraptor (Xu et al. 2003) are feathered non-bird dinosaurs from China.",
+   "Ostrom's 1969 description of Deinonychus revived the case by detailing bird-like anatomy in theropods.",
+   "An oviraptorid fossil was found sitting on its nest in a bird-like brooding posture (Norell et al. 1995)."
+  ],
+  "against": [
+   "Feduccia (2012) argues birds descend from earlier archosaurs and that some 'feathered dinosaurs' are flightless birds; few colleagues agree.",
+   "Some feather-like structures in fossils have been argued to be degraded collagen fibers rather than feathers."
+  ],
+  "src": [
+   "Xu et al. 2003, Nature",
+   "Norell et al. 1995, Nature",
+   "Brusatte, O'Connor & Jarvis 2015, Current Biology",
+   "Feduccia 2012, Riddle of the Feathered Dragons"
+  ]
+ },
+ {
+  "id": "e-asteroid",
+  "s": "The claim is that an asteroid roughly 10 kilometers wide, striking Mexico's Yucatan Peninsula 66 million years ago, was the main cause of the mass extinction that ended the non-bird dinosaurs and about three quarters of all species. Its date relies on [[e-age|radiometric methods]] that also fix Earth's age. A worldwide iridium-rich clay layer, shocked quartz, glass spherules and the 180-kilometer Chicxulub crater all coincide with the extinction. The number is not higher because the massive Deccan Traps eruptions in India happened around the same time, and some researchers argue they did much of the damage or set the stage.",
+  "for": [
+   "Alvarez et al. (1980) found an iridium spike in the boundary layer worldwide, typical of asteroid material.",
+   "The Chicxulub crater (Hildebrand et al. 1991) and the extinction coincide within about 32,000 years (Renne et al. 2013).",
+   "A 2010 review by 41 scientists (Schulte et al.) concluded the impact triggered the extinction.",
+   "Hull et al. (2020) found most Deccan gas release came well before the impact, without a matching extinction."
+  ],
+  "against": [
+   "Deccan Traps volcanism, among the largest in Earth's history, overlapped the extinction (Schoene et al. 2019; Sprain et al. 2019).",
+   "Some groups may have been declining before the impact, and the relative roles of impact and volcanism are still debated."
+  ],
+  "src": [
+   "Alvarez et al. 1980, Science",
+   "Schulte et al. 2010, Science",
+   "Renne et al. 2013, Science",
+   "Schoene et al. 2019, Science"
+  ]
+ },
+ {
+  "id": "e-iceages",
+  "s": "The claim is that the repeated growth and retreat of ice sheets over roughly the past 2.6 million years was timed by Milankovitch cycles: slow, predictable changes in the shape of Earth's orbit, its axial tilt and its wobble, which shift how sunlight is spread across seasons and latitudes. Over [[e-age|Earth's long, datable history]], sediment and ice-core records show the predicted periods of about 100,000, 41,000 and 23,000 years. The claim is that orbits set the timing; carbon dioxide and ice feedbacks amplify the response. Open puzzles about the dominant 100,000-year rhythm keep this just short of certain.",
+  "for": [
+   "Hays, Imbrie and Shackleton (1976) found the predicted orbital periods in deep-sea sediment cores.",
+   "The LR04 stack of 57 deep-sea oxygen-isotope records (Lisiecki & Raymo 2005) shows these cycles across 5.3 million years.",
+   "Antarctic ice cores (EPICA 2004) record eight glacial cycles over about 800,000 years in step with orbital forcing."
+  ],
+  "against": [
+   "The '100,000-year problem': eccentricity barely changes total sunlight, so why it dominates the last million years is unclear.",
+   "The Mid-Pleistocene Transition, when cycles lengthened from about 41,000 to 100,000 years without an orbital cause, is unexplained."
+  ],
+  "src": [
+   "Hays, Imbrie & Shackleton 1976, Science",
+   "Lisiecki & Raymo 2005, Paleoceanography",
+   "Milankovitch 1941, Canon of Insolation and the Ice-Age Problem"
+  ]
+ },
+ {
+  "id": "e-flood",
+  "s": "This is the claim that a single flood submerged all of Earth's land at some point since humans existed, as in literal readings of Noah's flood. Geology finds no global flood layer; instead, continuous records run straight through the proposed dates: annual ice layers, tree rings, lake sediments, and uninterrupted settlements in Egypt and Mesopotamia. It conflicts with [[e-age|Earth's dated history]] and with the continuous record of [[h-agri|early farming societies]]. Human and animal genetic diversity also rules out descent from a handful of survivors a few thousand years ago. Large regional floods were real and may lie behind flood stories.",
+  "for": [
+   "Flood stories appear in many cultures, including the Mesopotamian Epic of Gilgamesh and Genesis.",
+   "Real catastrophic floods occurred, such as the Ice Age Missoula floods and possible Black Sea flooding (Ryan & Pitman 1998)."
+  ],
+  "against": [
+   "Ice cores, tree-ring chronologies over 12,000 years long and lake layers show no interruption by a global flood.",
+   "Egyptian and Mesopotamian settlements show continuous occupation and records through the dates usually proposed.",
+   "Genetic diversity in humans and animals is far too high for a recent bottleneck to a few individuals."
+  ],
+  "src": [
+   "Montgomery 2012, The Rocks Don't Lie",
+   "Young 1995, The Biblical Flood",
+   "Ryan & Pitman 1998, Noah's Flood"
+  ]
+ },
+ {
+  "id": "e-sixth",
+  "s": "The claim is that species are now going extinct, mainly through habitat loss, overhunting and overfishing, invasive species and pollution, far faster than the natural background rate seen in the fossil record. It relies on [[e-evolution|evolutionary and fossil baselines]] for how often species normally disappear. Estimates put recent vertebrate losses at tens to hundreds of times background, possibly more. The number is not higher because only a small share of species are well studied, fossil background rates are hard to compare with short modern records, and many extinctions go unrecorded. Whether this already counts as a 'mass extinction' is a separate, more debated question.",
+  "for": [
+   "Ceballos et al. (2015) found vertebrate extinctions since 1900 up to about 100 times a conservative background rate.",
+   "Pimm et al. (2014) estimated current extinction rates at roughly 1,000 times background.",
+   "The IPBES Global Assessment (2019) estimated about 1 million species are threatened with extinction."
+  ],
+  "against": [
+   "Documented extinctions since 1500 number roughly 900 on the IUCN Red List, a small share of known species.",
+   "Barnosky et al. (2011) found current losses, though fast, are not yet at the level of past mass extinctions."
+  ],
+  "src": [
+   "Ceballos et al. 2015, Science Advances",
+   "Pimm et al. 2014, Science",
+   "Barnosky et al. 2011, Nature",
+   "IPBES 2019, Global Assessment Report"
+  ]
+ },
+ {
+  "id": "h-agri",
+  "s": "The claim is that people began cultivating plants and herding animals on their own in several separate regions, with the earliest centers starting about 10,000 to 12,000 years ago. It rests on [[r-time|a real, recorded past]] and on [[e-africa|humans having spread across the world]] by then. Radiocarbon-dated remains show domesticated wheat and barley in the Fertile Crescent around 11,000 years ago, squash in Mexico about 10,000 years ago, and rice and millet in China soon after, with no plausible route of diffusion between them. Debate concerns how many centers there were and exact dates, not the core claim.",
+  "for": [
+   "Domesticated cereals and animals appear in the Fertile Crescent by about 11,500 to 10,500 years ago.",
+   "Domesticated squash seeds from Guila Naquitz cave, Mexico, are about 10,000 years old (Smith 1997).",
+   "New Guinea's Kuk Swamp shows independent cultivation by about 7,000 years ago, possibly earlier (Denham et al. 2003)."
+  ],
+  "against": [
+   "'Invented' oversimplifies: domestication was gradual over millennia, so start dates depend on definitions.",
+   "Several independent centers, such as eastern North America and parts of Africa, began later, which the 'earliest centers' framing must allow for."
+  ],
+  "src": [
+   "Larson et al. 2014, PNAS",
+   "Smith 1997, Science",
+   "Denham et al. 2003, Science",
+   "Diamond 1997, Guns, Germs, and Steel"
+  ]
+ },
+ {
+  "id": "h-jesus",
+  "s": "The claim is that a Jewish preacher from Nazareth named Jesus lived in the early first century and was executed by crucifixion on the order of Pontius Pilate, Roman prefect of Judea from about 26 to 36 CE. It includes no supernatural claims. Nearly all historians, Christian, Jewish and secular, accept it, and [[r-consensus|broad expert agreement]] is a good guide here. Paul's letters, written about two decades after the crucifixion, mention Jesus's brother James, whom Paul met; Josephus and Tacitus independently mention Jesus. The 5% reflects how thin ancient evidence is and a small minority who argue he was mythical.",
+  "for": [
+   "Paul's letters (c. 50s CE) describe meeting James, 'the brother of the Lord' (Galatians 1:19).",
+   "Tacitus (Annals 15.44, c. 116 CE) states that Christus was executed by Pontius Pilate under Tiberius.",
+   "Crucifixion was shameful, so early followers are unlikely to have invented it (the criterion of embarrassment).",
+   "Josephus mentions Jesus twice; most scholars think the core of Antiquities 18.63 is authentic, though later embellished."
+  ],
+  "against": [
+   "No records from Jesus's lifetime survive; all sources are decades later, and most were written by followers.",
+   "Mythicists such as Richard Carrier (2014) argue Jesus began as a heavenly figure later placed in history."
+  ],
+  "src": [
+   "Ehrman 2012, Did Jesus Exist?",
+   "Tacitus, Annals 15.44",
+   "Meier 1991, A Marginal Jew, Vol. 1",
+   "Carrier 2014, On the Historicity of Jesus"
+  ]
+ },
+ {
+  "id": "h-resurrection",
+  "s": "The claim is that after his crucifixion, Jesus's body came back to life in a transformed but physical form. Historians can establish that [[h-jesus|Jesus was crucified]], that his followers soon sincerely believed they had seen him alive, and that this belief launched Christianity. But historical methods cannot confirm a miracle. The low number comes mainly from the prior improbability of [[g-miracles|supernatural events overriding natural law]] and of [[g-personal|a personal God who acts in the world]], which the claim requires, not from disrespect for believers. Natural explanations, such as grief visions, legend growing over decades, or uncertainty about the burial, require far less, so they are favored.",
+  "for": [
+   "Paul's creed in 1 Corinthians 15:3-8, likely formulated within a few years of the crucifixion, lists named witnesses to appearances.",
+   "Peter, James and Paul, once a persecutor, were willing to suffer for their conviction that Jesus appeared to them.",
+   "All four Gospels name women as first witnesses to the empty tomb, an unlikely detail to invent given their low legal standing.",
+   "N. T. Wright (2003) argues an empty tomb plus appearances best explains the rise of early Christian belief."
+  ],
+  "against": [
+   "Reports of miracles and visions in other traditions are not usually accepted, and the same standard applies here.",
+   "The Gospels were written 40 to 70 years later and differ in details; Mark, the earliest, originally ends without appearances.",
+   "Visions of the dead are common in grief, and group experiences plus legend development can explain the reports (Ehrman 2014)."
+  ],
+  "src": [
+   "Wright 2003, The Resurrection of the Son of God",
+   "Ehrman 2014, How Jesus Became God",
+   "Allison 2021, The Resurrection of Jesus",
+   "Habermas & Licona 2004, The Case for the Resurrection of Jesus"
+  ]
+ },
+ {
+  "id": "h-muhammad",
+  "s": "The claim is that Muhammad was a historical man in western Arabia who preached monotheism, led the early Muslim community, and died around 632 CE, and that Islam grew from his movement. It does not address whether his revelations were divine. [[r-consensus|Nearly all historians]] accept it, including scholars skeptical of the traditional Muslim biographies. Non-Muslim sources mention him within a decade of his death, and early coins, inscriptions and dated Quran manuscripts fit the traditional timeline. The 3% reflects that detailed biographies were written more than a century later, and some revisionist scholars have questioned the traditional picture.",
+  "for": [
+   "The Syriac chronicle of Thomas the Presbyter, around 640 CE, names Muhammad within a decade of his death.",
+   "Leaves of the Birmingham Quran manuscript radiocarbon-date to roughly 568 to 645 CE.",
+   "Coins from the 680s and the Dome of the Rock inscriptions (691 to 692) name Muhammad as messenger of God."
+  ],
+  "against": [
+   "The earliest full biography, by Ibn Ishaq, survives only in later editions such as Ibn Hisham's, written well over a century after Muhammad's death.",
+   "Crone and Cook (1977) argued the traditional account was heavily reshaped later; few scholars now doubt that he existed."
+  ],
+  "src": [
+   "Hoyland 1997, Seeing Islam as Others Saw It",
+   "Donner 2010, Muhammad and the Believers",
+   "Crone & Cook 1977, Hagarism"
+  ]
+ },
+ {
+  "id": "h-quran",
+  "s": "The claim is that the Quran's text was revealed by God to Muhammad, word for word, through the angel Gabriel. Historians can establish much around it: that Muhammad lived, that he proclaimed these recitations, and that the text was fixed early, as dated manuscripts show. Whether the words came from God is beyond what historical methods can settle. The low number comes mainly from the low prior probability of [[g-personal|a personal God who acts in the world]], especially [[g-omni|an all-powerful, all-knowing one]], and of revelation as a [[g-miracles|supernatural event]], not from disrespect for the text or its believers. Ordinary human origins can explain it without that assumption.",
+  "for": [
+   "Muslims point to the Quran's distinctive literary style and its challenge to produce a comparable chapter (2:23).",
+   "Early manuscripts, such as the Birmingham and Sana'a leaves, show the text was stable from very early on.",
+   "For believers, its rapid acceptance and lasting influence across many cultures are signs of divine origin."
+  ],
+  "against": [
+   "Literary excellence and early textual stability are consistent with a gifted human source and careful early transmission.",
+   "The lower text of the Sana'a palimpsest shows variant readings, suggesting some early textual fluidity (Sadeghi & Goudarzi 2012).",
+   "It retells stories also found in Jewish and Christian traditions, including post-biblical ones, fitting a 7th-century human setting."
+  ],
+  "src": [
+   "Sinai 2017, The Qur'an: A Historical-Critical Introduction",
+   "Sadeghi & Goudarzi 2012, Der Islam",
+   "Nasr et al. (eds.) 2015, The Study Quran"
+  ]
+ },
+ {
+  "id": "h-americas",
+  "s": "The claim is that from Columbus's arrival in 1492 to roughly the 17th century, Indigenous populations across the Americas fell by about 80 to 95%, chiefly from smallpox, measles, influenza and other Old World diseases to which they had no prior exposure, compounded by war, enslavement, famine and displacement. [[r-consensus|Historians and demographers broadly agree]] on a catastrophic collapse. The number is not higher because estimates of the population in 1492 vary enormously, from under 10 million to over 100 million, which makes the percentage uncertain, and the balance between disease and violence varied by region and is still debated.",
+  "for": [
+   "Spanish sources record repeated epidemics, such as smallpox in Mexico in 1520, and steeply falling tribute counts in central Mexico.",
+   "Koch et al. (2019) estimate about 60 million people in 1492 falling to about 5 to 6 million by 1600, roughly 90%.",
+   "Hispaniola's Taino population nearly vanished within a few decades of contact."
+  ],
+  "against": [
+   "Estimates of the 1492 population range from about 8 million (Kroeber) to over 100 million (Dobyns), so the percentage decline is uncertain.",
+   "Reséndez (2016) argues slavery and forced labor did far more harm than earlier accounts allowed, making 'mostly disease' contestable in places."
+  ],
+  "src": [
+   "Koch et al. 2019, Quaternary Science Reviews",
+   "Crosby 1972, The Columbian Exchange",
+   "Denevan (ed.) 1992, The Native Population of the Americas in 1492",
+   "Reséndez 2016, The Other Slavery"
+  ]
+ },
+ {
+  "id": "h-holocaust",
+  "s": "The claim is that from 1941 to 1945, Nazi Germany and its collaborators deliberately killed about six million European Jews through mass shootings, gas chambers in death camps, ghettos and starvation, as a planned policy of extermination. Given [[r-time|a real, recorded past]], the evidence is overwhelming and independent: German administrative records, perpetrators' testimony at trials, survivor accounts, the physical remains of camps, and demographic data. Scholars differ only modestly on the total, with estimates from about 5.1 to 6 million. Denial requires dismissing all of this and is rejected by every serious historian, so the claim is as close to certain as history gets.",
+  "for": [
+   "The 1942 Wannsee Conference minutes and Einsatzgruppen reports record the planning and conduct of mass killing.",
+   "Perpetrators, including Auschwitz commandant Rudolf Hoss, testified at Nuremberg and later trials about the killings.",
+   "Pre-war and post-war population data show Europe's Jewish population fell by roughly six million."
+  ],
+  "against": [
+   "Exact totals are uncertain, from about 5.1 million (Hilberg) to around 6 million, because many records were incomplete or destroyed."
+  ],
+  "src": [
+   "Hilberg 1961, The Destruction of the European Jews",
+   "Browning 2004, The Origins of the Final Solution",
+   "Evans 2001, Lying About Hitler"
+  ]
+ },
+ {
+  "id": "h-moon",
+  "s": "The claim is that twelve astronauts walked on the Moon during six NASA Apollo missions, from Apollo 11 in July 1969 to Apollo 17 in December 1972. The evidence is direct and independently checkable, so it rests mainly on [[r-senses|the reliability of observation]]: 382 kilograms of lunar samples studied by laboratories worldwide, reflectors still used for laser ranging, tracking by other nations including the Soviet Union, and later orbital photographs of the landing sites. A hoax would have needed hundreds of thousands of silent participants and the silence of a Cold War rival. The claim is near certain.",
+  "for": [
+   "Apollo returned 382 kg of rock with features, such as no water and micrometeorite pits, unlike Earth rocks or meteorites.",
+   "Retroreflectors left by Apollo 11, 14 and 15 are still used for lunar laser ranging.",
+   "NASA's Lunar Reconnaissance Orbiter has photographed the landing sites, descent stages and astronaut paths since 2009.",
+   "The Soviet Union, with every motive to expose a fake, tracked the missions and never disputed them."
+  ],
+  "against": [
+   "Hoax claims cite a moving flag, missing stars in photos and Van Allen belt radiation; each has a standard physical explanation."
+  ],
+  "src": [
+   "NASA Apollo Lunar Surface Journal",
+   "Lunar Reconnaissance Orbiter Camera images (2009 onward)",
+   "Plait 2002, Bad Astronomy"
+  ]
+ },
+ {
+  "id": "h-pyramids",
+  "s": "The claim is that the Egyptian pyramids, including the Great Pyramid built for Khufu around 2560 BCE, were built by organized teams of Egyptian workers using copper tools, ramps, sledges and levers. Archaeology documents the process: quarries with unfinished blocks, workers' towns and cemeteries at Giza, administrative papyri, and a sequence of earlier, flawed and improving designs. [[r-occam|The simplest explanation]] that fits all this is human builders; theories involving lost civilizations or aliens add assumptions without evidence. Open questions concern exact ramp designs and lifting methods, not who built them.",
+  "for": [
+   "The Diary of Merer papyri, found at Wadi al-Jarf in 2013, record a crew shipping limestone for the Great Pyramid under Khufu.",
+   "Excavations led by Mark Lehner and Zahi Hawass found the Giza workers' town, bakeries and tombs.",
+   "Earlier pyramids at Saqqara, Meidum and Dahshur show trial and error, including the Bent Pyramid's change of angle."
+  ],
+  "against": [
+   "Exactly how blocks were raised, especially to the top of the Great Pyramid, is still debated among Egyptologists."
+  ],
+  "src": [
+   "Lehner 1997, The Complete Pyramids",
+   "Tallet 2017, Les papyrus de la mer Rouge I",
+   "Lehner & Hawass 2017, Giza and the Pyramids"
+  ]
+ },
+ {
+  "id": "h-atlantis",
+  "s": "The claim is that a technologically advanced civilization, beyond the hunter-gatherer cultures we know of, flourished during the last Ice Age and was then destroyed, leaving almost no trace. Advanced societies leave abundant evidence: domesticated plants and animals, metal, pollution traces in ice cores, garbage, and genetic signs of population growth. None appears before the [[h-agri|independent rise of farming]], whose step-by-step development argues against a lost predecessor. Göbekli Tepe shows hunter-gatherers built monumental sites earlier than expected, a reminder that surprises happen, but [[r-occam|preferring simpler explanations]] leaves this very unlikely.",
+  "for": [
+   "Göbekli Tepe in Turkey, about 11,600 years old, shows unexpected monumental construction by hunter-gatherers.",
+   "Sea levels rose over 100 meters after the Ice Age, drowning coastal land where some settlements likely stood.",
+   "Graham Hancock (1995) cites widespread flood myths and alleged astronomical alignments as traces of a lost culture."
+  ],
+  "against": [
+   "No domesticated crops, animals, metal tools or industrial traces in ice cores or sediments predate known farming.",
+   "Genetics of crops and animals show domestication emerging gradually after the Ice Age, not inherited from an earlier civilization.",
+   "Atlantis itself comes from Plato's Timaeus and Critias, widely read as a philosophical allegory."
+  ],
+  "src": [
+   "Plato, Timaeus and Critias",
+   "Schmidt 2006, Sie bauten die ersten Tempel",
+   "Hancock 1995, Fingerprints of the Gods",
+   "Fagan (ed.) 2006, Archaeological Fantasies"
+  ]
+ },
+ {
+  "id": "h-oswald",
+  "s": "The claim is that Lee Harvey Oswald fired the shots from the Texas School Book Depository that killed President Kennedy in Dallas on 22 November 1963, whether or not others were involved. The Warren Commission (1964) and the House Select Committee on Assassinations (1979) both concluded he fired the fatal shots. His rifle was found on the sixth floor bearing his palm print, bullet fragments matched it, and he killed a police officer while fleeing. This [[r-consensus|agreement among official investigations and most historians]] is strong, but Oswald's murder two days later meant no trial ever tested the evidence, leaving some doubt.",
+  "for": [
+   "Oswald's Mannlicher-Carcano rifle, bought by mail under an alias, was found on the sixth floor with his palm print.",
+   "Ballistics matched the nearly whole bullet and large fragments to that rifle to the exclusion of all other weapons.",
+   "He shot officer J. D. Tippit about 45 minutes later, in front of several witnesses.",
+   "Both the Warren Commission and the HSCA concluded Oswald fired the shots that killed Kennedy."
+  ],
+  "against": [
+   "Oswald denied it and was killed by Jack Ruby before any trial.",
+   "Critics dispute the single-bullet theory and cite witnesses who reported shots from the grassy knoll."
+  ],
+  "src": [
+   "Warren Commission Report 1964",
+   "House Select Committee on Assassinations, Final Report 1979",
+   "Posner 1993, Case Closed",
+   "Bugliosi 2007, Reclaiming History"
+  ]
+ },
+ {
+  "id": "h-oswald-alone",
+  "s": "The claim is that [[h-oswald|Oswald]] planned and carried out the assassination without help or direction from any group, such as the Mafia, the CIA, Cuba or the Soviet Union. The Warren Commission concluded he acted alone. The 1979 House committee found a probable conspiracy, but its key evidence, an acoustic recording suggesting a fourth shot, was rejected by a 1982 National Academy of Sciences panel. Decades of declassified files have produced no proof of a plot. The number sits below the case for Oswald as shooter because absence of evidence is weaker proof, Oswald had murky contacts, and agencies withheld information.",
+  "for": [
+   "Millions of pages released under the 1992 JFK Records Act have produced no credible evidence of co-conspirators.",
+   "A 1982 National Academy of Sciences panel found the acoustic 'fourth shot' sounds occurred about a minute after the shooting.",
+   "Oswald's history, including his earlier attempt to shoot General Edwin Walker, fits a loner acting on his own grievances."
+  ],
+  "against": [
+   "The HSCA (1979) concluded Kennedy was 'probably assassinated as a result of a conspiracy'.",
+   "The CIA withheld information about its plots against Castro and its monitoring of Oswald in Mexico City, feeding reasonable suspicion.",
+   "Jack Ruby, who killed Oswald, had connections to organized crime."
+  ],
+  "src": [
+   "Warren Commission Report 1964",
+   "House Select Committee on Assassinations, Final Report 1979",
+   "National Research Council 1982, Report of the Committee on Ballistic Acoustics",
+   "Bugliosi 2007, Reclaiming History"
+  ]
+ },
+ {
+  "id": "h-911",
+  "s": "The claim is that al-Qaeda, directed by Osama bin Laden and planned chiefly by Khalid Sheikh Mohammed, hijacked four airliners on 11 September 2001, and that the US government did not plan or deliberately carry out the attacks. The evidence includes the hijackers' identities and travel records, money trails, al-Qaeda's own claims of responsibility, and confessions. Engineering investigations explain the collapses of the Twin Towers and Building 7 by impact damage and fire, and [[r-consensus|investigators and engineers broadly agree]]. US intelligence failures were real and well documented, but negligence is very different from orchestration.",
+  "for": [
+   "Bin Laden claimed responsibility in a 2004 video, and Khalid Sheikh Mohammed described planning the attacks.",
+   "The 9/11 Commission (2004) traced the 19 hijackers' recruitment, training, funding and movements.",
+   "NIST investigations (2005, 2008) attributed the collapses to aircraft damage and fire, including fire-induced failure at Building 7."
+  ],
+  "against": [
+   "The 9/11 Commission documented missed warnings, including the August 2001 brief 'Bin Ladin Determined to Strike in US'.",
+   "Some groups argue Building 7's collapse required controlled demolition; peer-reviewed engineering analyses reject this.",
+   "Questions about links to Saudi officials, partly addressed in the 'Twenty-Eight Pages' declassified in 2016, remain."
+  ],
+  "src": [
+   "9/11 Commission Report 2004",
+   "NIST NCSTAR 1 (2005) and NCSTAR 1A (2008)",
+   "Wright 2006, The Looming Tower"
+  ]
+ },
+ {
+  "id": "h-shakespeare",
+  "s": "The claim is that the man born in Stratford-upon-Avon in 1564 wrote the plays and poems published under his name, sometimes with collaborators such as John Fletcher and Thomas Middleton. Documents from his time name him as author: title pages, the 1623 First Folio assembled by fellow actors, and tributes from Ben Jonson, who knew him. [[r-consensus|Scholars almost unanimously agree]]. Rival candidates such as Edward de Vere or Francis Bacon lack direct documentary support, and de Vere died in 1604, before several plays were written. The 5% reflects real gaps in surviving records of Shakespeare's education and life.",
+  "for": [
+   "The First Folio (1623), compiled by actors John Heminges and Henry Condell, credits him and includes Jonson's tribute to the 'Sweet Swan of Avon'.",
+   "The Stratford monument, in place by 1623, presents him as a writer.",
+   "Stylistic analysis identifies collaborators such as Fletcher and Middleton, matching normal theater practice of the time.",
+   "The Tempest draws on a 1610 account of a Bermuda shipwreck, after de Vere's death in 1604."
+  ],
+  "against": [
+   "No manuscripts of the plays in his hand survive, and records of his schooling and library are scant.",
+   "Skeptics, including some prominent actors, argue the plays' knowledge of courts, law and Italy is unlikely for a glover's son from Stratford."
+  ],
+  "src": [
+   "Shapiro 2010, Contested Will",
+   "Schoenbaum 1975, William Shakespeare: A Documentary Life",
+   "Taylor et al. (eds.) 2016, The New Oxford Shakespeare"
+  ]
+ },
+ {
+  "id": "h-poverty",
+  "s": "The claim is that the share of people in extreme poverty, measured by an international line of a few dollars a day adjusted for local prices, fell from a large majority of humanity around 1800 to about one in ten today. Pre-industrial economies kept most people near subsistence, and [[x-growth|technological growth]] since industrialization raised incomes, first in Europe and then across Asia and elsewhere. Estimates for 1800 are rough, but the direction and scale of the fall are clear. The main uncertainty is the current figure, which sits close to 10% and shifts with where the poverty line is drawn.",
+  "for": [
+   "Bourguignon and Morrisson (2002) estimate that a large majority of humanity lived in extreme poverty in the early 19th century.",
+   "World Bank data show the extreme poverty rate falling from over a third of humanity in 1990 to around 10% recently.",
+   "Growth in China, India and Southeast Asia since 1980 lifted hundreds of millions of people above the line."
+  ],
+  "against": [
+   "Sullivan and Hickel (2023) argue that wage and height data do not show such widespread deprivation before the colonial era, challenging the historical baseline.",
+   "The World Bank's 2025 move to a $3.00-a-day line put the global rate close to 10%, so 'under 10%' depends on the line used."
+  ],
+  "src": [
+   "Bourguignon & Morrisson 2002, American Economic Review",
+   "World Bank, Poverty and Inequality Platform",
+   "Roser & Ortiz-Ospina, Our World in Data: Global Extreme Poverty",
+   "Sullivan & Hickel 2023, World Development"
+  ]
+ },
+ {
+  "id": "h-lifeexp",
+  "s": "The claim is that average life expectancy at birth for the world as a whole rose from roughly 32 years in 1900 to over 70 today, more than doubling. Much of the gain came from far fewer children dying, through clean water, sanitation, better nutrition, antibiotics and [[s-vaccines|safe, effective vaccines]]. Figures for 1900 are reconstructed from countries with records plus estimates for others, so the starting point is uncertain by a few years. But even generous estimates stay well below 36.5, half of today's roughly 73. This makes the doubling very likely, and it supports [[h-progress|the broader case that life has improved]].",
+  "for": [
+   "Riley (2005) estimates global life expectancy at about 32 years in 1900.",
+   "UN World Population Prospects estimates global life expectancy at about 73 years in 2023.",
+   "Global child mortality fell from over 40% of children dying before age five around 1800 to under 4% today."
+  ],
+  "against": [
+   "Estimates for Africa and Asia in 1900 rest on sparse data and modeling, so the baseline could be off by several years.",
+   "Gains are not steady: COVID-19 cut global life expectancy by almost two years between 2019 and 2021 before it recovered."
+  ],
+  "src": [
+   "Riley 2005, Population and Development Review",
+   "UN World Population Prospects 2024",
+   "Our World in Data, Life Expectancy"
+  ]
+ },
+ {
+  "id": "h-homicide",
+  "s": "The claim is that homicide rates in Europe, measured per 100,000 people a year, fell by more than tenfold from the late Middle Ages to today. Historians reconstruct medieval rates from coroners' rolls and court records, which, assuming [[r-time|those records reflect a real past]], suggest roughly 20 to 40 per 100,000 in many places, versus about 1 in Western Europe now. The decline tracks the growth of state courts and policing and changing norms of honor and self-control. The number is not higher because medieval population counts and record coverage are uncertain. It is one strand of [[h-progress|the broader case for progress]].",
+  "for": [
+   "Eisner (2003) compiled local studies showing English rates falling from roughly 20 or more per 100,000 in the 13th and 14th centuries to about 1.",
+   "Similar long declines appear in data from the Netherlands, Scandinavia, Germany, Switzerland and Italy.",
+   "Western European homicide rates today are around 1 per 100,000 (UNODC)."
+  ],
+  "against": [
+   "Medieval estimates rest on fragmentary records with uncertain population figures, so individual numbers are rough.",
+   "The decline was not steady: rates rose in many European countries from the 1960s to the early 1990s."
+  ],
+  "src": [
+   "Eisner 2003, Crime and Justice",
+   "Spierenburg 2008, A History of Murder",
+   "Pinker 2011, The Better Angels of Our Nature",
+   "UNODC Global Study on Homicide 2023"
+  ]
+ },
+ {
+  "id": "h-war",
+  "s": "The claim is that, per person, the risk of dying in war in recent decades has been lower than in most of human history. Since 1945 there has been no war between great powers, and battle deaths per capita since 1990 have mostly been a small fraction of mid-20th-century levels and, by archaeological estimates, of many prehistoric societies. Proposed reasons include [[p-nukes|nuclear deterrence]] and [[p-dempeace|peace between democracies]]. Doubts are real: prehistoric death rates are disputed, war deaths are dominated by rare huge wars, so a few calm decades say little about underlying risk, and conflict deaths have risen since 2020. Hence only somewhat likely.",
+  "for": [
+   "Uppsala and PRIO conflict data show battle deaths per capita since 1990 far below the 1940s and generally below 1950 to 1989.",
+   "Archaeological studies (Keeley 1996; Bowles 2009) estimate that violence killed a high share of people in many prehistoric populations.",
+   "No war between great powers since 1945 is the longest such stretch in centuries."
+  ],
+  "against": [
+   "Cirillo and Taleb (2016) argue war deaths are fat-tailed, so decades without a great-power war are weak evidence of lower risk.",
+   "Fry and Soderberg (2013) found most killings among nomadic foragers were personal disputes, not war, challenging high prehistoric estimates.",
+   "Conflict deaths rose sharply after 2020 with wars in Ethiopia, Ukraine, Gaza and Sudan."
+  ],
+  "src": [
+   "Pinker 2011, The Better Angels of Our Nature",
+   "Cirillo & Taleb 2016, Physica A",
+   "Braumoeller 2019, Only the Dead",
+   "Fry & Soderberg 2013, Science"
+  ]
+ },
+ {
+  "id": "h-progress",
+  "s": "The claim is that, judged by what most people value, such as long life, health, safety, enough food, education and political rights, the average human life today is better than at any earlier time. It builds on large documented gains: [[h-poverty|falling extreme poverty]], [[h-lifeexp|life expectancy more than doubling]], and [[h-homicide|far lower murder rates]], plus literacy rising from about 12% of adults in 1820 to over 85% now. It is not higher because 'better' involves value judgments, measured happiness has not clearly risen in some rich countries, losses in community or meaning are hard to quantify, and new global risks exist.",
+  "for": [
+   "Global child mortality fell from over 40% around 1800 to under 4% today.",
+   "Adult literacy rose from about 12% in 1820 to over 85% today.",
+   "Average height, nutrition and years of schooling have risen substantially across most regions."
+  ],
+  "against": [
+   "Easterlin (1974) found average happiness did not rise with income over time in some rich countries.",
+   "Sahlins (1972) and others argue foragers had more leisure and social connection, goods that income data miss.",
+   "Nuclear weapons and climate change make humanity's position more fragile, even if typical lives are better."
+  ],
+  "src": [
+   "Pinker 2018, Enlightenment Now",
+   "Deaton 2013, The Great Escape",
+   "Our World in Data (Roser et al.)",
+   "Easterlin 1974, Does Economic Growth Improve the Human Lot?"
+  ]
+ }
+]

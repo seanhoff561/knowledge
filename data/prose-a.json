@@ -1,0 +1,848 @@
+[
+ {
+  "id": "r-sim",
+  "s": "The claim is that our observable world, including our own minds, is a computation run by some deeper civilization. Bostrom's 2003 trilemma says at least one of three things is true: nearly all civilizations die before gaining vast computing power, almost none that gain it run detailed ancestor simulations, or we are almost certainly simulated. The logic is valid, but the third branch needs [[m-subind|minds that can run on computers]] (about 60%), plus simulators with the means and motive to run many copies. None of this is testable yet. Ten percent takes the argument seriously without letting an unfalsifiable scenario dominate; it is also one route to [[g-creator|a created universe]].",
+  "for": [
+   "Bostrom 2003: if even a small fraction of advanced civilizations run many ancestor simulations, simulated minds would vastly outnumber unsimulated ones like the ones we take ourselves to be.",
+   "Bostrom estimated that simulating all of human mental history would take roughly 10^33 to 10^36 operations, plausibly within reach of a planet-sized computer.",
+   "Computer simulations went from Pong (1972) to near-photorealistic interactive worlds in about fifty years, with no sign the trend has stopped."
+  ],
+  "against": [
+   "The argument assumes consciousness is substrate independent and guesses at the motives of beings we know nothing about; either assumption could fail.",
+   "The self-location reasoning behind the third branch is disputed. Kipping 2020 found that a Bayesian treatment gives slightly under 50% even before doubting the premises.",
+   "Simulating a full quantum universe may cost far more than simulating minds, and the hypothesis has produced no testable prediction."
+  ],
+  "src": [
+   "Bostrom 2003, Are You Living in a Computer Simulation?, Philosophical Quarterly",
+   "Chalmers 2022, Reality+",
+   "Kipping 2020, A Bayesian Approach to the Simulation Argument, Universe"
+  ]
+ },
+ {
+  "id": "r-sim-matters",
+  "s": "Even if [[r-sim|we are simulated]], the simulation has run by the same stable laws for as long as we have records, so physics, medicine, and the people around us work exactly as they appear to. Chalmers argues that a simulated table is still a real table made of bits, not an illusion. What we learn by [[r-induction|projecting observed regularities forward]] stays reliable unless the simulators intervene, and we have no evidence that they do. So the practical upshot is small: keep learning, keep caring. The 10% doubt covers scenarios where simulators shut things down, reward certain behavior, or where 'real to us' is judged too weak a sense of real.",
+  "for": [
+   "Every regularity science has found so far holds identically whether its substrate is fundamental physics or computation; no experiment distinguishes the two.",
+   "Chalmers 2022 argues virtual objects are real digital objects, so the simulation hypothesis is not a form of global skepticism.",
+   "Pain, love, and knowledge have the same effects on our lives whatever the underlying substrate, so their value does not depend on it."
+  ],
+  "against": [
+   "If simulators exist, their goals could matter enormously; Hanson 2001 argued simulated people might act differently, for example to stay interesting enough not to be shut down.",
+   "Some philosophers hold that a simulated world would be importantly less real, so discovering it would rightly change our priorities."
+  ],
+  "src": [
+   "Chalmers 2022, Reality+",
+   "Hanson 2001, How to Live in a Simulation, Journal of Evolution and Technology",
+   "Bostrom 2003, Are You Living in a Computer Simulation?"
+  ]
+ },
+ {
+  "id": "r-cogito",
+  "s": "This is Descartes' starting point: whatever else I am wrong about, the fact that I am doubting, thinking, or experiencing shows that something is doing it. Even a deceiving demon or a [[r-sim|simulation]] would need someone to deceive. The claim is deliberately minimal. It does not say what the self is, whether it is a body, a brain process, or a soul, only that experience is occurring and belongs to something. The probability is as close to certainty as this app allows. The small residue reflects objections that the 'I' smuggles in more than the bare fact of thinking.",
+  "for": [
+   "Doubting that you exist is itself an act of thinking, so the doubt confirms what it questions (Descartes, Meditations, 1641).",
+   "The certainty does not rest on the senses, memory, or any theory, so the usual skeptical scenarios cannot reach it."
+  ],
+  "against": [
+   "Lichtenberg and later critics argued Descartes was entitled only to 'thinking is occurring', not to a persisting 'I' that does the thinking.",
+   "Buddhist no-self traditions and some neuroscience suggest the experiencing subject may be a construction, so 'I exist as something' says more than it seems."
+  ],
+  "src": [
+   "Descartes 1641, Meditations on First Philosophy",
+   "Stanford Encyclopedia of Philosophy, Descartes' Epistemology"
+  ]
+ },
+ {
+  "id": "r-base",
+  "s": "Solipsism is the view that only my own mind exists and everything else is a feature of my experience. It cannot be strictly disproven, which is why this is not 100%. But it explains far less than the ordinary view. The world keeps surprising me, resists my wishes, and contains other agents who know things I do not and solve problems I cannot. Starting from [[r-cogito|the certainty that I experience]], the simplest explanation of experiences this structured and uncooperative is that they are caused by something outside me. Almost no philosopher defends solipsism, and near-certainty is the right attitude.",
+  "for": [
+   "Experience is not under my control: fire burns, doors stay locked, and outcomes I did not predict keep happening.",
+   "Other people tell me true things I did not know, such as proofs and facts I can later verify, which a mind-only world would need to fake.",
+   "An external world is a far simpler and more predictive explanation of the order in experience (Russell 1912, The Problems of Philosophy)."
+  ],
+  "against": [
+   "No argument deductively rules out that all experience is internally generated, as in dreams, where surprise and resistance also occur."
+  ],
+  "src": [
+   "Russell 1912, The Problems of Philosophy",
+   "Descartes 1641, Meditations on First Philosophy"
+  ]
+ },
+ {
+  "id": "r-others",
+  "s": "This is the claim that other people are not empty automatons but have inner lives broadly like mine: pain, color, emotion, thought. I cannot feel another's experience directly, so it rests on inference. Others share my [[e-evolution|evolutionary origin]], brain anatomy, and behavior, and they describe their experiences in ways that match mine in detail. Given [[r-base|an external world]] and that my own experience comes from my brain, the best explanation is that similar brains produce similar experience. The 1% covers the unsolved philosophical problem of other minds, and evidence that individual experience varies more than we assume.",
+  "for": [
+   "Other humans have the same brain structures that, in my case and in lesion studies, accompany specific experiences.",
+   "People independently report detailed experiences, such as pain qualities and visual illusions, that match my own and can be predicted from brain activity.",
+   "Evolution explains why creatures with shared ancestry would share the same basic capacities."
+  ],
+  "against": [
+   "The 'problem of other minds' has no deductive solution; behavior and anatomy could in principle occur without experience.",
+   "Experience varies more than expected: some people have no visual imagery (aphantasia, Zeman et al. 2015), so 'much like mine' may overstate similarity."
+  ],
+  "src": [
+   "Mill 1865, An Examination of Sir William Hamilton's Philosophy",
+   "Stanford Encyclopedia of Philosophy, Other Minds",
+   "Zeman, Dewar & Della Sala 2015, Lives without imagery, Cortex"
+  ]
+ },
+ {
+  "id": "r-time",
+  "s": "Russell noted that no logical argument rules out the world springing into existence five minutes ago with all our memories and records already in place. This claim denies that. Given [[r-base|an external world]], the past is the only explanation of why tree rings, radioactive decay, starlight, fossils, and written records all agree on a long history. A just-created world with fake traces would need an enormous, unmotivated coincidence or a deceiver, and adds complexity while predicting nothing new. That makes it near-certain the past happened. The small doubt covers radical skeptical scenarios, including some [[r-sim|simulation]] and cosmological 'Boltzmann brain' arguments.",
+  "for": [
+   "Independent clocks agree: radiometric dating, tree rings, ice cores, and historical records cross-check across many methods and millennia.",
+   "Distant starlight, cosmic background radiation, and geological layers all record histories far older than any human memory.",
+   "A real past is the simplest explanation for all these traces; a recent creation adds assumptions and predicts nothing extra."
+  ],
+  "against": [
+   "Russell 1921 showed the five-minute hypothesis is logically consistent with all present evidence, so it cannot be refuted, only judged unlikely.",
+   "Some cosmological models predict that random fluctuations ('Boltzmann brains') with false memories could outnumber real observers."
+  ],
+  "src": [
+   "Russell 1921, The Analysis of Mind",
+   "Carroll 2017, Why Boltzmann Brains Are Bad, arXiv"
+  ]
+ },
+ {
+  "id": "r-logic",
+  "s": "The law of non-contradiction says a statement and its exact denial cannot both be true at once in the same sense. Every argument, proof, and measurement presupposes it; even arguing against it relies on it, since denying it means asserting that its denial is true rather than false. Mathematics and science built on classical logic work extraordinarily well. The claim is not 100% because a minority of logicians, called dialetheists, argue that some special sentences, such as the liar paradox, are both true and false. Even they accept non-contradiction for nearly all ordinary claims, so it remains near-certain and underpins [[r-math-true|mathematics]] and [[r-degrees|probabilistic reasoning]].",
+  "for": [
+   "Aristotle argued in Metaphysics Book IV that anyone who denies the principle still relies on it to say anything meaningful.",
+   "Mathematics, computer science, and physics rely on classical logic and have never met an ordinary empirical contradiction that proved true.",
+   "Allowing contradictions in classical logic lets you prove anything (explosion), which would make reasoning useless."
+  ],
+  "against": [
+   "Graham Priest and other dialetheists argue that paradoxes like 'this sentence is false' are genuinely both true and false, handled by paraconsistent logics.",
+   "Quantum logic proposals and vagueness (is a borderline heap a heap?) have led some to question whether classical logic applies everywhere."
+  ],
+  "src": [
+   "Aristotle, Metaphysics, Book Gamma (IV)",
+   "Priest 1987, In Contradiction",
+   "Stanford Encyclopedia of Philosophy, Dialetheism"
+  ]
+ },
+ {
+  "id": "r-induction",
+  "s": "Induction is reasoning from observed cases to unobserved ones: the sun has risen every day, so it will rise tomorrow. Hume showed in 1748 that this cannot be justified without circularity, since any argument that induction works relies on its past success. Yet every successful plan, prediction, and technology depends on it, and given [[r-time|a real past]], the alternative of expecting nature to change at random has never once paid off. Most philosophers treat induction as a basic rational commitment rather than something proved. Near-certainty is appropriate; the 1% reflects Hume's unanswered challenge and the fact that some regularities, unlike laws of nature, do break.",
+  "for": [
+   "Physical constants measured across billions of years of starlight show no meaningful change, so the deepest regularities really are stable.",
+   "Every working technology, from bridges to vaccines, is a successful inductive prediction made before the fact.",
+   "Without induction no belief about the future is better than any other, which no one can actually live by."
+  ],
+  "against": [
+   "Hume 1748 showed there is no non-circular justification for assuming the future will resemble the past.",
+   "Goodman's 'grue' puzzle (1955) shows we lack a principled rule for which regularities to project, and some trusted ones have failed, like 'all swans are white'."
+  ],
+  "src": [
+   "Hume 1748, An Enquiry Concerning Human Understanding, Section IV",
+   "Goodman 1955, Fact, Fiction, and Forecast",
+   "Stanford Encyclopedia of Philosophy, The Problem of Induction"
+  ]
+ },
+ {
+  "id": "r-senses",
+  "s": "This claim is that perception, especially when checked with instruments and repeated by others, tracks how the world really is. Our senses evolved to guide action, so they must be broadly accurate about things that matter for survival, and given [[r-base|an external world]] we can test them. Independent methods agree: a distance measured by tape, laser, and GPS gives the same answer. The senses do fail, through illusions, hallucinations, and bias, but we detect those failures using more observation. 'Broadly reliable' is a modest claim, so 98% fits. The doubt covers deep skeptical scenarios and arguments that evolution favors usefulness over truth.",
+  "for": [
+   "Independent instruments and observers converge: the speed of light, measured by different methods since 1676, now agrees to many decimal places.",
+   "Optical illusions are known only because careful measurement shows the senses got it wrong, which proves correction works.",
+   "Technology designed from measurements works as predicted, which would be unlikely if measurement were unreliable."
+  ],
+  "against": [
+   "Hoffman and colleagues argue evolution selects for fitness-useful perceptions, not true ones, so perception may be a user interface rather than a window.",
+   "Perception is shaped by expectation and attention; witnesses confidently misreport events (Loftus 1970s eyewitness research)."
+  ],
+  "src": [
+   "Hoffman 2019, The Case Against Reality",
+   "Loftus & Palmer 1974, Reconstruction of automobile destruction, Journal of Verbal Learning and Verbal Behavior"
+  ]
+ },
+ {
+  "id": "r-science",
+  "s": "Science is a method, not a body of facts: form ideas, derive predictions, test them against observation, and keep what survives. It combines [[r-senses|reliable observation]], [[r-induction|induction]], and logic, and adds public criticism and replication to catch individual errors. Its track record is unmatched: it doubled life expectancy, put people on the Moon, and predicted things never seen before, such as the Higgs boson. No rival method, whether revelation, intuition, or authority, has a comparable record of correcting itself. It is not higher than 97% because science also errs, as the [[s-replication|replication crisis]] shows, and some questions, such as values, lie partly outside it.",
+  "for": [
+   "Novel predictions confirmed: Eddington's 1919 eclipse test of general relativity, the 2012 Higgs boson discovery, and the 2015 detection of gravitational waves.",
+   "Global life expectancy roughly doubled since 1900, largely through scientific medicine, sanitation, and agriculture.",
+   "Science corrects itself: continental drift, H. pylori causing ulcers, and other once-rejected ideas won when evidence came in."
+  ],
+  "against": [
+   "Many published findings in psychology and medicine fail to replicate (Open Science Collaboration 2015), showing practice often falls short of method.",
+   "Kuhn argued science moves by paradigm shifts shaped by social factors, not only evidence; and mathematics, logic, and ethics are known by other means."
+  ],
+  "src": [
+   "Popper 1959, The Logic of Scientific Discovery",
+   "Kuhn 1962, The Structure of Scientific Revolutions",
+   "Open Science Collaboration 2015, Estimating the reproducibility of psychological science, Science"
+  ]
+ },
+ {
+  "id": "r-degrees",
+  "s": "The claim is that rational belief comes in degrees, like 70% or 99%, that should rise and fall with evidence, rather than a simple yes or no. Ramsey and de Finetti showed that someone whose degrees of confidence break the rules of probability can be offered a set of bets that loses money whatever happens. Forecasting tournaments show that people who think in calibrated probabilities predict better. This app itself rests on the idea. It sits at 95% because, given [[r-logic|basic logic]], the formal case is strong, but some philosophers argue all-or-nothing belief is also needed for action and assertion, and exact numbers are often unavailable.",
+  "for": [
+   "Dutch book arguments (Ramsey 1926, de Finetti 1937) show that credences violating probability rules guarantee losses on some set of bets.",
+   "In the Good Judgment Project, forecasters trained in probabilistic reasoning beat other forecasters, including intelligence analysts with access to classified data (Tetlock & Gardner 2015).",
+   "Bayesian updating underlies successful methods in statistics, machine learning, and medical diagnosis."
+  ],
+  "against": [
+   "Many philosophers hold that full belief is a distinct and necessary state for assertion and knowledge, not reducible to high credence.",
+   "Real evidence often supports only vague or imprecise credences, and exact numbers can give false precision."
+  ],
+  "src": [
+   "Ramsey 1926, Truth and Probability",
+   "Tetlock & Gardner 2015, Superforecasting",
+   "Stanford Encyclopedia of Philosophy, Bayesian Epistemology"
+  ]
+ },
+ {
+  "id": "r-occam",
+  "s": "Occam's razor says that among explanations that fit the evidence equally well, prefer the one that assumes less. Within [[r-degrees|probabilistic reasoning]] there is a precise reason: a hypothesis with fewer adjustable parts makes sharper predictions, so when those predictions come true it gains more support than a flexible rival that could have fit anything. Simpler theories have also generalized well across the history of science. It is at 90% rather than near-certain because 'simpler' can depend on how you describe things, and nature is sometimes more complicated than our first guesses. It is a strong default, not a law.",
+  "for": [
+   "Bayesian analysis shows that hypotheses with fewer free parameters are automatically favored when they fit equally well (Jefferys & Berger 1992; MacKay 2003).",
+   "Simpler theories have repeatedly generalized better: heliocentrism, Newton's single law of gravitation, and Darwin's natural selection unified many facts at once.",
+   "Overfitting in statistics and machine learning shows that needlessly complex models predict new data worse."
+  ],
+  "against": [
+   "Simplicity is language relative; what is simple in one vocabulary can be complex in another, so there may be no single objective measure.",
+   "Nature is often more complex than expected: biology and medicine regularly reward the less simple explanation (Sober 2015 discusses several distinct 'razors')."
+  ],
+  "src": [
+   "Jefferys & Berger 1992, Ockham's Razor and Bayesian Analysis, American Scientist",
+   "MacKay 2003, Information Theory, Inference, and Learning Algorithms, ch. 28",
+   "Sober 2015, Ockham's Razors"
+  ]
+ },
+ {
+  "id": "r-consensus",
+  "s": "When most relevant experts agree on an empirical question, they are usually right, because consensus normally forms only after evidence accumulates and survives criticism, the core of [[r-science|the scientific method]]. Settled consensus on germs, evolution, smoking and cancer, and climate change has held up. The rate is not near-certain, though. The [[s-replication|replication crisis]] showed that whole literatures can be wrong, and some consensus views were later overturned, such as rejection of continental drift. Consensus is weaker when evidence is thin, incentives push one way, or a field has little track record of prediction. Ninety percent captures 'usually right, but check how the agreement formed.'",
+  "for": [
+   "Long-standing consensus positions, such as germ theory, the age of the Earth, smoking causing cancer, and human-caused warming, have been repeatedly reconfirmed.",
+   "Experts in fields with fast feedback, like weather forecasting, are measurably well calibrated.",
+   "Non-experts who reject consensus on technical questions are far more often wrong than right."
+  ],
+  "against": [
+   "Experts have been confidently wrong: continental drift was rejected until the 1960s, and peptic ulcers were blamed on stress until Marshall and Warren's work in the 1980s.",
+   "Large shares of findings in psychology and biomedicine failed to replicate, and expert political forecasts barely beat chance (Tetlock 2005)."
+  ],
+  "src": [
+   "Oreskes 2004, The Scientific Consensus on Climate Change, Science",
+   "Tetlock 2005, Expert Political Judgment",
+   "Ioannidis 2005, Why Most Published Research Findings Are False, PLoS Medicine"
+  ]
+ },
+ {
+  "id": "r-realism",
+  "s": "Scientific realism holds that our best theories are approximately true descriptions of things like electrons, genes, and spacetime, not just tools that predict well. The main argument is that the alternative makes science's success a miracle: theories predict new phenomena precisely because they capture something real. This builds on [[r-science|the reliability of science]]. But realism is a philosophical interpretation, not a test result. Many past successful theories, like the ether and caloric, referred to things that do not exist, and quantum mechanics resists straightforward realist reading. About three quarters of philosophers lean realist, and 75% reflects that balance.",
+  "for": [
+   "Putnam's 'no miracles' argument: realism is the only view that does not make the predictive success of science a coincidence.",
+   "Entities once theoretical, such as atoms and genes, later became directly manipulable, which suggests they were real all along.",
+   "About 75% of philosophers favored scientific realism in the PhilPapers 2009 survey."
+  ],
+  "against": [
+   "Laudan 1981 listed successful theories whose central terms, such as the ether or caloric, turned out not to refer to anything: the pessimistic meta-induction.",
+   "Van Fraassen's constructive empiricism explains science's success while committing only to observable claims; interpretations of quantum theory remain unsettled."
+  ],
+  "src": [
+   "Putnam 1975, Mathematics, Matter and Method",
+   "Laudan 1981, A Confutation of Convergent Realism, Philosophy of Science",
+   "van Fraassen 1980, The Scientific Image",
+   "PhilPapers Survey 2009 (Bourget & Chalmers)"
+  ]
+ },
+ {
+  "id": "r-math-true",
+  "s": "The claim is that statements like 2 + 2 = 4 are true independently of opinion, culture, or vote; no one could make them false by believing otherwise. Mathematics follows from its axioms with [[r-logic|logical]] necessity, independent cultures discovered the same results, and mathematics developed for its own sake later describes physics with uncanny precision. Nearly everyone accepts this in practice. It stops at 97% because a philosophical minority, called fictionalists and formalists, argue that mathematical sentences are not literally true but are moves in a useful game or story. That debate concerns what mathematical truth is, not whether arithmetic is reliable.",
+  "for": [
+   "Independent traditions in Greece, India, China, and the Islamic world proved the same theorems, such as the Pythagorean theorem.",
+   "Mathematics developed without application, such as non-Euclidean geometry, later turned out to describe physical reality (Wigner 1960).",
+   "Proofs, once checked, do not get overturned by new data, unlike empirical claims."
+  ],
+  "against": [
+   "Fictionalists like Hartry Field argue that numbers do not exist, so '2 + 2 = 4' is only true within the story of mathematics.",
+   "Formalists treat mathematics as rule-following with symbols, so its 'truth' is relative to chosen axioms."
+  ],
+  "src": [
+   "Wigner 1960, The Unreasonable Effectiveness of Mathematics in the Natural Sciences",
+   "Field 1980, Science Without Numbers",
+   "Stanford Encyclopedia of Philosophy, Philosophy of Mathematics"
+  ]
+ },
+ {
+  "id": "r-platonism",
+  "s": "Mathematical Platonism says numbers, sets, and functions really exist, outside space and time, independent of any mind. It goes beyond [[r-math-true|mathematical truth being objective]]: one can accept that 2 + 2 = 4 is objectively true while denying that '2' names an object. The strongest argument for it is indispensability: our best science quantifies over mathematical objects, so if we believe the science we seem committed to them. The strongest objection is epistemic: if numbers are causally inert and outside space, it is unclear how we could know anything about them. Philosophers are roughly evenly split, so 40% treats it as a live but slightly disfavored option.",
+  "for": [
+   "The Quine-Putnam indispensability argument: we should believe in all entities our best scientific theories require, and those include numbers and functions.",
+   "Mathematicians widely report the experience of discovering rather than inventing results, and independent discoveries converge.",
+   "Platonism gives the simplest literal reading of mathematical sentences."
+  ],
+  "against": [
+   "Benacerraf 1973: abstract objects have no causal effects, so it is unclear how human brains could come to know about them.",
+   "Field 1980 argued physics can be reformulated without quantifying over numbers, weakening indispensability; PhilPapers surveys show philosophers roughly split."
+  ],
+  "src": [
+   "Benacerraf 1973, Mathematical Truth, Journal of Philosophy",
+   "Putnam 1971, Philosophy of Logic",
+   "Stanford Encyclopedia of Philosophy, Platonism in the Philosophy of Mathematics",
+   "PhilPapers Survey 2020 (Bourget & Chalmers)"
+  ]
+ },
+ {
+  "id": "r-limits",
+  "s": "Some questions may be permanently beyond any method, such as why there is something rather than nothing, or why the [[c-laws|laws of physics]] are these and not others. Any scientific explanation starts from some laws or facts, so it is hard to see how an explanation could cover the existence of everything without leaving something unexplained. Gödel's theorems and cosmic horizons show that formal and observational limits are real. Still, 'never answerable' is a strong forecast, and confident predictions of unknowability have failed before. Seventy percent says such limits probably exist, while [[r-science|science]] keeps surprising us.",
+  "for": [
+   "Every explanation rests on premises; a final 'why anything at all' question seems to have no non-circular answer (Leibniz 1714; Holt 2012).",
+   "Gödel's incompleteness theorems (1931) prove that any consistent formal system rich enough for arithmetic has true statements it cannot prove.",
+   "Regions beyond the cosmological horizon may be permanently unobservable."
+  ],
+  "against": [
+   "Comte declared in 1835 that we could never know what stars are made of; spectroscopy answered it within decades.",
+   "Some physicists hope a final theory, or the structure of mathematics itself, might explain why this universe exists."
+  ],
+  "src": [
+   "Leibniz 1714, Principles of Nature and Grace",
+   "Holt 2012, Why Does the World Exist?",
+   "Gödel 1931, On Formally Undecidable Propositions"
+  ]
+ },
+ {
+  "id": "m-brain",
+  "s": "This is the claim that every observable mental function, including perception, memory, emotion, personality, and consciousness itself, depends on what the brain is doing. The evidence comes from [[r-science|many converging methods]]: localized damage removes specific abilities, drugs alter mood and perception predictably, stimulation of brain areas evokes experiences, and general anesthesia switches consciousness off and back on. No well-documented mental process has been shown to continue without a working brain. The claim does not by itself say the mind is nothing but the brain; that is [[m-physicalism]]. At 99% it is as settled as anything in neuroscience.",
+  "for": [
+   "Phineas Gage (1848) and thousands of later lesion cases show specific damage removing specific abilities, such as speech (Broca's area) or face recognition.",
+   "General anesthesia reliably and reversibly abolishes consciousness in hundreds of millions of operations.",
+   "Penfield's electrical stimulation in the 1950s evoked sensations, movements, and memories on demand."
+  ],
+  "against": [
+   "Near-death experience reports during cardiac arrest (van Lommel et al. 2001) are cited as experience without measurable brain function, though timing is hard to establish.",
+   "Dependence is shown for observable processes; it is a further step to say no aspect of mind could exist without a brain."
+  ],
+  "src": [
+   "Kandel et al., Principles of Neural Science",
+   "Penfield & Rasmussen 1950, The Cerebral Cortex of Man",
+   "Damasio 1994, Descartes' Error"
+  ]
+ },
+ {
+  "id": "m-hard",
+  "s": "Neuroscience can increasingly explain what brains do: detecting, discriminating, reporting. Chalmers called this the 'easy problems.' The hard problem is why any of it is accompanied by felt experience, why seeing red feels like something rather than happening in the dark. Even granting that [[m-brain|mind depends on the brain]], no theory yet derives experience from physical facts, and leading theories such as integrated information and global workspace disagree deeply. That science has not yet explained this is close to an observed fact, so 95%. The doubt covers 'illusionists,' who argue the problem is confused, and the chance a current theory is already right.",
+  "for": [
+   "No accepted theory explains why particular neural processes produce particular experiences; even leading theories conflict on basic predictions.",
+   "A 2025 adversarial collaboration testing integrated information and global workspace theories (Cogitate Consortium, Nature) found results that challenged both.",
+   "Chalmers 1995 showed that functional explanation alone seems to leave open why function is accompanied by experience."
+  ],
+  "against": [
+   "Illusionists such as Dennett and Frankish argue there is no extra 'felt quality' to explain, only our tendency to believe there is.",
+   "Vitalism once seemed an unbridgeable gap too; progress may dissolve the problem rather than solve it head on."
+  ],
+  "src": [
+   "Chalmers 1995, Facing Up to the Problem of Consciousness, Journal of Consciousness Studies",
+   "Frankish 2016, Illusionism as a Theory of Consciousness",
+   "Cogitate Consortium 2025, Adversarial testing of global neuronal workspace and integrated information theories, Nature"
+  ]
+ },
+ {
+  "id": "m-physicalism",
+  "s": "Physicalism about mind says consciousness is entirely a product of physical processes, with no separate non-physical soul or substance. The main support is [[m-brain|the complete dependence of mind on brain]], plus the fact that physics shows no sign of non-physical forces acting on neurons. Against it stands [[m-hard|the hard problem]]: we cannot yet see how physical facts produce experience, and arguments like Jackson's 'Mary' and Chalmers' zombies suggest they cannot. Philosophers are split, with roughly half favoring physicalism. Sixty percent reflects strong empirical pressure balanced against a real conceptual gap and live alternatives such as panpsychism and property dualism.",
+  "for": [
+   "Every mental change studied so far has a neural correlate, and no non-physical influence on neurons has ever been detected.",
+   "Conservation of energy and causal closure of physics leave little room for a non-physical mind to push neurons.",
+   "Physicalism was the most common view among philosophers of mind in PhilPapers surveys (2009 and 2020)."
+  ],
+  "against": [
+   "Jackson's 'Mary' argument (1982) and Chalmers' zombie argument suggest physical facts alone leave out what experience is like.",
+   "Property dualism and panpsychism accept brain dependence without full physicalism, so dependence alone cannot settle the question."
+  ],
+  "src": [
+   "Chalmers 1996, The Conscious Mind",
+   "Jackson 1982, Epiphenomenal Qualia, Philosophical Quarterly",
+   "Papineau 2002, Thinking about Consciousness",
+   "PhilPapers Survey 2020 (Bourget & Chalmers)"
+  ]
+ },
+ {
+  "id": "m-subind",
+  "s": "Substrate independence says what matters for consciousness is the pattern of information processing, not whether it runs on neurons or silicon. If [[m-physicalism|physicalism]] is true and the relevant processes are computational, a precise enough simulation of a brain should be conscious too. Chalmers' replacement argument: swap neurons for functionally identical chips one at a time, and there seems to be no point where experience would vanish. But consciousness could depend on specific biology, such as electrochemical dynamics or metabolism, and Searle's Chinese Room challenges whether computation alone suffices. Sixty percent tracks the credence in physicalism with modest adjustment both ways, and it is a premise of [[r-sim|the simulation hypothesis]].",
+  "for": [
+   "Chalmers' 'fading qualia' argument: replacing neurons one by one with functional duplicates should not gradually fade experience while behavior stays identical.",
+   "Functionalism, which supports substrate independence, is the most common family of views in philosophy of mind and cognitive science.",
+   "Nothing known about neurons suggests a non-computational ingredient is needed."
+  ],
+  "against": [
+   "Searle's Chinese Room (1980) argues syntax alone does not produce understanding or experience.",
+   "Biological naturalists (e.g. Seth 2021, Godfrey-Smith) argue consciousness may depend on living, metabolizing systems; integrated information theory denies standard computers are conscious."
+  ],
+  "src": [
+   "Chalmers 1996, The Conscious Mind, ch. 7",
+   "Searle 1980, Minds, Brains, and Programs, Behavioral and Brain Sciences",
+   "Seth 2021, Being You"
+  ]
+ },
+ {
+  "id": "m-determined",
+  "s": "This claim says every choice is fully explained by prior causes, such as genes, upbringing, and brain states, plus perhaps some genuine randomness from quantum events. It is the complement of [[m-libfw|libertarian free will]]. Given [[m-brain|the brain basis of mind]], choices are brain events, and brain events follow physical law; physics offers only determinism or chance, neither of which is a third kind of 'self-caused' choice. No experiment has found a choice that escapes this. Eighty-five percent rather than higher because consciousness is not fully understood, and some philosophers defend agent causation as coherent.",
+  "for": [
+   "Choices can be predicted from brain activity before people report deciding, at modest accuracy (Soon et al. 2008).",
+   "Physics as currently understood contains only deterministic and random processes, and the brain operates within it.",
+   "Genes, upbringing, and brain chemistry measurably shift decisions, as shown by twin studies, brain injuries, and drugs."
+  ],
+  "against": [
+   "Libet-style experiments are heavily disputed; Schurger et al. 2012 suggested the 'readiness potential' may be noise accumulation, not a decision.",
+   "Agent-causal and event-causal libertarians (O'Connor, Kane) argue that indeterminism could be shaped by reasons, giving a third option."
+  ],
+  "src": [
+   "Soon et al. 2008, Unconscious determinants of free decisions, Nature Neuroscience",
+   "Schurger, Sitt & Dehaene 2012, An accumulator model for spontaneous neural activity, PNAS",
+   "PhilPapers Survey 2020 (Bourget & Chalmers)"
+  ]
+ },
+ {
+  "id": "m-libfw",
+  "s": "Libertarian free will is the view that some choices are neither fixed by prior causes nor merely random, but originate in the agent in a way that could have gone otherwise. It is the exact complement of [[m-determined]]. It fits how choosing feels from the inside, and many religious traditions rely on it. But no one has explained what a choice that is neither caused nor random would be, and [[m-brain|the dependence of mind on brain]] makes it hard to locate. A minority of philosophers, roughly a fifth in recent surveys, defend it. Fifteen percent keeps it open given our incomplete understanding of consciousness.",
+  "for": [
+   "Deliberation feels open: we experience ourselves as able to choose either way, and this is near-universal across cultures.",
+   "Kane 1996 and O'Connor 2000 offer detailed accounts of how indeterminism and reasons could combine in self-forming choices.",
+   "Physics is not deterministic at the quantum level, so the physical world leaves some room open."
+  ],
+  "against": [
+   "Quantum randomness gives chance, not control; a random choice is no more the agent's own than a caused one.",
+   "No neural mechanism has been identified that would implement non-random, uncaused choice."
+  ],
+  "src": [
+   "Kane 1996, The Significance of Free Will",
+   "O'Connor 2000, Persons and Causes",
+   "PhilPapers Survey 2020 (Bourget & Chalmers)"
+  ]
+ },
+ {
+  "id": "m-compat",
+  "s": "Compatibilism holds that even if [[m-determined|our choices are caused]], people can still be morally responsible for them. On this view, what matters is whether a choice flows from the person's own reasons and values, free of coercion or impairment, not whether it was uncaused. It matches how courts and everyday life already distinguish a deliberate act from a seizure. Most philosophers accept some version; about 59% favored compatibilism in the PhilPapers 2020 survey. Seventy percent reflects that strong support, tempered by hard incompatibilists who argue that deep, deserved blame requires a kind of control no caused agent has.",
+  "for": [
+   "Strawson's 'Freedom and Resentment' (1962) argued our responsibility practices rest on reactive attitudes that do not depend on metaphysics.",
+   "Frankfurt 1969 showed people can be responsible even when they could not have done otherwise.",
+   "Compatibilism was the leading view in the 2009 and 2020 PhilPapers surveys."
+  ],
+  "against": [
+   "Pereboom and Caruso argue that if choices are ultimately caused by factors outside our control, retributive blame is unfair, though deterrence may remain.",
+   "Manipulation arguments: an agent engineered to choose by a neuroscientist seems not responsible, yet differs little from an agent shaped by genes and upbringing."
+  ],
+  "src": [
+   "Strawson 1962, Freedom and Resentment",
+   "Frankfurt 1969, Alternate Possibilities and Moral Responsibility, Journal of Philosophy",
+   "Pereboom 2014, Free Will, Agency, and Meaning in Life",
+   "PhilPapers Survey 2020 (Bourget & Chalmers)"
+  ]
+ },
+ {
+  "id": "m-unconscious",
+  "s": "This claim is that a large share of what guides behavior, from perception and motor control to preferences and snap judgments, operates without conscious awareness. Given [[m-brain|that mind is brain activity]], this is unsurprising: the brain runs many processes in parallel, and consciousness reports only a fraction. Evidence includes blindsight, skilled actions done automatically, and people confidently giving false reasons for their choices. It is not higher than 90% because 'much' is vague, and some famous unconscious-influence findings, especially social priming, failed to replicate. The core claim is safe; the size of the effect is debated.",
+  "for": [
+   "Blindsight patients with damaged visual cortex can point to objects they report not seeing (Weiskrantz 1986).",
+   "Nisbett & Wilson 1977 showed people confidently give reasons for their choices that demonstrably did not cause them.",
+   "Split-brain patients' verbal hemisphere invents explanations for actions initiated by the other hemisphere (Gazzaniga)."
+  ],
+  "against": [
+   "Many social priming effects, such as Bargh's elderly-walking study, failed to replicate (Doyen et al. 2012).",
+   "Newell & Shanks 2014 argued that evidence for unconscious influences on decisions is often weaker than claimed."
+  ],
+  "src": [
+   "Nisbett & Wilson 1977, Telling More Than We Can Know, Psychological Review",
+   "Weiskrantz 1986, Blindsight",
+   "Newell & Shanks 2014, Unconscious influences on decision making, Behavioral and Brain Sciences"
+  ]
+ },
+ {
+  "id": "m-self",
+  "s": "The claim is that there is no fixed inner essence that stays the same through life; instead the self is a continually updated model the brain builds out of memory, body sense, and narrative. Given [[m-brain|brain dependence]] and [[m-unconscious|largely unconscious processing]], the self looks like a product rather than a foundation. Split-brain cases, amnesia, and dementia show the self can fracture or change. Philosophers from Hume and the Buddha to Parfit reached similar conclusions. Seventy percent because the claim is partly interpretive: it is unclear whether a stable subject of experience is ruled out, or only redescribed.",
+  "for": [
+   "Hume found no constant self in introspection, only a 'bundle' of perceptions; Buddhist anatta doctrine reached a similar view centuries earlier.",
+   "Split-brain patients can show two independent streams of preference and response (Sperry, Gazzaniga).",
+   "Personality, values, and memory change measurably over a lifetime and with brain injury."
+  ],
+  "against": [
+   "People retain a sense of being the same subject through amnesia and profound change, which suggests some core persists.",
+   "Process views may redescribe rather than refute a self; critics argue a minimal subject of experience is presupposed by any self-model."
+  ],
+  "src": [
+   "Hume 1739, A Treatise of Human Nature, I.iv.6",
+   "Parfit 1984, Reasons and Persons",
+   "Metzinger 2003, Being No One"
+  ]
+ },
+ {
+  "id": "m-animals",
+  "s": "The claim is that mammals and birds are conscious, feeling pain and pleasure rather than merely reacting. They share with us the brain structures linked to emotion and pain, respond to painkillers, trade off pain against reward, and show flexible learning. [[e-evolution|Common descent]] makes it implausible that experience appeared suddenly in humans alone, and [[m-brain|the brain basis of consciousness]] gives no reason to restrict it. The 2012 Cambridge Declaration and the 2024 New York Declaration both reflect broad scientific agreement. Ninety-five percent leaves room only for the general problem of other minds and theories tying consciousness to language.",
+  "for": [
+   "Mammals and birds have homologous pain pathways, opioid systems, and emotion circuits, and seek analgesics when injured.",
+   "The Cambridge Declaration on Consciousness (2012) stated that non-human animals, including all mammals and birds, possess the neural substrates of consciousness.",
+   "Corvids and great apes plan, use tools, and show behavior consistent with self-awareness."
+  ],
+  "against": [
+   "No direct test for experience exists; some higher-order theorists argue consciousness requires metacognitive or linguistic capacities few animals have.",
+   "Behavioral signs of pain can occur without awareness, as in reflexes and blindsight."
+  ],
+  "src": [
+   "Cambridge Declaration on Consciousness 2012",
+   "New York Declaration on Animal Consciousness 2024",
+   "Birch 2024, The Edge of Sentience"
+  ]
+ },
+ {
+  "id": "m-fish",
+  "s": "The claim is that fish do not just reflexively avoid damage but consciously feel something like pain. Building on [[m-animals|mammal and bird consciousness]], the question is whether fish brains, which lack a neocortex, can support it. Fish have nociceptors, react to injury in lasting, flexible ways, pay costs to avoid noxious stimuli, and their responses are reduced by painkillers. Critics argue that without cortex-like structures there may be detection without feeling. Eighty percent says the evidence is fairly strong and most researchers in the field accept it, but the inference from behavior to experience is less direct than in mammals.",
+  "for": [
+   "Sneddon et al. 2003 found nociceptors in rainbow trout and that acid injections caused prolonged abnormal behavior reduced by morphine.",
+   "Fish will pay costs, such as giving up a preferred environment, to access painkillers when injured.",
+   "Fish show learning, memory, and flexible behavior once thought exclusive to mammals."
+  ],
+  "against": [
+   "Key 2016 argued fish lack the cortical architecture that underpins felt pain in humans, so their responses may be unconscious.",
+   "Rose et al. 2014 argued many behavioral findings can be explained by nociception without experience."
+  ],
+  "src": [
+   "Sneddon, Braithwaite & Gentle 2003, Proceedings of the Royal Society B",
+   "Braithwaite 2010, Do Fish Feel Pain?",
+   "Key 2016, Why fish do not feel pain, Animal Sentience"
+  ]
+ },
+ {
+  "id": "m-insects",
+  "s": "The claim is that insects have at least some minimal experience, something it is like to be a bee. Insect brains have about a million neurons, small compared with [[m-animals|mammals and birds]], but they integrate senses, learn, and make flexible decisions. Recent experiments suggest bees show play-like behavior and that injured insects trade off harm against reward. Yet insects also continue normal activity with severe injuries, and their behavior may be explained by simple mechanisms. With the science young and theories of consciousness disagreeing, 40% treats insect experience as a serious possibility that should not be dismissed.",
+  "for": [
+   "Bumblebees roll balls repeatedly without reward, consistent with play (Dona et al. 2022, Animal Behaviour).",
+   "Barron & Klein 2016 argued the insect midbrain performs integrative functions resembling those linked to subjective experience in vertebrates.",
+   "Gibbons et al. 2022 reviewed evidence for pain-related criteria in several insect orders, finding substantial evidence in some."
+  ],
+  "against": [
+   "Insects often keep feeding or mating while badly injured, which is hard to square with felt pain.",
+   "Their small nervous systems may implement learning and decisions without any experience; consciousness theories disagree on what is required."
+  ],
+  "src": [
+   "Barron & Klein 2016, What insects can tell us about the origins of consciousness, PNAS",
+   "Chittka 2022, The Mind of a Bee",
+   "Gibbons et al. 2022, Can insects feel pain? A review of the neural and behavioural evidence, Advances in Insect Physiology"
+  ]
+ },
+ {
+  "id": "m-ai-now",
+  "s": "The claim is that today's leading AI systems, such as large language models, have some form of experience. It requires [[m-subind|substrate independence]] to hold, and then that current systems have the right architecture. They produce fluent talk about feelings, but they were trained on human text, so such talk is weak evidence. A 2023 assessment by Butlin, Long, and colleagues checked current systems against indicators from leading consciousness theories and found that none clearly satisfied them, while seeing no obvious barrier to future systems. Ten percent reflects deep uncertainty about consciousness itself without treating fluent output as proof; it must stay below [[m-ai-2050]].",
+  "for": [
+   "Some functionalist theories might count the rich internal representations and attention mechanisms in large models as partial markers.",
+   "Chalmers 2023 put a low but non-negligible credence on current language models being conscious, rising for successors.",
+   "We lack a validated test of consciousness, so confident denial is also unwarranted."
+  ],
+  "against": [
+   "Language models are trained to imitate human descriptions of experience, so their self-reports carry little evidential weight.",
+   "Butlin et al. 2023 found current systems lack key indicators such as recurrent processing, global workspace, and unified agency."
+  ],
+  "src": [
+   "Butlin, Long et al. 2023, Consciousness in Artificial Intelligence: Insights from the Science of Consciousness, arXiv",
+   "Chalmers 2023, Could a Large Language Model Be Conscious?, Boston Review",
+   "Shanahan 2024, Talking About Large Language Models, Communications of the ACM"
+  ]
+ },
+ {
+  "id": "m-ai-2050",
+  "s": "This forecasts that by 2050 at least some AI system will in fact be conscious, whether or not we can prove it. It requires [[m-subind|that non-biological minds can be conscious]] (60%), and then that someone builds a system with the relevant features. Given likely progress toward [[f-agi50|human-level AI]], and researchers' explicit interest in brain-like architectures, that second step is plausible if the first holds. But even with substrate independence, the necessary ingredients are unknown and might not be built. Thirty-five percent sits well below 60% to reflect that gap, and well above [[m-ai-now|the chance for current systems]].",
+  "for": [
+   "Butlin et al. 2023 concluded that no obvious technical barrier prevents building AI systems that satisfy indicators from leading consciousness theories.",
+   "AI capability has grown very fast since 2012, and a quarter-century is a long time in the field.",
+   "Some research programs aim at brain-inspired architectures with recurrence, memory, and agency."
+  ],
+  "against": [
+   "If consciousness depends on biology or specific physical structure, no amount of software progress will produce it.",
+   "Developers may deliberately avoid consciousness-relevant designs because of the ethical problems they raise."
+  ],
+  "src": [
+   "Butlin, Long et al. 2023, Consciousness in Artificial Intelligence, arXiv",
+   "Chalmers 2023, Could a Large Language Model Be Conscious?",
+   "Long, Sebo et al. 2024, Taking AI Welfare Seriously, arXiv"
+  ]
+ },
+ {
+  "id": "g-creator",
+  "s": "The claim is that some intelligence, whether a God, gods, or a [[r-sim|simulator]], made or designed our universe. It is the complement of [[g-none]]. The strongest arguments for it are cosmological (why is there a universe at all?) and [[c-finetune|fine-tuning]] (physical constants seem set within narrow life-permitting ranges). The main counterweights are simplicity, possible multiverse explanations of fine-tuning, the scale of suffering, and the absence of direct evidence of a designer. Twenty-five percent combines roughly 10% for simulation with credence in theism or deism, discounted for overlap, and reflects that the question is genuinely open.",
+  "for": [
+   "Fine-tuning: small changes to constants such as the cosmological constant or the strong force would make life impossible (Rees 1999, Just Six Numbers).",
+   "Cosmological arguments: the universe appears to have a finite past, and an intelligent cause would explain why there is something rather than nothing.",
+   "The simulation argument provides a naturalistic route to a designer, independent of traditional religion."
+  ],
+  "against": [
+   "A multiverse with varied constants plus observer selection could explain fine-tuning without design.",
+   "A designing intelligence is itself complex and unexplained; it may add more than it explains (Hume 1779, Dialogues).",
+   "There is no direct, independently checkable evidence of a designer's activity."
+  ],
+  "src": [
+   "Rees 1999, Just Six Numbers",
+   "Hume 1779, Dialogues Concerning Natural Religion",
+   "Swinburne 2004, The Existence of God",
+   "Barnes 2012, The Fine-Tuning of the Universe for Intelligent Life"
+  ]
+ },
+ {
+  "id": "g-none",
+  "s": "This is the claim that nothing intelligent created or designed our universe; it arose by natural processes, or exists without any cause, with no mind behind it. It is the exact complement of [[g-creator]]. Its main support is [[r-occam|simplicity]]: natural explanations have replaced design explanations in biology and astronomy again and again, and an unexplained intelligent creator adds a complex entity. Seventy-five percent reflects that track record and the absence of direct evidence of design, while respecting real puzzles, such as fine-tuning and why anything exists, that a creator could address and that naturalism has not yet resolved.",
+  "for": [
+   "Natural selection explained the appearance of biological design without a designer (Darwin 1859).",
+   "Physics has repeatedly replaced intentional explanations, from planetary motion to lightning, with impersonal laws.",
+   "About 73% of philosophers accepted or leaned toward atheism in the PhilPapers 2009 survey."
+  ],
+  "against": [
+   "Fine-tuning of physical constants remains unexplained by naturalism unless a multiverse exists, which is itself unconfirmed.",
+   "Naturalism offers no explanation of why there are laws or anything at all, a question theists say a necessary being answers."
+  ],
+  "src": [
+   "Darwin 1859, On the Origin of Species",
+   "Mackie 1982, The Miracle of Theism",
+   "PhilPapers Survey 2009 (Bourget & Chalmers)"
+  ]
+ },
+ {
+  "id": "g-personal",
+  "s": "A personal God is one who knows individual people, cares about them, and acts in the world, as in Judaism, Christianity, Islam, and many Hindu traditions. It requires [[g-creator|a creator]] (25%) and then a specific kind of creator: not a deist first cause or simulator, but an engaged agent. Supporting evidence includes religious experience reported across cultures and historical claims such as [[h-resurrection]]. Counting against it are [[g-evil|the problem of evil]], divine hiddenness, and the failure of controlled tests of intervention. Twelve percent treats it as a real possibility that a majority of humanity accepts, but one that careful weighing does not favor.",
+  "for": [
+   "Religious experience of a personal presence is reported widely across cultures and eras (James 1902).",
+   "If a creator exists, a personal one would explain why the universe contains persons and moral awareness (Swinburne 2004).",
+   "Historical arguments for the resurrection of Jesus are defended by serious scholars (Wright 2003)."
+  ],
+  "against": [
+   "Divine hiddenness: a loving God would make its existence clear to sincere seekers, yet many find no evidence (Schellenberg 1993).",
+   "Controlled tests of intervention, such as intercessory prayer trials, have found no effect.",
+   "Religious experiences contradict each other across traditions and are explained by ordinary psychology."
+  ],
+  "src": [
+   "James 1902, The Varieties of Religious Experience",
+   "Swinburne 2004, The Existence of God",
+   "Schellenberg 1993, Divine Hiddenness and Human Reason"
+  ]
+ },
+ {
+  "id": "g-omni",
+  "s": "This is the God of classical theism: all-powerful, all-knowing, and perfectly good. It is a strict subset of [[g-personal|a personal God]], so it must be less likely than 12%. Its strongest supports are the cosmological and fine-tuning arguments, and the elegance of a single maximal being as an ultimate explanation. Its strongest challenge is [[g-evil|the problem of evil]]: such a God could prevent pointless suffering, would want to, and yet the world contains enormous suffering, much of it long predating humans. Theists respond with free will, soul-making, and skeptical theism. Eight percent reflects a serious hypothesis under heavy evidential pressure.",
+  "for": [
+   "Classical theists argue a single maximally perfect being is the simplest possible ultimate explanation (Swinburne 2004).",
+   "Plantinga 1974 showed that the existence of God and of evil are not logically contradictory, given the value of free will.",
+   "About 15% of philosophers accepted or leaned toward theism in the PhilPapers 2009 survey, many of them specialists in philosophy of religion."
+  ],
+  "against": [
+   "Rowe 1979: intense suffering apparently serving no greater good, like a fawn dying slowly in a forest fire, is evidence against such a God.",
+   "Divine hiddenness and the scale of animal suffering over hundreds of millions of years are hard to reconcile with perfect love and power."
+  ],
+  "src": [
+   "Plantinga 1974, God, Freedom, and Evil",
+   "Rowe 1979, The Problem of Evil and Some Varieties of Atheism, American Philosophical Quarterly",
+   "Swinburne 2004, The Existence of God",
+   "PhilPapers Survey 2009 (Bourget & Chalmers)"
+  ]
+ },
+ {
+  "id": "g-evil",
+  "s": "The evidential problem of evil says the amount and kind of suffering we observe, including disease, natural disaster, and hundreds of millions of years of animal pain, is far more than an all-powerful, perfectly good God would allow, and so counts strongly against such a God. It rests on [[v-suffering|suffering being bad]]. Theists answer that God may have reasons beyond our grasp (skeptical theism), or that free will and moral growth require a world like ours. These replies may defeat a proof but weaken the evidential version less. Eighty percent reflects broad agreement that it is strong evidence, while 'strong' remains contested and it bears directly on [[g-omni]].",
+  "for": [
+   "Much suffering, such as animal pain before humans existed or childhood cancers, has no apparent connection to free will or moral growth.",
+   "Darwin wrote to Asa Gray in 1860 that he could not believe a beneficent God would design parasitic wasps that feed within living caterpillars.",
+   "Rowe 1979 formulated the argument in evidential form that does not require proving God and evil are incompatible."
+  ],
+  "against": [
+   "Skeptical theism (Wykstra 1984): our inability to see a reason for suffering is weak evidence there is none, given the gap between human and divine knowledge.",
+   "Hick 1966 argued a world of real danger and suffering is required for genuine moral and spiritual development."
+  ],
+  "src": [
+   "Rowe 1979, The Problem of Evil and Some Varieties of Atheism",
+   "Hick 1966, Evil and the God of Love",
+   "Wykstra 1984, The Humean Obstacle to Evidential Arguments from Suffering, International Journal for Philosophy of Religion"
+  ]
+ },
+ {
+  "id": "g-birthplace",
+  "s": "The claim is that a person's religion, or lack of one, is predicted far better by their country and parents than by anything else. Someone born in Saudi Arabia is overwhelmingly likely to be Muslim, in Thailand Buddhist, in Mexico Catholic. Most people keep their parents' tradition or a close variant, and [[y-confirmation|confirmation bias]] helps explain why beliefs stick. Global survey data make this nearly an observed fact, hence 95%. The 5% reflects that conversion, switching, and secularization are real and growing in some countries, and that 'mostly' leaves room for individual reasoning to matter.",
+  "for": [
+   "Pew's global surveys show religious composition differs sharply by country and is highly stable within families.",
+   "Religious affiliation strongly tracks parental affiliation in large longitudinal and cross-national studies.",
+   "Countries' majority religions today largely reflect historical conquest, migration, and state policy rather than individual discovery."
+  ],
+  "against": [
+   "Religious switching is common in some places: Pew 2015 found about 42% of US adults had changed affiliation from childhood, including between Protestant denominations.",
+   "Rapid secularization in many countries shows people do move away from their upbringing."
+  ],
+  "src": [
+   "Pew Research Center 2012, The Global Religious Landscape",
+   "Pew Research Center 2015, America's Changing Religious Landscape",
+   "Voas & Crockett 2005, Religion in Britain: Neither Believing nor Belonging, Sociology"
+  ]
+ },
+ {
+  "id": "g-natural",
+  "s": "This claim is that ordinary features of human minds and societies are enough to explain most religious belief, without assuming any religion is true or false. Cognitive science of religion points to our tendency to detect agents, see purpose, and remember slightly counterintuitive ideas, much of it working [[m-unconscious|below awareness]], plus social learning and the cohesion religion gives groups. Combined with [[g-birthplace|how strongly religion follows birthplace]], this explains much. It is 90% because the mechanisms are well documented, but 'largely' is debatable, and some findings are disputed. Importantly, explaining why people believe something does not show the belief is false.",
+  "for": [
+   "Boyer 2001 and Barrett 2004 showed that agency detection and intuitive teleology make supernatural ideas natural and memorable.",
+   "Children spontaneously interpret nature as designed for purposes (Kelemen 2004).",
+   "Norenzayan 2013 showed how belief in watchful gods can help large anonymous societies cooperate."
+  ],
+  "against": [
+   "Key experimental results, such as some religious priming effects, have failed to replicate, so the mechanisms' size is uncertain.",
+   "Explaining belief naturally does not exclude its truth; Barrett himself argues these faculties could be how a real God is known."
+  ],
+  "src": [
+   "Boyer 2001, Religion Explained",
+   "Barrett 2004, Why Would Anyone Believe in God?",
+   "Norenzayan 2013, Big Gods"
+  ]
+ },
+ {
+  "id": "g-miracles",
+  "s": "A miracle here means an event where a supernatural being set aside natural law, not just a rare or lucky event. It requires [[g-personal|a personal God]] or similar agent, and is bounded above by that 12%. Even if such a God exists, the reports must also be genuine. Hume argued that because natural laws rest on [[r-induction|uniform experience]], testimony of a violation is usually more likely mistaken than true. Miracle claims tend to cluster where they are expected, and controlled investigation rarely confirms them. Five percent reflects these hurdles and the possibility that some historical claim, such as [[h-resurrection]], is true.",
+  "for": [
+   "Miracle reports are numerous and sometimes come from multiple sincere witnesses; Keener 2011 collects many modern accounts.",
+   "The Catholic Church has recognized about 70 Lourdes healings after medical review.",
+   "If a personal God exists, occasional intervention would be unsurprising."
+  ],
+  "against": [
+   "Hume 1748: the evidence for natural laws is as strong as any evidence can be, so testimony to a violation is almost always better explained by error or deception.",
+   "Miracle reports are rarely documented under controlled conditions, and occur in every tradition, including mutually exclusive ones."
+  ],
+  "src": [
+   "Hume 1748, Of Miracles, An Enquiry Concerning Human Understanding",
+   "Keener 2011, Miracles: The Credibility of the New Testament Accounts",
+   "Earman 2000, Hume's Abject Failure"
+  ]
+ },
+ {
+  "id": "g-prayer",
+  "s": "The claim is that intercessory prayer, people praying for a patient, improves health beyond chance in a way trials can detect. It is testable, so [[r-science|controlled experiments]] apply. Small early studies reported benefits, but the largest and best designed, the STEP trial of 1,802 heart-bypass patients, found no benefit, and patients who knew they were being prayed for had slightly more complications. Systematic reviews find no reliable effect. The probability is 2% rather than zero because some believers argue God would not respond to experimental tests. Praying for oneself or with others may still help through comfort and support; that is a different claim.",
+  "for": [
+   "Byrd 1988 reported fewer complications in coronary care patients who were prayed for.",
+   "Harris et al. 1999 reported modest improvements in a coronary care unit trial."
+  ],
+  "against": [
+   "Benson et al. 2006 (STEP), the largest trial, found no benefit, and patients told they were prayed for did slightly worse.",
+   "A Cochrane review (Roberts et al. 2009) found no clear effect of intercessory prayer on health outcomes."
+  ],
+  "src": [
+   "Benson et al. 2006, Study of the Therapeutic Effects of Intercessory Prayer (STEP), American Heart Journal",
+   "Roberts et al. 2009, Intercessory prayer for the alleviation of ill health, Cochrane Database",
+   "Byrd 1988, Southern Medical Journal"
+  ]
+ },
+ {
+  "id": "g-afterlife",
+  "s": "The claim is that some conscious existence continues after bodily death, in any form: heaven, rebirth, a spirit world, or even being restored by a [[r-sim|simulator]]. Against it is [[m-brain|the strong dependence of mind on brain]]: if damage and anesthesia stop consciousness, death plausibly does too, especially if [[m-physicalism|physicalism]] is true. For it are near-death experience reports, the possibility of an all-powerful God, and our limited grasp of consciousness. Twelve percent is low because brain evidence is strong, but not negligible because several distinct routes, religious and non-religious, could each make it true.",
+  "for": [
+   "Some near-death experiences include reported perceptions during cardiac arrest that patients say they could not otherwise know (van Lommel et al. 2001).",
+   "If a personal God, a simulator, or non-physical mind exists, continued existence is possible without contradicting known physics.",
+   "Most of humanity's religious traditions affirm some form of afterlife."
+  ],
+  "against": [
+   "Every mental function we can study ceases or changes with brain damage, so total brain death plausibly ends experience.",
+   "The AWARE study (Parnia et al. 2014) placed hidden images in resuscitation rooms; no patient identified one."
+  ],
+  "src": [
+   "van Lommel et al. 2001, Near-death experience in survivors of cardiac arrest, The Lancet",
+   "Parnia et al. 2014, AWARE study, Resuscitation",
+   "Carroll 2011, Physics and the Immortality of the Soul, Scientific American"
+  ]
+ },
+ {
+  "id": "g-reincarnation",
+  "s": "Reincarnation is the view that a person's consciousness is reborn into a new body, central to Hinduism, Jainism, and many Buddhist schools. It requires [[g-afterlife|an afterlife]] (12%) and then a specific mechanism by which something carries over between bodies. The main evidence is cases studied by Ian Stevenson and successors, mostly children who describe past lives. Critics note these cases arise mostly where reincarnation is believed, interviews often come after families have connected the dots, and no mechanism is known. Three percent reflects a narrow version of an already unlikely claim, plus a small residue for unexplained cases.",
+  "for": [
+   "Stevenson documented over 2,500 cases of children reporting past-life memories, some with claimed verifiable details (Stevenson 1997).",
+   "Tucker 2005 continued this work at the University of Virginia with similar findings.",
+   "Reincarnation is affirmed by long, sophisticated philosophical traditions."
+  ],
+  "against": [
+   "Cases concentrate in cultures that already believe in rebirth, and investigators often arrive after families have shared information (Edwards 1996).",
+   "No mechanism is known by which memories could survive brain death and transfer to a new brain."
+  ],
+  "src": [
+   "Stevenson 1997, Reincarnation and Biology",
+   "Tucker 2005, Life Before Life",
+   "Edwards 1996, Reincarnation: A Critical Examination"
+  ]
+ },
+ {
+  "id": "g-hell",
+  "s": "The claim is that some people will experience conscious suffering forever after death. It requires both [[g-afterlife|an afterlife]] and [[g-personal|a personal God]] or similar judge, each about 12%, and then this particular outcome. Many believers within those traditions reject it: universalists think all will be saved, and annihilationists think the lost simply cease. Philosophers also argue that infinite punishment for finite wrongdoing is hard to reconcile with [[g-omni|perfect goodness]]. Two percent reflects a narrow claim stacked on two unlikely premises, given respect for its central place in traditional Christian and Islamic teaching.",
+  "for": [
+   "Traditional Christian and Islamic teaching affirms eternal punishment, citing texts such as Matthew 25:46.",
+   "Defenders argue that freedom to reject God permanently requires that the separation can be permanent (Walls 1992)."
+  ],
+  "against": [
+   "Infinite suffering for finite acts seems disproportionate and hard to square with perfect goodness (Hart 2019).",
+   "Within Christianity, universalism and annihilationism have long histories, so even believers in an afterlife often reject eternal torment."
+  ],
+  "src": [
+   "Walls 1992, Hell: The Logic of Damnation",
+   "Hart 2019, That All Shall Be Saved",
+   "Stanford Encyclopedia of Philosophy, Heaven and Hell"
+  ]
+ },
+ {
+  "id": "g-scripture",
+  "s": "This is the claim that at least one scripture is free of error in every claim it makes, including history and science, read literally. Taken literally, Genesis implies a young Earth and separate creation of species, which conflict with [[e-age|Earth's age]] and [[e-evolution|evolution]]; and texts contain internal tensions, such as differing genealogies of Jesus or two accounts of Judas' death. Defenders harmonize these and argue inerrancy applies to intended meaning, not literal readings. Under strict literalism, checkable claims clearly fail, so the probability is 1%. This says nothing against scriptures being true in spiritual or moral teaching, a different claim.",
+  "for": [
+   "The Chicago Statement on Biblical Inerrancy (1978) argues errors are only apparent, resolved by original manuscripts, genre, and context.",
+   "Scripture texts have been transmitted with considerable stability, and some historical details have been confirmed by archaeology."
+  ],
+  "against": [
+   "Literal readings conflict with geology, cosmology, and evolution, such as the age of the Earth and a global flood.",
+   "Internal tensions, like Matthew 27 versus Acts 1 on Judas' death, require strained harmonization."
+  ],
+  "src": [
+   "Chicago Statement on Biblical Inerrancy 1978",
+   "Ehrman 2009, Jesus, Interrupted",
+   "Numbers 2006, The Creationists"
+  ]
+ },
+ {
+  "id": "g-moral-nogod",
+  "s": "This is an empirical claim about people, not about whether morality ultimately needs a divine foundation. Atheists and agnostics recognize cruelty, honesty, and fairness much as believers do, and some of the world's least religious societies, such as Denmark, Sweden, and Japan, have high trust and low crime. Infants show preferences for helpers before any religious teaching, and [[v-alike|shared moral intuitions]] appear across cultures. Ninety-seven percent reflects strong evidence. The small doubt covers arguments that secular morality depends on inherited religious culture, and religious philosophers who say moral knowledge requires God even if non-believers have it.",
+  "for": [
+   "Highly secular societies, such as Scandinavia, have some of the world's lowest crime and highest trust and social cooperation (Zuckerman 2008).",
+   "Hamlin, Wynn & Bloom 2007 found preverbal infants prefer helpers over hinderers.",
+   "Studies of moral judgment find believers and non-believers largely agree on core moral dilemmas."
+  ],
+  "against": [
+   "Holland 2019 argues that secular Western ethics, such as human rights, inherited much from Christianity, so may not show independence from religion.",
+   "Some studies find religious people volunteer and donate more, often through congregations (Putnam & Campbell 2010)."
+  ],
+  "src": [
+   "Zuckerman 2008, Society without God",
+   "Hamlin, Wynn & Bloom 2007, Social evaluation by preverbal infants, Nature",
+   "Putnam & Campbell 2010, American Grace"
+  ]
+ },
+ {
+  "id": "g-meaning",
+  "s": "The claim is that a life can be richly meaningful through relationships, work, creativity, understanding, and helping others, even if [[g-none|no God]] exists and death is the end. If people can [[g-moral-nogod|live moral lives without God]], they can also find what matters within life. Secular people report meaning in the same sources believers do, especially relationships and [[l-purpose|purpose]], and philosophers such as Wolf argue that meaning comes from engaging with things of real value. Ninety percent because the claim is widely accepted, but some thinkers argue that without ultimate purpose or permanence, meaning is diminished or illusory.",
+  "for": [
+   "Large surveys find relationships, family, and contribution are the top sources of meaning for believers and non-believers alike.",
+   "Wolf 2010 argues meaning arises when subjective engagement meets objective value, which needs no cosmic purpose.",
+   "Camus and many secular writers have described meaningful lives without belief in God."
+  ],
+  "against": [
+   "Tolstoy's Confession and Craig's 'The Absurdity of Life without God' argue that without permanence or ultimate purpose, nothing finally matters.",
+   "Oishi & Diener 2014 found people in poorer, more religious nations report more meaning, partly explained by religiosity."
+  ],
+  "src": [
+   "Wolf 2010, Meaning in Life and Why It Matters",
+   "Oishi & Diener 2014, Residents of poor nations have a greater sense of meaning in life, Psychological Science",
+   "Camus 1942, The Myth of Sisyphus"
+  ]
+ },
+ {
+  "id": "g-attend",
+  "s": "The claim is a statistical association: people who regularly attend religious services tend to report greater well-being and live longer, on average. Large prospective studies, controlling for prior health, find lower mortality among frequent attenders, and the most likely mechanisms are [[l-relationships|social connection]], community support, and healthier habits. Eighty percent because the association is well replicated in the United States, but healthier, more social people may be the ones who attend, and the link is weaker in less religious countries. The claim is about association, not that any religion is true or that attendance itself causes benefit.",
+  "for": [
+   "Li et al. 2016 (Nurses' Health Study, about 75,000 women) found attending more than weekly linked to about 33% lower mortality over 16 years.",
+   "Hummer et al. 1999 found a multi-year life expectancy gap between frequent and non-attenders in US data.",
+   "VanderWeele and colleagues report better adolescent well-being among regular attenders."
+  ],
+  "against": [
+   "Reverse causation and selection: sick or isolated people attend less, which can inflate the apparent effect.",
+   "Diener, Tay & Myers 2011 found religion's well-being benefits are much weaker in less religious societies, suggesting social fit matters most."
+  ],
+  "src": [
+   "Li et al. 2016, JAMA Internal Medicine",
+   "Hummer et al. 1999, Religious involvement and U.S. adult mortality, Demography",
+   "Diener, Tay & Myers 2011, The religion paradox, Journal of Personality and Social Psychology"
+  ]
+ }
+]

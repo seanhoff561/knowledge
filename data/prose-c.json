@@ -1,0 +1,850 @@
+[
+ {
+  "id": "s-replication",
+  "s": "The claim is that when published studies in psychology and medicine are repeated with the same methods, a substantial fraction, often a third to a half or more, fail to find the original result. Large organized replication projects agree, and the causes are well understood: small samples, publication bias, and flexible analysis, the weak spots that [[r-science|the scientific method]] is meant to correct over time. It sits at 85% rather than higher because 'large share' is vague, rates vary widely by field, and a failed replication can itself be a false negative. This is why a single striking study deserves only [[r-degrees|moderate confidence]].",
+  "for": [
+   "Open Science Collaboration (2015, Science) repeated 100 psychology studies; only about 36% of replications were statistically significant, versus 97% of the originals.",
+   "Begley and Ellis (2012, Nature) reported that Amgen scientists confirmed only 6 of 53 landmark preclinical cancer studies.",
+   "Camerer et al. (2018) replicated 13 of 21 social-science experiments from Nature and Science, with effects averaging about half the original size.",
+   "Ioannidis (2005) showed why low power, small effects and flexible analyses make many published positive findings false."
+  ],
+  "against": [
+   "Replication rates differ widely: large clinical trials and well-powered fields such as cognitive psychology replicate much better than small priming or preclinical studies.",
+   "Some failures reflect changed populations, procedures or underpowered replications, so a failed replication does not prove the original false (Gilbert et al. 2016, Science comment)."
+  ],
+  "src": [
+   "Open Science Collaboration 2015, Science",
+   "Ioannidis 2005, PLoS Medicine",
+   "Begley & Ellis 2012, Nature",
+   "Camerer et al. 2018, Nature Human Behaviour"
+  ]
+ },
+ {
+  "id": "s-smoking",
+  "s": "Smoking tobacco is a direct cause of lung cancer, not merely correlated with it. Smokers have roughly 15 to 30 times the risk of non-smokers, risk rises with the amount smoked and falls after quitting, tobacco smoke contains dozens of carcinogens that damage DNA in lung cells, and animal studies reproduce the effect. When observational, mechanistic, and dose-response evidence converge this strongly, [[r-science|scientific testing]] counts the matter settled. The remaining 0.1% is the residual doubt owed to any empirical claim. Not every smoker gets lung cancer; 'cause' here means a large increase in risk.",
+  "for": [
+   "Doll and Hill's 1950 case-control study and their British Doctors cohort showed a steep dose-response between cigarettes smoked and lung-cancer death.",
+   "The 1964 US Surgeon General's report concluded smoking causes lung cancer; later reports attribute roughly 80 to 90% of US lung-cancer deaths to smoking.",
+   "Benzo[a]pyrene metabolites from smoke damage the p53 tumour-suppressor gene at the same hotspots mutated in smokers' lung tumours (Denissenko et al. 1996, Science).",
+   "Lung-cancer rates in many countries rose and later fell following national smoking trends, with a lag of about 20 to 30 years."
+  ],
+  "against": [
+   "Most smokers never develop lung cancer and some cases occur in never-smokers; R.A. Fisher argued a shared genetic factor could explain the link, an idea later evidence ruled out."
+  ],
+  "src": [
+   "Doll & Hill 1950, BMJ",
+   "US Surgeon General 1964, Smoking and Health",
+   "US Surgeon General 2014, The Health Consequences of Smoking: 50 Years of Progress",
+   "Denissenko et al. 1996, Science"
+  ]
+ },
+ {
+  "id": "s-vaccines",
+  "s": "The vaccines on standard childhood schedules rarely cause serious harm, and the diseases they prevent, such as measles, polio, whooping cough and diphtheria, are far more dangerous than the vaccines. Serious reactions do occur, such as severe allergy at roughly one per million doses, but they are rare and monitored. Independent expert bodies across many countries agree, on the basis of licensing trials and decades of surveillance covering billions of doses, which makes this a case where [[r-consensus|expert consensus]] is very strong evidence. The 1% leaves room for unknown rare effects, not for the overall balance being reversed.",
+  "for": [
+   "Shattock et al. (2024, Lancet) estimated that immunization programmes saved about 154 million lives over 50 years, mostly infants.",
+   "The Institute of Medicine's 2012 review of more than 1,000 studies found few adverse events causally linked to vaccines, all rare, and no link to autism or type 1 diabetes.",
+   "Measles returns when coverage falls: Samoa's 2019 outbreak, after vaccination rates dropped, killed 83 people, mostly young children."
+  ],
+  "against": [
+   "Some vaccines have real rare harms: the first rotavirus vaccine (RotaShield) was withdrawn in 1999 over bowel obstruction, and MMRV slightly raises febrile-seizure risk versus separate shots.",
+   "Effects too rare for trials to detect can only be found later through surveillance, and compensation programmes exist because some vaccine injuries are real."
+  ],
+  "src": [
+   "Institute of Medicine 2012, Adverse Effects of Vaccines: Evidence and Causality",
+   "Shattock et al. 2024, Lancet",
+   "McNeil et al. 2016, Journal of Allergy and Clinical Immunology"
+  ]
+ },
+ {
+  "id": "s-autism",
+  "s": "This claim says vaccination, particularly the MMR vaccine or ingredients such as thimerosal or aluminum, causes autism. It is almost certainly false. It began with a 1998 study of 12 children by Andrew Wakefield that was later found to be fraudulent and retracted. Since then, cohort studies covering millions of children have found that vaccinated and unvaccinated children are diagnosed with autism at the same rates, which would be very unlikely if a meaningful causal link existed. This fits the broader evidence that [[s-vaccines|childhood vaccines are safe]]. The small remaining probability covers an undetectable effect in some tiny subgroup.",
+  "for": [
+   "Autism diagnoses rose sharply in the decades when vaccine schedules expanded, and signs often become noticeable around 12 to 18 months, near the MMR dose.",
+   "Population studies cannot fully exclude a very small effect confined to a rare genetic subgroup."
+  ],
+  "against": [
+   "Taylor et al. (2014, Vaccine) meta-analysis of over 1.2 million children found no link between autism and vaccination, MMR, thimerosal or mercury.",
+   "Hviid et al. (2019) followed 657,461 Danish children: MMR-vaccinated children had no higher autism risk, including siblings of autistic children.",
+   "Wakefield's 1998 Lancet paper was retracted in 2010 after findings of misconduct and data manipulation, and he was struck off the UK medical register."
+  ],
+  "src": [
+   "Taylor et al. 2014, Vaccine meta-analysis",
+   "Hviid et al. 2019, Annals of Internal Medicine",
+   "The Lancet retraction notice 2010",
+   "Institute of Medicine 2004, Immunization Safety Review: Vaccines and Autism"
+  ]
+ },
+ {
+  "id": "s-mrna",
+  "s": "The claim is that COVID-19 vaccines, chiefly the mRNA vaccines, sharply lowered the chance that an infected person would be hospitalized or die. Randomized trials, then observational studies in many countries, showed large reductions in severe disease, especially for older people, even after protection against infection waned. It draws on the wider record of [[s-vaccines|vaccine safety and effectiveness]]. It is 97% rather than higher because estimates of lives saved depend on modeling, and the size of the benefit for young healthy people, weighed against rare risks such as myocarditis, is debated more than the overall result.",
+  "for": [
+   "The Pfizer-BioNTech phase 3 trial (Polack et al. 2020, NEJM, about 43,000 participants) found 95% efficacy against symptomatic COVID-19.",
+   "Watson et al. (2022, Lancet Infectious Diseases) estimated vaccines prevented about 14.4 million deaths in their first year.",
+   "During the Delta and Omicron waves, unvaccinated older adults had several-fold higher COVID-19 death rates than vaccinated peers in many countries' surveillance data."
+  ],
+  "against": [
+   "Protection against infection waned within months, and lives-saved estimates rely on models with uncertain counterfactuals.",
+   "mRNA vaccines cause myocarditis at roughly 1 in 10,000 young men after the second dose, narrowing the benefit for low-risk groups."
+  ],
+  "src": [
+   "Polack et al. 2020, NEJM",
+   "Watson et al. 2022, Lancet Infectious Diseases"
+  ]
+ },
+ {
+  "id": "s-lableak",
+  "s": "The question is whether SARS-CoV-2 first infected people through a research-related accident in Wuhan, home of a major coronavirus laboratory, or through natural spillover from animals, most likely at the Huanan seafood market. Neither has direct proof: no infected intermediate animal and no laboratory record of the virus has been found. Early cases clustered around the market, and positive environmental samples there sat near stalls selling raccoon dogs, which favors spillover. But the coincidence of location and Chinese restrictions on investigation keep a lab origin plausible. Weighing these as [[r-degrees|degrees of belief]] gives about 30%: possible, but less likely than natural origin.",
+  "for": [
+   "The outbreak began in the city of the Wuhan Institute of Virology, which collected bat coronaviruses and did some coronavirus experiments at BSL-2 biosafety.",
+   "The FBI (moderate confidence) and the US Department of Energy and CIA (low confidence) favored a lab-related origin in assessments made public in 2023 and 2025.",
+   "No infected intermediate animal has been found, and Chinese authorities restricted access to early patient records and samples.",
+   "The virus's furin cleavage site is absent in its closest known relatives; some scientists see this as a sign of lab work, others note such sites arise naturally."
+  ],
+  "against": [
+   "Worobey et al. (2022, Science) found the earliest known cases clustered around the Huanan market, including cases with no direct market link.",
+   "Crits-Christoph et al. (2024, Cell) found market samples positive for SARS-CoV-2 in the same stalls as genetic material from raccoon dogs and other susceptible animals.",
+   "Pekar et al. (2022, Science) inferred two early lineages (A and B), more consistent with separate animal spillovers than a single lab infection."
+  ],
+  "src": [
+   "Worobey et al. 2022, Science",
+   "Pekar et al. 2022, Science",
+   "Crits-Christoph et al. 2024, Cell",
+   "ODNI 2023, Potential Links Between the Wuhan Institute of Virology and the Origin of the COVID-19 Pandemic"
+  ]
+ },
+ {
+  "id": "s-warming",
+  "s": "Measured global average surface temperature, combining land stations, ships, buoys and later satellites, is now more than 1°C higher than in 1850 to 1900. The IPCC put the 2011 to 2020 average at about 1.1°C above that baseline, and 2024 was the first calendar year above 1.5°C. Several independent groups using different methods produce nearly identical curves, and the trend is corroborated by retreating glaciers, rising seas and earlier springs. Because this rests on [[r-senses|careful measurement]] checked many ways, it is close to certain; the small doubt reflects sparse early records.",
+  "for": [
+   "NASA, NOAA, the UK Met Office, Berkeley Earth and Copernicus/ECMWF independently produce closely matching temperature records.",
+   "IPCC AR6 (2021) assessed 2011-2020 at 1.09°C above 1850-1900; the WMO put 2024 at about 1.55°C.",
+   "Independent indicators agree: global sea level has risen about 20 cm since 1900, glaciers are retreating worldwide, and ocean heat content keeps rising."
+  ],
+  "against": [
+   "Nineteenth-century coverage was sparse, especially over oceans and the Southern Hemisphere, so the baseline carries an uncertainty of about a tenth of a degree or more.",
+   "Raw records needed adjustment for urban growth and instrument changes, which critics argue adds uncertainty; Berkeley Earth's independent reanalysis, started partly by skeptics, confirmed the trend."
+  ],
+  "src": [
+   "IPCC AR6 WG1 2021",
+   "WMO State of the Global Climate 2024",
+   "Rohde et al. 2013, Berkeley Earth temperature averaging"
+  ]
+ },
+ {
+  "id": "s-human",
+  "s": "This claim attributes most warming since 1950 to human emissions of carbon dioxide, methane and other gases rather than to the sun, volcanoes or natural cycles. It builds on [[s-warming|measured warming]] plus well-understood physics: CO2 absorbs infrared radiation, its concentration has risen about 50% since pre-industrial times, and carbon isotopes show the added carbon comes from fossil fuels. Solar output has been flat or slightly falling since the 1960s, and the stratosphere is cooling while the surface warms, a greenhouse signature rather than a solar one. With [[r-consensus|near-unanimous expert agreement]], 98% fits.",
+  "for": [
+   "IPCC AR6 (2021) called human influence 'unequivocal' and estimated humans caused about 1.07°C of the roughly 1.1°C warming.",
+   "Stratospheric cooling alongside surface warming fits greenhouse forcing and contradicts a solar cause.",
+   "Falling carbon-13 and carbon-14 ratios in atmospheric CO2 (the Suess effect) identify fossil fuels as the source of the increase.",
+   "Cook et al. (2013) found 97% of climate papers stating a position endorsed human-caused warming; later surveys find even higher agreement."
+  ],
+  "against": [
+   "Climate sensitivity to doubled CO2 remains uncertain (likely 2.5 to 4°C in AR6), so the exact human share has error bars.",
+   "Ocean cycles can shift decadal trends, and a minority of scientists argue models underweight solar or cloud effects."
+  ],
+  "src": [
+   "IPCC AR6 WG1 2021",
+   "Cook et al. 2013, Environmental Research Letters"
+  ]
+ },
+ {
+  "id": "s-severe",
+  "s": "The forecast is that if emissions continue without strong cuts, climate change will seriously harm hundreds of millions of people by 2100 through heat, crop losses, water stress, flooding and displacement. Given [[s-human|human-caused warming]] and current policies pointing toward roughly 2.5 to 3°C, harm on this scale follows from known effects: deadly heat rises with each increment, and the poorest regions are most exposed. It is not higher because adaptation, economic growth and early warning have sharply cut disaster deaths, 'unchecked' is a counterfactual, and 'seriously harm' is hard to measure.",
+  "for": [
+   "IPCC AR6 WG2 (2022) estimated 3.3 to 3.6 billion people live in contexts highly vulnerable to climate change.",
+   "Lenton et al. (2023, Nature Sustainability) estimated about 2.7°C of warming would leave roughly 2 billion people outside the climate niche where humans have historically thrived.",
+   "Vicedo-Cabrera et al. (2021, Nature Climate Change) attributed about 37% of warm-season heat deaths in 43 countries to human-caused warming."
+  ],
+  "against": [
+   "Deaths from climate-related disasters have fallen steeply over the past century as wealth and warning systems improved, so future vulnerability may be lower than projected.",
+   "Climate-economy models such as Nordhaus's DICE project modest global GDP losses this century, suggesting harm may be spread thin rather than serious for so many.",
+   "Policy is not unchecked: pledges and technology have lowered projected warming from around 4°C to under 3°C."
+  ],
+  "src": [
+   "IPCC AR6 WG2 2022",
+   "Lenton et al. 2023, Nature Sustainability",
+   "Vicedo-Cabrera et al. 2021, Nature Climate Change"
+  ]
+ },
+ {
+  "id": "s-gmo",
+  "s": "The claim is that genetically modified foods that have passed regulatory review, such as Bt corn or herbicide-tolerant soy, pose no more risk to people who eat them than conventional versions. Hundreds of studies and decades of consumption by billions of people have shown no pattern of harm, and major scientific bodies agree. Genetic modification is a breeding method, not an ingredient, so there is no general mechanism by which it would make food toxic; each product is assessed on its own. Given [[r-consensus|strong expert consensus]] the probability is high; the remaining doubt covers rare product-specific problems and very long-term effects.",
+  "for": [
+   "NASEM (2016) reviewed nearly 900 publications and found no substantiated evidence that approved GE crops were less safe to eat than conventional crops.",
+   "The European Commission's 2010 summary of 130 EU-funded projects over 25 years concluded GMOs are not per se more risky than conventional breeding.",
+   "WHO states that GM foods on the international market have passed safety assessments and are not likely to present risks to human health."
+  ],
+  "against": [
+   "StarLink corn, approved only for animal feed over allergy concerns, entered the US food supply in 2000 and forced a recall, showing oversight can fail.",
+   "Long-term human epidemiological studies are limited, partly because GM foods are unlabeled in some countries; critics argue absence of evidence is not proof of safety.",
+   "Ecological and economic concerns, such as herbicide-resistant weeds and corporate seed control, are real, though separate from food safety."
+  ],
+  "src": [
+   "NASEM 2016, Genetically Engineered Crops: Experiences and Prospects",
+   "European Commission 2010, A Decade of EU-funded GMO Research",
+   "WHO, Food, genetically modified (Q&A)"
+  ]
+ },
+ {
+  "id": "s-homeopathy",
+  "s": "Homeopathy holds that substances diluted so far that usually no molecule of the original remains can cure symptoms the substance would cause in a healthy person. The claim here is that such remedies beat placebo. It is almost certainly false. A common 30C dilution is a factor of 10 to the 60th, far beyond Avogadro's number, so the remedy is chemically just water or sugar, and no known mechanism could preserve a 'memory' of the substance. Systematic reviews find effects no larger than placebo once trial quality is accounted for, as [[r-science|scientific testing]] would predict.",
+  "for": [
+   "Linde et al. (1997, Lancet) meta-analysis reported effects beyond placebo, though the authors later found higher-quality trials showed smaller effects.",
+   "Mathie et al. (2014, Systematic Reviews) found a small effect of individualized homeopathy beyond placebo, while rating the evidence as low or unclear quality."
+  ],
+  "against": [
+   "Shang et al. (2005, Lancet) compared 110 homeopathy and 110 conventional trials; in the largest, highest-quality homeopathy trials, effects were compatible with placebo.",
+   "Australia's NHMRC (2015) found no health condition for which there was reliable evidence that homeopathy was effective.",
+   "Beyond about 12C, it is unlikely that even one molecule of the original substance remains in the remedy."
+  ],
+  "src": [
+   "Shang et al. 2005, Lancet",
+   "NHMRC 2015, Evidence on the Effectiveness of Homeopathy",
+   "UK House of Commons Science and Technology Committee 2010, Evidence Check 2: Homeopathy"
+  ]
+ },
+ {
+  "id": "s-nuclear",
+  "s": "Counting accidents, mining and air pollution, nuclear power causes far fewer deaths for each unit of electricity than fossil fuels. Most fossil-fuel deaths come from routine air pollution, which kills quietly every year, while nuclear deaths are concentrated in rare accidents. Even including Chernobyl and Fukushima, estimates put nuclear around 0.03 deaths per terawatt-hour, against roughly 25 for coal, 18 for oil and 3 for gas. The gap is so large that plausible changes in assumptions, such as higher Chernobyl cancer estimates, do not close it, so [[r-science|the evidence]] supports near certainty.",
+  "for": [
+   "Markandya and Wilkinson (2007, Lancet) found coal and oil caused hundreds of times more deaths per unit of electricity than nuclear, mainly through air pollution.",
+   "Our World in Data (Ritchie 2020) estimated about 0.03 deaths per TWh for nuclear, comparable to wind and solar, versus about 24.6 for coal.",
+   "Kharecha and Hansen (2013) estimated nuclear power had prevented about 1.8 million air-pollution deaths by displacing fossil fuels."
+  ],
+  "against": [
+   "Long-term Chernobyl cancer deaths are uncertain: estimates range from about 4,000 (WHO/IAEA) to tens of thousands under linear no-threshold assumptions.",
+   "Fukushima's evacuation was linked to over 2,000 disaster-related deaths, mostly among elderly evacuees; such indirect deaths are hard to count consistently."
+  ],
+  "src": [
+   "Markandya & Wilkinson 2007, Lancet",
+   "Ritchie 2020, Our World in Data: What are the safest and cleanest sources of energy?",
+   "Kharecha & Hansen 2013, Environmental Science & Technology"
+  ]
+ },
+ {
+  "id": "s-fluoride",
+  "s": "The claim has two parts: that fluoride in drinking water at 0.7 mg per liter, the current US recommendation, poses no meaningful health risk, and that it reduces tooth decay. Older studies show large reductions in cavities, but newer ones, from an era of fluoride toothpaste, find much smaller benefits. On safety, evidence of lower children's IQ comes mostly from exposures above 1.5 mg/L, about twice the standard level, and effects at 0.7 mg/L are unresolved. [[r-consensus|Expert bodies]] still broadly support fluoridation, but the shrinking benefit and open low-dose questions keep this at 85% rather than near certainty.",
+  "for": [
+   "A Cochrane review (Iheozor-Ejiofor et al. 2015) found fluoridation cut decayed, missing or filled baby teeth by about 35%, mostly from studies before 1975.",
+   "The US National Toxicology Program (2024) had moderate confidence in lower IQ only above 1.5 mg/L and could not determine effects at 0.7 mg/L.",
+   "After Calgary stopped fluoridating in 2011, children's tooth decay worsened relative to fluoridated Edmonton (McLaren et al. 2022)."
+  ],
+  "against": [
+   "The 2024 Cochrane update found that in studies since 1975 the benefit is much smaller than older estimates, because fluoride toothpaste is now widespread.",
+   "Taylor et al. (2025, JAMA Pediatrics) meta-analysis found an inverse dose-response between fluoride exposure and children's IQ, with uncertainty at low levels.",
+   "Green et al. (2019, JAMA Pediatrics) reported lower IQ in boys associated with maternal fluoride exposure at typical Canadian fluoridated levels."
+  ],
+  "src": [
+   "Iheozor-Ejiofor et al. 2015, Cochrane Database of Systematic Reviews",
+   "National Toxicology Program 2024, Fluoride monograph",
+   "Taylor et al. 2025, JAMA Pediatrics",
+   "Green et al. 2019, JAMA Pediatrics"
+  ]
+ },
+ {
+  "id": "s-alcohol",
+  "s": "Many observational studies found that moderate drinkers live longer than non-drinkers, a J-shaped curve. This claim says that apparent benefit was mostly an artifact: 'abstainer' groups include former drinkers who quit because of illness, and moderate drinkers tend to be wealthier and healthier in other ways. Studies that correct for these biases, and genetic studies that avoid them, mostly find no protective effect, a familiar pattern given [[s-replication|how often findings fail]] in nutrition science. It stays near 60% because no long-term randomized trial exists and a small heart benefit at very low intake has not been ruled out.",
+  "for": [
+   "Zhao et al. (2023, JAMA Network Open) meta-analysis of 107 cohort studies found no significant mortality benefit for low-volume drinkers after correcting for abstainer bias and study quality.",
+   "Mendelian randomization in UK Biobank (Biddinger et al. 2022, JAMA Network Open) found cardiovascular risk rising with alcohol intake at all levels.",
+   "The GBD 2016 alcohol analysis (Lancet 2018) concluded the level of drinking that minimizes overall health loss is zero."
+  ],
+  "against": [
+   "Alcohol raises HDL cholesterol and reduces some clotting factors, plausible mechanisms for a modest heart benefit.",
+   "GBD 2020 (Bryazka et al. 2022, Lancet) found small amounts may carry net benefit for adults over 40 in regions with high cardiovascular disease.",
+   "Mendelian randomization rests on its own assumptions, and the NIH MACH15 trial that might have settled the question was cancelled in 2018."
+  ],
+  "src": [
+   "Zhao et al. 2023, JAMA Network Open",
+   "GBD 2016 Alcohol Collaborators 2018, Lancet",
+   "Bryazka et al. 2022, Lancet",
+   "Biddinger et al. 2022, JAMA Network Open"
+  ]
+ },
+ {
+  "id": "s-antidep",
+  "s": "The claim is that, averaged across patients in randomized trials, antidepressants reduce depressive symptoms somewhat more than placebo pills do. The benefit is real but modest: about two points on a common 52-point depression scale, with many patients also improving on placebo. This rests on large meta-analyses that include unpublished trial data, which is how [[r-science|scientific testing]] corrects for publication bias. It holds even though depression is not [[y-serotonin|simply a serotonin imbalance]]; the drugs can help without that theory being true. It sits at 85% because whether such a small average difference is clinically meaningful remains disputed.",
+  "for": [
+   "Cipriani et al. (2018, Lancet) network meta-analysis of 522 trials and 116,477 participants found all 21 antidepressants studied outperformed placebo.",
+   "Stone et al. (2022, BMJ) analyzed FDA data from 232 trials and estimated about 15% of participants had a substantial benefit beyond placebo.",
+   "Relapse-prevention trials show people who continue antidepressants relapse at roughly half the rate of those switched to placebo (Geddes et al. 2003, Lancet)."
+  ],
+  "against": [
+   "Kirsch et al. (2008, PLoS Medicine) found the average drug-placebo difference below the clinical-significance threshold then used by NICE, except in very severe depression.",
+   "Side effects can reveal who is on the drug, so part of the measured advantage may be an enhanced placebo effect.",
+   "Turner et al. (2008, NEJM) showed selective publication had inflated apparent effect sizes by about a third."
+  ],
+  "src": [
+   "Cipriani et al. 2018, Lancet",
+   "Kirsch et al. 2008, PLoS Medicine",
+   "Turner et al. 2008, NEJM",
+   "Stone et al. 2022, BMJ"
+  ]
+ },
+ {
+  "id": "s-glp1",
+  "s": "GLP-1 receptor agonists such as semaglutide (Wegovy, Ozempic), and the related dual agonist tirzepatide, reduce appetite and slow digestion. In large randomized trials people lost on average roughly 15 to 21% of body weight over more than a year, far more than with earlier drugs, and much of the weight returns after stopping, which is why the claim says 'while they are taken'. Several large, independent, placebo-controlled trials agree, the strongest form of [[r-science|scientific evidence]]. The remaining doubt concerns long-term use in ordinary practice, where side effects and cost lead many to stop.",
+  "for": [
+   "STEP 1 (Wilding et al. 2021, NEJM): 1,961 adults on semaglutide 2.4 mg lost 14.9% of body weight at 68 weeks versus 2.4% on placebo.",
+   "SURMOUNT-1 (Jastreboff et al. 2022, NEJM): tirzepatide produced up to 20.9% mean weight loss at 72 weeks.",
+   "SELECT (Lincoff et al. 2023, NEJM) found semaglutide cut major cardiovascular events by 20% in people with obesity and heart disease."
+  ],
+  "against": [
+   "STEP 4 and the STEP 1 extension showed most lost weight is regained within a year of stopping.",
+   "Gastrointestinal side effects lead many patients to discontinue, and real-world weight loss is smaller than in trials.",
+   "Part of the weight lost is lean mass, and effects over a decade or more are still unknown."
+  ],
+  "src": [
+   "Wilding et al. 2021, NEJM (STEP 1)",
+   "Jastreboff et al. 2022, NEJM (SURMOUNT-1)",
+   "Lincoff et al. 2023, NEJM (SELECT)"
+  ]
+ },
+ {
+  "id": "s-phones",
+  "s": "This claim says the radio-frequency energy from phones and mobile networks, including 5G, causes cancer in people. It is very likely false. Radio waves are non-ionizing: as [[c-qm|quantum mechanics]] explains, each photon carries far too little energy to break chemical bonds or damage DNA directly, and the only established biological effect is slight heating. Brain cancer rates have stayed roughly flat while phone use soared, and large cohort studies find no link. It is not lower than 3% because the WHO's cancer agency classed RF fields as a possible carcinogen in 2011 and one large rat study found tumors at high doses.",
+  "for": [
+   "IARC (2011) classified radio-frequency fields as 'possibly carcinogenic' (Group 2B), citing limited evidence from case-control studies of heavy users.",
+   "The US National Toxicology Program (2018) reported clear evidence of heart schwannomas in male rats given high whole-body RF exposure.",
+   "Hardell and colleagues' case-control studies reported elevated glioma risk among long-term heavy users."
+  ],
+  "against": [
+   "Karipidis et al. (2024, Environment International), a WHO-commissioned systematic review, found no association between mobile phone use and brain cancer.",
+   "Brain cancer incidence in Australia, the US and the Nordic countries has not risen in step with mobile phone use since the 1990s.",
+   "The NTP rats received whole-body doses far above typical human exposure, and exposed male rats outlived controls, complicating interpretation."
+  ],
+  "src": [
+   "IARC Monographs Vol. 102 (2013)",
+   "Karipidis et al. 2024, Environment International",
+   "National Toxicology Program 2018, Technical Report 595"
+  ]
+ },
+ {
+  "id": "v-suffering",
+  "s": "The claim is that intense pain or misery is, in itself, bad for the being who undergoes it, whatever other effects it may have. This is about as close to a moral starting point as exists: each of us has [[r-cogito|direct experience]] of suffering and knows its badness from the inside, and virtually every ethical tradition treats relieving suffering as a reason for action. Even those who value hardship usually value it for what it brings, not for the pain itself. The 1% allows for moral skeptics who deny any value claims are true, and for traditions that treat suffering as purifying.",
+  "for": [
+   "Bentham (1789) made pain the central bad; Kantian, religious and virtue traditions also treat causing needless suffering as wrong.",
+   "Torture is prohibited without exception in international law (UN Convention against Torture, 1984), reflecting near-universal agreement across cultures.",
+   "Parfit (2011) argued the badness of agony is among the clearest normative truths, holding on any plausible account of reasons."
+  ],
+  "against": [
+   "Moral error theorists such as Mackie (1977) deny that anything is objectively bad, though they do not deny suffering is unwanted.",
+   "Some religious and ascetic traditions treat suffering as redemptive or spiritually valuable, at least when accepted willingly."
+  ],
+  "src": [
+   "Bentham 1789, An Introduction to the Principles of Morals and Legislation",
+   "Parfit 2011, On What Matters",
+   "Mackie 1977, Ethics: Inventing Right and Wrong"
+  ]
+ },
+ {
+  "id": "v-alike",
+  "s": "This empirical claim says every human, of whatever ancestry, sex or nation, has the same basic mental equipment: each perceives, thinks, wants things, feels pleasure, and can suffer. It follows from two well-supported beliefs: that [[r-others|other people are conscious]] much as we are, and that [[m-brain|mental life depends on the brain]], whose architecture is the same across all human populations. Humans are genetically very similar, and anthropologists find the same core emotions, language abilities and social reasoning everywhere. Individuals differ in degree, but the shared machinery is near certain; the remaining 1% reflects uncertainty about consciousness itself.",
+  "for": [
+   "Any two humans share about 99.9% of their DNA, and most genetic variation lies within rather than between populations (Lewontin 1972; 1000 Genomes Project 2015).",
+   "Brown (1991) catalogued hundreds of human universals, including emotions, language, grief, fear and reciprocity, found in all documented societies.",
+   "Ekman and Friesen (1971) found basic facial expressions of emotion recognized even by an isolated New Guinea group with little outside contact."
+  ],
+  "against": [
+   "Individuals vary widely: some cannot feel pain (congenital insensitivity to pain) and psychopathy involves reduced empathy, so 'the same' holds only for basic capacities.",
+   "How emotions are expressed and interpreted varies across cultures, and some researchers argue emotions are partly culturally constructed (Barrett 2017)."
+  ],
+  "src": [
+   "Brown 1991, Human Universals",
+   "1000 Genomes Project Consortium 2015, Nature",
+   "Ekman & Friesen 1971, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "v-equal",
+  "s": "The claim is that a given amount of suffering or happiness counts the same whoever experiences it; race, sex, nationality or social rank do not make one person's pain matter more. It follows from two prior beliefs: [[v-alike|all people share the same machinery of mind]], and [[v-suffering|suffering is bad for whoever feels it]]. If pains are alike in kind and in badness, a consistent reasoner has no basis for weighting them by group. It is not 99% because many hold that we may give extra weight to family or fellow citizens, though that is usually framed as special duties, not unequal worth.",
+  "for": [
+   "The Universal Declaration of Human Rights (1948) states all humans are born free and equal in dignity and rights, a principle adopted across cultures and legal systems.",
+   "Singer's principle of equal consideration of interests (1979) shows that weighting interests by race or sex requires a distinction consistency cannot support.",
+   "Historical defences of unequal worth, as for slavery, relied on factual claims about mental inferiority that proved false."
+  ],
+  "against": [
+   "Partialist views (e.g. Williams 1981) hold that weighing a stranger impartially against one's own child misunderstands morality, which is partly built on relationships.",
+   "Some theories ground moral status in rational agency, which may imply differences in status between beings, complicating strict equality."
+  ],
+  "src": [
+   "UN Universal Declaration of Human Rights 1948",
+   "Singer 1979, Practical Ethics",
+   "Sidgwick 1874, The Methods of Ethics"
+  ]
+ },
+ {
+  "id": "v-good",
+  "s": "This says that if an action lessens suffering or makes someone's life go better, without causing a larger harm in doing so, it is a good action. It follows closely from [[v-suffering|the badness of suffering]] and [[v-equal|equal moral worth]]: if suffering is bad for whoever feels it and everyone counts, reducing it makes the world better for someone without making it worse overall. The qualifier does much of the work. It sits at 97% because some deontologists hold that benefits gained by breaking a promise or overriding someone's choice are not good acts, even when no greater harm results.",
+  "for": [
+   "Nearly every major ethical tradition, utilitarian, Kantian (duties of beneficence), virtue-based and religious, counts relieving suffering and helping others as good.",
+   "Moral foundations research finds care and harm the most widely shared moral concern across cultures and political groups (Graham et al. 2011)."
+  ],
+  "against": [
+   "Deontologists argue an act can reduce suffering and still be wrong, for example deceiving someone 'for their own good', where the wrong is not easily counted as greater harm.",
+   "Paternalistic interventions may raise measured well-being while overriding people's autonomy, which many treat as a separate wrong."
+  ],
+  "src": [
+   "Mill 1863, Utilitarianism",
+   "Kant 1785, Groundwork of the Metaphysics of Morals",
+   "Graham et al. 2011, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "v-actions",
+  "s": "The claim is that moral judgment works better aimed at actions (this was cruel, that was generous) than at sorting people into fixed categories of good and evil. It builds on two beliefs: [[m-determined|choices arise from prior causes]] such as genes, upbringing and circumstance, and [[v-alike|all people share the same mental machinery]]. Given these, someone who did evil is better understood as a person shaped toward it, and labels like 'evil' tend to block understanding, prevention and reform. Research on situational pressure supports this. It is 75% because character traits are real and predictive, and judging people is sometimes needed for protection.",
+  "for": [
+   "Milgram's obedience studies (1963) and later work showed ordinary people will inflict apparent harm under situational pressure, undermining a clean split between good and evil people.",
+   "Baumeister (1997) found perpetrators of violence rarely see themselves as evil, and argued the 'myth of pure evil' distorts understanding of why harm happens.",
+   "The fundamental attribution error (Ross 1977): people over-attribute others' behavior to character and underweight circumstances."
+  ],
+  "against": [
+   "Virtue ethics since Aristotle holds character central to morality, and aggregated traits do predict behavior across situations (Fleeson 2001).",
+   "Judging character is practically necessary for trust, hiring, and protection from repeat offenders.",
+   "Compatibilists argue that causal determination does not undermine holding people responsible for who they have become."
+  ],
+  "src": [
+   "Baumeister 1997, Evil: Inside Human Violence and Cruelty",
+   "Milgram 1963, Journal of Abnormal and Social Psychology",
+   "Ross 1977, Advances in Experimental Social Psychology",
+   "Doris 2002, Lack of Character"
+  ]
+ },
+ {
+  "id": "v-realism",
+  "s": "Moral realism holds that some moral claims, such as 'gratuitous cruelty is wrong', are true independently of what any person or culture believes, as mathematical truths are. The case for it starts from [[v-suffering|the badness of suffering]], which seems as evident as anything, and from moral progress, which feels like discovery. The case against: moral beliefs differ across cultures and can be explained by evolution and upbringing without assuming moral facts, and it is unclear what such facts would be. Philosophers lean toward realism, but evidence cannot settle the question, so just over half is the honest number.",
+  "for": [
+   "In the 2020 PhilPapers Survey, about 62% of philosophers accepted or leaned toward moral realism, versus about 26% toward anti-realism.",
+   "Parfit (2011) argued that denying all normative truths is self-undermining, since it leaves no reason to believe anything, including anti-realism.",
+   "Convergence on claims such as the wrongness of slavery looks like progress toward truth rather than a mere change of fashion."
+  ],
+  "against": [
+   "Street (2006) argued evolution shaped moral intuitions for survival, not truth, so realism makes their reliability a coincidence.",
+   "Mackie (1977) argued objective values would be metaphysically 'queer', unlike anything else we know, and that persistent disagreement suggests nothing to converge on."
+  ],
+  "src": [
+   "Bourget & Chalmers 2023, Philosophers on Philosophy: The 2020 PhilPapers Survey",
+   "Mackie 1977, Ethics: Inventing Right and Wrong",
+   "Street 2006, Philosophical Studies",
+   "Parfit 2011, On What Matters"
+  ]
+ },
+ {
+  "id": "v-veil",
+  "s": "Rawls's veil of ignorance tests a rule by asking whether you would accept it if you did not know who you would be in the society it governs: rich or poor, healthy or sick, of any race or sex. It formalizes [[v-equal|equal moral worth]]: if you might be anyone, you must weigh everyone's position. Rawls argued people would protect the worst-off position; Harsanyi argued they would maximize average well-being, since each position is equally likely. The device is widely accepted while its conclusions are disputed, which explains 85%: some critics doubt that fairness can be defined by any hypothetical choice.",
+  "for": [
+   "Harsanyi (1953, 1955) and Rawls (1971) reached the idea independently, and it echoes the golden rule and Adam Smith's impartial spectator.",
+   "Frohlich and Oppenheimer (1992) found experimental groups reasoning behind a veil mostly chose to maximize average income with a guaranteed floor.",
+   "Huang, Greene and Bazerman (2019, PNAS) found veil-of-ignorance reasoning led people to more impartial judgments."
+  ],
+  "against": [
+   "Nozick (1974) argued justice depends on how holdings arose, such as voluntary exchange, not on patterns a hypothetical chooser would prefer.",
+   "Communitarians such as Sandel (1982) argue that a self stripped of all identity and attachments cannot meaningfully choose.",
+   "The device gives different answers depending on attitudes to risk (Rawls's maximin versus Harsanyi's averaging), so it cannot settle disputes alone."
+  ],
+  "src": [
+   "Rawls 1971, A Theory of Justice",
+   "Harsanyi 1955, Journal of Political Economy",
+   "Frohlich & Oppenheimer 1992, Choosing Justice",
+   "Nozick 1974, Anarchy, State, and Utopia"
+  ]
+ },
+ {
+  "id": "v-conseq",
+  "s": "The claim is modest: in judging whether an act is right, what it actually does to people and other beings carries great moral weight. It follows from [[v-good|the goodness of reducing suffering]]: if outcomes for people matter, the effects of our actions on those outcomes must matter too. Nearly every ethical theory agrees, including those that add duties and rights on top. It does not say consequences are all that matters; that stronger view is [[v-strict]]. The 3% reflects rare absolutist positions on which some duties hold regardless of any outcome, and views that rate intention far above results.",
+  "for": [
+   "Rawls (1971), a leading critic of utilitarianism, wrote that a doctrine ignoring consequences 'would simply be irrational, crazy'.",
+   "Ross (1930) listed beneficence and non-maleficence among basic duties, and modern Kantians accept duties to promote others' well-being.",
+   "Law, medicine and public policy routinely weigh expected harms and benefits as central to whether an action is justified."
+  ],
+  "against": [
+   "Kant (1797) argued one may not lie even to a murderer asking where a friend is hiding, illustrating duties that hold whatever the result.",
+   "Some traditions stress intention or obedience over outcome, holding that a well-meant act with bad results is not thereby wrong."
+  ],
+  "src": [
+   "Rawls 1971, A Theory of Justice",
+   "Ross 1930, The Right and the Good",
+   "Kant 1797, On a Supposed Right to Lie from Philanthropy"
+  ]
+ },
+ {
+  "id": "v-strict",
+  "s": "This is act consequentialism: the right act is always whichever produces the best overall outcome, with no further constraints. It implies that [[v-conseq|consequences matter]] and so must be less probable. It is simple and impartial, but it seems to permit things most people reject on reflection: killing one healthy patient to save five with the organs, framing an innocent person to stop a riot, or breaking any promise for a slight net gain. Defenders accept these conclusions or explain them away. Philosophers divide roughly evenly among consequentialism, deontology and virtue ethics, and fewer hold the strict version, so about 25% fits.",
+  "for": [
+   "Classical utilitarians (Bentham, Mill, Sidgwick) and modern defenders such as Singer argue that impartial welfare maximization follows from counting everyone's interests equally.",
+   "Harsanyi (1953, 1955) argued that impartial, rational choice under uncertainty about who one will be leads to maximizing average welfare.",
+   "Greene (2013) argued deontological intuitions often reflect fast emotional responses that are unreliable in unfamiliar cases."
+  ],
+  "against": [
+   "Rawls (1971) argued utilitarianism 'does not take seriously the distinction between persons', letting one person's loss be offset by another's gain.",
+   "Williams (1973) argued it alienates agents from their own projects and commitments, undermining integrity.",
+   "In the 2020 PhilPapers Survey about 31% of philosophers favored consequentialism, roughly level with deontology and below virtue ethics."
+  ],
+  "src": [
+   "Sidgwick 1874, The Methods of Ethics",
+   "Smart & Williams 1973, Utilitarianism: For and Against",
+   "Rawls 1971, A Theory of Justice",
+   "Bourget & Chalmers 2023, The 2020 PhilPapers Survey"
+  ]
+ },
+ {
+  "id": "v-animals",
+  "s": "The claim is that when an animal suffers, that suffering is morally bad in itself, not only because it might upset humans. It combines two prior beliefs: [[m-animals|mammals and birds are conscious and feel pain]], and [[v-suffering|suffering is bad for whoever experiences it]]. If pain is bad because of how it feels, the species of the one feeling it cannot cancel that. Most ethical traditions and the laws of many countries now accept this. How much animal suffering matters compared with human suffering is far more contested and is not part of this claim.",
+  "for": [
+   "Bentham (1789) argued the morally relevant question is not whether animals can reason or talk, but whether they can suffer.",
+   "The Cambridge Declaration on Consciousness (2012) and the New York Declaration on Animal Consciousness (2024) affirm strong evidence of consciousness in mammals and birds.",
+   "The EU's Treaty of Lisbon (Article 13) recognizes animals as sentient beings, and most countries have anti-cruelty laws."
+  ],
+  "against": [
+   "Kantian indirect-duty views hold that cruelty to animals is wrong mainly because it corrupts human character, not because animals themselves are wronged.",
+   "Higher-order theories of consciousness (e.g. Carruthers) suggest many animals may lack felt pain, though this is a minority view."
+  ],
+  "src": [
+   "Bentham 1789, An Introduction to the Principles of Morals and Legislation",
+   "Singer 1975, Animal Liberation",
+   "Cambridge Declaration on Consciousness 2012",
+   "New York Declaration on Animal Consciousness 2024"
+  ]
+ },
+ {
+  "id": "v-factory",
+  "s": "Factory farming confines animals at high density, often in cages or crates, and uses breeds selected for growth so fast it can cause chronic pain. Given that [[v-animals|animal suffering matters]], the scale makes the case: over 80 billion land animals are slaughtered each year, most of them intensively raised chickens, plus tens of billions of farmed fish, which [[m-fish|probably feel pain]]. Even if each animal's suffering counts far less than a human's, the totals are enormous. It is 70% rather than higher because how much animal experience matters relative to human experience, and how bad these lives are, remain genuinely disputed.",
+  "for": [
+   "FAO data show more than 80 billion land animals are slaughtered for food each year, the great majority chickens.",
+   "Knowles et al. (2008, PLoS ONE) found over a quarter of UK broiler chickens had poor walking ability, associated with fast growth.",
+   "The Sentience Institute (2019), using USDA census data, estimated about 99% of US farmed animals live on factory farms."
+  ],
+  "against": [
+   "Many hold that animal suffering counts much less than human suffering, and cross-species welfare estimates span orders of magnitude, so ranking it against war or poverty is uncertain.",
+   "Some farmed animals may have lives worth living, and reforms such as cage-free laws are improving conditions in some regions.",
+   "Uncertainty about fish sentience makes total-suffering estimates highly sensitive to assumptions."
+  ],
+  "src": [
+   "FAOSTAT, Production: Livestock Primary",
+   "Knowles et al. 2008, PLoS ONE",
+   "Singer 1975, Animal Liberation",
+   "Rethink Priorities, Moral Weight Project"
+  ]
+ },
+ {
+  "id": "v-future",
+  "s": "This claim holds that people who will live in the future, including those not yet born, have interests that count morally, so harming them through present choices such as pollution, debt, depleted resources or unchecked risks is a real moral cost. It follows from [[v-equal|equal moral worth]]: a person's place in time, like their place on a map, does not seem to change how much their suffering matters. Most traditions and many laws already accept duties to future generations. The 5% reflects real puzzles, such as the non-identity problem, and debate over how heavily the far future should weigh against present needs.",
+  "for": [
+   "Parfit (1984) argued that location in time is no more morally relevant than distance in space.",
+   "The Brundtland Report (1987) defined sustainable development as meeting present needs without compromising future generations' ability to meet theirs, a principle widely adopted.",
+   "Some legal systems protect future interests explicitly, such as Wales's Well-being of Future Generations Act (2015)."
+  ],
+  "against": [
+   "The non-identity problem (Parfit 1984): our choices determine which people will exist, so it is unclear whom a policy harms if they would not otherwise have existed.",
+   "Many economists apply pure time discounting, implying distant welfare counts less, though Ramsey and the Stern Review rejected this as ethically unjustified."
+  ],
+  "src": [
+   "Parfit 1984, Reasons and Persons",
+   "Brundtland Commission 1987, Our Common Future",
+   "Stern 2006, The Economics of Climate Change: The Stern Review"
+  ]
+ },
+ {
+  "id": "v-xrisk",
+  "s": "The claim is that lowering the chance humanity goes extinct ranks among the most valuable things we can do. If [[v-future|future generations matter]], extinction would not only kill billions now but foreclose possibly trillions of future lives, so even small reductions in risk carry great expected value. Risks from engineered pandemics, nuclear war and [[f-ai-risk|advanced AI]] seem low but not negligible. It is 70% because the argument leans on large, uncertain numbers, person-affecting views deny that preventing lives from never existing matters as much, and it is unclear how tractable risk reduction is compared with relieving suffering now.",
+  "for": [
+   "Parfit (1984) argued the difference between 99% of humanity dying and 100% is far greater than between peace and 99% dying, since extinction ends all future lives.",
+   "Ord (2020) estimated roughly a 1 in 6 chance of existential catastrophe this century, mostly from human-made risks.",
+   "Bostrom (2013) argued that because so much is at stake, even tiny reductions in existential risk outweigh most other goals in expected value."
+  ],
+  "against": [
+   "Person-affecting views hold that failing to create future people wrongs no one, which removes most of the argument's weight.",
+   "Expected-value reasoning with tiny probabilities and huge stakes may be unreliable (sometimes called Pascal's mugging), and risk estimates are highly subjective.",
+   "Present suffering is certain and addressable, whereas the effect of current efforts on extinction risk is hard to measure."
+  ],
+  "src": [
+   "Parfit 1984, Reasons and Persons",
+   "Bostrom 2013, Existential Risk Prevention as Global Priority, Global Policy",
+   "Ord 2020, The Precipice"
+  ]
+ },
+ {
+  "id": "v-charity",
+  "s": "The empirical core of this claim is that the good charities achieve per dollar varies enormously, often by factors of ten to a hundred or more, depending on which problem they address and how. Studies of health interventions find cost-effectiveness spread across several orders of magnitude, and independent evaluators estimate the best programs save a life for a few thousand dollars. If [[v-good|reducing suffering is good]] and outcomes can be compared, effectiveness should guide giving. It is 90% because measured estimates are uncertain, and some valuable work, such as advocacy or research, is hard to quantify.",
+  "for": [
+   "Ord (2013), using Disease Control Priorities data, showed cost-effectiveness of global health interventions spanning about four orders of magnitude, with the best far above the median.",
+   "GiveWell estimates its top charities, such as the Against Malaria Foundation, save a life for roughly $3,000 to $5,500.",
+   "Bed nets, vitamin A supplementation and childhood vaccination have randomized-trial evidence of large mortality reductions at low cost."
+  ],
+  "against": [
+   "Cost-effectiveness estimates are fragile; the deworming debate showed how one program's estimated impact can swing widely with reanalysis.",
+   "Measurement may favor narrow health programs over systemic change, rights advocacy or culture, whose benefits are real but hard to count.",
+   "Some argue giving also expresses relationships and community obligations, which effectiveness metrics ignore."
+  ],
+  "src": [
+   "Ord 2013, The Moral Imperative toward Cost-Effectiveness in Global Health",
+   "Jamison et al. 2006, Disease Control Priorities in Developing Countries (2nd ed.)",
+   "GiveWell, top charities cost-effectiveness analyses",
+   "Singer 2009, The Life You Can Save"
+  ]
+ },
+ {
+  "id": "v-fetal",
+  "s": "The claim is that before roughly 24 weeks of pregnancy a fetus very probably cannot consciously feel pain. Since [[m-brain|conscious experience depends on brain activity]], and pain awareness in adults requires the cortex, the key evidence is that nerve connections from the thalamus into the developing cortex form only around 23 to 24 weeks. Before then, reflex movements and stress-hormone responses can occur without awareness. Major medical bodies accept this. It is 75% rather than higher because some researchers argue deeper brain structures might support a basic form of pain, and consciousness is not understood well enough to be sure.",
+  "for": [
+   "Lee et al. (2005, JAMA) systematic review concluded fetal pain perception is unlikely before the third trimester.",
+   "The Royal College of Obstetricians and Gynaecologists (2010) concluded the fetus cannot experience pain before 24 weeks, because the needed cortical connections are not yet formed.",
+   "Withdrawal reflexes and hormonal stress responses run through spinal and brainstem circuits and also occur in unconscious adults, so they do not show awareness."
+  ],
+  "against": [
+   "Derbyshire and Bockmann (2020, Journal of Medical Ethics), including a previously sceptical researcher, argued fetal pain cannot be ruled out well before 24 weeks, possibly from 12 to 15 weeks.",
+   "Merker (2007) argued children born without a cortex show signs of awareness, suggesting subcortical structures may support basic experience.",
+   "Without an accepted theory of consciousness, any cutoff week is an inference, not a measurement."
+  ],
+  "src": [
+   "Lee et al. 2005, JAMA",
+   "RCOG 2010, Fetal Awareness: Review of Research and Recommendations for Practice",
+   "Derbyshire & Bockmann 2020, Journal of Medical Ethics",
+   "Merker 2007, Behavioral and Brain Sciences"
+  ]
+ },
+ {
+  "id": "v-abortion",
+  "s": "This claim does not say abortion is right or wrong. It says the question is genuinely hard: it turns on unresolved issues, including when a developing human gains the moral status of a person, how to weigh a pregnant woman's bodily autonomy against fetal interests, and how much the [[v-fetal|capacity to feel pain]] matters at each stage. Careful philosophers reach opposite conclusions with consistent arguments, and the dispute touches [[v-realism|unsettled questions about moral truth]]. It is 85% rather than higher because many on both sides consider the answer clear, at least at very early or very late stages.",
+  "for": [
+   "Thomson (1971) argued abortion can be permissible even if the fetus is a person; Marquis (1989) argued it is usually seriously wrong because it deprives the fetus of a valuable future.",
+   "Public opinion is deeply and stably divided: Gallup has found roughly similar shares of Americans calling themselves pro-choice and pro-life for decades.",
+   "Laws in democracies range from broad access to near-total bans, reflecting persistent disagreement among informed citizens."
+  ],
+  "against": [
+   "Many hold the answer is clear, either because a human being with full moral status exists from conception or because bodily autonomy settles the matter.",
+   "Views often converge by stage: most people accept early abortion more readily than late abortion, suggesting the hard part is narrower than the whole question."
+  ],
+  "src": [
+   "Thomson 1971, A Defense of Abortion, Philosophy & Public Affairs",
+   "Marquis 1989, Why Abortion Is Immoral, Journal of Philosophy",
+   "Warren 1973, On the Moral and Legal Status of Abortion, The Monist",
+   "Gallup, Abortion trend data"
+  ]
+ },
+ {
+  "id": "l-exercise",
+  "s": "Regular physical activity, such as about 150 minutes a week of brisk walking, is linked to a much lower risk of early death and to better mood. Large cohort studies find active people have roughly 20 to 35% lower death rates, with the biggest gains when moving from no activity to some. Randomized trials confirm causal effects on blood pressure, insulin sensitivity, fitness and depressive symptoms, and the mechanisms are well understood. This convergence of [[r-science|different kinds of evidence]] supports 98%. The remaining doubt concerns size: healthier people exercise more, so observational studies somewhat overstate the effect.",
+  "for": [
+   "Arem et al. (2015, JAMA Internal Medicine) pooled 661,137 adults: meeting activity guidelines was associated with about 31% lower mortality.",
+   "Ekelund et al. (2019, BMJ) meta-analysis of accelerometer data found a strong dose-response between activity and lower mortality.",
+   "Singh et al. (2023, British Journal of Sports Medicine) umbrella review of 97 reviews found exercise moderately reduced depression symptoms, comparable to psychotherapy or medication."
+  ],
+  "against": [
+   "The Generation 100 trial (Stensvold et al. 2020, BMJ) of 1,567 older Norwegians found no significant mortality difference after five years, partly because controls also exercised.",
+   "Twin and Mendelian randomization studies suggest part of the observed mortality benefit reflects genetic and health confounding."
+  ],
+  "src": [
+   "Arem et al. 2015, JAMA Internal Medicine",
+   "Ekelund et al. 2019, BMJ",
+   "WHO 2020, Guidelines on Physical Activity and Sedentary Behaviour",
+   "Singh et al. 2023, British Journal of Sports Medicine"
+  ]
+ },
+ {
+  "id": "l-sleep",
+  "s": "The claim is that habitually sleeping under about six hours a night, not just an occasional short night, damages physical health, mood and mental performance. Laboratory experiments that restrict sleep show rapid declines in attention and memory, worse mood, and disrupted glucose metabolism, establishing causation for short-term effects. Large cohort studies link chronic short sleep with higher risks of death, obesity, diabetes and heart disease. Together these meet the bar of [[r-science|tested evidence]]. It is 95% rather than higher because the long-term disease links come mostly from observational data, where illness and stress may cause both short sleep and poor health.",
+  "for": [
+   "Van Dongen et al. (2003, Sleep) found two weeks at six hours a night impaired attention as much as one to two nights without sleep, while participants underrated their impairment.",
+   "Cappuccio et al. (2010, Sleep) meta-analysis of about 1.3 million people found short sleep associated with about 12% higher mortality.",
+   "Spiegel et al. (1999, Lancet) showed six nights of four-hour sleep impaired glucose tolerance in healthy young men."
+  ],
+  "against": [
+   "Long sleep is also associated with higher mortality, suggesting both extremes partly mark underlying illness rather than cause harm.",
+   "Self-reported sleep is imprecise, and rare genetic short sleepers (such as DEC2 mutation carriers) appear to function well on about six hours."
+  ],
+  "src": [
+   "Van Dongen et al. 2003, Sleep",
+   "Cappuccio et al. 2010, Sleep",
+   "Spiegel et al. 1999, Lancet"
+  ]
+ },
+ {
+  "id": "l-diet",
+  "s": "This claim says diets centered on vegetables, fruit, legumes, nuts and whole grains, with less processed meat and refined food, reduce the risk of heart disease, type 2 diabetes, some cancers and early death. Evidence comes mainly from large cohort studies, supported by trials on risk factors and a few on hard outcomes. Nutrition research is prone to [[s-replication|replication problems]] and confounding, since healthy eaters differ in many ways, which keeps this below exercise or smoking. But consistency across populations, mechanisms and study types makes 92% reasonable. It does not require eating no animal foods.",
+  "for": [
+   "The Global Burden of Disease diet study (Afshin et al. 2019, Lancet) attributed about 11 million deaths in 2017 to dietary risks, led by high sodium and low whole grains and fruit.",
+   "Reynolds et al. (2019, Lancet) meta-analysis found people eating the most fibre and whole grains had 15 to 30% lower mortality and heart disease.",
+   "PREDIMED (Estruch et al. 2018, NEJM) found a Mediterranean diet rich in olive oil or nuts cut major cardiovascular events by about 30%."
+  ],
+  "against": [
+   "Most evidence is observational; healthy-user bias and self-reported food questionnaires limit causal inference (Ioannidis 2018, JAMA).",
+   "PREDIMED was retracted and republished in 2018 after randomization problems, and it tested added olive oil and nuts rather than a mostly plant diet."
+  ],
+  "src": [
+   "Afshin et al. 2019, Lancet (GBD 2017 Diet Collaborators)",
+   "Reynolds et al. 2019, Lancet",
+   "Estruch et al. 2018, NEJM"
+  ]
+ },
+ {
+  "id": "l-upf",
+  "s": "Ultra-processed foods are industrial products made largely from refined ingredients and additives: soft drinks, packaged snacks, many breakfast cereals and ready meals. The claim is that diets heavy in them cause people to eat more calories and gain weight, not merely that the two go together. A tightly controlled inpatient trial showed this directly, and many cohort studies link high intake to obesity. It fits the [[l-diet|evidence for whole-food diets]]. It sits at 80% because the key trial was small and short, the category is broad, and it is unclear whether processing itself or factors like energy density and palatability drive the effect.",
+  "for": [
+   "Hall et al. (2019, Cell Metabolism): 20 inpatients ate about 500 more calories a day and gained about 0.9 kg in two weeks on an ultra-processed diet versus an unprocessed one.",
+   "Lane et al. (2024, BMJ) umbrella review linked high ultra-processed food intake to obesity, type 2 diabetes and higher mortality.",
+   "Dicken et al. (2025, Nature Medicine) found UK adults lost more weight on a minimally processed diet than on an ultra-processed one meeting the same dietary guidelines."
+  ],
+  "against": [
+   "The NOVA classification lumps very different foods together; packaged wholegrain bread and soft drinks can both count as ultra-processed.",
+   "Cohort evidence is confounded by income, education and overall diet, and Hall's trial had only 20 participants over four weeks.",
+   "The effect may come from energy density, hyper-palatability or eating speed, which some processed foods avoid, rather than processing as such."
+  ],
+  "src": [
+   "Hall et al. 2019, Cell Metabolism",
+   "Lane et al. 2024, BMJ",
+   "Monteiro et al. 2019, Public Health Nutrition (NOVA classification)"
+  ]
+ },
+ {
+  "id": "l-relationships",
+  "s": "The claim is that having close, supportive relationships with partners, family and friends is one of the best predictors of both how happy people are and how long they live. Surveys, long-running cohort studies and meta-analyses agree, and effect sizes rival those of major health behaviors. The mechanisms are plausible: social support buffers stress, encourages healthy habits and provides help in illness. It holds at 92% rather than higher because most evidence is observational, since [[r-science|controlled testing]] here rarely allows randomization, and healthy, happy people may simply find it easier to form and keep relationships.",
+  "for": [
+   "Holt-Lunstad et al. (2010, PLoS Medicine) meta-analysis of 148 studies and over 300,000 people found stronger social relationships associated with 50% greater odds of survival.",
+   "The Harvard Study of Adult Development, following men since 1938, found relationship satisfaction at 50 predicted health at 80 better than cholesterol levels.",
+   "Diener and Seligman (2002, Psychological Science) found the happiest 10% of students all had strong social relationships."
+  ],
+  "against": [
+   "Reverse causation is likely: depression and illness reduce social contact, so part of the association runs from health to relationships.",
+   "Genes influence both sociability and well-being, and relationships cannot be randomly assigned."
+  ],
+  "src": [
+   "Holt-Lunstad et al. 2010, PLoS Medicine",
+   "Waldinger & Schulz 2023, The Good Life",
+   "Diener & Seligman 2002, Psychological Science"
+  ]
+ },
+ {
+  "id": "l-lonely",
+  "s": "The claim is that people who feel lonely for long periods, or are socially isolated, die earlier at a rate comparable to well-known risk factors such as obesity or physical inactivity. It builds on [[l-relationships|the strong link between relationships and health]]. Meta-analyses find loneliness and isolation linked to roughly 25 to 30% higher mortality, and public-health bodies now treat social disconnection as a risk factor. It is 80% rather than higher because most studies are observational, loneliness overlaps with depression and illness that also shorten life, and popular comparisons, such as equaling 15 cigarettes a day, stretch the data.",
+  "for": [
+   "Holt-Lunstad et al. (2015, Perspectives on Psychological Science) found loneliness, social isolation and living alone associated with 26%, 29% and 32% higher mortality respectively.",
+   "The US Surgeon General's 2023 advisory concluded lack of social connection raises the risk of premature death comparably to other major risk factors.",
+   "The WHO Commission on Social Connection (2025) estimated loneliness is linked to about 871,000 deaths a year worldwide."
+  ],
+  "against": [
+   "Estimates shrink after adjusting for depression, chronic illness and health behaviors, and the direction of causation is uncertain.",
+   "Comparisons with smoking set effect sizes from different study designs side by side and are not a rigorous equivalence."
+  ],
+  "src": [
+   "Holt-Lunstad et al. 2015, Perspectives on Psychological Science",
+   "US Surgeon General 2023, Our Epidemic of Loneliness and Isolation",
+   "WHO Commission on Social Connection 2025, From Loneliness to Social Connection"
+  ]
+ },
+ {
+  "id": "l-therapy",
+  "s": "The claim is that structured talking therapies, especially cognitive behavioral therapy, produce real improvement for many people with depression and anxiety disorders, beyond the effects of time and expectation. Hundreds of randomized trials and many meta-analyses support this, and therapy is a first-line treatment in clinical guidelines. Effects are moderate: many patients improve, but many do not fully recover. Strong [[r-science|trial evidence]] puts this at 95%. Doubt remains about how large the effects are, since comparisons with waiting lists inflate them and publication bias has exaggerated some results.",
+  "for": [
+   "Cuijpers et al. (2021, World Psychiatry) network meta-analysis of over 300 trials found the main psychotherapies for depression all outperformed usual care.",
+   "Hofmann et al. (2012, Cognitive Therapy and Research) reviewed 269 meta-analyses and found strong support for CBT in anxiety disorders.",
+   "Hollon et al. (2005, Archives of General Psychiatry) found patients treated with cognitive therapy relapsed less after treatment ended than those withdrawn from medication."
+  ],
+  "against": [
+   "Cuijpers et al. (2019, Epidemiology and Psychiatric Sciences) found the apparent effect for depression shrank by roughly half after adjusting for bias and waitlist controls.",
+   "Response rates in trials are often around half, so many patients do not benefit enough."
+  ],
+  "src": [
+   "Cuijpers et al. 2021, World Psychiatry",
+   "Cuijpers et al. 2019, Epidemiology and Psychiatric Sciences",
+   "Hofmann et al. 2012, Cognitive Therapy and Research"
+  ]
+ },
+ {
+  "id": "l-meditation",
+  "s": "Mindfulness meditation trains attention on present experience without judgment, often through eight-week programs like Mindfulness-Based Stress Reduction. The claim is that it produces small to moderate reductions in anxiety, depression and stress. Randomized trials and meta-analyses support this, with effects similar in size to other active psychological treatments, consistent with its overlap with [[l-therapy|established psychotherapies]]. It is 80% rather than higher because many trials are small, compare against no treatment, and rely on self-reports from participants who know their group, and some large, well-designed trials found no benefit.",
+  "for": [
+   "Goyal et al. (2014, JAMA Internal Medicine) reviewed 47 trials with 3,515 participants and found moderate evidence of improved anxiety and depression, with effect sizes around 0.3.",
+   "Hoge et al. (2023, JAMA Psychiatry) found an eight-week MBSR course non-inferior to escitalopram for anxiety disorders.",
+   "Kuyken et al. (2016, JAMA Psychiatry) individual-patient meta-analysis found mindfulness-based cognitive therapy reduced depressive relapse."
+  ],
+  "against": [
+   "The MYRIAD trial (Kuyken et al. 2022) of over 8,000 UK pupils found school mindfulness training no better than usual teaching.",
+   "Goldberg et al. (2018, Clinical Psychology Review) found mindfulness generally no better than other active treatments, suggesting nonspecific effects.",
+   "A minority of meditators report adverse effects such as heightened anxiety or depersonalization."
+  ],
+  "src": [
+   "Goyal et al. 2014, JAMA Internal Medicine",
+   "Hoge et al. 2023, JAMA Psychiatry",
+   "Kuyken et al. 2022, Evidence-Based Mental Health (MYRIAD)"
+  ]
+ },
+ {
+  "id": "l-money",
+  "s": "A famous 2010 study suggested day-to-day emotional well-being stops rising at about $75,000 a year. This claim says that for most people there is no such plateau: happiness keeps increasing with income well above that level, roughly with the logarithm of income, so each doubling adds a similar amount. Newer studies with far larger samples, and a 2023 adversarial collaboration including the original author, support this, a good example of [[r-science|testing competing claims]]. It is 85% because the least happy fifth of people do show a plateau, gains per dollar shrink as income rises, and relative income may matter as much as absolute.",
+  "for": [
+   "Killingsworth (2021, PNAS) used 1.7 million real-time reports from 33,391 US adults and found well-being rose steadily with log income, with no plateau above $80,000.",
+   "Killingsworth, Kahneman and Mellers (2023, PNAS) jointly found happiness rises with income beyond $100,000 for most people, plateauing only for the least happy.",
+   "Stevenson and Wolfers (2013) found life satisfaction rises roughly linearly with log income within and across countries, with no satiation point."
+  ],
+  "against": [
+   "Kahneman and Deaton (2010, PNAS) found emotional well-being leveled off near $75,000, and the 2023 collaboration confirmed a plateau around $100,000 for the unhappiest group.",
+   "Because the gain is logarithmic, each extra dollar buys less happiness, and comparison with others' income (the Easterlin paradox) may offset absolute gains."
+  ],
+  "src": [
+   "Kahneman & Deaton 2010, PNAS",
+   "Killingsworth 2021, PNAS",
+   "Killingsworth, Kahneman & Mellers 2023, PNAS",
+   "Stevenson & Wolfers 2013, American Economic Review"
+  ]
+ },
+ {
+  "id": "l-children",
+  "s": "The claim is that becoming a parent raises a person's happiness on average. The evidence is mixed, which is why it sits at 40%: less likely than not, but far from settled. Parents often report more meaning, and children are among a person's [[l-relationships|closest relationships]], yet many studies find parents report similar or lower life satisfaction than non-parents, especially with young children, and daily-activity studies rate childcare as less enjoyable than many activities. Results depend heavily on country, age, money and support: the gap shrinks or reverses where family policies are generous and among older parents whose children have grown.",
+  "for": [
+   "Nelson et al. (2013, Psychological Science) found parents reported greater happiness and meaning than non-parents across three studies.",
+   "Glass, Simon and Andersson (2016, American Journal of Sociology) found the parental happiness gap disappeared or reversed in countries with generous family policies.",
+   "Parents consistently report more meaning in life, and those whose children have left home often report well-being equal to or above non-parents."
+  ],
+  "against": [
+   "Kahneman et al. (2004, Science) found working women rated childcare among their less enjoyable daily activities.",
+   "Margolis and Myrskylä (2011) found parenthood on average associated with lower well-being in many countries, especially for younger and poorer parents.",
+   "Selection is hard to untangle: happier, more stable people are more likely to have children in the first place."
+  ],
+  "src": [
+   "Nelson et al. 2013, Psychological Science",
+   "Glass, Simon & Andersson 2016, American Journal of Sociology",
+   "Kahneman et al. 2004, Science",
+   "Margolis & Myrskylä 2011, Population and Development Review"
+  ]
+ },
+ {
+  "id": "l-giving",
+  "s": "The claim is that using money to benefit other people, through gifts or donations, raises the giver's happiness more than spending the same amount on themselves. Experiments and surveys across many countries find this pattern, and it fits the evidence that [[l-relationships|social connection drives well-being]]. But the original experiments were small, and psychology's [[s-replication|replication record]] counsels caution: later meta-analyses suggest the effect of kind acts is real but smaller than first reported. It sits at 65%, more likely than not, because the direction looks consistent while the size, and whether it holds for all kinds of giving, remains uncertain.",
+  "for": [
+   "Dunn, Aknin and Norton (2008, Science) found people randomly assigned to spend $5 or $20 on others were happier that evening than those told to spend it on themselves.",
+   "Aknin et al. (2013, Journal of Personality and Social Psychology) found prosocial spending linked to well-being in 120 of 136 countries in Gallup World Poll data.",
+   "Aknin, Hamlin and Dunn (2012, PLoS ONE) found toddlers under two appeared happier giving treats to others than receiving them."
+  ],
+  "against": [
+   "Curry et al. (2018, Journal of Experimental Social Psychology) meta-analysis of kindness interventions found only a small effect on the giver's well-being.",
+   "Effects may depend on choice and connection: giving under obligation, or without seeing its impact, shows weaker benefits.",
+   "The 2008 field experiment was small (46 participants), and short lab effects may not scale to large, sustained spending."
+  ],
+  "src": [
+   "Dunn, Aknin & Norton 2008, Science",
+   "Aknin et al. 2013, Journal of Personality and Social Psychology",
+   "Curry et al. 2018, Journal of Experimental Social Psychology"
+  ]
+ },
+ {
+  "id": "l-purpose",
+  "s": "The claim is that people who report a strong sense of purpose, feeling their life has direction and goals that matter, tend to have better health and live longer. It is a claim about association, not proven causation. Several large cohort studies and a meta-analysis find lower mortality and cardiovascular risk among people scoring high on purpose, after adjusting for many factors, and purpose is available without religion, as [[g-meaning|meaning without God]] suggests. It is 80% because the association is consistent but could partly reflect publication bias or overlap with depression and baseline health.",
+  "for": [
+   "Cohen, Bavishi and Rozanski (2016, Psychosomatic Medicine) meta-analysis of over 136,000 people found high purpose associated with about 17% lower all-cause mortality.",
+   "Alimujiang et al. (2019, JAMA Network Open) found adults over 50 with the weakest purpose had more than twice the mortality of those with the strongest over about four years.",
+   "Boyle et al. (2009, Psychosomatic Medicine) found higher purpose predicted lower mortality in older adults in the Rush Memory and Aging Project."
+  ],
+  "against": [
+   "Purpose scores overlap with depression, optimism and existing health, so residual confounding may explain part of the link.",
+   "Few studies test whether raising purpose through intervention improves health, so causation is not established."
+  ],
+  "src": [
+   "Cohen, Bavishi & Rozanski 2016, Psychosomatic Medicine",
+   "Alimujiang et al. 2019, JAMA Network Open",
+   "Boyle et al. 2009, Psychosomatic Medicine"
+  ]
+ }
+]

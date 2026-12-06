@@ -1,0 +1,629 @@
+[
+ {
+  "id": "x-markets",
+  "s": "The claim is that for most ordinary goods and services, letting prices form through competition among many buyers and sellers produces more of what people want, at lower cost, than having a central authority set output and prices. Prices carry scattered information about scarcity and preferences that no planner can gather, a point Hayek made in 1945. The record of planned economies matches this reasoning, which rests on testing ideas against outcomes ([[r-science]]). The number is not higher because 'most goods' leaves room for real market failures, such as pollution, public goods and parts of health care, where regulation or public provision often does better.",
+  "for": [
+   "East and West Germany, and North and South Korea, started with shared cultures and diverged sharply in income after adopting planned versus market economies.",
+   "China's growth accelerated after market reforms began in 1978, as did India's after its 1991 liberalization.",
+   "Soviet planning produced chronic shortages and queues for consumer goods despite heavy investment and abundant natural resources."
+  ],
+  "against": [
+   "Markets underprovide public goods and overproduce pollution unless prices are corrected; climate change is a large example.",
+   "The Soviet Union industrialized quickly in the 1930s, and wartime planning in the US and UK mobilized output effectively for short periods."
+  ],
+  "src": [
+   "Hayek, 'The Use of Knowledge in Society', American Economic Review, 1945",
+   "Kornai, 'The Socialist System: The Political Economy of Communism', 1992"
+  ]
+ },
+ {
+  "id": "x-trade",
+  "s": "Free trade means low tariffs and few barriers between countries. The claim has two parts: total income rises in each trading country, and some groups lose. Both follow from specialization and comparative advantage, the same price logic behind [[x-markets]], and both are borne out by evidence. Economists agree on the aggregate gains about as strongly as on anything in the field. The number is 95 rather than higher because measured gains for large economies can be modest and hard to isolate, and because the losses, as in the 'China shock', proved larger and longer lasting than older models assumed.",
+  "for": [
+   "Frankel and Romer (1999) used geography as a natural experiment and found that more trade raises income per person.",
+   "Ricardo's principle of comparative advantage (1817) shows gains from specialization even when one country is more productive at everything.",
+   "IGM Forum polls of leading economists, including on the 2018 US steel and aluminum tariffs, show near-unanimous agreement that tariffs lower overall welfare."
+  ],
+  "against": [
+   "Autor, Dorn and Hanson (2013) found Chinese import competition caused job and wage losses in exposed US areas that persisted for over a decade.",
+   "South Korea and Taiwan grew rapidly while using selective protection, suggesting fully free trade is not always the best path for developing economies."
+  ],
+  "src": [
+   "Frankel and Romer, 'Does Trade Cause Growth?', American Economic Review, 1999",
+   "Autor, Dorn and Hanson, 'The China Syndrome', American Economic Review, 2013"
+  ]
+ },
+ {
+  "id": "x-pricecap",
+  "s": "A price ceiling is binding when it holds the legal price below what the market would set. Basic supply and demand ([[x-markets]]) predicts that at the lower price more people want the good and fewer will supply it, so queues, black markets and quality cuts follow. Rent control is the most studied case, and strict versions show reduced rental supply and maintenance over time. The probability is 90 rather than higher because 'strict' matters: mild rent stabilization with generous exemptions has weaker effects, and covered tenants do gain stability, so the harms are real but sometimes moderate.",
+  "for": [
+   "Diamond, McQuade and Qian (2019) found San Francisco's 1994 rent control expansion led landlords to cut rental housing supply by 15%, raising rents citywide.",
+   "Autor, Palmer and Pathak (2014) found that ending rent control in Cambridge, Massachusetts in 1995 raised property values in and around formerly controlled buildings.",
+   "US price controls on gasoline in the 1970s contributed to long lines and shortages, which ended after decontrol in 1981."
+  ],
+  "against": [
+   "The same San Francisco study found rent control let covered tenants stay in their homes and neighborhoods much longer, a real benefit to them.",
+   "Modern rent stabilization with vacancy decontrol and exemptions for new buildings may cause far smaller supply effects than the strict controls studied historically."
+  ],
+  "src": [
+   "Diamond, McQuade and Qian, 'The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality', American Economic Review, 2019",
+   "Autor, Palmer and Pathak, Journal of Political Economy, 2014"
+  ]
+ },
+ {
+  "id": "x-minwage",
+  "s": "The claim is that raising the minimum wage by a moderate amount, for example to around half the local median wage, causes few or no lost jobs. Simple supply and demand predicts job losses, as with other price controls ([[x-pricecap]]), but employers with some wage-setting power may absorb higher wages through lower turnover, higher prices or lower profits. Many careful studies since 1994 find small or zero employment effects, but others find losses, especially in hours or for teenagers. Results depend on method, and economics shares the replication worries of other fields ([[s-replication]]). So the claim is more likely than not but contested, and does not cover large increases.",
+  "for": [
+   "Card and Krueger (1994) compared fast-food restaurants in New Jersey and Pennsylvania after New Jersey's 1992 increase and found no employment decline.",
+   "Cengiz, Dube, Lindner and Zipperer (2019) studied 138 state increases and found the number of low-wage jobs essentially unchanged over the following five years.",
+   "Evidence of employer wage-setting power (monopsony) means a modest wage floor can raise pay without reducing hiring."
+  ],
+  "against": [
+   "Neumark and Wascher, reviewing decades of studies, conclude that most find job losses for teenagers and the least skilled.",
+   "Jardim et al. (2017) found Seattle's rise toward $13 cut hours for low-wage workers enough to lower their total earnings.",
+   "The CBO (2019) estimated a $15 federal minimum would cost 1.3 million jobs in its central case."
+  ],
+  "src": [
+   "Card and Krueger, American Economic Review, 1994",
+   "Cengiz, Dube, Lindner and Zipperer, Quarterly Journal of Economics, 2019",
+   "Neumark and Wascher, 'Minimum Wages', MIT Press, 2008",
+   "Congressional Budget Office, 'The Effects on Employment and Family Income of Increasing the Federal Minimum Wage', 2019"
+  ]
+ },
+ {
+  "id": "x-inflation",
+  "s": "The claim is about sustained high inflation, years of rapid price rises, not one-off jumps. It says the main cause is demand outrunning supply, usually because governments or central banks create money or fund large deficits. This follows from how prices clear markets ([[x-markets]]): if spending grows much faster than output, prices must rise. Every known hyperinflation involved money-financed deficits, and across countries high money growth tracks high inflation closely. The number is 85, not higher, because supply shocks such as oil embargoes and pandemic bottlenecks can start inflation, and economists still argue how much of the 2021 to 2023 surge came from demand versus supply.",
+  "for": [
+   "McCandless and Weber (1995), covering 110 countries over 30 years, found a correlation near one between long-run money growth and inflation.",
+   "Hyperinflations in Weimar Germany (1923), Hungary (1946) and Zimbabwe (2008) all followed central banks printing money to fund governments.",
+   "Tight money under Paul Volcker after 1979 brought US inflation from double digits to below 4% by 1983."
+  ],
+  "against": [
+   "Bernanke and Blanchard (2023) found the 2021 to 2022 US inflation surge was driven mainly by energy, food and supply shocks, with labor market tightness mattering more later.",
+   "In low-inflation countries, short-run links between money measures and inflation are weak, which is why central banks stopped targeting money growth."
+  ],
+  "src": [
+   "Friedman and Schwartz, 'A Monetary History of the United States', 1963",
+   "McCandless and Weber, 'Some Monetary Facts', Federal Reserve Bank of Minneapolis Quarterly Review, 1995",
+   "Bernanke and Blanchard, 'What Caused the US Pandemic-Era Inflation?', 2023"
+  ]
+ },
+ {
+  "id": "x-cb",
+  "s": "An independent central bank sets interest rates without day-to-day direction from elected politicians. The argument builds on [[x-inflation]]: if money creation drives sustained inflation, and politicians gain from stimulus before elections, then removing that temptation should lower inflation. Since the 1990s most rich countries and many emerging ones have granted independence, and inflation fell and stabilized afterward. The probability is 80, not higher, because the evidence is largely correlational, the timing overlaps with globalization, cheap imports and better economic understanding, and the 2021 to 2022 inflation surge happened under independent banks.",
+  "for": [
+   "Alesina and Summers (1993) found that across rich countries, greater central bank independence went with lower and less variable inflation, with no cost to growth.",
+   "Inflation expectations built into UK bond yields fell after the Bank of England gained operational independence in 1997.",
+   "Chile, Mexico and Colombia made their central banks independent around the early 1990s and later ended chronic high inflation."
+  ],
+  "against": [
+   "Public dislike of inflation, as in postwar Germany, may cause both independence and low inflation, making the correlation misleading.",
+   "Inflation fell worldwide in the 1990s, including where banks were not independent, and independent banks still allowed the 2021 to 2022 surge."
+  ],
+  "src": [
+   "Alesina and Summers, 'Central Bank Independence and Macroeconomic Performance', Journal of Money, Credit and Banking, 1993",
+   "Cukierman, Webb and Neyapti, World Bank Economic Review, 1992"
+  ]
+ },
+ {
+  "id": "x-institutions",
+  "s": "Institutions are the rules that shape economic life: whether property and contracts are protected, whether courts are fair, and whether power and opportunity are broadly shared. The claim is that these are major causes, not just side effects, of why some nations are rich. It builds on [[x-markets]], since markets need enforceable rights, and on [[p-power]], since elites unchecked by law tend to extract rather than invest. Natural experiments in which similar people lived under different rules show large income gaps. The number is 90, not higher, because 'major driver' leaves room for geography, education and culture, and separating these causes is hard.",
+  "for": [
+   "Acemoglu, Johnson and Robinson (2001) used colonial settler mortality to isolate the effect of institutions and found they explain a large share of income differences among former colonies.",
+   "North and South Korea share history, culture and geography, yet South Korea's income per person is many times higher.",
+   "Nogales, Arizona and Nogales, Sonora sit side by side across a border, with large gaps in income and public services."
+  ],
+  "against": [
+   "Albouy (2012) challenged the settler mortality data behind the main instrument, weakening the headline estimate.",
+   "Glaeser et al. (2004) argued that education drives growth and better institutions often follow, as in South Korea and Taiwan under dictatorship."
+  ],
+  "src": [
+   "Acemoglu, Johnson and Robinson, 'The Colonial Origins of Comparative Development', American Economic Review, 2001",
+   "Acemoglu and Robinson, 'Why Nations Fail', 2012",
+   "North, 'Institutions, Institutional Change and Economic Performance', 1990"
+  ]
+ },
+ {
+  "id": "x-growth",
+  "s": "The claim is that rising living standards over long periods come mainly from new technology and better organization, such as new machines, medicines, management methods and division of labor, rather than simply from more capital or longer hours. Adding capital alone runs into diminishing returns, so sustained growth in output per person needs new ideas. Growth accounting since Solow consistently attributes most of it to technical progress. This rests partly on [[x-institutions]], since ideas spread and get used where rules reward them. The number is high but not near certain because technical progress is measured indirectly, and some catch-up growth came mostly from investment.",
+  "for": [
+   "Solow (1957) estimated that about seven-eighths of the growth in US output per hour from 1909 to 1949 came from technical change rather than more capital.",
+   "Romer (1990) showed why ideas, which can be shared without being used up, allow growth to continue indefinitely.",
+   "Income per person was nearly flat for millennia before the Industrial Revolution, then rose many times over as technology advanced."
+  ],
+  "against": [
+   "Young (1995) and Krugman (1994) argued East Asian growth came largely from capital, schooling and more workers, with modest productivity gains.",
+   "Technical progress is measured as a residual, so it absorbs measurement error and anything else growth accounting leaves out."
+  ],
+  "src": [
+   "Solow, 'Technical Change and the Aggregate Production Function', Review of Economics and Statistics, 1957",
+   "Romer, 'Endogenous Technological Change', Journal of Political Economy, 1990",
+   "Young, 'The Tyranny of Numbers', Quarterly Journal of Economics, 1995"
+  ]
+ },
+ {
+  "id": "x-lvt",
+  "s": "A land value tax charges owners each year on the value of the land itself, excluding buildings. Because the supply of land is fixed, the tax cannot shrink the amount of land and does not discourage building, unlike taxes on work, savings or structures. Standard price theory ([[x-markets]]) therefore predicts little lost economic activity, and economists from Adam Smith to Milton Friedman agreed. The claim is 'among the least damaging', not 'costless'. The number is 85, not higher, because assessing land separately from buildings is hard, real-world examples are small, and a large shift can hurt owners with valuable land but little cash income.",
+  "for": [
+   "Henry George's 'Progress and Poverty' (1879) argued land rent can be taxed without reducing production, a point most public finance economists accept.",
+   "The Mirrlees Review (2011) recommended a land value tax in the UK as an efficient replacement for business rates and stamp duty.",
+   "Oates and Schwab (1997) found Pittsburgh's shift toward taxing land more than buildings coincided with a building boom relative to similar cities."
+  ],
+  "against": [
+   "Valuing land apart from buildings is difficult where vacant land rarely sells, and errors create unfairness and disputes.",
+   "A large new land tax is capitalized into land prices, imposing a one-time loss on current owners, many of them ordinary homeowners."
+  ],
+  "src": [
+   "George, 'Progress and Poverty', 1879",
+   "Mirrlees et al., 'Tax by Design', Institute for Fiscal Studies, 2011",
+   "Oates and Schwab, 'The Impact of Urban Land Taxation: The Pittsburgh Experience', National Tax Journal, 1997"
+  ]
+ },
+ {
+  "id": "x-inherit",
+  "s": "The claim is that people who receive large inheritances leave the workforce or retire early at noticeably higher rates than similar people who do not. This follows from ordinary economic choice ([[x-markets]]): extra wealth lets people buy more leisure. Studies using tax and survey data in the US and Sweden find measurable effects, and lottery studies give clean evidence that unearned wealth reduces work. The number is 80, not higher, because the effects are modest for most heirs, inheritances often arrive near retirement age anyway, and whether the effect is 'noticeable' depends on how large the inheritance is.",
+  "for": [
+   "Holtz-Eakin, Joulfaian and Rosen (1993), testing the 'Carnegie conjecture', found single people inheriting over $150,000 were about four times as likely to leave the labor force as those inheriting under $25,000.",
+   "Brown, Coile and Weisbenner (2010) found US inheritances raised the probability of retirement, especially when unexpected.",
+   "Cesarini et al. (2017) found Swedish lottery winners reduced their earnings, a clean natural experiment on unearned wealth."
+  ],
+  "against": [
+   "In the Swedish lottery data the drop was small, about 1% of the prize per year, so most winners kept working.",
+   "Inheritance studies may confound wealth with age and family background, since heirs tend to be older and richer to begin with."
+  ],
+  "src": [
+   "Holtz-Eakin, Joulfaian and Rosen, 'The Carnegie Conjecture', Quarterly Journal of Economics, 1993",
+   "Brown, Coile and Weisbenner, Review of Economics and Statistics, 2010",
+   "Cesarini, Lindqvist, Notowidigdo and Ostling, American Economic Review, 2017"
+  ]
+ },
+ {
+  "id": "x-cash",
+  "s": "The claim has two parts. First, giving people money with no strings attached lowers how much they work only slightly, if at all. Second, cash is among the best uses of aid money, so other programs should be compared against it, an application of [[v-charity]]. Randomized trials in poor countries consistently find no large drop in work, along with gains in assets and well-being. In rich countries the drop in work is small but real. The number is 85 rather than higher because some targeted health programs appear several times more cost-effective than cash, and 'modestly' must stretch to cover recent US results.",
+  "for": [
+   "Banerjee, Hanna, Kreindler and Olken (2017) pooled seven randomized cash transfer programs and found no systematic reduction in work.",
+   "Haushofer and Shapiro (2016) found GiveDirectly transfers in Kenya raised assets, consumption and psychological well-being.",
+   "Jones and Marinescu (2022) found Alaska's universal dividend did not reduce employment, while part-time work rose slightly."
+  ],
+  "against": [
+   "Vivalt et al. (2024) found $1,000 a month for three years in the US reduced recipients' work by about 1.3 hours a week and lowered earned income.",
+   "GiveWell estimates that top health charities, such as malaria net distribution, do several times more good per dollar than direct cash."
+  ],
+  "src": [
+   "Banerjee, Hanna, Kreindler and Olken, 'Debunking the Stereotype of the Lazy Welfare Recipient', World Bank Research Observer, 2017",
+   "Haushofer and Shapiro, Quarterly Journal of Economics, 2016",
+   "Jones and Marinescu, American Economic Journal: Economic Policy, 2022",
+   "Vivalt et al., 'The Employment Effects of a Guaranteed Income', NBER Working Paper, 2024"
+  ]
+ },
+ {
+  "id": "x-immigration",
+  "s": "The claim has two parts. Total GDP rises with immigration because there are more workers and consumers, which is close to arithmetic. The harder part is that average native wages change little. As with trade ([[x-trade]]), immigration lets people specialize, and capital and businesses expand to employ newcomers, so average wage effects tend to be small. Most studies, and a 2017 National Academies review, agree. The number is 85, not higher, because some studies find larger losses for natives without a high school degree, and effects on GDP per person, housing and local budgets are more contested.",
+  "for": [
+   "Card (1990) found the 1980 Mariel boatlift, which enlarged Miami's labor force by about 7%, had no measurable effect on wages of less-skilled local workers.",
+   "The National Academies (2017) concluded that long-run effects of immigration on overall native wages and employment are very small.",
+   "Azoulay et al. (2022) found immigrants to the US are about 80% more likely than natives to found firms, creating jobs on net."
+  ],
+  "against": [
+   "Borjas (2017) reanalyzed the Mariel data and found sharp wage declines for native men without a high school degree.",
+   "Gains in total GDP do not ensure gains in GDP per native, and local costs for housing and services can be significant where arrivals concentrate."
+  ],
+  "src": [
+   "Card, 'The Impact of the Mariel Boatlift on the Miami Labor Market', Industrial and Labor Relations Review, 1990",
+   "National Academies of Sciences, Engineering, and Medicine, 'The Economic and Fiscal Consequences of Immigration', 2017",
+   "Borjas, 'The Wage Impact of the Marielitos: A Reappraisal', Industrial and Labor Relations Review, 2017"
+  ]
+ },
+ {
+  "id": "x-inequality",
+  "s": "The claim is that the gap between high and low incomes has widened substantially since about 1980 in the US and in many, though not all, rich countries. Independent data sources, from tax records to household surveys, agree on the direction, the kind of broad expert agreement that is usually right ([[r-consensus]]). In the US the share of pre-tax income going to the top 1% roughly doubled. The number is 95, not higher, because the size of the rise depends on choices about taxes, transfers and how income is counted, and a few researchers find much smaller increases after taxes and benefits.",
+  "for": [
+   "Piketty and Saez (2003), using tax records, found the top 1% share of US pre-tax income roughly doubled between 1980 and the 2000s.",
+   "The OECD (2011) found the household income Gini coefficient rose in 17 of 22 member countries between the mid-1980s and late 2000s.",
+   "US Census household surveys show the same widening, independent of tax data."
+  ],
+  "against": [
+   "Auten and Splinter (2024) argue that after taxes, transfers and corrections for changing tax rules, the US top 1% share rose only slightly.",
+   "In some rich countries, such as France, top income shares changed far less, so the trend is not universal."
+  ],
+  "src": [
+   "Piketty and Saez, 'Income Inequality in the United States, 1913-1998', Quarterly Journal of Economics, 2003",
+   "OECD, 'Divided We Stand: Why Inequality Keeps Rising', 2011",
+   "Auten and Splinter, 'Income Inequality in the United States: Using Tax Data to Measure Long-Term Trends', Journal of Political Economy, 2024"
+  ]
+ },
+ {
+  "id": "x-gatsby",
+  "s": "The claim is a cross-country pattern: where income is more unequal, a child's adult income depends more on their parents' income. Economists call this the 'Great Gatsby curve'. Since inequality has risen in many countries ([[x-inequality]]), the pattern matters because it suggests unequal outcomes can become unequal chances. The correlation is well documented across rich countries and across regions within the US. The number is 80, not higher, because the data cover a limited set of countries, mobility is measured for people born decades earlier, and the correlation alone does not show which way causation runs or whether other factors drive both.",
+  "for": [
+   "Corak (2013) showed that countries with higher income inequality, such as the US and UK, have stronger links between parents' and children's earnings than the Nordic countries.",
+   "Chetty, Hendren, Kline and Saez (2014) found US commuting zones with more inequality among the bottom 99% had lower upward mobility."
+  ],
+  "against": [
+   "The same Chetty et al. study found the top 1% income share was not related to local mobility, so the link depends on which part of inequality is measured.",
+   "Nordic countries differ from the US in many ways, from family policy to population size, so the curve may reflect those factors rather than inequality itself."
+  ],
+  "src": [
+   "Corak, 'Income Inequality, Equality of Opportunity, and Intergenerational Mobility', Journal of Economic Perspectives, 2013",
+   "Chetty, Hendren, Kline and Saez, 'Where is the Land of Opportunity?', Quarterly Journal of Economics, 2014",
+   "Krueger, 'The Rise and Consequences of Inequality', speech at the Center for American Progress, 2012"
+  ]
+ },
+ {
+  "id": "x-automation",
+  "s": "The claim is historical: machines that replaced human tasks, from mechanized farming to computers, did not leave large shares of people permanently without work. Growth comes from technology ([[x-growth]]), and as it raised incomes, new demand and new kinds of jobs absorbed displaced workers. Farming went from a large share of the workforce to a few percent with no lasting rise in unemployment. The number is 90, not higher, because transitions were often painful for decades, some groups never recovered, and 'lasting' is ambiguous. This is a claim about the past; whether AI breaks the pattern is a separate question ([[f-ai-jobs]]).",
+  "for": [
+   "US farm employment fell from about 40% of workers in 1900 to under 2% today, while unemployment showed no long-run upward trend.",
+   "Autor (2015) documented that automation tends to complement many tasks and raise demand for workers in new roles."
+  ],
+  "against": [
+   "Allen (2009) found British workers' real wages stagnated for decades during early industrialization, the 'Engels' pause', even as output grew.",
+   "Places hit by automation and job loss, such as many US manufacturing towns, often saw lasting declines in employment rather than quick recovery."
+  ],
+  "src": [
+   "Autor, 'Why Are There Still So Many Jobs?', Journal of Economic Perspectives, 2015",
+   "Allen, 'Engels' pause', Explorations in Economic History, 2009",
+   "Mokyr, Vickers and Ziebarth, 'The History of Technological Anxiety and the Future of Economic Growth', Journal of Economic Perspectives, 2015"
+  ]
+ },
+ {
+  "id": "x-debt",
+  "s": "The claim is that when public debt stays high relative to the economy for a long time, it eventually slows growth, raises interest costs, or limits what a government can do in a crisis. The logic builds on [[x-inflation]]: debt that cannot be serviced invites money printing or default, and heavy borrowing can crowd out private investment. Debt crises in Greece and elsewhere show the limits are real. The number is 70, not higher, because no reliable debt threshold exists, Japan has carried very high debt for decades without crisis, and when interest rates stay below growth rates, debt is easier to sustain than older views assumed.",
+  "for": [
+   "Greece's debt crisis from 2010 forced deep spending cuts and the largest sovereign debt restructuring in history, sharply limiting its government's options.",
+   "The 2022 UK gilt crisis showed that even a large economy faces sudden market limits on unfunded borrowing.",
+   "Rising interest payments in many countries since 2022 have crowded out other spending as debt was refinanced at higher rates."
+  ],
+  "against": [
+   "Herndon, Ash and Pollin (2014) found errors in Reinhart and Rogoff's influential 90% debt threshold; corrected data show no sharp cliff.",
+   "Blanchard (2019) argued that when interest rates are below growth rates, debt can be rolled over with little fiscal cost.",
+   "Japan's government debt has exceeded 200% of GDP for years without a fiscal crisis."
+  ],
+  "src": [
+   "Reinhart and Rogoff, 'Growth in a Time of Debt', American Economic Review, 2010",
+   "Herndon, Ash and Pollin, Cambridge Journal of Economics, 2014",
+   "Blanchard, 'Public Debt and Low Interest Rates', American Economic Review, 2019"
+  ]
+ },
+ {
+  "id": "p-power",
+  "s": "The claim is that when individuals or small groups hold power without effective checks, such as elections, courts, a free press or rival institutions, they tend to use it for their own benefit at others' expense. It rests on the fact that rulers have the same desires and weaknesses as anyone ([[v-alike]]) and are often more confident in their judgment than they should be ([[y-overconfidence]]). History supplies many examples, and comparative data link weak constraints to more corruption and repression. The number is 95, not higher, because 'tends' is a statistical claim and some unconstrained rulers have governed relatively well.",
+  "for": [
+   "The largest state killings of the 20th century, under Stalin, Mao and Hitler, occurred where rulers faced no institutional constraints.",
+   "Cross-country indices such as V-Dem and Transparency International show corruption is far higher where executives face few legal or electoral checks.",
+   "The US Constitution was designed around this assumption (Federalist No. 51, 1788), and constrained governments have proven durable."
+  ],
+  "against": [
+   "Some leaders with few formal checks, such as Lee Kuan Yew in Singapore, oversaw low corruption and rapid development.",
+   "Psychology experiments on power and selfishness have mixed replication records, so the individual-level mechanism is less certain than the historical pattern."
+  ],
+  "src": [
+   "Madison, Federalist No. 51, 1788",
+   "Acton, letter to Mandell Creighton, 1887",
+   "Acemoglu and Robinson, 'Why Nations Fail', 2012"
+  ]
+ },
+ {
+  "id": "p-democracy",
+  "s": "The claim is that, averaged across countries and decades, democracies give their citizens faster growth, better health and more secure rights than autocracies. Rights follow almost by definition, and the rest builds on [[p-power]]: leaders who can be voted out must serve broad groups, not just an inner circle. Studies tracking countries before and after democratizing find gains in income and child health. The number is 85, not higher, because some autocracies, such as China since 1978 and Singapore, grew very fast, democracies vary widely, and it is hard to separate the effect of democracy from the wealth and institutions that tend to accompany it.",
+  "for": [
+   "Acemoglu, Naidu, Restrepo and Robinson (2019), 'Democracy Does Cause Growth', found democratization raises GDP per person by about 20% over the following 25 years.",
+   "Besley and Kudamatsu (2006) found democracies have higher life expectancy and lower infant mortality than autocracies at similar incomes.",
+   "Sen's work shows functioning democracies have avoided major famines, the worst failures of policy."
+  ],
+  "against": [
+   "Autocracies vary more: some, like China, South Korea before 1987 and Singapore, achieved some of the fastest growth ever recorded.",
+   "Democracies can be captured, polarized or slow to act, and estimates depend heavily on how democracy is coded."
+  ],
+  "src": [
+   "Acemoglu, Naidu, Restrepo and Robinson, 'Democracy Does Cause Growth', Journal of Political Economy, 2019",
+   "Besley and Kudamatsu, 'Health and Democracy', American Economic Review, 2006",
+   "Sen, 'Development as Freedom', 1999"
+  ]
+ },
+ {
+  "id": "p-dempeace",
+  "s": "The 'democratic peace' is the finding that established democracies, those with free elections and civil liberties sustained over years, have almost never fought wars against each other, though they do fight non-democracies. If democracy makes leaders answer to citizens who bear the costs of war ([[p-democracy]]), and gives rivals open institutions to bargain through, this is what we would expect. The pattern is strong. The number is 85, not higher, because the result depends on definitions, there were few democracies before 1945, and critics argue trade, wealth or the US-led alliance system explain the peace rather than democracy itself.",
+  "for": [
+   "Doyle (1983) and Russett (1993) found no clear case of war between well-established liberal democracies over two centuries.",
+   "Oneal and Russett's statistical studies found pairs of democracies far less likely to engage in militarized disputes, controlling for wealth, alliances and distance."
+  ],
+  "against": [
+   "Gartzke (2007) argued that economic development and market integration, not democracy, explain the peace once they are controlled for.",
+   "Borderline cases, such as the 1999 Kargil war between India and Pakistan and Finland fighting alongside Germany against Britain, depend on how democracy and war are defined."
+  ],
+  "src": [
+   "Doyle, 'Kant, Liberal Legacies, and Foreign Affairs', Philosophy and Public Affairs, 1983",
+   "Russett, 'Grasping the Democratic Peace', 1993",
+   "Gartzke, 'The Capitalist Peace', American Journal of Political Science, 2007"
+  ]
+ },
+ {
+  "id": "p-famine",
+  "s": "Amartya Sen observed that no major famine has occurred in a functioning democracy with a free press. Famines usually follow not from food running out but from people losing the means to buy it, and governments can prevent that with relief. Where leaders face elections and public criticism, as [[p-democracy]] predicts, they have strong reasons to act. India has had no major famine since independence, while China suffered one of history's worst under Mao. The number is 90, not higher, because some disputed cases exist, such as Malawi in 2002 and Niger in 2005, and 'major' and 'democracy' can be defined to fit the claim.",
+  "for": [
+   "China's Great Leap Forward famine of 1959 to 1961 killed tens of millions while censorship hid its scale from leaders and the public.",
+   "India has had no major famine since 1947, and press scrutiny and elections pushed large relief efforts during the Maharashtra drought of the early 1970s.",
+   "The Soviet famine of 1932 to 1933 and North Korea's famine in the 1990s both occurred under regimes without a free press."
+  ],
+  "against": [
+   "Malawi (2002) and Niger (2005), both electoral democracies, suffered serious food crises; whether they count as major famines is debated.",
+   "Ireland's famine of the 1840s happened under a parliamentary state with a relatively free press, though few Irish people could vote."
+  ],
+  "src": [
+   "Sen, 'Poverty and Famines', 1981",
+   "Drèze and Sen, 'Hunger and Public Action', 1989",
+   "Sen, 'Development as Freedom', 1999"
+  ]
+ },
+ {
+  "id": "p-voters",
+  "s": "The claim is that most voters cannot describe the main policies at stake in an election, such as what a major bill does or where candidates differ on specific issues. Decades of surveys in the US and elsewhere show this consistently. It fits general limits on attention and the tendency to feel more informed than one is ([[y-overconfidence]]). The number is 95, not higher, only because 'details' is vague. The claim does not mean democracy fails: voters can use shortcuts such as party labels and endorsements, and their errors may partly cancel out, which helps explain why [[p-democracy]] can still hold.",
+  "for": [
+   "Delli Carpini and Keeter (1996) found most Americans could answer only a minority of basic factual questions about politics and policy.",
+   "Converse (1964) found most voters' issue positions were unstable over time and loosely connected, with little ideological structure.",
+   "Repeated Annenberg Public Policy Center surveys find many Americans cannot name all three branches of government."
+  ],
+  "against": [
+   "Lupia (1994) found California voters who knew which groups backed insurance ballot measures voted much like well-informed voters.",
+   "Voters can judge results such as the economy and their own lives without knowing policy details, which can still hold governments accountable."
+  ],
+  "src": [
+   "Converse, 'The Nature of Belief Systems in Mass Publics', 1964",
+   "Delli Carpini and Keeter, 'What Americans Know about Politics and Why It Matters', 1996",
+   "Somin, 'Democracy and Political Ignorance', 2013"
+  ]
+ },
+ {
+  "id": "p-money",
+  "s": "The claim is that political donors get much more time and attention from lawmakers and their staff than ordinary citizens do. This is narrower than claiming donations buy votes or policies, which is harder to prove. It follows from [[p-power]]: lawmakers need money to win and so give priority to those who supply it. A randomized field experiment showed the effect on access directly. The number is 90, not higher, because access has been measured only in specific settings, and lawmakers also grant access to constituents, experts and groups that represent many voters.",
+  "for": [
+   "Kalla and Broockman (2016) found that when a group seeking meetings revealed its members were donors, senior congressional officials met with them three to four times more often.",
+   "Gilens and Page (2014) found US policy outcomes track the preferences of affluent Americans and business groups more than those of average citizens."
+  ],
+  "against": [
+   "Ansolabehere, de Figueiredo and Snyder (2003) found campaign contributions have little measurable effect on how legislators vote.",
+   "Later studies disputed Gilens and Page, showing average and affluent citizens usually want the same policies, so outcomes rarely separate the two."
+  ],
+  "src": [
+   "Kalla and Broockman, 'Campaign Contributions Facilitate Access to Congressional Officials', American Journal of Political Science, 2016",
+   "Gilens and Page, Perspectives on Politics, 2014",
+   "Ansolabehere, de Figueiredo and Snyder, 'Why Is There So Little Money in U.S. Politics?', Journal of Economic Perspectives, 2003"
+  ]
+ },
+ {
+  "id": "p-transparency",
+  "s": "The claim is that publishing what governments spend and decide, and making audit findings public, leads to measurably less theft and misuse of public money. If unchecked power tends to be abused ([[p-power]]), exposing it to voters, journalists and courts adds a check. Field and natural experiments in Uganda, Indonesia and Brazil support this. The number is 85, not higher, because results depend on someone acting on the information: publication without credible punishment or engaged voters often changes little, and corruption can move to less visible channels.",
+  "for": [
+   "Reinikka and Svensson (2005) found that after Uganda published monthly school grant transfers in newspapers, the share of funds reaching schools rose sharply.",
+   "Olken (2007) found that raising the chance of a government audit in Indonesian villages to 100% reduced missing road funds by about 8 percentage points.",
+   "Ferraz and Finan (2008) found that publicly released audits in Brazil lowered reelection rates of corrupt mayors, especially where local radio reported the findings."
+  ],
+  "against": [
+   "Olken's same study found that grassroots monitoring through village meetings had little effect on overall theft.",
+   "Freedom of information laws have mixed records, and publication without enforcement can leave corruption unchanged or push it into less visible forms."
+  ],
+  "src": [
+   "Reinikka and Svensson, Journal of the European Economic Association, 2005",
+   "Olken, 'Monitoring Corruption: Evidence from a Field Experiment in Indonesia', Journal of Political Economy, 2007",
+   "Ferraz and Finan, 'Exposing Corrupt Politicians', Quarterly Journal of Economics, 2008"
+  ]
+ },
+ {
+  "id": "p-speech",
+  "s": "The claim is that societies do better over time when governments may not punish speech for being offensive or wrong, limiting restrictions to narrow categories such as direct incitement, threats and fraud. It rests on two more basic beliefs: officials are as biased as anyone and favor ideas that confirm their own views ([[y-confirmation]]), and power to censor tends to be turned against critics ([[p-power]]). Open debate is also how errors get found. Most informed, impartial people would likely accept this. It is 85, not higher, because many stable democracies restrict hate speech without sliding into tyranny, and speech can help incite real violence.",
+  "for": [
+   "John Stuart Mill's 'On Liberty' (1859) argued that suppressing an opinion robs society of the chance to correct errors or understand truths better.",
+   "Censorship powers have often been used against journalists, dissidents and minorities, frequently under laws first justified as protecting public order.",
+   "Scientific progress depends on open challenges to accepted views, as with the eventual acceptance of plate tectonics and the bacterial cause of ulcers."
+  ],
+  "against": [
+   "Germany bans Nazi propaganda and Holocaust denial yet remains a stable, free democracy, suggesting narrow bans need not lead to broad censorship.",
+   "Yanagizawa-Drott (2014) found RTLM radio broadcasts increased participation in the 1994 Rwandan genocide, showing speech can directly cause mass violence."
+  ],
+  "src": [
+   "Mill, 'On Liberty', 1859",
+   "Yanagizawa-Drott, 'Propaganda and Conflict: Evidence from the Rwandan Genocide', Quarterly Journal of Economics, 2014",
+   "Strossen, 'Hate: Why We Should Resist It with Free Speech, Not Censorship', 2018"
+  ]
+ },
+ {
+  "id": "p-polar",
+  "s": "The claim is that Americans and their representatives have moved further apart since the 1990s, both in policy views along party lines and in hostility toward the other party, known as affective polarization. Several independent measures agree: congressional voting records, long-running surveys, and how people say they feel about the other party. Agreement across methods makes this a settled finding ([[r-consensus]]). The number is 95, not higher, because some scholars argue ordinary voters' policy views have diverged less than elites' views, and that much of the change is people sorting into the party that matches their views rather than becoming more extreme.",
+  "for": [
+   "DW-NOMINATE scores show the ideological gap between the parties in Congress has widened steadily since the 1970s, reaching its highest level since the late 1800s.",
+   "Pew Research Center (2014) found the share of Americans with consistently liberal or consistently conservative views doubled between 1994 and 2014.",
+   "American National Election Studies show ratings of the opposing party have fallen sharply since the 1980s."
+  ],
+  "against": [
+   "Fiorina argues most Americans remain moderate on many issues, and that what changed is mainly sorting of voters into the matching party.",
+   "Some measures of affective polarization depend on survey wording and may overstate hostility in everyday life."
+  ],
+  "src": [
+   "Pew Research Center, 'Political Polarization in the American Public', 2014",
+   "Poole and Rosenthal, Voteview DW-NOMINATE data",
+   "Iyengar et al., 'The Origins and Consequences of Affective Polarization in the United States', Annual Review of Political Science, 2019"
+  ]
+ },
+ {
+  "id": "p-socialpolar",
+  "s": "Polarization has clearly risen in the US ([[p-polar]]), and social media is a plausible contributor through echo chambers, algorithms that reward outrage, and exposure to extreme content. This claim is stronger: that it is a major cause. The evidence makes that unlikely, though not ruled out. US polarization began rising before social media existed, grew fastest among older people who use it least, and has not risen in many countries with heavy social media use. Large experiments that changed people's feeds found little change in polarization. The number is 35, not lower, because those experiments are short and cannot capture slow effects on media, politicians and culture.",
+  "for": [
+   "Allcott et al. (2020) found that deactivating Facebook for four weeks before the 2018 US midterms modestly reduced polarization on policy issues.",
+   "Rathje, Van Bavel and van der Linden (2021) found posts about the opposing political group were far more likely to be shared on Facebook and Twitter.",
+   "Social media may act indirectly, by changing what journalists, activists and politicians do, which short experiments cannot measure."
+  ],
+  "against": [
+   "Boxell, Gentzkow and Shapiro (2017) found polarization grew most among Americans over 65, the group least likely to use social media.",
+   "The 2023 Meta election studies in Science and Nature found that chronological feeds or less like-minded content over three months did not measurably change polarization.",
+   "A cross-country study by Boxell, Gentzkow and Shapiro found affective polarization rose in the US but fell in several other rich countries with similar internet use."
+  ],
+  "src": [
+   "Allcott, Braghieri, Eichmeyer and Gentzkow, 'The Welfare Effects of Social Media', American Economic Review, 2020",
+   "Boxell, Gentzkow and Shapiro, PNAS, 2017",
+   "Guess et al., 'How do social media feed algorithms affect attitudes and behavior in an election campaign?', Science, 2023"
+  ]
+ },
+ {
+  "id": "p-fraud2020",
+  "s": "The claim is that fraud changed who won the 2020 US presidential election. Biden won the decisive states by margins from about 10,000 to over 150,000 votes, so fraud would have needed to be large, coordinated and undetected across several states. Recounts, audits, more than 60 court cases, and reviews by Republican officials found nothing close to that scale. When so many independent checks, including ones run by the losing side's allies, agree, the conclusion is about as firm as historical facts get ([[r-consensus]]). The number is 1 rather than 0 only to reflect the small residual doubt attached to any historical claim.",
+  "for": [
+   "Georgia hand-counted all of its roughly five million presidential ballots in November 2020 and confirmed Biden's win.",
+   "The Trump campaign and its allies lost or withdrew more than 60 lawsuits, many before Republican-appointed judges, for lack of evidence.",
+   "The Republican-commissioned Cyber Ninjas review in Maricopa County, Arizona (2021) found Biden with slightly more votes than the official count."
+  ],
+  "against": [
+   "Isolated cases of illegal voting were found and prosecuted, so some fraud did occur, though in tiny numbers and by supporters of both candidates.",
+   "Several states changed mail voting rules quickly during the pandemic, and some changes were challenged in court, though no court found they changed the result."
+  ],
+  "src": [
+   "Cybersecurity and Infrastructure Security Agency, joint statement on election security, November 12, 2020",
+   "Georgia Secretary of State, risk-limiting audit report, November 2020",
+   "Associated Press, interview with Attorney General William Barr, December 1, 2020"
+  ]
+ },
+ {
+  "id": "p-deterrence",
+  "s": "The claim is that the threat of execution prevents more murders than the threat of long imprisonment, such as life without parole. Testing it well, as good science requires ([[r-science]]), is hard: executions are rare, slow and unevenly applied, and murder rates move for many reasons. The National Research Council reviewed the studies in 2012 and concluded they do not show whether the death penalty raises, lowers or has no effect on homicide. US states without capital punishment have not had higher murder rates. So the claim is unlikely. It stays at 15, not lower, because a small deterrent effect cannot be ruled out.",
+  "for": [
+   "Dezhbakhsh, Rubin and Shepherd (2003) estimated, using US county panel data, that each execution deterred multiple murders.",
+   "Ehrlich (1975) reported a deterrent effect in US national time-series data, a study widely cited in policy debates."
+  ],
+  "against": [
+   "The National Research Council (2012) found existing studies uninformative and said they should not be used to guide policy.",
+   "Donohue and Wolfers (2005) showed that published deterrence estimates were fragile and often reversed sign under small changes in method.",
+   "US states without the death penalty have had murder rates consistently at or below those of states with it."
+  ],
+  "src": [
+   "National Research Council, 'Deterrence and the Death Penalty', 2012",
+   "Donohue and Wolfers, 'Uses and Abuses of Empirical Evidence in the Death Penalty Debate', Stanford Law Review, 2005",
+   "Dezhbakhsh, Rubin and Shepherd, American Law and Economics Review, 2003"
+  ]
+ },
+ {
+  "id": "p-innocent",
+  "s": "The claim is that among the more than 1,500 people executed in the US since 1976, at least one did not commit the crime. Reasoning in probabilities ([[r-degrees]]) makes this likely: more than 190 people sentenced to death have later been exonerated, a 2014 study estimated that over 4% of death-sentenced defendants are innocent, and case reviews usually stop after execution. With so many executions and that error rate, at least one wrongful execution is very likely. The number is 90, not higher, because no executed person has been officially exonerated, and each specific case remains disputed.",
+  "for": [
+   "Gross et al. (2014) in PNAS estimated that at least 4.1% of defendants sentenced to death in the US are innocent.",
+   "Cameron Todd Willingham was executed in Texas in 2004 for an arson murder; later expert reviews found the fire science used against him was invalid.",
+   "Carlos DeLuna, executed in Texas in 1989, was the subject of a Columbia Law School investigation that pointed to another man with the same first name."
+  ],
+  "against": [
+   "No court or government has formally declared any executed person innocent, partly because cases are rarely reopened after death.",
+   "Defenders of specific convictions, including Texas officials in the Willingham case, maintain the evidence of guilt was sufficient."
+  ],
+  "src": [
+   "Gross, O'Brien, Hu and Kennedy, 'Rate of false conviction of criminal defendants who are sentenced to death', PNAS, 2014",
+   "Liebman et al., 'Los Tocayos Carlos: An Anatomy of a Wrongful Execution', Columbia Human Rights Law Review, 2012",
+   "Death Penalty Information Center, exoneration data"
+  ]
+ },
+ {
+  "id": "p-guns",
+  "s": "The claim is that in places and households with more guns, more people die by gunshot, and that the clearest link is with suicide. A gun makes suicide attempts far more often fatal than most other methods, and many suicidal crises are brief, so access matters. Studies comparing US states, countries and individual households consistently find this link, and the suicide link survives adjustment for mental illness. The evidence passes the usual tests of science ([[r-science]]). The number is 90, not higher, because the evidence is mostly observational, and the link to homicide is weaker and more contested than the link to suicide.",
+  "for": [
+   "Anglemyer, Horvath and Rutherford (2014), a meta-analysis in Annals of Internal Medicine, found access to firearms roughly tripled the odds of suicide.",
+   "Studdert et al. (2020) followed 26 million Californians and found handgun owners had far higher rates of firearm suicide than non-owners.",
+   "Miller, Azrael and Hemenway found US states with higher gun ownership have higher firearm suicide rates, while non-firearm suicide rates are similar."
+  ],
+  "against": [
+   "Gun ownership may track rural life, isolation and other risks, so observational studies cannot fully rule out confounding.",
+   "Countries such as Switzerland combine high gun ownership with relatively low gun homicide, showing culture and regulation shape the link."
+  ],
+  "src": [
+   "Anglemyer, Horvath and Rutherford, Annals of Internal Medicine, 2014",
+   "Studdert et al., 'Handgun Ownership and Suicide in California', New England Journal of Medicine, 2020",
+   "RAND Corporation, 'The Science of Gun Policy'"
+  ]
+ },
+ {
+  "id": "p-immcrime",
+  "s": "The claim is that immigrants in the US, including those here illegally, are arrested, convicted or imprisoned at lower rates than people born in the US. It concerns rates, not totals. Texas records immigration status of arrested people in unusual detail, and its data show lower conviction rates for both legal and undocumented immigrants. Census data on incarceration show the same gap for well over a century. The number is 85, not higher, because national data on undocumented status are incomplete, rates differ by group and offense, and deportation may remove some offenders from the counts. The economic effects of immigration ([[x-immigration]]) are a separate question.",
+  "for": [
+   "Light, He and Robey (2020) in PNAS found undocumented immigrants in Texas had lower felony arrest rates than native-born citizens.",
+   "Cato Institute analyses by Nowrasteh of Texas Department of Public Safety data found lower conviction rates for both illegal and legal immigrants than for natives.",
+   "Abramitzky et al. (2023) found immigrant men have had lower incarceration rates than US-born men for about 150 years."
+  ],
+  "against": [
+   "Most US jurisdictions outside Texas do not record immigration status, so national estimates for undocumented immigrants rely on indirect methods.",
+   "Rates vary by country of origin, age and offense, so some groups or specific crimes may not follow the overall pattern."
+  ],
+  "src": [
+   "Light, He and Robey, 'Comparing crime rates between undocumented immigrants, legal immigrants, and native-born US citizens in Texas', PNAS, 2020",
+   "Nowrasteh, Cato Institute reports on Texas criminal conviction data",
+   "Abramitzky, Boustan, Jacome, Perez and Torres, 'Law-Abiding Immigrants', NBER Working Paper, 2023"
+  ]
+ },
+ {
+  "id": "p-drugs",
+  "s": "The claim is that removing criminal penalties for possessing small amounts of drugs, while sales stay illegal, does not cause a large rise in how many people use them. It concerns use, not overdoses or public disorder. Portugal decriminalized in 2001 without a large rise in use, and studies of cannabis decriminalization find small effects. Applying ordinary scientific standards ([[r-science]]) is hard here because policies often change alongside treatment funding or drug supply. The claim is more likely than not but contested: Oregon's 2020 Measure 110 coincided with the fentanyl surge and was rolled back in 2024, and its effects on use are poorly measured.",
+  "for": [
+   "After Portugal decriminalized all drugs in 2001 and expanded treatment, surveys showed no large rise in use, while problem use and HIV infections among users fell (Hughes and Stevens 2010).",
+   "Studies of US states that decriminalized cannabis in the 1970s found little or no increase in use.",
+   "Degenhardt et al. (2008), using WHO surveys in 17 countries, found US drug use among the highest despite its punitive policies."
+  ],
+  "against": [
+   "Portugal's reform came with major treatment investment, so it may not isolate the effect of decriminalization, and some Portuguese cities reported more visible drug use in the 2020s.",
+   "Oregon rolled back Measure 110 in 2024 amid public concern over drug use and overdoses, though studies disagree on whether it raised deaths beyond the fentanyl trend."
+  ],
+  "src": [
+   "Hughes and Stevens, 'What Can We Learn from the Portuguese Decriminalization of Illicit Drugs?', British Journal of Criminology, 2010",
+   "Degenhardt et al., PLoS Medicine, 2008",
+   "Greenwald, 'Drug Decriminalization in Portugal', Cato Institute, 2009"
+  ]
+ },
+ {
+  "id": "p-prison",
+  "s": "The claim compares incarceration rates, people in prisons and jails per 100,000 residents, across wealthy democracies. The US rate has been roughly 500 to 750 per 100,000 since the 1990s, while rates in Western Europe, Canada, Japan and Australia mostly fall between about 40 and 200. Official statistics compiled by independent bodies agree on the gap, and it is far larger than any measurement error, so the expert consensus is easy to trust ([[r-consensus]]). The number is 99 rather than higher only to allow for quirks of definition, such as which detainees are counted.",
+  "for": [
+   "The World Prison Brief lists a US rate of over 500 per 100,000, compared with about 140 in England and Wales and about 70 in Germany.",
+   "The National Research Council (2014) found the US incarceration rate more than quadrupled after the early 1970s, far above comparable nations.",
+   "US Bureau of Justice Statistics counts of prisoners and jail inmates confirm the US figures independently."
+  ],
+  "against": [
+   "US rates have fallen since about 2008, so the gap is narrowing, though it remains several-fold.",
+   "A few countries, such as El Salvador, now have higher rates, but they are not usually counted as wealthy democracies."
+  ],
+  "src": [
+   "World Prison Brief, Institute for Crime and Justice Policy Research",
+   "National Research Council, 'The Growth of Incarceration in the United States', 2014",
+   "US Bureau of Justice Statistics, Correctional Populations in the United States"
+  ]
+ },
+ {
+  "id": "p-nukes",
+  "s": "The claim is that the threat of nuclear destruction is a major reason the great powers have avoided full-scale war with each other since 1945, the longest such stretch in centuries. If concentrated power is often used recklessly ([[p-power]]), the certainty of catastrophic retaliation is a strong restraint even on reckless leaders. The idea is plausible and widely held, so the claim is more likely than not. It is contested, at 60, because there is only one postwar period to observe, and other changes, such as economic integration, the spread of democracy and the memory of two world wars, could explain the peace.",
+  "for": [
+   "Nuclear-armed rivals have repeatedly stepped back from escalation, as in the Cuban Missile Crisis of 1962 and the Soviet-Chinese border clashes of 1969.",
+   "Gaddis's 'The Long Peace' (1986) argued nuclear deterrence was central to stability between the superpowers.",
+   "Declassified records of Cold War crises show leaders' fear of nuclear war shaped their decisions."
+  ],
+  "against": [
+   "Mueller (1989) argued the great powers were already deterred by the horrors of conventional war, making nuclear weapons largely irrelevant to the peace.",
+   "The US and China fought directly in Korea, nuclear-armed India and Pakistan fought at Kargil in 1999, and several near misses suggest deterrence could fail."
+  ],
+  "src": [
+   "Gaddis, 'The Long Peace', International Security, 1986",
+   "Mueller, 'Retreat from Doomsday: The Obsolescence of Major War', 1989",
+   "Sagan and Waltz, 'The Spread of Nuclear Weapons: A Debate', 1995"
+  ]
+ },
+ {
+  "id": "p-debtfuture",
+  "s": "The claim is that governments run deficits most years, not only in recessions or wars, and leave growing debts that later taxpayers must service. The first part is plain fact: most rich countries have run deficits in nearly every year for decades. Elected leaders gain from spending now and can pass costs to people too young to vote or not yet born, whose interests still matter morally ([[v-future]]). Whether this burden actually harms them depends on [[x-debt]]. The number is 85, not higher, because debt that funds lasting investments, or that stays cheap when interest rates are low, may not be a net burden.",
+  "for": [
+   "The US federal government has run a deficit in every year since 1970 except 1998 to 2001.",
+   "The Congressional Budget Office projects US federal debt held by the public will keep rising as a share of GDP under current law.",
+   "Buchanan and Wagner's 'Democracy in Deficit' (1977) explained how politicians gain from deficits because voters see benefits now and costs later."
+  ],
+  "against": [
+   "Future generations also inherit the government bonds and the roads, research and institutions that debt paid for, so the net transfer is unclear.",
+   "Blanchard (2019) argued that when interest rates stay below growth rates, debt can be rolled over without a large burden on later taxpayers."
+  ],
+  "src": [
+   "Congressional Budget Office, 'The Long-Term Budget Outlook'",
+   "Buchanan and Wagner, 'Democracy in Deficit', 1977",
+   "Blanchard, 'Public Debt and Low Interest Rates', American Economic Review, 2019"
+  ]
+ }
+]

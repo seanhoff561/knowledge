@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>beliefs</title>
+<style>
+:root{
+  --bg:#0e0f11;--bg2:#141619;--bg3:#1b1e22;--bg4:#23262b;
+  --line:#23262b;--line2:#2f333a;
+  --ink:#e7e6e1;--ink2:#b8bbc0;--mut:#80868f;--mut2:#5d636b;
+  --blue:#5aaae8;--warm:#e87650;--gold:#c9a14a;
+  --serif:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:#2d4a63}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:52px;padding:0 20px;background:rgba(14,15,17,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.2px;flex:none}
+.brand i{font-style:normal;color:var(--blue)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:6px 10px;border-radius:6px;color:var(--mut);font-size:14px;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);background:var(--bg3)}
+.view{display:none}
+.view.on{display:block}
+.mut{color:var(--mut)}
+.loading{padding:80px 20px;text-align:center;color:var(--mut)}
+
+/* intro */
+.intro{max-width:700px;margin:0 auto;padding:64px 22px 96px}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:48px;line-height:1.05;margin:0 0 10px;letter-spacing:-.5px}
+.intro .lede{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--ink2);margin:0 0 36px}
+.intro h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:48px 0 14px}
+.intro p{font-size:16.5px;line-height:1.72;color:var(--ink2);margin:0 0 16px}
+.intro p b{color:var(--ink);font-weight:600}
+.pull{border-left:2px solid var(--blue);padding:4px 0 4px 18px;margin:28px 0}
+.pull p{color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat b{display:block;font-size:22px;font-weight:500;color:var(--ink)}
+.stat span{font-size:12.5px;color:var(--mut)}
+.stat.ok b{color:#7cc99a}
+.start{display:block;margin:8px 0 0;padding:22px 22px 20px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);transition:border-color .15s}
+.start:hover{border-color:var(--blue)}
+.start .k{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.start .s{font-family:var(--serif);font-size:24px;line-height:1.3;margin:8px 0 6px}
+.start .pp{font-size:28px;font-weight:500}
+.thread{margin:14px 0 0;padding:0;list-style:none;counter-reset:t}
+.thread li{counter-increment:t;border-bottom:1px solid var(--line)}
+.thread a{display:flex;gap:14px;align-items:baseline;padding:10px 2px}
+.thread a:hover .tx{color:var(--ink)}
+.thread a::before{content:counter(t);color:var(--mut2);font-size:12px;width:14px;flex:none}
+.thread .pp{width:54px;flex:none;font-variant-numeric:tabular-nums;font-weight:500}
+.thread .tx{color:var(--ink2)}
+.scale{height:8px;border-radius:4px;margin:6px 0 6px;background:linear-gradient(90deg,#e87650,#c8987e 25%,#a3a7ad 50%,#87a9c6 75%,#5aaae8)}
+.scalel{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.defs{display:grid;grid-template-columns:120px 1fr;gap:8px 18px;margin:14px 0 0;font-size:14.5px}
+.defs dt{color:var(--ink);font-weight:500}
+.defs dd{margin:0;color:var(--ink2)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.catc{display:block;padding:14px 14px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);transition:border-color .15s}
+.catc:hover{border-color:var(--line2);background:var(--bg3)}
+.catc .n{font-weight:500;font-size:14.5px}
+.catc .d{font-size:12.5px;color:var(--mut);margin:3px 0 10px;line-height:1.4}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;display:block}
+.foot{margin-top:56px;font-size:13px;color:var(--mut)}
+
+/* index */
+.ix{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.fl{position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow-y:auto;padding:22px 18px 40px 22px;border-right:1px solid var(--line);scrollbar-width:thin}
+.fl h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:20px 0 8px}
+.fl h4:first-child{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line2);background:transparent;border-radius:14px;text-align:left;padding:3px 10px;font-size:12.5px;color:var(--ink2);line-height:1.5}
+.chip:hover{border-color:var(--mut2);color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .c{color:var(--mut);margin-left:4px;font-size:11.5px}
+.chip.on .c{color:#555}
+.clr{margin-top:22px;background:none;border:0;color:var(--mut);padding:0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.clr:hover{color:var(--ink)}
+.ixm{padding:22px 28px 80px;min-width:0}
+.ixh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;outline:none}
+.search:focus{border-color:var(--mut2)}
+.sel{background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;outline:none}
+#ftog{display:none;background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:8px 12px}
+.cnt{font-size:13px;color:var(--mut);margin:14px 0 6px}
+.gh{position:sticky;top:52px;z-index:2;background:var(--bg);padding:26px 0 8px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px}
+.gh:first-child{padding-top:6px}
+.gh b{font-family:var(--serif);font-weight:400;font-size:21px}
+.gh span{color:var(--mut);font-size:13px}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:11px 4px;border-bottom:1px solid var(--line);align-items:start}
+.row:hover{background:var(--bg2)}
+.row:hover .rt{color:#fff}
+.rp{font-variant-numeric:tabular-nums;font-weight:500;font-size:15px;line-height:1.4;padding-top:1px}
+.rb{display:block;height:3px;background:var(--bg4);border-radius:2px;margin-top:5px;width:46px;overflow:hidden}
+.rb i{display:block;height:100%}
+.rt{color:var(--ink);font-size:15.5px;line-height:1.45}
+.rm{font-size:12.5px;color:var(--mut);margin-top:2px}
+.rm .y{color:var(--ink2)}
+.empty{padding:50px 0;color:var(--mut)}
+
+/* graph */
+#v-graph.on{height:calc(100vh - 52px);height:calc(100dvh - 52px);position:relative;overflow:hidden}
+#gwrap{position:absolute;inset:0}
+#gsvg{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#gsvg:active{cursor:grabbing}
+.e{stroke-width:1;fill:none}
+.e-imp{stroke:#7f95ab;stroke-opacity:.5}
+.e-bld{stroke:#4f5660;stroke-opacity:.55}
+.e-ex,.e-not{stroke:#e87650;stroke-opacity:.6;stroke-dasharray:3 3}
+.e-con{stroke:#c9a14a;stroke-opacity:.5;stroke-dasharray:1 3}
+#gsvg.no-imp .e-imp,#gsvg.no-bld .e-bld,#gsvg.no-ex .e-ex,#gsvg.no-ex .e-not,#gsvg.no-con .e-con{display:none}
+.n{stroke:var(--bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+.nl{fill:var(--ink2);pointer-events:none;display:none;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#gsvg.zl .nl{display:block}
+.cl{fill:var(--ink2);font-size:13px;cursor:pointer;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;letter-spacing:.02em}
+.cl:hover,.cl.on{fill:#fff}
+#gsvg.hl .n:not(.on){opacity:.12}
+#gsvg.hl .e:not(.on){stroke-opacity:.04}
+#gsvg.hl .e.on{stroke-opacity:.95;stroke-width:1.5}
+#gsvg.hl .nl.on{display:block;fill:#fff}
+#gsvg .n.dim{opacity:.1}
+#gsvg .e.dim{stroke-opacity:.03}
+#gsvg .nl.dim{display:none}
+.n.foc{stroke:#fff;stroke-width:2}
+.gctl{position:absolute;left:16px;top:14px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 32px)}
+.gctl .chip{background:rgba(14,15,17,.85)}
+.gctl .chip.on{background:var(--ink)}
+.gctl .chip i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px;position:relative;top:-1px}
+.glg{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--mut);background:rgba(14,15,17,.85);padding:8px 10px;border-radius:8px;width:230px}
+.glg .scale{height:6px;margin:4px 0}
+.ghint{position:absolute;right:16px;bottom:14px;font-size:12px;color:var(--mut2);text-align:right;max-width:280px}
+.gerr{padding:80px 20px;text-align:center;color:var(--mut)}
+
+/* spectrum */
+.sp{max-width:1100px;margin:0 auto;padding:30px 24px 80px}
+.vh h1{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 6px}
+.vh p{color:var(--ink2);margin:0 0 6px;max-width:720px}
+.sax{position:sticky;top:52px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:block;margin-top:18px}
+.sax text{fill:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums}
+.srow{border-bottom:1px solid var(--line);padding:10px 0 4px}
+.sl{font-size:13.5px;color:var(--ink2)}
+.sl span{color:var(--mut2);margin-left:6px;font-size:12px}
+.srow svg{display:block}
+.sg{stroke:var(--line);stroke-width:1}
+.sg.mid{stroke:var(--line2)}
+.sd{stroke:var(--bg);stroke-width:1.2;cursor:pointer}
+.sd:hover{stroke:#fff}
+.sm{fill:none;stroke:#fff;stroke-width:1.3;pointer-events:none}
+.sml{stroke:#ffffff;stroke-opacity:.35;stroke-width:1;pointer-events:none}
+.tg{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2);margin-top:6px;cursor:pointer}
+
+/* yours */
+.yo{max-width:760px;margin:0 auto;padding:30px 22px 90px}
+.card{border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:22px;margin:22px 0}
+.card .k{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.card .s{font-family:var(--serif);font-size:23px;line-height:1.35;margin:8px 0 16px}
+.slider{display:flex;align-items:center;gap:12px}
+.slider input[type=range]{flex:1;accent-color:var(--blue)}
+.num{width:78px;background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font-weight:500;font-size:14px}
+.btn.g{background:transparent;color:var(--ink2);border:1px solid var(--line2)}
+.btn:hover{filter:brightness(1.1)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.reveal{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink2)}
+.reveal b{font-weight:500}
+.yh{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:40px 0 10px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);align-items:center}
+.drow:hover{background:var(--bg2)}
+.dv{font-size:13px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.dv b{font-weight:500}
+.bad{padding:12px 14px;border:1px solid #4a2c22;background:#1a1311;border-radius:8px;margin:8px 0;color:var(--ink2);font-size:14.5px}
+.bad a{color:var(--ink);border-bottom:1px solid var(--mut2)}
+.good{color:#7cc99a}
+
+/* article panel */
+#panel{position:fixed;top:52px;right:0;bottom:0;width:min(600px,100%);background:var(--bg2);border-left:1px solid var(--line2);z-index:30;overflow-y:auto;transform:translateX(102%);transition:transform .22s ease,visibility .22s;visibility:hidden;box-shadow:-20px 0 40px rgba(0,0,0,.35);overscroll-behavior:contain}
+#panel.open{transform:none;visibility:visible}
+.ph{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:10px 14px 10px 26px;background:rgba(20,22,25,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.crumb{font-size:13px;color:var(--mut);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb:hover{color:var(--ink)}
+.ib{width:32px;height:32px;border-radius:6px;border:0;background:transparent;color:var(--ink2);font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ib:hover{background:var(--bg4);color:var(--ink)}
+.ib.off{opacity:.25;pointer-events:none}
+.art{padding:22px 26px 60px}
+.art h1{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.28;margin:0 0 18px;letter-spacing:-.2px}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bp{font-size:44px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.bl{color:var(--mut);font-size:14px}
+.trk{position:relative;height:22px;margin:12px 0 4px}
+.trk .ln{position:absolute;left:0;right:0;top:10px;height:2px;border-radius:1px;background:linear-gradient(90deg,#e87650,#a3a7ad 50%,#5aaae8);opacity:.35}
+.trk .tk{position:absolute;top:6px;width:1px;height:10px;background:var(--line2)}
+.trk .mk{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--bg2)}
+.trk .my{position:absolute;top:2px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:1.5px solid #fff;opacity:.8}
+.trkl{position:relative;height:14px;font-size:10.5px;color:var(--mut2)}
+.trkl span{position:absolute;transform:translateX(-50%)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px}
+.tag{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:2px 9px;color:var(--ink2);cursor:help}
+.tag.g-E{border-color:#2f5a44;color:#8fd0aa}
+.tag.g-S{border-color:#2d4b63;color:#8cbfe6}
+.tag.g-C{border-color:#5e4a26;color:#d8b46a}
+.tag.g-U{border-color:#4a3f5e;color:#b9a6dd}
+.mean{font-size:13px;color:var(--mut);margin:6px 0 0;line-height:1.5}
+.sum{font-family:var(--serif);font-size:18px;line-height:1.66;color:var(--ink);margin:22px 0 0}
+.art a.bl,.reveal a.bl{color:#8cc3ee;border-bottom:1px solid rgba(140,195,238,.3)}
+.art a.bl:hover{border-bottom-color:#8cc3ee}
+.art h3{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:30px 0 10px}
+.ev{margin:0;padding:0;list-style:none}
+.ev li{position:relative;padding:6px 0 6px 18px;color:var(--ink2);font-size:15px;line-height:1.55}
+.ev li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%}
+.ev.for li::before{background:var(--blue)}
+.ev.ag li::before{background:var(--warm)}
+.cg{margin:0 0 14px}
+.cg .h{font-size:13px;color:var(--ink2);margin:0 0 4px}
+.cg .h span{color:var(--mut2)}
+.cx{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:7px 8px;border-radius:6px;align-items:baseline}
+.cx:hover{background:var(--bg3)}
+.cx .pp{font-variant-numeric:tabular-nums;font-weight:500;font-size:14px}
+.cx .t{font-size:14.5px;color:var(--ink);line-height:1.45}
+.cx .ok{font-size:11.5px;color:#7cc99a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cx .ok.x{color:var(--warm)}
+.src{margin:0;padding-left:20px;color:var(--ink2);font-size:14px}
+.src li{padding:3px 0}
+.mine{margin-top:6px}
+.mine .cmp{font-size:13.5px;color:var(--ink2);margin-top:8px;min-height:20px}
+.pact{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+
+#tip{position:fixed;z-index:50;pointer-events:none;max-width:330px;background:#1d2024;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13.5px}
+#tip .tp{font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+#tip .tt{color:var(--ink);line-height:1.4;margin-top:2px}
+#tip .tm{color:var(--mut);font-size:12px;margin-top:5px}
+#tip .tx{color:var(--ink2);font-size:12.5px;margin-top:6px;line-height:1.45}
+
+@media (max-width:860px){
+  .ix{grid-template-columns:minmax(0,1fr)}
+  .fl{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px 18px 18px}
+  .fl.open{display:block}
+  #ftog{display:block}
+  .ixm{padding:16px 16px 80px}
+}
+@media (max-width:700px){
+  .top{padding:0 12px;gap:10px}
+  #panel{top:0;width:100%;border-left:0}
+  .art{padding:18px 18px 60px}
+  .art h1{font-size:24px}
+  .ph{padding-left:18px}
+  .intro{padding:40px 18px 80px}
+  .intro h1{font-size:38px}
+  .defs{grid-template-columns:1fr;gap:2px 0}
+  .defs dd{margin-bottom:10px}
+  .drow{grid-template-columns:1fr}
+  .dv{text-align:left}
+  .ghint{display:none}
+  .gh span{display:none}
+  .sp{padding:24px 14px 80px}
+  .yo{padding:24px 16px 80px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#intro">beliefs</a>
+  <nav id="nav">
+    <a href="#intro" data-v="intro">Introduction</a>
+    <a href="#index" data-v="index">Index</a>
+    <a href="#graph" data-v="graph">Graph</a>
+    <a href="#spectrum" data-v="spectrum">Spectrum</a>
+    <a href="#yours" data-v="yours">Yours</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="v-intro" class="view"><div class="loading">Loading…</div></section>
+
+  <section id="v-index" class="view">
+    <div class="ix">
+      <aside class="fl" id="fl"></aside>
+      <div class="ixm">
+        <div class="ixh">
+          <input id="q" class="search" type="search" placeholder="Search statements and reasoning" autocomplete="off">
+          <select id="sort" class="sel" aria-label="Sort">
+            <option value="chain">Reasoning order</option>
+            <option value="hi">Most likely first</option>
+            <option value="lo">Least likely first</option>
+            <option value="unc">Most uncertain first</option>
+            <option value="conn">Most connected first</option>
+            <option value="az">A to Z</option>
+            <option value="dis">Where I disagree most</option>
+          </select>
+          <button id="ftog">Filters</button>
+        </div>
+        <div class="cnt" id="cnt"></div>
+        <div id="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-graph" class="view">
+    <div id="gwrap">
+      <svg id="gsvg"></svg>
+      <div class="gctl" id="gctl"></div>
+      <div class="glg">
+        <div>Colour: probability true</div>
+        <div class="scale"></div>
+        <div class="scalel"><span>0%</span><span>50%</span><span>100%</span></div>
+        <div style="margin-top:4px">Size: number of connections</div>
+      </div>
+      <div class="ghint">Hover a point to trace its links. Click to read it. Click a category name to isolate it. Scroll to zoom.</div>
+    </div>
+  </section>
+
+  <section id="v-spectrum" class="view">
+    <div class="sp">
+      <div class="vh">
+        <h1>Spectrum</h1>
+        <p>Every belief, one line per category, placed by how likely it is. The scale is in log-odds, so 90% → 99% → 99.9% get equal room: each step means ten times more confidence. Hover for the statement, click to read it.</p>
+        <label class="tg" id="smineL"><input type="checkbox" id="smine"> Show my own estimates as rings</label>
+      </div>
+      <div id="spec"></div>
+    </div>
+  </section>
+
+  <section id="v-yours" class="view"><div class="yo" id="yo"></div></section>
+</main>
+
+<aside id="panel" aria-label="Belief"></aside>
+<div id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('beliefs.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('beliefs.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+let D, B = {}, ORDER = [], CAT = {}, OUT = {}, INC = {}, NB = {}, DEG = {}, CONS = [], NLINKS = 0;
+let mine = store.get('mine', {});
+const saveMine = () => store.set('mine', mine);
+
+const GN = {E: 'Settled', S: 'Supported', C: 'Contested', U: 'Open'};
+const KN = {empirical: 'Empirical', historical: 'Historical', philosophical: 'Philosophical', moral: 'Moral', forecast: 'Forecast'};
+const PL = {empirical: 'probability true', historical: 'probability it happened', philosophical: 'credence', moral: 'expected agreement on reflection', forecast: 'probability it happens'};
+const BANDS = [['under 1%', 0, 1], ['1–10', 1, 10], ['10–40', 10, 40], ['40–60', 40, 60], ['60–90', 60, 90], ['90–99', 90, 99], ['99+', 99, 101]];
+
+const fmt = p => p >= 99.95 ? '>99.9%' : p <= 0.05 ? '<0.1%' : (p < 1 || p > 99) ? (+p.toFixed(1)) + '%' : Math.round(p) + '%';
+const lg = p => { const q = Math.min(Math.max(p / 100, 1e-5), 1 - 1e-5); return Math.log(q / (1 - q)); };
+function pc(p) {
+  const x = Math.max(-1, Math.min(1, lg(p) / 6.9));
+  const t = Math.pow(Math.abs(x), .7);
+  const a = [163, 167, 173], b = x < 0 ? [232, 118, 80] : [90, 170, 232];
+  return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+}
+const short = t => String(t).replace(/\.$/, '');
+const plain = s => String(s || '').replace(/\[\[([A-Za-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, txt) => txt || (B[id] ? short(B[id].t) : id));
+const linkify = s => esc(s).replace(/\[\[([A-Za-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, txt) =>
+  B[id] ? `<a class="bl" href="#${id}">${txt || esc(short(B[id].t))}</a>` : (txt || esc(id)));
+function oddsText(u, p) {
+  const d = lg(u) - lg(p), r = Math.exp(Math.abs(d));
+  if (r < 1.3) return 'close to this document';
+  return `your odds are ${r < 10 ? r.toFixed(1) : Math.round(r).toLocaleString()}× ${d > 0 ? 'higher' : 'lower'} than this document's`;
+}
+function check(t, a, b, P, tol) {
+  const x = P(a), y = P(b);
+  if (x == null || y == null) return null;
+  if (t === 'imp') return x <= y + tol;
+  if (t === 'ex') return x + y <= 100 + tol;
+  if (t === 'not') return Math.abs(x + y - 100) <= tol + 1e-9;
+  return null;
+}
+const docP = id => B[id] ? B[id].p : null;
+const myP = id => mine[id] == null ? null : mine[id];
+
+/* ---------- tooltip ---------- */
+const tip = $('#tip');
+function moveTip(e) {
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 16;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = Math.max(8, y) + 'px';
+}
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+function hideTip() { tip.hidden = true; }
+function tipFor(id, more) {
+  const b = B[id];
+  let h = `<div class="tp" style="color:${pc(b.p)}">${fmt(b.p)}</div><div class="tt">${esc(b.t)}</div><div class="tm">${esc(CAT[b.c].n)} · ${GN[b.g]}${myP(id) != null ? ' · you: ' + fmt(myP(id)) : ''}</div>`;
+  if (more && b.s) { const s = plain(b.s); h += `<div class="tx">${esc(s.length > 190 ? s.slice(0, 187).replace(/\s+\S*$/, '') + '…' : s)}</div>`; }
+  return h;
+}
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return;
+  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a');
+  if (!a) return;
+  const id = (a.getAttribute('href') || '').slice(1);
+  if (B[id]) showTip(e, tipFor(id, true));
+});
+document.addEventListener('pointermove', e => { if (!tip.hidden) moveTip(e); });
+document.addEventListener('pointerout', e => {
+  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a, .sd');
+  if (a && !a.contains(e.relatedTarget)) hideTip();
+});
+
+/* ---------- data ---------- */
+fetch('data/beliefs.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(err => {
+  $('#v-intro').innerHTML = '<div class="loading">Could not load the belief data (' + esc(err.message) + ').</div>';
+  $('#v-intro').classList.add('on');
+});
+
+function init(data) {
+  D = data;
+  for (const c of D.cats) CAT[c.id] = c;
+  for (const it of D.items) { B[it.id] = it; ORDER.push(it.id); OUT[it.id] = []; INC[it.id] = []; NB[it.id] = new Set(); }
+  for (const it of D.items) for (const [t, o] of (it.r || [])) {
+    if (!B[o]) continue;
+    OUT[it.id].push([t, o]); INC[o].push([t, it.id]); NLINKS++;
+    NB[it.id].add(o); NB[o].add(it.id);
+    if (t === 'imp' || t === 'ex' || t === 'not') CONS.push([t, it.id, o]);
+  }
+  for (const id of ORDER) DEG[id] = NB[id].size;
+  $$('.scale').forEach(() => {});
+  buildIntro();
+  buildFilters();
+  window.addEventListener('hashchange', route);
+  route();
+}
+
+/* ---------- routing ---------- */
+const VIEWS = ['intro', 'index', 'graph', 'spectrum', 'yours'];
+let view = null, openId = null, pendingFocus = null;
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let v = view;
+  if (VIEWS.includes(h)) { v = h; openId = null; }
+  else if (B[h]) { openId = h; if (!v) v = 'index'; }
+  else { v = 'intro'; openId = null; }
+  hideTip();
+  if (v !== view) showView(v);
+  else if (v === 'index') renderList();
+  else if (v === 'yours') renderYours();
+  else if (v === 'graph' && pendingFocus) { G && G.focus(pendingFocus); pendingFocus = null; }
+  renderPanel();
+}
+function showView(v) {
+  view = v;
+  for (const x of VIEWS) $('#v-' + x).classList.toggle('on', x === v);
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  if (!openId) window.scrollTo(0, 0);
+  if (v === 'index') renderList();
+  if (v === 'graph') { buildGraph(); if (pendingFocus && G) { G.focus(pendingFocus); pendingFocus = null; } }
+  if (v === 'spectrum') drawSpec();
+  if (v === 'yours') renderYours();
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]');
+  if (c && c.tagName === 'A') { F.cats = [c.dataset.cat]; F.q = ''; $('#q').value = ''; saveF(); syncChips(); if (view === 'index' && !openId) { renderList(); window.scrollTo(0, 0); } }
+  const g = e.target.closest('[data-graph]');
+  if (g) { e.preventDefault(); pendingFocus = g.dataset.graph; location.hash = 'graph'; }
+  if (e.target.closest('#pclose')) { location.hash = view || 'index'; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && openId) location.hash = view || 'index';
+  if (e.key === '/' && view === 'index' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); }
+});
+
+/* ---------- intro ---------- */
+function buildIntro() {
+  const n = ORDER.length;
+  const ok = CONS.filter(([t, a, b]) => check(t, a, b, docP, 1e-9)).length;
+  const first = B['r-sim'] || B[ORDER[0]];
+  const thread = ORDER.filter(id => B[id].c === first.c && id !== first.id).slice(0, 6);
+  const grades = {E: 0, S: 0, C: 0, U: 0}; ORDER.forEach(id => grades[B[id].g]++);
+  $('#v-intro').innerHTML = `<div class="intro">
+<h1>beliefs</h1>
+<p class="lede">The questions that matter most, each with an honest number, and every number connected to the others.</p>
+
+<p>Everyone lives by a set of beliefs: whether there is a God, how the world came to be, what makes a society work, what is right, what the future holds. Most of us hold them as all-or-nothing, absorbed from family, friends, and the mood of the moment, and we rarely check whether they fit together or what the evidence says.</p>
+<p>This document tries to do the opposite. It states ${n} of the most important claims plainly, gives each one a <b>probability of being true</b>, and shows the evidence and reasoning behind every number: the strongest case for, the strongest case against, and the more basic beliefs each one rests on.</p>
+
+<h2>Why it matters</h2>
+<p><b>Numbers instead of yes and no.</b> “Probably” hides a lot. A claim at 60% and a claim at 99.9% deserve very different confidence, and treating both as simply “true” is how careful people end up confidently wrong. Numbers make beliefs comparable, checkable, and correctable, and they let you change your mind a little instead of all at once.</p>
+<p><b>Beliefs come in chains.</b> If you are fairly sure of something, you cannot be less sure of what it logically requires. Every belief here links to what it rests on, what it implies, and what it rules out, and that arithmetic is checked automatically. The chains move in small steps, so no number depends on a leap.</p>
+<p><b>Evidence over identity.</b> On the hardest questions people tend to believe what their group believes. The aim here is the view an informed, impartial person would reach by weighing everything consistently, and it is laid out so you can see exactly where you would part ways with it and why.</p>
+
+<div class="pull"><p>Treat this as a reference point, not a creed. The numbers are estimates from current evidence and will be wrong in places. But if your own confidence on a question strays far from the number here, in either direction, take that gap seriously: try to keep your personal doubts and certainties within reach of this document, and move away from it only for a reason that would persuade someone who did not share your starting point.</p></div>
+
+<p>Doubt and conviction are often driven by fear, hope, loneliness, or loyalty rather than evidence. That is human, and nothing to be ashamed of. Having a careful, explicit baseline is what lets you notice when it is happening.</p>
+
+<div class="stats">
+  <div class="stat"><b>${n}</b><span>beliefs</span></div>
+  <div class="stat"><b>${NLINKS}</b><span>links between them</span></div>
+  <div class="stat ok"><b>${ok} / ${CONS.length}</b><span>logical constraints satisfied</span></div>
+  <div class="stat"><b>${D.cats.length}</b><span>categories</span></div>
+</div>
+
+<h2>Start here</h2>
+<a class="start" href="#${first.id}">
+  <div class="k">The first question</div>
+  <div class="s">${esc(first.t)}</div>
+  <div class="pp" style="color:${pc(first.p)}">${fmt(first.p)}</div>
+</a>
+<p style="margin-top:16px">It is a good place to begin because it questions everything at once. Follow the thread and it leads, one small step at a time, through what we can know, what minds are, whether there is a God, how the universe and life began, what happened in history, and how to live and govern well.</p>
+<ol class="thread">${thread.map(id => `<li><a href="#${id}"><span class="pp" style="color:${pc(B[id].p)}">${fmt(B[id].p)}</span><span class="tx">${esc(B[id].t)}</span></a></li>`).join('')}</ol>
+
+<h2>Reading the numbers</h2>
+<div class="scale"></div>
+<div class="scalel"><span>almost certainly false</span><span>a coin flip</span><span>almost certainly true</span></div>
+<p style="margin-top:16px">A number means slightly different things for different kinds of claim:</p>
+<dl class="defs">${Object.keys(KN).map(k => `<dt>${KN[k]}</dt><dd>${esc(D.kinds[k] || '')}</dd>`).join('')}</dl>
+<p style="margin-top:18px">Each belief also has a grade for how firm the evidence is, separate from how likely it is. A claim can be 50% and settled (a fair coin) or 50% and wide open.</p>
+<dl class="defs">${Object.keys(GN).map(g => `<dt>${GN[g]} <span class="mut">(${grades[g]})</span></dt><dd>${esc((D.grades[g] || '').replace(/^[^:]*:\s*/, ''))}</dd>`).join('')}</dl>
+
+<h2>How the links work</h2>
+<dl class="defs">
+  <dt>Implies</dt><dd>If A is true, B must be. So A can never be more likely than B.</dd>
+  <dt>Excludes</dt><dd>A and B cannot both be true. So their numbers add to at most 100%.</dd>
+  <dt>Opposite</dt><dd>Exactly one of A and B is true. So their numbers add to exactly 100%.</dd>
+  <dt>Rests on</dt><dd>A is supported by B. If you doubt B, you should doubt A more.</dd>
+  <dt>Tension</dt><dd>Evidence for one counts somewhat against the other.</dd>
+</dl>
+<p style="margin-top:16px">The <a href="#graph" style="color:var(--ink);border-bottom:1px solid var(--mut2)">graph</a> shows all of these at once. In <a href="#yours" style="color:var(--ink);border-bottom:1px solid var(--mut2)">Yours</a> you can enter your own numbers, see where you disagree most, and check whether your own beliefs are consistent with each other.</p>
+
+<h2>Categories</h2>
+<div class="cats">${D.cats.map(c => { const ids = ORDER.filter(id => B[id].c === c.id).sort((a, b) => B[a].p - B[b].p);
+  return `<a class="catc" href="#index" data-cat="${c.id}"><div class="n">${esc(c.n)}</div><div class="d">${esc(c.d)}</div><div class="dots">${ids.map(id => `<i style="background:${pc(B[id].p)}"></i>`).join('')}</div></a>`; }).join('')}</div>
+
+<p class="foot">Estimates reflect evidence available as of December 2026. Every article lists its sources and what would change its number.</p>
+</div>`;
+}
+
+/* ---------- index ---------- */
+const F = Object.assign({cats: [], kinds: [], grades: [], bands: [], sort: 'chain', q: ''}, store.get('f', {}));
+F.q = '';
+const saveF = () => store.set('f', {cats: F.cats, kinds: F.kinds, grades: F.grades, bands: F.bands, sort: F.sort});
+function buildFilters() {
+  const cnt = (key, val) => ORDER.filter(id => B[id][key] === val).length;
+  const sec = (title, key, opts) => `<h4>${title}</h4><div class="chips" data-key="${key}">${opts.map(([v, l, n]) => `<button class="chip" data-v="${esc(v)}">${esc(l)}${n != null ? `<span class="c">${n}</span>` : ''}</button>`).join('')}</div>`;
+  $('#fl').innerHTML =
+    sec('Category', 'cats', D.cats.map(c => [c.id, c.n, cnt('c', c.id)])) +
+    sec('Probability', 'bands', BANDS.map((b, i) => [String(i), b[0], ORDER.filter(id => B[id].p >= b[1] && B[id].p < b[2]).length])) +
+    sec('Evidence', 'grades', Object.keys(GN).map(g => [g, GN[g], cnt('g', g)])) +
+    sec('Kind', 'kinds', Object.keys(KN).map(k => [k, KN[k], cnt('k', k)])) +
+    `<button class="clr" id="fclr">Clear all filters</button>`;
+  $('#fl').addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (b) { const key = b.parentNode.dataset.key, v = b.dataset.v, arr = F[key], i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); }
+    else if (e.target.id === 'fclr') { F.cats = []; F.kinds = []; F.grades = []; F.bands = []; F.q = ''; $('#q').value = ''; }
+    else return;
+    saveF(); syncChips(); renderList();
+  });
+  $('#sort').value = F.sort;
+  $('#sort').addEventListener('change', e => { F.sort = e.target.value; saveF(); renderList(); });
+  $('#q').addEventListener('input', e => { F.q = e.target.value; renderList(); });
+  $('#ftog').addEventListener('click', () => $('#fl').classList.toggle('open'));
+  syncChips();
+}
+function syncChips() {
+  $$('#fl .chips').forEach(g => { const arr = F[g.dataset.key]; $$('.chip', g).forEach(c => c.classList.toggle('on', arr.includes(c.dataset.v))); });
+  const n = F.cats.length + F.kinds.length + F.grades.length + F.bands.length;
+  $('#ftog').textContent = n ? `Filters (${n})` : 'Filters';
+}
+function filtered() {
+  const words = F.q.toLowerCase().split(/\s+/).filter(Boolean);
+  return ORDER.filter(id => {
+    const b = B[id];
+    if (F.cats.length && !F.cats.includes(b.c)) return false;
+    if (F.kinds.length && !F.kinds.includes(b.k)) return false;
+    if (F.grades.length && !F.grades.includes(b.g)) return false;
+    if (F.bands.length && !F.bands.some(i => b.p >= BANDS[i][1] && b.p < BANDS[i][2])) return false;
+    if (words.length) { const hay = (b.t + ' ' + plain(b.s) + ' ' + CAT[b.c].n + ' ' + b.id).toLowerCase(); if (!words.every(w => hay.includes(w))) return false; }
+    return true;
+  });
+}
+function rowHtml(id, showCat) {
+  const b = B[id], col = pc(b.p), m = myP(id);
+  const meta = [showCat ? esc(CAT[b.c].n) : null, GN[b.g], KN[b.k], m != null ? `<span class="y">you: ${fmt(m)}</span>` : null].filter(Boolean).join(' · ');
+  return `<a class="row" href="#${id}"><div><div class="rp" style="color:${col}">${fmt(b.p)}</div><span class="rb"><i style="width:${Math.max(2, b.p)}%;background:${col}"></i></span></div><div><div class="rt">${esc(b.t)}</div><div class="rm">${meta}</div></div></a>`;
+}
+function renderList() {
+  let ids = filtered();
+  const S = F.sort, idx = new Map(ORDER.map((id, i) => [id, i]));
+  const cmp = {
+    chain: (a, b) => idx.get(a) - idx.get(b),
+    hi: (a, b) => B[b].p - B[a].p || idx.get(a) - idx.get(b),
+    lo: (a, b) => B[a].p - B[b].p || idx.get(a) - idx.get(b),
+    unc: (a, b) => Math.abs(lg(B[a].p)) - Math.abs(lg(B[b].p)) || idx.get(a) - idx.get(b),
+    conn: (a, b) => DEG[b] - DEG[a] || idx.get(a) - idx.get(b),
+    az: (a, b) => B[a].t.localeCompare(B[b].t),
+    dis: (a, b) => {
+      const da = myP(a) == null ? -1 : Math.abs(lg(myP(a)) - lg(B[a].p)), db = myP(b) == null ? -1 : Math.abs(lg(myP(b)) - lg(B[b].p));
+      return db - da || idx.get(a) - idx.get(b);
+    }
+  }[S] || ((a, b) => idx.get(a) - idx.get(b));
+  ids.sort(cmp);
+  const nm = Object.keys(mine).length;
+  $('#cnt').textContent = (ids.length === ORDER.length ? `${ids.length} beliefs` : `${ids.length} of ${ORDER.length} beliefs`) + (S === 'dis' && !nm ? ' · you have not given any estimates yet (see Yours)' : '');
+  let h = '';
+  if (!ids.length) h = '<div class="empty">Nothing matches these filters.</div>';
+  else if (S === 'chain') {
+    for (const c of D.cats) {
+      const g = ids.filter(id => B[id].c === c.id);
+      if (!g.length) continue;
+      h += `<div class="gh"><b>${esc(c.n)}</b><span>${esc(c.d)}</span></div>` + g.map(id => rowHtml(id, false)).join('');
+    }
+  } else h = ids.map(id => rowHtml(id, true)).join('');
+  $('#list').innerHTML = h;
+}
+
+/* ---------- article panel ---------- */
+const panel = $('#panel');
+function renderPanel() {
+  if (!openId) { panel.classList.remove('open'); return; }
+  const id = openId, b = B[id], cat = CAT[b.c], i = ORDER.indexOf(id);
+  const prev = ORDER[i - 1], next = ORDER[i + 1];
+  const X = p => ((Math.min(7.6, Math.max(-7.6, lg(p))) + 7.6) / 15.2 * 100).toFixed(2);
+  const tks = [0.1, 1, 10, 50, 90, 99, 99.9];
+  const m = myP(id);
+
+  const line = (oid, okTxt, okv) => `<a class="cx" href="#${oid}"><span class="pp" style="color:${pc(B[oid].p)}">${fmt(B[oid].p)}</span><span class="t">${esc(B[oid].t)}</span>${okTxt ? `<span class="ok${okv === false ? ' x' : ''}">${okTxt}</span>` : '<span></span>'}</a>`;
+  const groups = [];
+  const outT = t => OUT[id].filter(r => r[0] === t).map(r => r[1]);
+  const inT = t => INC[id].filter(r => r[0] === t).map(r => r[1]);
+  const uniq = a => Array.from(new Set(a));
+  const g1 = outT('bld'); if (g1.length) groups.push(['Rests on', 'what this belief depends on', g1.map(o => line(o))]);
+  const g2 = outT('imp'); if (g2.length) groups.push(['Implies', 'if this is true, these must be too', g2.map(o => { const v = b.p <= B[o].p + 1e-9; return line(o, `${v ? '✓' : '✗'} ${fmt(b.p)} ≤ ${fmt(B[o].p)}`, v); })]);
+  const g3 = inT('imp'); if (g3.length) groups.push(['Implied by', 'each of these would make this true', g3.map(o => { const v = B[o].p <= b.p + 1e-9; return line(o, `${v ? '✓' : '✗'} ${fmt(B[o].p)} ≤ ${fmt(b.p)}`, v); })]);
+  const g4 = uniq(outT('not').concat(inT('not'))); if (g4.length) groups.push(['Opposite of', 'exactly one is true, so they sum to 100%', g4.map(o => { const v = Math.abs(b.p + B[o].p - 100) < 1e-6; return line(o, `${v ? '✓' : '✗'} sum ${+(b.p + B[o].p).toFixed(3)}%`, v); })]);
+  const g5 = uniq(outT('ex').concat(inT('ex'))); if (g5.length) groups.push(['Excludes', 'cannot both be true, so they sum to at most 100%', g5.map(o => { const v = b.p + B[o].p <= 100 + 1e-9; return line(o, `${v ? '✓' : '✗'} sum ${+(b.p + B[o].p).toFixed(3)}%`, v); })]);
+  const g6 = uniq(outT('con').concat(inT('con'))); if (g6.length) groups.push(['In tension with', 'evidence for one weighs against the other', g6.map(o => line(o))]);
+  const g7 = inT('bld'); if (g7.length) groups.push(['Supports', 'beliefs that rest on this one', g7.map(o => line(o))]);
+
+  panel.innerHTML = `<div class="ph">
+  <a class="crumb" href="#index" data-cat="${b.c}">${esc(cat.n)} · ${i + 1} of ${ORDER.length}</a>
+  <a class="ib${prev ? '' : ' off'}" href="#${prev || ''}" title="Previous in reasoning order" aria-label="Previous">‹</a>
+  <a class="ib${next ? '' : ' off'}" href="#${next || ''}" title="Next in reasoning order" aria-label="Next">›</a>
+  <button class="ib" id="pclose" title="Close (Esc)" aria-label="Close">×</button>
+</div>
+<article class="art">
+  <h1>${esc(b.t)}</h1>
+  <div class="big"><span class="bp" style="color:${pc(b.p)}">${fmt(b.p)}</span><span class="bl">${PL[b.k] || 'probability true'}</span></div>
+  <div class="trk"><div class="ln"></div>${tks.map(t => `<div class="tk" style="left:${X(t)}%"></div>`).join('')}<div class="mk" style="left:${X(b.p)}%;background:${pc(b.p)}"></div>${m != null ? `<div class="my" id="pmy" style="left:${X(m)}%" title="You"></div>` : '<div class="my" id="pmy" style="display:none"></div>'}</div>
+  <div class="trkl">${tks.map(t => `<span style="left:${X(t)}%">${t}</span>`).join('')}</div>
+  <div class="tags"><span class="tag" title="${esc(D.kinds[b.k] || '')}">${KN[b.k]}</span><span class="tag g-${b.g}" title="${esc(D.grades[b.g] || '')}">${GN[b.g]}</span><span class="tag" title="Links to other beliefs">${DEG[id]} connection${DEG[id] === 1 ? '' : 's'}</span></div>
+  <p class="mean">${esc(D.kinds[b.k] || '')}</p>
+  ${b.s ? `<p class="sum">${linkify(b.s)}</p>` : ''}
+  ${b.for && b.for.length ? `<h3>Evidence for</h3><ul class="ev for">${b.for.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : ''}
+  ${b.against && b.against.length ? `<h3>Against, and what remains uncertain</h3><ul class="ev ag">${b.against.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : ''}
+  ${groups.length ? `<h3>Logical connections</h3>` + groups.map(([h, sub, items]) => `<div class="cg"><div class="h">${h} <span>· ${sub}</span></div>${items.join('')}</div>`).join('') : ''}
+  ${b.src && b.src.length ? `<h3>Sources</h3><ol class="src">${b.src.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+  <h3>Your estimate</h3>
+  <div class="mine">
+    <div class="slider"><input type="range" id="pmr" min="0" max="100" step="1" value="${m != null ? Math.round(m) : 50}" aria-label="Your estimate"><input class="num" id="pmn" type="number" min="0" max="100" step="0.1" value="${m != null ? m : ''}" placeholder="—" aria-label="Your estimate in percent"><button class="btn g" id="pmc">Clear</button></div>
+    <div class="cmp" id="pmcmp"></div>
+  </div>
+  <div class="pact"><a class="btn g" href="#graph" data-graph="${id}">Show in graph</a><a class="btn g" href="#index" data-cat="${b.c}">More in ${esc(cat.n)}</a></div>
+</article>`;
+  panel.classList.add('open');
+  panel.scrollTop = 0;
+  const upd = () => {
+    const v = myP(id);
+    $('#pmcmp').innerHTML = v == null ? 'Drag the slider or type a number. It stays in this browser.' : `You: <b style="color:${pc(v)}">${fmt(v)}</b> · ${oddsText(v, b.p)}.` + userConflicts(id);
+    const my = $('#pmy');
+    if (v == null) my.style.display = 'none'; else { my.style.display = ''; my.style.left = X(v) + '%'; }
+  };
+  const set = v => { if (v == null || isNaN(v)) delete mine[id]; else mine[id] = Math.max(0, Math.min(100, v)); saveMine(); upd(); };
+  $('#pmr').addEventListener('input', e => { const v = +e.target.value; $('#pmn').value = v; set(v); });
+  $('#pmn').addEventListener('input', e => { if (e.target.value === '') return set(null); const v = +e.target.value; $('#pmr').value = Math.round(v); set(v); });
+  $('#pmc').addEventListener('click', () => { $('#pmn').value = ''; $('#pmr').value = 50; set(null); });
+  upd();
+}
+function userConflicts(id) {
+  const bad = CONS.filter(([t, a, b]) => (a === id || b === id) && check(t, a, b, myP, 0.5) === false);
+  if (!bad.length) return '';
+  return `<br><span style="color:var(--warm)">Inconsistent with your own numbers:</span> ` + bad.map(([t, a, b]) => conflictText(t, a, b)).join(' ');
+}
+function conflictText(t, a, b) {
+  const A = `<a class="bl" href="#${a}">${esc(short(B[a].t))}</a>`, Bb = `<a class="bl" href="#${b}">${esc(short(B[b].t))}</a>`;
+  if (t === 'imp') return `You gave “${A}” ${fmt(mine[a])}, but it implies “${Bb}”, which you gave only ${fmt(mine[b])}. Whatever makes the first true makes the second true, so the first cannot be more likely.`;
+  if (t === 'ex') return `“${A}” (${fmt(mine[a])}) and “${Bb}” (${fmt(mine[b])}) cannot both be true, so together they cannot exceed 100%.`;
+  return `“${A}” (${fmt(mine[a])}) and “${Bb}” (${fmt(mine[b])}) are exact opposites, so they should add to 100%, not ${+(mine[a] + mine[b]).toFixed(1)}%.`;
+}
+
+/* ---------- graph ---------- */
+let G = null;
+function buildGraph() {
+  if (G) { G.resize(); return; }
+  if (!window.d3) { $('#gwrap').innerHTML = '<div class="gerr">The graph needs a library that could not be loaded. Check your connection and reload.</div>'; return; }
+  const svgEl = $('#gsvg'), svg = d3.select(svgEl);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const nodes = ORDER.map(id => ({id, c: B[id].c, p: B[id].p, deg: DEG[id]}));
+  const links = [];
+  for (const id of ORDER) for (const [t, o] of OUT[id]) links.push({source: id, target: o, t});
+  const cats = D.cats.map(c => c.id), R = 520, cpos = {};
+  cats.forEach((c, i) => { const a = i / cats.length * 2 * Math.PI - Math.PI / 2; cpos[c] = [R * Math.cos(a), R * Math.sin(a)]; });
+  nodes.forEach(n => { n.x = cpos[n.c][0] + (rnd() - .5) * 60; n.y = cpos[n.c][1] + (rnd() - .5) * 60; n.r = 3.6 + Math.sqrt(n.deg) * 1.7; });
+  const sim = d3.forceSimulation(nodes).randomSource(rnd)
+    .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.source.c === l.target.c ? 30 : 120).strength(l => l.source.c === l.target.c ? .3 : .015))
+    .force('charge', d3.forceManyBody().strength(-42).distanceMax(220))
+    .force('x', d3.forceX(d => cpos[d.c][0]).strength(.13))
+    .force('y', d3.forceY(d => cpos[d.c][1]).strength(.13))
+    .force('col', d3.forceCollide(d => d.r + 2.5))
+    .stop();
+  for (let i = 0; i < 450; i++) sim.tick();
+
+  const root = svg.append('g');
+  const eg = root.append('g').selectAll('line').data(links).join('line')
+    .attr('class', d => 'e e-' + d.t)
+    .attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+  const ng = root.append('g').selectAll('circle').data(nodes).join('circle')
+    .attr('class', 'n').attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => d.r).attr('fill', d => pc(d.p));
+  const lab = root.append('g').selectAll('text').data(nodes).join('text')
+    .attr('class', 'nl').attr('x', d => d.x + d.r + 3).attr('y', d => d.y + 3)
+    .text(d => { const t = short(B[d.id].t); return t.length > 52 ? t.slice(0, 50).replace(/\s+\S*$/, '') + '…' : t; });
+  // category labels placed outside each cluster
+  const cl = cats.map(c => {
+    const ns = nodes.filter(n => n.c === c); const cx = d3.mean(ns, n => n.x), cy = d3.mean(ns, n => n.y);
+    const len = Math.hypot(cx, cy) || 1, ux = cx / len, uy = cy / len;
+    const ext = d3.max(ns, n => (n.x - cx) * ux + (n.y - cy) * uy + n.r);
+    return {c, x: cx + ux * (ext + 16), y: cy + uy * (ext + 16) + (uy > .3 ? 8 : 0), ux};
+  });
+  const cg = root.append('g').selectAll('text').data(cl).join('text')
+    .attr('class', 'cl').attr('x', d => d.x).attr('y', d => d.y)
+    .attr('text-anchor', d => d.ux > .35 ? 'start' : d.ux < -.35 ? 'end' : 'middle')
+    .text(d => CAT[d.c].n);
+
+  let k = 1, userZoomed = false, focusId = null, catF = null;
+  const zoom = d3.zoom().scaleExtent([.15, 10]).on('zoom', e => {
+    root.attr('transform', e.transform); k = e.transform.k;
+    if (e.sourceEvent) userZoomed = true;
+    svgEl.classList.toggle('zl', k >= 2.3);
+    lab.style('font-size', (11 / k) + 'px').style('stroke-width', (3 / k) + 'px').attr('x', d => d.x + d.r + 3 / k).attr('y', d => d.y + 3.5 / k);
+    cg.style('font-size', (12.5 / k) + 'px').style('stroke-width', (4 / k) + 'px');
+  });
+  svg.call(zoom).on('dblclick.zoom', null);
+  function fit(dur) {
+    const w = svgEl.clientWidth, h = svgEl.clientHeight; if (!w || !h) return;
+    const narrow = w < 640, Mx = narrow ? 62 : 150, My = narrow ? 70 : 40;
+    cg.text(d => narrow ? CAT[d.c].n.split(/,| &/)[0] : CAT[d.c].n);
+    const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+    const x0 = d3.min(xs), x1 = d3.max(xs), y0 = d3.min(ys), y1 = d3.max(ys);
+    const s = Math.min((w - 2 * Mx) / (x1 - x0), (h - 2 * My - 40) / (y1 - y0));
+    const t = d3.zoomIdentity.translate(w / 2 - s * (x0 + x1) / 2, h / 2 + 10 - s * (y0 + y1) / 2).scale(s);
+    (dur ? svg.transition().duration(dur) : svg).call(zoom.transform, t);
+  }
+  const nbOf = id => { const s = new Set(NB[id]); s.add(id); return s; };
+  function highlight(id) {
+    if (!id) { svgEl.classList.remove('hl'); ng.classed('on', false); eg.classed('on', false); lab.classed('on', false); return; }
+    const s = nbOf(id);
+    svgEl.classList.add('hl');
+    ng.classed('on', d => s.has(d.id)); lab.classed('on', d => s.has(d.id));
+    eg.classed('on', d => d.source.id === id || d.target.id === id);
+  }
+  ng.on('pointerenter', (e, d) => { highlight(d.id); if (e.pointerType === 'mouse') showTip(e, tipFor(d.id, false)); })
+    .on('pointerleave', () => { hideTip(); highlight(focusId); })
+    .on('click', (e, d) => { e.stopPropagation(); hideTip(); location.hash = d.id; });
+  cg.on('click', (e, d) => { e.stopPropagation(); catF = catF === d.c ? null : d.c; applyCat(); });
+  svg.on('click', () => { if (focusId || catF) { focusId = null; catF = null; ng.classed('foc', false); applyCat(); highlight(null); } });
+  function applyCat() {
+    cg.classed('on', d => d.c === catF);
+    ng.classed('dim', d => catF && d.c !== catF); lab.classed('dim', d => catF && d.c !== catF);
+    eg.classed('dim', d => catF && d.source.c !== catF && d.target.c !== catF);
+  }
+  // edge toggles
+  const ET = [['imp', 'Implies', '#7f95ab'], ['bld', 'Rests on', '#6b737e'], ['ex', 'Excludes', '#e87650'], ['con', 'Tension', '#c9a14a']];
+  const hidden = new Set(store.get('gedges', []));
+  $('#gctl').innerHTML = ET.map(([t, l, c]) => `<button class="chip" data-e="${t}"><i style="border-color:${c}"></i>${l}</button>`).join('') + `<button class="chip" id="gfit">Reset view</button>`;
+  const syncE = () => { ET.forEach(([t]) => { svgEl.classList.toggle('no-' + t, hidden.has(t)); $(`#gctl [data-e="${t}"]`).classList.toggle('on', !hidden.has(t)); }); };
+  $('#gctl').addEventListener('click', e => {
+    const b = e.target.closest('[data-e]');
+    if (b) { const t = b.dataset.e; hidden.has(t) ? hidden.delete(t) : hidden.add(t); store.set('gedges', Array.from(hidden)); syncE(); }
+    if (e.target.closest('#gfit')) { userZoomed = false; focusId = null; catF = null; ng.classed('foc', false); applyCat(); highlight(null); fit(400); }
+  });
+  syncE();
+  new ResizeObserver(() => { if (!userZoomed) fit(0); }).observe(svgEl);
+  G = {
+    resize() { if (!userZoomed) fit(0); },
+    focus(id) {
+      const n = nodes.find(x => x.id === id); if (!n) return;
+      focusId = id; catF = null; applyCat(); ng.classed('foc', d => d.id === id); highlight(id);
+      const w = svgEl.clientWidth, h = svgEl.clientHeight, s = 2.6;
+      userZoomed = true;
+      svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(w / 2 - s * n.x, h / 2 - s * n.y).scale(s));
+    }
+  };
+  fit(0);
+}
+
+/* ---------- spectrum ---------- */
+const smine = $('#smine');
+smine.checked = store.get('smine', true);
+smine.addEventListener('change', () => { store.set('smine', smine.checked); drawSpec(); });
+function drawSpec() {
+  const wrap = $('#spec'), W = wrap.clientWidth;
+  if (!W) return;
+  $('#smineL').style.display = Object.keys(mine).length ? '' : 'none';
+  const L = lg(0.05), H = lg(99.95), m = 16;
+  const X = p => m + (Math.min(H, Math.max(L, lg(p))) - L) / (H - L) * (W - 2 * m);
+  const ticks = [0.1, 1, 10, 50, 90, 99, 99.9];
+  let h = `<svg class="sax" width="${W}" height="30">${ticks.map(t => `<text x="${X(t)}" y="19" text-anchor="middle">${t}%</text>`).join('')}</svg>`;
+  const r = W < 500 ? 4.5 : 5.5, gap = 2 * r + 1.5;
+  for (const c of D.cats) {
+    const ids = ORDER.filter(id => B[id].c === c.id).sort((a, b) => B[a].p - B[b].p);
+    const last = {}, pos = [];
+    for (const id of ids) {
+      const x = X(B[id].p);
+      for (let k = 0; ; k++) {
+        const lv = k === 0 ? 0 : (k % 2 ? (k + 1) / 2 : -k / 2);
+        if (last[lv] == null || x - last[lv] >= gap) { last[lv] = x; pos.push([id, x, lv]); break; }
+      }
+    }
+    const lvs = pos.map(p => p[2]), lo = Math.min(0, ...lvs), hi = Math.max(0, ...lvs);
+    const rh = (hi - lo) * gap + 2 * r + 12, Y = lv => (lv - lo) * gap + r + 6;
+    const show = smine.checked;
+    h += `<div class="srow"><div class="sl">${esc(c.n)}<span>${ids.length}</span></div><svg width="${W}" height="${rh}">` +
+      ticks.map(t => `<line class="sg${t === 50 ? ' mid' : ''}" x1="${X(t)}" x2="${X(t)}" y1="0" y2="${rh}"/>`).join('') +
+      pos.map(([id, x, lv]) => { const u = myP(id); return show && u != null ? `<line class="sml" x1="${x}" x2="${X(u)}" y1="${Y(lv)}" y2="${Y(lv)}"/>` : ''; }).join('') +
+      pos.map(([id, x, lv]) => `<circle class="sd" data-id="${id}" cx="${x.toFixed(1)}" cy="${Y(lv)}" r="${r}" fill="${pc(B[id].p)}"/>`).join('') +
+      pos.map(([id, x, lv]) => { const u = myP(id); return show && u != null ? `<circle class="sm" cx="${X(u).toFixed(1)}" cy="${Y(lv)}" r="${r + 1.5}"/>` : ''; }).join('') +
+      `</svg></div>`;
+  }
+  wrap.innerHTML = h;
+}
+$('#spec').addEventListener('pointerover', e => { const c = e.target.closest('.sd'); if (c && e.pointerType === 'mouse') showTip(e, tipFor(c.dataset.id, true)); });
+$('#spec').addEventListener('click', e => { const c = e.target.closest('.sd'); if (c) { hideTip(); location.hash = c.dataset.id; } });
+let specW = 0;
+new ResizeObserver(() => { const w = $('#spec').clientWidth; if (w && w !== specW && view === 'spectrum') { specW = w; drawSpec(); } }).observe($('#spec'));
+
+/* ---------- yours ---------- */
+let rateId = null, revealed = false;
+function renderYours() {
+  const rated = ORDER.filter(id => myP(id) != null);
+  if (!rateId || (myP(rateId) != null && !revealed)) rateId = ORDER.find(id => myP(id) == null) || null;
+  const card = () => {
+    if (!rateId) return `<div class="card"><div class="k">All done</div><div class="s">You have given a number for every belief.</div><p class="mut">Change any of them from its article.</p></div>`;
+    const b = B[rateId], v = myP(rateId);
+    return `<div class="card" id="rc">
+      <div class="k">${esc(CAT[b.c].n)} · ${KN[b.k]} · ${rated.length} of ${ORDER.length} given</div>
+      <div class="s">${esc(b.t)}</div>
+      <div class="slider"><input type="range" id="rr" min="0" max="100" step="1" value="${v != null ? Math.round(v) : 50}" aria-label="Your estimate"${revealed ? ' disabled' : ''}><input class="num" id="rn" type="number" min="0" max="100" step="0.1" value="${v != null ? v : 50}" aria-label="Your estimate in percent"${revealed ? ' disabled' : ''}></div>
+      ${revealed ? `<div class="reveal">You said <b style="color:${pc(v)}">${fmt(v)}</b>. This document says <b style="color:${pc(b.p)}">${fmt(b.p)}</b>: ${oddsText(v, b.p)}. <a class="bl" href="#${rateId}">Read the reasoning</a>.${userConflicts(rateId)}</div>
+        <div class="btns"><button class="btn" id="rnext">Next</button></div>`
+      : `<div class="btns"><button class="btn" id="rsave">Save and reveal</button><button class="btn g" id="rskip">Skip</button><span class="mut" style="font-size:13px">The document's number stays hidden until you commit.</span></div>`}
+    </div>`;
+  };
+  const bad = CONS.filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false);
+  const dis = rated.map(id => [id, Math.abs(lg(myP(id)) - lg(B[id].p))]).filter(x => x[1] > Math.log(1.3)).sort((a, b) => b[1] - a[1]).slice(0, 30);
+  const checked = CONS.filter(([t, a, b]) => myP(a) != null && myP(b) != null).length;
+  $('#yo').innerHTML = `<div class="vh"><h1>Yours</h1>
+    <p>Give your own number for each belief, before you see this document's. Nothing leaves this browser. The point is not to agree, but to find out exactly where you disagree, and whether your own beliefs are consistent with each other.</p></div>
+    ${card()}
+    <div class="stats">
+      <div class="stat"><b>${rated.length}</b><span>estimates given</span></div>
+      <div class="stat"><b>${dis.length}</b><span>clear disagreements</span></div>
+      <div class="stat${checked && !bad.length ? ' ok' : ''}"><b>${checked ? checked - bad.length + ' / ' + checked : '—'}</b><span>of your logical constraints satisfied</span></div>
+    </div>
+    ${bad.length ? `<div class="yh">Your own inconsistencies</div><p class="mut" style="margin:0 0 6px;font-size:14px">These are not disagreements with this document. They are places where your numbers contradict each other, whatever the truth is.</p>${bad.map(([t, a, b]) => `<div class="bad">${conflictText(t, a, b)}</div>`).join('')}` : ''}
+    ${dis.length ? `<div class="yh">Where you disagree most</div>${dis.map(([id]) => `<a class="drow" href="#${id}"><span>${esc(B[id].t)}</span><span class="dv">you <b style="color:${pc(myP(id))}">${fmt(myP(id))}</b> · doc <b style="color:${pc(B[id].p)}">${fmt(B[id].p)}</b></span></a>`).join('')}` : ''}
+    ${rated.length ? `<div class="btns" style="margin-top:34px"><button class="btn g" id="yclr">Clear all my estimates</button></div>` : ''}`;
+  const rr = $('#rr'), rn = $('#rn');
+  if (rr && !revealed) {
+    rr.addEventListener('input', () => { rn.value = rr.value; });
+    rn.addEventListener('input', () => { rr.value = Math.round(+rn.value); });
+    $('#rsave').addEventListener('click', () => { const v = Math.max(0, Math.min(100, +rn.value)); if (isNaN(v)) return; mine[rateId] = v; saveMine(); revealed = true; renderYours(); });
+    $('#rskip').addEventListener('click', () => { const i = ORDER.indexOf(rateId); rateId = ORDER.slice(i + 1).concat(ORDER.slice(0, i)).find(id => myP(id) == null) || null; renderYours(); });
+  }
+  const nx = $('#rnext'); if (nx) nx.addEventListener('click', () => { revealed = false; const i = ORDER.indexOf(rateId); rateId = ORDER.slice(i + 1).concat(ORDER.slice(0, i)).find(id => myP(id) == null) || null; renderYours(); });
+  const yc = $('#yclr'); if (yc) yc.addEventListener('click', () => { if (confirm('Clear all of your estimates? This cannot be undone.')) { mine = {}; saveMine(); rateId = null; revealed = false; renderYours(); } });
+}
+}
+</script>
+</body>
+</html>

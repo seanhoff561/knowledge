@@ -1,0 +1,561 @@
+[
+ {
+  "id": "y-confirmation",
+  "s": "People tend to search for, interpret and remember information in ways that favor what they already believe, and they hold unwelcome evidence to a higher standard. This is one of the most replicated findings in psychology, seen in lab reasoning tasks, in studies of doctors, juries and scientists, and in everyday choices of news. It follows naturally from the fact that much reasoning runs automatically, below awareness ([[m-unconscious]]). The 98% leaves a little room only for debates about scope: some apparent bias is reasonable use of prior beliefs ([[r-degrees]]), and its strength varies widely across people and topics.",
+  "for": [
+   "Nickerson's 1998 review documents the bias across laboratory tasks, medicine, law, science and everyday reasoning, calling it ubiquitous.",
+   "Lord, Ross and Lepper (1979): supporters and opponents of capital punishment read the same mixed evidence and both became more confident in their original views.",
+   "A meta-analysis by Hart et al. (2009) found people reliably prefer information that agrees with their attitudes, especially when strongly committed to them."
+  ],
+  "against": [
+   "Some of it is rational: if a belief is well founded, scrutinizing surprising contrary evidence more closely is sound Bayesian practice, not bias.",
+   "The effect varies a lot in size; accuracy incentives, accountability and training can reduce it."
+  ],
+  "src": [
+   "Nickerson 1998, Review of General Psychology",
+   "Lord, Ross & Lepper 1979, Journal of Personality and Social Psychology",
+   "Hart et al. 2009, Psychological Bulletin"
+  ]
+ },
+ {
+  "id": "y-overconfidence",
+  "s": "When people say they are 90% sure, they are right much less than 90% of the time, and most rate themselves above average on skills such as driving. This miscalibration is well documented, and it follows partly from [[y-confirmation]]: if you mostly notice supporting evidence, confidence outruns accuracy. The figure is 90 rather than 99 because overconfidence is not universal. Moore and Healy (2008) show people overestimate themselves on hard tasks but often underestimate on easy ones, and experts who get fast, clear feedback, such as weather forecasters, can be well calibrated.",
+  "for": [
+   "Across many calibration studies, the ranges people give as 90% confidence intervals contain the true answer far less often than 90% of the time (Lichtenstein, Fischhoff and Phillips 1982).",
+   "Svenson (1981) found most drivers rated themselves as safer and more skillful than the median driver, which cannot be true of most people.",
+   "Moore and Healy (2008) identify overprecision, excessive certainty in one's own estimates, as the most persistent form of overconfidence."
+  ],
+  "against": [
+   "The hard-easy effect: on easy tasks people are often underconfident, so 'most people, most of the time' overstates the pattern.",
+   "Professionals with rapid, unambiguous feedback, such as US weather forecasters, show close to perfect calibration (Murphy and Winkler 1977)."
+  ],
+  "src": [
+   "Moore & Healy 2008, Psychological Review",
+   "Lichtenstein, Fischhoff & Phillips 1982, in Judgment under Uncertainty",
+   "Svenson 1981, Acta Psychologica"
+  ]
+ },
+ {
+  "id": "y-calibration",
+  "s": "Being well calibrated means that things you call 70% likely happen about 70% of the time. Because ordinary [[y-overconfidence]] is a learnable error rather than a fixed limit, feedback and simple techniques can reduce it. The strongest evidence is the Good Judgment Project: in a large randomized comparison, about an hour of training in probabilistic reasoning improved forecasting accuracy by roughly 10%, and teaming and tracking top performers added much larger gains. This fits the view that beliefs are best held as adjustable degrees of confidence ([[r-degrees]]). It sits at 90 because gains on short-range questions may not transfer to every domain.",
+  "for": [
+   "Mellers et al. (2014): randomized training in probabilistic reasoning improved accuracy throughout a multi-year geopolitical forecasting tournament.",
+   "Good Judgment Project forecasters, trained and organized in teams, outperformed rival research teams in the IARPA tournament (Tetlock and Gardner 2015).",
+   "Weather forecasters, who get rapid, scored feedback, became highly calibrated, showing calibration is a skill feedback can build (Murphy and Winkler 1977)."
+  ],
+  "against": [
+   "Much of the superforecasters' edge came from selecting already-skilled people, not from training alone.",
+   "Tournament questions are short-range and well defined; it is less clear that training improves judgment on vague or long-horizon questions."
+  ],
+  "src": [
+   "Mellers et al. 2014, Psychological Science",
+   "Tetlock & Gardner 2015, Superforecasting",
+   "Murphy & Winkler 1977, Applied Statistics"
+  ]
+ },
+ {
+  "id": "y-dogmatism",
+  "s": "This claim says that people at the political or religious extremes, on either side, are worse at noticing their own errors, not merely that they hold unusual views. Some evidence supports it. Rollwage, Dolan and Fleming (2018) found people with radical political views were worse at judging the accuracy of their own answers on a neutral perceptual task, and revised their confidence less after contrary evidence. Zmigrod and colleagues have linked extreme partisanship to cognitive inflexibility. Given general [[y-overconfidence]], this is plausible. It stays at 65 because effects are modest, mostly from online samples, and the direction of cause is unclear.",
+  "for": [
+   "Rollwage, Dolan and Fleming (2018): radicalism predicted reduced metacognitive sensitivity and less confidence revision after disconfirming evidence, on a task unrelated to politics.",
+   "Zmigrod, Rentfrow and Robbins (2020) found stronger partisan identification associated with lower cognitive flexibility on standard neuropsychological tasks.",
+   "Toner et al. (2013) found belief superiority, the conviction that one's views are more correct than others', was highest at both political extremes."
+  ],
+  "against": [
+   "Effect sizes are small to moderate and come largely from cross-sectional online samples; the results need more independent replication.",
+   "Causation is unclear: rigid thinkers may be drawn to extreme views rather than extreme views causing rigidity, and some 'extreme' views later prove correct."
+  ],
+  "src": [
+   "Rollwage, Dolan & Fleming 2018, Current Biology",
+   "Zmigrod, Rentfrow & Robbins 2020, Journal of Experimental Psychology: General",
+   "Toner et al. 2013, Psychological Science"
+  ]
+ },
+ {
+  "id": "y-rigidity",
+  "s": "The claim is that, on average, older adults revise their beliefs and attitudes less readily than younger ones. Several lines of evidence agree. Political and social attitudes become much more stable after early adulthood, the 'impressionable years' pattern. Trait openness to experience tends to decline in later life (Roberts et al. 2006), and Gopnik et al. (2017) found children and adolescents explore unusual hypotheses more readily than adults, consistent with changing brain plasticity ([[m-brain]]). It is 75, not higher, because cohort effects muddy comparisons, patterns differ by domain, and some slower updating is rational: older people have more prior evidence ([[r-degrees]]).",
+  "for": [
+   "Krosnick and Alwin (1989) found attitude stability rises sharply after early adulthood in national panel data.",
+   "Roberts, Walton and Viechtbauer's 2006 meta-analysis of longitudinal studies found openness rises in youth and declines in old age.",
+   "Gopnik et al. (2017) found children and adolescents more willing than adults to adopt unusual causal hypotheses in learning tasks."
+  ],
+  "against": [
+   "Visser and Krosnick (1998) found attitude strength follows a 'surge and decline' pattern, with susceptibility to change rising again in late life.",
+   "Cross-sectional age gaps partly reflect generational differences, and greater stability can reflect more accumulated evidence rather than closed-mindedness."
+  ],
+  "src": [
+   "Krosnick & Alwin 1989, Journal of Personality and Social Psychology",
+   "Roberts, Walton & Viechtbauer 2006, Psychological Bulletin",
+   "Gopnik et al. 2017, PNAS",
+   "Visser & Krosnick 1998, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "y-heritable",
+  "s": "Heritability is the share of differences between people, in a given population, that tracks genetic differences. Twin, adoption and family studies converge on the finding that almost every measured psychological trait, from personality to intelligence to psychiatric risk, is partly heritable. Polderman et al. (2015) pooled 50 years of twin studies covering 17,804 traits and found an average heritability of about 49%. This is expected if minds are built by brains shaped through [[e-evolution]]. The figure is 95 rather than 99 because twin estimates may run high: DNA-based methods often give lower figures, so 'a third to a half' may overstate some traits.",
+  "for": [
+   "Polderman et al. (2015): a meta-analysis of twin studies on 17,804 traits found an average heritability of 49%, with very few traits near zero.",
+   "Adoption studies show adopted children resemble their biological parents in IQ and psychiatric risk, separating genes from shared upbringing.",
+   "Genome-wide studies now directly identify DNA variants associated with educational attainment, schizophrenia, depression and other traits."
+  ],
+  "against": [
+   "Twin estimates rely on assumptions such as equal environments for identical and fraternal twins; DNA-based and within-family estimates are often substantially lower.",
+   "Heritability is specific to a population and environment, and a heritable trait can still change greatly with circumstances."
+  ],
+  "src": [
+   "Polderman et al. 2015, Nature Genetics",
+   "Turkheimer 2000, Current Directions in Psychological Science",
+   "Plomin et al., Behavioral Genetics (textbook)"
+  ]
+ },
+ {
+  "id": "y-iq",
+  "s": "Scores on very different mental tests, such as vocabulary, puzzles, memory and arithmetic, correlate positively, and a single general factor, g, captures much of that overlap. IQ tests that measure it are among the most reliable instruments in psychology, and they predict school results, job performance, income and even longevity (Deary 2012). Part of the variation is genetic ([[y-heritable]]). The 95 reflects strong, replicated predictive validity. Remaining doubt concerns interpretation more than prediction: whether g is one causal ability or a summary of many interacting skills, and how strong the job-performance link is, since recent re-analyses revised it downward.",
+  "for": [
+   "Deary et al. (2007): general ability measured at age 11 correlated about 0.8 with national exam results at 16 in a large English sample.",
+   "Calvin et al. (2011) meta-analysis: higher childhood IQ predicts lower adult mortality, independent of many background factors.",
+   "Positive correlations among diverse cognitive tests are among the most replicated results in psychology (Deary 2012)."
+  ],
+  "against": [
+   "Sackett et al. (2022) re-estimated the link between general ability and job performance at around 0.3, well below older figures near 0.5.",
+   "Mutualism models (van der Maas et al. 2006) show g could emerge from interacting abilities without a single underlying cause.",
+   "Large Flynn-effect gains over decades show scores are sensitive to environment and test familiarity."
+  ],
+  "src": [
+   "Deary 2012, Annual Review of Psychology",
+   "Deary et al. 2007, Intelligence",
+   "Calvin et al. 2011, International Journal of Epidemiology",
+   "Sackett et al. 2022, Journal of Applied Psychology"
+  ]
+ },
+ {
+  "id": "y-education",
+  "s": "This claim is causal: staying in school longer raises later IQ scores, not just that brighter people stay longer. The best evidence comes from natural experiments, such as school-leaving-age reforms and birthday cutoffs, which change schooling for reasons unrelated to ability. Ritchie and Tucker-Drob's 2018 meta-analysis of such designs estimated gains of about 1 to 5 IQ points per extra year, lasting into later life. This fits with IQ being real yet environmentally sensitive ([[y-iq]], [[y-heritable]]). It sits at 85 because it remains unclear whether gains reflect general ability or specific test-relevant skills, and how durable they are.",
+  "for": [
+   "Ritchie and Tucker-Drob (2018): across quasi-experimental designs, an extra year of education raised IQ by roughly 1 to 5 points, with effects persisting.",
+   "Brinch and Galloway (2012): a Norwegian reform extending compulsory schooling raised IQ at age 19 by about 3.7 points per added year.",
+   "School-cutoff studies separate schooling from age: children of the same age with an extra school year score higher."
+  ],
+  "against": [
+   "Ritchie, Bates and Deary (2015) found education's effects concentrated in specific skills rather than general ability.",
+   "Few strong designs exist and most measure IQ in early adulthood; gains from early-childhood programs often fade, so durability is uncertain."
+  ],
+  "src": [
+   "Ritchie & Tucker-Drob 2018, Psychological Science",
+   "Brinch & Galloway 2012, PNAS",
+   "Ritchie, Bates & Deary 2015, Developmental Psychology"
+  ]
+ },
+ {
+  "id": "y-aces",
+  "s": "Severe childhood adversity means abuse, neglect, or growing up amid violence, addiction or extreme deprivation. Large studies show a strong, graded relationship: the more such experiences, the higher adult rates of depression, addiction, suicide attempts, heart disease and other illness. Felitti et al.'s 1998 ACE study found that people reporting four or more adversities had several-fold higher risks of alcoholism, drug abuse, depression and suicide attempts. Because the developing brain is shaped by experience ([[m-brain]]), a causal link is plausible, and quasi-experiments support it. The 95 allows for confounding by genes and poverty, which inflates simple estimates without erasing the effect.",
+  "for": [
+   "Felitti et al. (1998): a dose-response relationship between number of adverse childhood experiences and adult disease and risk behavior in over 9,000 adults.",
+   "Hughes et al. (2017) meta-analysis: four or more adversities strongly associated with problem drug use, violence and mental illness.",
+   "English and Romanian Adoptees study: children who spent over six months in severely depriving institutions had elevated mental health problems into adulthood."
+  ],
+  "against": [
+   "Most evidence uses retrospective self-reports, and sibling and twin designs show part of the association reflects shared genes and family circumstances.",
+   "ACE scores predict poorly for individuals; many people with high scores do well, so population risk should not be read as personal destiny."
+  ],
+  "src": [
+   "Felitti et al. 1998, American Journal of Preventive Medicine",
+   "Hughes et al. 2017, Lancet Public Health",
+   "Sonuga-Barke et al. 2017, The Lancet"
+  ]
+ },
+ {
+  "id": "y-sexdiff",
+  "s": "This is a claim about averages only: men and women, as groups, differ on some psychological measures, while most individuals fall in the overlapping range. The largest well-replicated difference is in vocational interests: Su, Rounds and Armstrong's 2009 meta-analysis found men on average more interested in working with things and women with people, an effect near one standard deviation. Smaller differences appear in traits such as agreeableness and neuroticism, while many traits differ little (Hyde 2005). The causes, partly genetic ([[y-heritable]]) and partly cultural, remain debated, but the descriptive claim is well established, which is why the number is high.",
+  "for": [
+   "Su, Rounds and Armstrong (2009): across over 500,000 respondents, the people-versus-things interest difference was about 0.93 standard deviations.",
+   "Costa, Terracciano and McCrae (2001): women scored higher on average in neuroticism and agreeableness across 26 cultures.",
+   "Falk and Hermle (2018) found gender differences in economic preferences larger, not smaller, in richer and more gender-equal countries."
+  ],
+  "against": [
+   "Hyde's 2005 review found most psychological sex differences are small, and overlap is large even for the biggest ones.",
+   "Many measures are self-reports that may reflect social norms, and the size of differences varies across cultures and decades."
+  ],
+  "src": [
+   "Su, Rounds & Armstrong 2009, Psychological Bulletin",
+   "Costa, Terracciano & McCrae 2001, Journal of Personality and Social Psychology",
+   "Hyde 2005, American Psychologist",
+   "Falk & Hermle 2018, Science"
+  ]
+ },
+ {
+  "id": "y-cooperate",
+  "s": "Pure self-interest predicts that people will cheat when unobserved, keep found money and give nothing to strangers. Experiments show otherwise. In Cohn et al.'s 2019 study of over 17,000 'lost' wallets in 40 countries, people returned wallets more often when they contained more money. In economic games most people share some money with anonymous strangers, and many forgo gains rather than lie. This fits with people sharing the same basic social mind ([[v-alike]]), shaped by reputation and reciprocity. It is 90, not higher, because cooperation is conditional, declines when others free-ride, and some lab generosity reflects being watched.",
+  "for": [
+   "Cohn et al. (2019): in 38 of 40 countries, wallets containing money were returned more often than wallets without it.",
+   "Engel's 2011 meta-analysis of dictator games: people given money to split with an anonymous stranger give away about 28% on average.",
+   "Abeler, Nosenzo and Raymond (2019): across many experiments, people forgo about three quarters of the potential gains from undetectable lying."
+  ],
+  "against": [
+   "Fehr and Gächter (2000): in repeated public-goods games, contributions decay toward free-riding unless cooperators can punish defectors.",
+   "Lab participants know they are studied; cooperation is often conditional and directed at one's own group."
+  ],
+  "src": [
+   "Cohn et al. 2019, Science",
+   "Engel 2011, Experimental Economics",
+   "Abeler, Nosenzo & Raymond 2019, Econometrica",
+   "Fehr & Gächter 2000, American Economic Review"
+  ]
+ },
+ {
+  "id": "y-teens",
+  "s": "Rates of teenage depression, anxiety and self-harm rose sharply in the US and several other countries from around 2012, as smartphones and social media became near universal. Haidt (2024) argues social media is a major cause, citing the timing, displaced sleep ([[l-sleep]]) and some experiments. Critics such as Odgers (2024) and Orben and Przybylski (2019) note that measured associations are small, explaining at most about 0.4% of variation in adolescent well-being in large datasets, and causal evidence is thin. Given psychology's replication problems ([[s-replication]]), a near coin flip is fair: some real contribution is likely, but 'major cause' is unproven.",
+  "for": [
+   "The rise began around 2012 in many rich countries at once, matching smartphone and social media adoption rather than local economic events.",
+   "Braghieri, Levy and Makarin (2022): the staggered rollout of Facebook across US colleges was followed by worse student mental health.",
+   "Heavy users, especially girls using several hours a day, show markedly higher rates of depressive symptoms than light users."
+  ],
+  "against": [
+   "Orben and Przybylski (2019): digital technology use explained at most 0.4% of variation in adolescent well-being, comparable to trivial factors.",
+   "Odgers (2024) and others note reverse causation, changes in screening and reporting, and trends that differ across countries.",
+   "Randomized social media reduction studies show small, inconsistent effects, mostly in adults."
+  ],
+  "src": [
+   "Haidt 2024, The Anxious Generation",
+   "Odgers 2024, Nature (book review)",
+   "Orben & Przybylski 2019, Nature Human Behaviour",
+   "Braghieri, Levy & Makarin 2022, American Economic Review"
+  ]
+ },
+ {
+  "id": "y-serotonin",
+  "s": "The 'chemical imbalance' story holds that depression is simply a shortage of a brain chemical, usually serotonin, which drugs correct. Moncrieff et al.'s 2022 umbrella review found no consistent evidence that depression is associated with lower serotonin activity. Depression clearly involves the brain ([[m-brain]]), but research points to many interacting causes: genes, stress, inflammation, sleep, life events and patterns of thinking. The word 'simply' makes the claim very unlikely. That antidepressants work modestly ([[s-antidep]]) does not rescue it, just as aspirin relieving a headache does not show headaches are aspirin deficiency. The small residual allows for a subtype with a dominant serotonergic cause.",
+  "for": [
+   "Serotonin-targeting drugs outperform placebo on average (Cipriani et al. 2018), suggesting the serotonin system is involved in mood.",
+   "Rapid tryptophan depletion, which lowers serotonin, can briefly bring back low mood in some people with a history of depression."
+  ],
+  "against": [
+   "Moncrieff et al. (2022): umbrella review found no consistent evidence of reduced serotonin concentration or activity in depression.",
+   "Twin studies put depression's heritability around 37% (Sullivan et al. 2000), with strong links to stressful life events, pointing to multiple causes.",
+   "Antidepressants change serotonin levels within hours but take weeks to help, which a simple deficit model does not explain."
+  ],
+  "src": [
+   "Moncrieff et al. 2022, Molecular Psychiatry",
+   "Cipriani et al. 2018, The Lancet",
+   "Sullivan, Neale & Kendler 2000, American Journal of Psychiatry"
+  ]
+ },
+ {
+  "id": "y-mindset",
+  "s": "A growth mindset is the belief that abilities can be developed. The claim is that teaching it raises grades a lot. Early small studies suggested large effects, but larger tests did not. Sisk et al.'s 2018 meta-analyses found the average effect of mindset interventions on achievement was very small, about d = 0.08. The best large trial, Yeager et al. (2019), found a brief online intervention raised grades of lower-achieving US students by roughly a tenth of a grade point. Effects that shrink as studies grow are common in psychology ([[s-replication]]). Small, cheap, targeted benefits are plausible; large improvements are not.",
+  "for": [
+   "Early studies such as Blackwell, Trzesniewski and Dweck (2007) reported meaningful grade gains after mindset workshops.",
+   "Yeager et al. (2019), a nationally representative trial, found real if modest benefits, larger in schools whose culture supported the message.",
+   "Sisk et al. (2018) found somewhat larger effects for low-income and academically at-risk students."
+  ],
+  "against": [
+   "Sisk et al. (2018): across studies, mindset interventions had an average effect on achievement of about d = 0.08, and mindset itself correlated weakly with grades.",
+   "Even the strongest large trial found gains of about a tenth of a grade point among lower achievers, far from large."
+  ],
+  "src": [
+   "Sisk et al. 2018, Psychological Science",
+   "Yeager et al. 2019, Nature",
+   "Blackwell, Trzesniewski & Dweck 2007, Child Development"
+  ]
+ },
+ {
+  "id": "y-depletion",
+  "s": "Ego depletion is the idea that self-control draws on a limited resource, so exerting willpower on one task leaves less for the next. Hundreds of small studies supported it, but a bias-corrected meta-analysis (Carter et al. 2015) found little evidence of an effect, and Hagger et al.'s 2016 registered replication across 23 labs and over 2,000 participants found an effect close to zero. A second large preregistered test (Vohs et al. 2021) found at most a tiny effect. This follows the wider [[s-replication]] pattern. Mental fatigue and shifting motivation are real, so the probability is 15 rather than near zero.",
+  "for": [
+   "Baumeister et al. (1998) and many follow-ups reported that an initial self-control task impaired performance on a second one.",
+   "People do report and show mental fatigue after prolonged demanding work; motivational accounts (Inzlicht and Schmeichel 2012) keep a weaker version alive.",
+   "Defenders argued the replication's specific tasks were weak manipulations that do not test the theory fairly."
+  ],
+  "against": [
+   "Hagger et al. (2016): 23 labs, preregistered protocol, effect size near zero.",
+   "Carter et al. (2015): after correcting for publication bias, little evidence of depletion remained.",
+   "Job, Dweck and Walton (2010) found depletion effects mainly in people who believed willpower was limited, suggesting belief rather than a resource."
+  ],
+  "src": [
+   "Hagger et al. 2016, Perspectives on Psychological Science",
+   "Carter et al. 2015, Journal of Experimental Psychology: General",
+   "Vohs et al. 2021, Psychological Science",
+   "Baumeister et al. 1998, Journal of Personality and Social Psychology"
+  ]
+ },
+ {
+  "id": "y-styles",
+  "s": "The learning-styles idea says each student learns best in a preferred mode, such as visual, auditory or kinesthetic, so teaching should be matched to it. Testing this needs a specific result: students taught in their own style must outperform those taught in another style, and the reverse for students with the other style. Pashler et al.'s 2008 review found almost no studies with that design supporting it, and several that contradicted it; later studies agree. People do have preferences, but meeting them does not improve learning. Like other unreplicated ideas ([[s-replication]]), it remains popular with teachers. At 3%, it is very unlikely.",
+  "for": [
+   "People do report stable preferences for how they like to receive information.",
+   "Matching format to content helps everyone: diagrams for spatial material, audio for pronunciation, which can look like style matching.",
+   "Students may engage more with material presented in ways they enjoy."
+  ],
+  "against": [
+   "Pashler et al. (2008): virtually no properly designed study found the predicted match-by-style interaction.",
+   "Rogowsky, Calhoun and Tallal (2015) found no benefit from matching instruction to self-identified auditory or visual learners.",
+   "Husmann and O'Loughlin (2019): students who studied in line with their reported style did no better."
+  ],
+  "src": [
+   "Pashler et al. 2008, Psychological Science in the Public Interest",
+   "Rogowsky, Calhoun & Tallal 2015, Journal of Educational Psychology",
+   "Husmann & O'Loughlin 2019, Anatomical Sciences Education"
+  ]
+ },
+ {
+  "id": "f-agi35",
+  "s": "This forecast means that by 2035 AI systems can do most cognitive work, such as analysis, writing, coding, research and management, at least as well as human experts, whether or not they are deployed everywhere. Trends point that way: training compute has grown several-fold per year, and the length of tasks AI agents can complete has doubled about every seven months (METR 2025). Yet the 2023 survey of 2,778 AI researchers (Grace et al. 2024) put a 50% chance on machines beating humans at every task only by 2047. Reliability gaps and compute costs could slow progress. A near coin flip is reasonable, and necessarily lower than the chance of [[f-agi50|the same by 2050]].",
+  "for": [
+   "METR (Kwa et al. 2025): the length of software tasks frontier AI agents complete at 50% reliability doubled roughly every seven months since 2019.",
+   "Epoch AI estimates compute used to train frontier models has grown about four to five times per year.",
+   "Systems from Google DeepMind and OpenAI reached gold-medal level at the 2025 International Mathematical Olympiad, a task long seen as expert-level."
+  ],
+  "against": [
+   "In a 2025 METR randomized trial, experienced open-source developers took 19% longer on tasks when allowed to use AI tools, suggesting benchmarks overstate real-world ability.",
+   "Superforecasters in the Forecasting Research Institute's 2022 tournament were consistently more skeptical of fast AI progress than domain experts.",
+   "Energy, chip supply, data limits and reliability on long, messy tasks may slow progress."
+  ],
+  "src": [
+   "Grace et al. 2024, Thousands of AI Authors on the Future of AI",
+   "Kwa et al. 2025, METR, Measuring AI Ability to Complete Long Tasks",
+   "Becker et al. 2025, METR developer productivity study",
+   "Epoch AI, trends in training compute"
+  ]
+ },
+ {
+  "id": "f-agi50",
+  "s": "This is the same milestone as [[f-agi35]] with fifteen more years, so it must be at least as likely, and it is much more likely. The 2023 survey of AI researchers (Grace et al. 2024) gave a 50% chance that unaided machines would beat humans at every task by 2047, a stricter bar than most cognitive work. Twenty-five years is long relative to the field's recent pace, and long-run growth comes from exactly this kind of technical progress ([[x-growth]]). It is 75 rather than 90 because past AI forecasts have overshot, scaling may hit data, energy or algorithmic limits, and conflict or regulation could slow development.",
+  "for": [
+   "Grace et al. (2024): researchers' median forecast for machines outperforming humans at every task moved from 2060 in the 2022 survey to 2047 in 2023.",
+   "Spending on AI data centers reached hundreds of billions of dollars a year by 2025, funding continued scaling.",
+   "Rapid gains across coding, mathematics and science benchmarks since 2020 show broad, not narrow, progress."
+  ],
+  "against": [
+   "AI has a history of overconfident forecasts, from 1960s predictions to the AI winters that followed.",
+   "In the same survey, the median forecast for full automation of all occupations was far later, around 2116, showing answers depend heavily on framing.",
+   "Superforecasters in the 2022 Existential Risk Persuasion Tournament gave much lower probabilities than experts for transformative AI by mid-century."
+  ],
+  "src": [
+   "Grace et al. 2024, Thousands of AI Authors on the Future of AI",
+   "Karger et al. 2023, Forecasting Research Institute, Existential Risk Persuasion Tournament report",
+   "Epoch AI, trends in training compute"
+  ]
+ },
+ {
+  "id": "f-ai-econ",
+  "s": "The claim is comparative: across the whole century, AI will reshape output, work and productivity more than any rival technology, such as biotechnology, clean energy or fusion. If AI reaches expert level at most cognitive work by 2050 ([[f-agi50]], 75%), it would almost certainly qualify, since cognitive labor is a large share of rich economies. Even short of that, Eloundou et al. (2024) estimated about 80% of US workers have at least 10% of their tasks exposed to large language models. The figure is 75 because adoption can be slow, measured productivity gains so far are modest, and a rival breakthrough could matter more.",
+  "for": [
+   "AI is a general-purpose technology that can be applied to research itself, potentially speeding progress in every other field.",
+   "Eloundou et al. (2024): about 80% of US workers could have at least 10% of their tasks affected, and about 19% at least half.",
+   "Brynjolfsson, Li and Raymond found a generative AI assistant raised customer-support agents' productivity by about 14% on average."
+  ],
+  "against": [
+   "Acemoglu (2024) estimates AI will add well under 1% to total factor productivity over ten years, a modest effect.",
+   "Earlier general-purpose technologies such as computers took decades to show up in productivity statistics.",
+   "Biotechnology or cheap clean energy could prove more transformative if AI progress stalls."
+  ],
+  "src": [
+   "Eloundou et al. 2024, Science",
+   "Brynjolfsson, Li & Raymond 2025, Quarterly Journal of Economics",
+   "Acemoglu 2024, The Simple Macroeconomics of AI (NBER working paper)"
+  ]
+ },
+ {
+  "id": "f-ai-jobs",
+  "s": "This forecast says AI will push rich-country unemployment durably higher by 2035, not merely reshuffle jobs. History argues against it: past automation waves destroyed many jobs but created others, without lasting mass unemployment ([[x-automation]]). AI differs because it targets cognitive tasks broadly, and if it reaches expert level by 2035 ([[f-agi35]], 45%), displacement could outpace new work. Early signals exist: Brynjolfsson, Chandar and Chen (2025) found employment of workers aged 22 to 25 in the most AI-exposed jobs fell about 13% relative to less-exposed peers. Overall unemployment remains low, and aging workforces tighten labor markets, so a coin flip is fair.",
+  "for": [
+   "Brynjolfsson, Chandar and Chen (2025): early-career workers in AI-exposed occupations saw a relative employment decline of about 13% after 2022.",
+   "Unlike past machines, AI can perform a wide range of cognitive tasks, leaving fewer areas where displaced workers have an advantage.",
+   "Software spreads much faster than physical machinery, leaving less time for retraining and new industries to absorb workers."
+  ],
+  "against": [
+   "Over two centuries, automation has raised productivity without lasting mass unemployment, as new tasks and industries emerged (Acemoglu and Restrepo 2019; Autor 2015).",
+   "Aging populations are shrinking labor forces in most rich countries, which tends to hold unemployment down.",
+   "Societies may absorb displacement through shorter hours or longer education rather than higher measured unemployment."
+  ],
+  "src": [
+   "Brynjolfsson, Chandar & Chen 2025, Canaries in the Coal Mine? (Stanford Digital Economy Lab)",
+   "Autor 2015, Journal of Economic Perspectives",
+   "Acemoglu & Restrepo 2019, Journal of Economic Perspectives"
+  ]
+ },
+ {
+  "id": "f-ai-risk",
+  "s": "This forecast covers two outcomes before 2100: AI causing human extinction, or humanity permanently losing the ability to steer its future to AI systems. It requires highly capable AI first ([[f-agi50]]), then misaligned goals or misuse that cannot be corrected. Expert views vary widely. In the 2023 survey of AI researchers, the median respondent gave about 5% to outcomes as bad as extinction. In the Existential Risk Persuasion Tournament, superforecasters put AI-caused extinction by 2100 near 0.4% and domain experts at 3%. Including non-extinction loss of control justifies a figure above extinction-only estimates. Five percent is unlikely but serious enough to warrant major effort ([[v-xrisk]]).",
+  "for": [
+   "Grace et al. (2024): the median AI researcher assigned about 5% to extremely bad outcomes such as human extinction from advanced AI.",
+   "Ord (2020) estimated about a 1 in 10 chance of existential catastrophe from unaligned AI this century.",
+   "Lab studies (Greenblatt et al. 2024) show current models can strategically fake alignment during training, a sign control may be hard."
+  ],
+  "against": [
+   "Superforecasters in the Forecasting Research Institute's tournament put AI-caused extinction by 2100 at about 0.38%, and debate did not move them much.",
+   "Human extinction or permanent disempowerment requires overcoming every human safeguard; there is no historical precedent.",
+   "AI may remain a controllable tool, and governments and labs have growing incentives to invest in safety."
+  ],
+  "src": [
+   "Grace et al. 2024, Thousands of AI Authors on the Future of AI",
+   "Karger et al. 2023, Existential Risk Persuasion Tournament report",
+   "Ord 2020, The Precipice",
+   "Greenblatt et al. 2024, Alignment Faking in Large Language Models"
+  ]
+ },
+ {
+  "id": "f-extinct",
+  "s": "Extinction means no humans left alive, far harder to cause than a catastrophe killing billions. Natural risks are tiny: humanity's long survival implies natural extinction odds almost certainly below 1 in 14,000 per year (Snyder-Beattie, Ord and Bonsall 2019). The risk this century comes mainly from human technology: advanced AI ([[f-ai-risk]]), engineered pandemics and nuclear war ([[f-nuclear]]). In the Forecasting Research Institute's 2022 tournament, superforecasters estimated about 1% and domain experts about 6%. Two percent sits between them, weighted toward the forecasters' better track record. It must exceed the risk from any single cause, such as [[f-climate-ext]].",
+  "for": [
+   "Domain experts in the Existential Risk Persuasion Tournament put total extinction risk by 2100 at about 6%.",
+   "New technologies, especially AI and engineered pathogens, create risks with no historical base rate to reassure us.",
+   "Ord (2020) estimated a 1 in 6 chance of existential catastrophe this century, a broader category that includes extinction."
+  ],
+  "against": [
+   "Superforecasters in the same tournament put the risk at about 1%, and they have a stronger forecasting record.",
+   "Eight billion people spread across every continent, including isolated communities, make killing everyone extremely hard; even severe nuclear winter would likely leave survivors."
+  ],
+  "src": [
+   "Karger et al. 2023, Existential Risk Persuasion Tournament report",
+   "Snyder-Beattie, Ord & Bonsall 2019, Scientific Reports",
+   "Ord 2020, The Precipice"
+  ]
+ },
+ {
+  "id": "f-climate-ext",
+  "s": "This forecast asks whether climate change alone, directly or through knock-on effects, will kill every human by 2100. Unchecked warming is likely to seriously harm hundreds of millions ([[s-severe]]), but no IPCC scenario comes close to making the whole planet uninhabitable this century, even at high-end warming of 4 to 5°C. Humans live in every climate, and food production can shift. The 0.2% covers poorly understood tipping-point cascades and interactions with war or famine, which Kemp et al. (2022) argue are understudied. It stays far below total extinction risk ([[f-extinct]]), of which it is one small part.",
+  "for": [
+   "Kemp et al. (2022) argue catastrophic and cascading climate scenarios have been understudied, so tail risks are poorly bounded.",
+   "Tipping elements such as ice-sheet loss and forest dieback could interact and amplify warming beyond central projections.",
+   "Climate stress could contribute indirectly by raising the odds of conflict, including nuclear war."
+  ],
+  "against": [
+   "IPCC AR6 projections, even in very high emission scenarios, describe severe regional damage but not global uninhabitability by 2100.",
+   "Participants in the Forecasting Research Institute's tournament rated climate a far smaller extinction risk than AI or engineered pandemics.",
+   "Humans already live from the Arctic to the tropics, and technology and migration give large room to adapt."
+  ],
+  "src": [
+   "IPCC 2021-2022, Sixth Assessment Report",
+   "Kemp et al. 2022, PNAS",
+   "Karger et al. 2023, Existential Risk Persuasion Tournament report"
+  ]
+ },
+ {
+  "id": "f-nuclear",
+  "s": "This means at least one nuclear weapon used against an enemy in war, by any state or group, before 2050. None has been since 1945, an 81-year record helped by deterrence ([[p-nukes]]) and a strong taboo. But that record is short relative to the stakes: nine states have nuclear weapons, Russia has repeatedly made nuclear threats during its war in Ukraine, nuclear-armed India and Pakistan fought in 2025, and New START, the last US-Russia arms treaty, reached its expiry in February 2026. Fifteen percent over about 23 years implies roughly 0.7% per year, unlikely but far from negligible.",
+  "for": [
+   "Near misses such as the 1962 Cuban Missile Crisis and the 1983 Soviet false alarm show deterrence has depended partly on luck.",
+   "Arsenals are growing again: SIPRI estimates China's stockpile has risen rapidly to around 600 warheads.",
+   "Russia lowered the stated threshold for nuclear use in its 2024 doctrine revision."
+  ],
+  "against": [
+   "No nuclear weapon has been used in war for 81 years despite many crises, wars and leadership changes.",
+   "A strong norm against use (Tannenwald 2007) has held even for leaders facing battlefield defeat, as in Russia's 2022 setbacks."
+  ],
+  "src": [
+   "Tannenwald 2007, The Nuclear Taboo",
+   "SIPRI Yearbook 2025",
+   "Bulletin of the Atomic Scientists, Nuclear Notebook"
+  ]
+ },
+ {
+  "id": "f-pandemic",
+  "s": "This forecast is that a new pandemic, one that emerges after 2026, will cause more than 10 million deaths by 2050; ongoing pandemics such as HIV/AIDS do not count. Base rates are sobering: the 1918 flu, HIV/AIDS and COVID-19 each passed that toll, about one such event every 40 years since 1900, and Marani et al. (2021) estimated the yearly chance of a COVID-scale pandemic at about 2%. Wider animal contact, travel and biotechnology, including possible lab accidents ([[s-lableak]]), push risk up. Faster vaccines ([[s-mrna]]) and better surveillance push it down. Over about 23 years these factors suggest roughly 30%, less likely than not but a major risk.",
+  "for": [
+   "Three pandemics since 1900 have killed over 10 million: the 1918 influenza, HIV/AIDS and COVID-19 (about 15 million excess deaths in 2020 and 2021 alone).",
+   "Marani et al. (2021): extreme epidemics are more common than assumed, with about a 2% yearly chance of one like COVID-19.",
+   "H5N1 avian influenza has spread widely in birds and, since 2024, in US dairy cattle."
+  ],
+  "against": [
+   "COVID-19 vaccines were developed in under a year; faster countermeasures could keep a future outbreak well below 10 million deaths.",
+   "Most 20th-century flu pandemics, such as 1957 and 1968, killed roughly 1 to 4 million each, well under the threshold."
+  ],
+  "src": [
+   "Marani et al. 2021, PNAS",
+   "Msemburi et al. 2023, Nature (WHO COVID-19 excess mortality)",
+   "Taubenberger & Morens 2006, Emerging Infectious Diseases"
+  ]
+ },
+ {
+  "id": "f-15c",
+  "s": "Long-term warming means the climate trend, usually a 20-year average, not a single hot year. 2024 was the first calendar year above 1.5°C, but the trend stood near 1.3 to 1.4°C. Human-caused warming ([[s-human]]) is rising by more than 0.2°C per decade (Forster et al. 2025), which reaches 1.5°C around 2030, and the IPCC's AR6 projected crossing in the early 2030s in nearly all scenarios. Past emissions and slow cuts make crossing by 2040 very likely. The 10% doubt covers lower-than-expected climate sensitivity, a major volcanic eruption, or how and when the crossing is officially dated.",
+  "for": [
+   "The WMO found 2024 was the first calendar year about 1.55°C above pre-industrial levels.",
+   "Forster et al. (2025): human-induced warming reached about 1.36°C in 2024 and is rising at about 0.27°C per decade.",
+   "IPCC AR6: 1.5°C is more likely than not to be reached in 2021 to 2040 even under very low emissions, with a best estimate in the early 2030s."
+  ],
+  "against": [
+   "Uncertainty in aerosol cooling and climate sensitivity means the crossing could come somewhat later than central estimates.",
+   "A large volcanic eruption could temporarily cool the climate, and a 20-year average centered on 2040 cannot be confirmed until about 2050."
+  ],
+  "src": [
+   "IPCC 2021, AR6 Working Group I Summary for Policymakers",
+   "Forster et al. 2025, Earth System Science Data",
+   "WMO 2025, State of the Global Climate 2024"
+  ]
+ },
+ {
+  "id": "f-mars",
+  "s": "This forecast requires astronauts to physically land on Mars by the end of 2040. The main path runs through SpaceX's Starship, a fully reusable heavy rocket still in testing, with NASA and China also aiming at the 2030s. Earth-Mars launch windows open only about every 26 months, giving five or six chances before 2040, and a crewed landing would likely follow uncrewed cargo landings. Human spaceflight timelines have a strong record of slipping: in 2016 Elon Musk suggested a crewed mission could depart in 2024. Long-run technical progress ([[x-growth]]) makes an eventual landing likely, but by 2040 it is less likely than not.",
+  "for": [
+   "SpaceX is developing Starship as a fully reusable vehicle that could cut launch costs sharply and carry large payloads to Mars.",
+   "Both the US and China have stated goals for crewed Mars missions in the 2030s, and national competition can speed programs."
+  ],
+  "against": [
+   "Human spaceflight schedules routinely slip by years; NASA's Artemis Moon program has seen repeated delays.",
+   "Unsolved problems include radiation exposure, long-duration life support, landing heavy payloads and producing return fuel on Mars.",
+   "Limited launch windows mean one or two setbacks can push a landing past 2040."
+  ],
+  "src": [
+   "NASA, Moon to Mars Architecture",
+   "Musk 2016, Making Humans a Multi-Planetary Species (IAC talk)",
+   "US GAO reports on NASA Artemis programs"
+  ]
+ },
+ {
+  "id": "f-fusion",
+  "s": "More than 1% of world electricity in 2050 would likely require dozens of large fusion plants running within about 20 years of the first working pilot. The physics is sound ([[c-qm]]): the National Ignition Facility produced more fusion energy than the laser energy delivered to its target in December 2022, and firms such as Commonwealth Fusion Systems plan pilot plants in the early 2030s. But no device has yet produced net electricity, ITER's main experiments have slipped to the late 2030s, and new energy technologies usually take decades to scale. Fusion contributing something by 2050 is plausible; 1% is unlikely.",
+  "for": [
+   "NIF achieved fusion ignition in December 2022, with target gain above 1.",
+   "High-temperature superconducting magnets, demonstrated at 20 tesla by MIT and Commonwealth Fusion Systems in 2021, allow smaller, cheaper tokamaks.",
+   "Several private firms have power purchase agreements, such as Helion's deal to supply Microsoft from 2028."
+  ],
+  "against": [
+   "NIF's laser system draws far more energy from the grid than the fusion yield; no device has delivered net electricity.",
+   "ITER's 2024 baseline delays research operations to 2034 and deuterium-tritium operation to 2039.",
+   "Tritium supply, materials damaged by neutrons, and competition from cheap solar, wind and storage all slow commercial build-out."
+  ],
+  "src": [
+   "Lawrence Livermore National Laboratory, NIF ignition announcement, December 2022",
+   "ITER Organization, 2024 updated baseline",
+   "IAEA World Fusion Outlook"
+  ]
+ },
+ {
+  "id": "f-aging",
+  "s": "This forecast means a treatment widely used by 2060 that slows biological aging itself, delaying many age-related diseases together and measurably extending healthy lifespan, rather than treating one disease at a time. Animal results make this plausible: rapamycin extended lifespan in mice even when started late in life (Harrison et al. 2009), and drugs such as GLP-1 agonists ([[s-glp1]]) show broad health effects. But nothing has yet been shown to slow aging in humans, trials are long, and regulators do not treat aging as a disease. Life expectancy gains in rich countries have slowed. AI-accelerated biology ([[f-agi50]]) is the main reason this is not lower.",
+  "for": [
+   "Harrison et al. (2009): rapamycin extended lifespan in genetically diverse mice, even when started at an age equivalent to about 60 in humans.",
+   "Researchers have mapped the 'hallmarks of aging' (López-Otín et al. 2023), giving clear molecular targets.",
+   "Thirty-four years is a long horizon, and advanced AI could greatly speed drug discovery and testing."
+  ],
+  "against": [
+   "No drug has yet been shown to slow aging in humans; many mouse results fail to translate.",
+   "Olshansky et al. (2024): life expectancy gains in the longest-lived populations have slowed since 1990, arguing against radical extension this century.",
+   "Regulators do not recognize aging as an indication, and proving slower aging requires long, costly trials."
+  ],
+  "src": [
+   "Harrison et al. 2009, Nature",
+   "López-Otín et al. 2023, Cell",
+   "Olshansky et al. 2024, Nature Aging"
+  ]
+ },
+ {
+  "id": "f-population",
+  "s": "This forecast is that the number of humans alive will reach a maximum and start falling before 2100. Fertility has fallen in almost every country as incomes, education and urbanization rise ([[x-growth]]), and is now at or below replacement in most of the world. The UN's 2024 projections show population peaking around 10.3 billion in the mid-2080s, with about an 80% chance of a peak this century, and IHME projected an earlier peak in the 2060s. Fertility has repeatedly fallen faster than projected, which nudges the figure slightly above the UN's. The remaining doubt is slower fertility decline in parts of sub-Saharan Africa.",
+  "for": [
+   "UN World Population Prospects 2024: world population peaks around 10.3 billion in the mid-2080s, then declines slowly.",
+   "Vollset et al. (2020, IHME) projected a peak of about 9.7 billion around 2064.",
+   "Fertility has dropped faster than projected in many countries, with South Korea's falling to about 0.7 children per woman."
+  ],
+  "against": [
+   "Fertility in parts of sub-Saharan Africa is declining more slowly than elsewhere, and the UN's own range includes growth continuing past 2100.",
+   "Because the projected peak is in the 2080s, modest changes in fertility or longevity could push it past 2100."
+  ],
+  "src": [
+   "United Nations 2024, World Population Prospects",
+   "Vollset et al. 2020, The Lancet"
+  ]
+ }
+]

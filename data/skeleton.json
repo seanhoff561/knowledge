@@ -1,0 +1,3209 @@
+{
+ "cats": [
+  {
+   "id": "reality",
+   "n": "Reality & knowledge",
+   "d": "What exists, and how we can know anything at all."
+  },
+  {
+   "id": "mind",
+   "n": "Mind & consciousness",
+   "d": "Experience, free will, selves, animals and machines."
+  },
+  {
+   "id": "religion",
+   "n": "God, religion & meaning",
+   "d": "Creators, gods, afterlives, and meaning without certainty."
+  },
+  {
+   "id": "cosmos",
+   "n": "Cosmos & physics",
+   "d": "The universe, its age, its laws, and whether we are alone."
+  },
+  {
+   "id": "earth",
+   "n": "Earth & life",
+   "d": "The history of the planet and of life on it."
+  },
+  {
+   "id": "history",
+   "n": "Human history",
+   "d": "What happened, and how human life has changed."
+  },
+  {
+   "id": "health",
+   "n": "Science & health",
+   "d": "Medicine, climate, and contested scientific claims."
+  },
+  {
+   "id": "ethics",
+   "n": "Ethics & morality",
+   "d": "Suffering, fairness, and what we owe each other."
+  },
+  {
+   "id": "life",
+   "n": "Living well",
+   "d": "What reliably makes a human life healthier and happier."
+  },
+  {
+   "id": "econ",
+   "n": "Economics",
+   "d": "Markets, money, growth, and who gets what."
+  },
+  {
+   "id": "politics",
+   "n": "Politics & society",
+   "d": "Power, government, law, and public life."
+  },
+  {
+   "id": "psych",
+   "n": "Human nature & psychology",
+   "d": "How people think, learn, and get things wrong."
+  },
+  {
+   "id": "future",
+   "n": "Technology & the future",
+   "d": "Forecasts about AI, risk, space, and the century ahead."
+  }
+ ],
+ "kinds": {
+  "empirical": "A claim about how the world is. The number is the probability it is true, given current evidence.",
+  "historical": "A claim about what happened. The number is the probability it is true, given the surviving evidence.",
+  "philosophical": "A claim that evidence bears on but cannot settle. The number is the credence a careful, fully informed reasoner should hold.",
+  "moral": "A claim about value. The number is the probability that informed, impartial people reasoning consistently would accept it.",
+  "forecast": "A claim about the future. The number is the probability it comes true by the stated date."
+ },
+ "grades": {
+  "E": "Settled: strong, converging evidence; overturning it would take major new evidence.",
+  "S": "Supported: good evidence, some live debate about scope or size.",
+  "C": "Contested: informed experts disagree; expect this number to move.",
+  "U": "Open: current evidence cannot settle it; the number rests mostly on reasoning and priors."
+ },
+ "items": [
+  {
+   "id": "r-sim",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "U",
+   "p": 10,
+   "t": "We are living inside a computer simulation.",
+   "r": [
+    [
+     "imp",
+     "m-subind"
+    ],
+    [
+     "imp",
+     "g-creator"
+    ]
+   ]
+  },
+  {
+   "id": "r-sim-matters",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "S",
+   "p": 90,
+   "t": "Whether or not we are simulated, the world we observe is lawful, real to us, and worth understanding.",
+   "r": [
+    [
+     "bld",
+     "r-sim"
+    ],
+    [
+     "bld",
+     "r-induction"
+    ]
+   ]
+  },
+  {
+   "id": "r-cogito",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 99.99,
+   "t": "I exist as something that thinks and experiences.",
+   "r": []
+  },
+  {
+   "id": "r-base",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 99.5,
+   "t": "Something exists beyond my own mind (solipsism is false).",
+   "r": [
+    [
+     "bld",
+     "r-cogito"
+    ]
+   ]
+  },
+  {
+   "id": "r-others",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 99,
+   "t": "Other people have conscious experiences much like mine.",
+   "r": [
+    [
+     "imp",
+     "r-base"
+    ]
+   ]
+  },
+  {
+   "id": "r-time",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 99.5,
+   "t": "The past really happened; the world was not created moments ago complete with false memories and records.",
+   "r": [
+    [
+     "bld",
+     "r-base"
+    ]
+   ]
+  },
+  {
+   "id": "r-logic",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 99.5,
+   "t": "The basic laws of logic hold: a claim and its direct contradiction cannot both be true.",
+   "r": [
+    [
+     "bld",
+     "r-cogito"
+    ]
+   ]
+  },
+  {
+   "id": "r-induction",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 99,
+   "t": "Regularities we have observed will keep holding, so the past is a reliable guide to the future.",
+   "r": [
+    [
+     "bld",
+     "r-time"
+    ]
+   ]
+  },
+  {
+   "id": "r-senses",
+   "c": "reality",
+   "k": "empirical",
+   "g": "E",
+   "p": 98,
+   "t": "Careful observation and measurement give broadly reliable knowledge of the world.",
+   "r": [
+    [
+     "bld",
+     "r-base"
+    ]
+   ]
+  },
+  {
+   "id": "r-science",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 97,
+   "t": "Testing ideas against evidence and keeping what survives (science) is the most reliable way we know to learn how the world works.",
+   "r": [
+    [
+     "bld",
+     "r-senses"
+    ],
+    [
+     "bld",
+     "r-induction"
+    ],
+    [
+     "bld",
+     "r-logic"
+    ]
+   ]
+  },
+  {
+   "id": "r-degrees",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 95,
+   "t": "Beliefs are best held as degrees of confidence that move with evidence, not as all-or-nothing certainties.",
+   "r": [
+    [
+     "bld",
+     "r-logic"
+    ]
+   ]
+  },
+  {
+   "id": "r-occam",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "S",
+   "p": 90,
+   "t": "When two explanations fit the evidence equally well, the simpler one is more likely to be true.",
+   "r": [
+    [
+     "bld",
+     "r-degrees"
+    ]
+   ]
+  },
+  {
+   "id": "r-consensus",
+   "c": "reality",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "When a large majority of relevant experts agree on an empirical question, they are usually right.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ],
+    [
+     "con",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "r-realism",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "S",
+   "p": 75,
+   "t": "Successful scientific theories describe real features of the world, not just useful fictions.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "r-math-true",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "E",
+   "p": 97,
+   "t": "Mathematical truths such as 2 + 2 = 4 hold regardless of what anyone believes.",
+   "r": [
+    [
+     "bld",
+     "r-logic"
+    ]
+   ]
+  },
+  {
+   "id": "r-platonism",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "U",
+   "p": 40,
+   "t": "Mathematical objects (numbers, sets) exist independently of minds and of the physical world.",
+   "r": [
+    [
+     "imp",
+     "r-math-true"
+    ]
+   ]
+  },
+  {
+   "id": "r-limits",
+   "c": "reality",
+   "k": "philosophical",
+   "g": "S",
+   "p": 70,
+   "t": "Some deep questions, such as why anything exists at all, may never be answerable by any method.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "m-brain",
+   "c": "mind",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "Every mental process we can observe depends on brain activity: damage, drugs, and anesthesia alter or stop it.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "m-hard",
+   "c": "mind",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Science has not yet explained why physical brain processes are accompanied by subjective experience (the 'hard problem').",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ]
+   ]
+  },
+  {
+   "id": "m-physicalism",
+   "c": "mind",
+   "k": "philosophical",
+   "g": "U",
+   "p": 60,
+   "t": "Consciousness is entirely produced by physical processes; there is no separate non-physical soul.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ],
+    [
+     "con",
+     "m-hard"
+    ]
+   ]
+  },
+  {
+   "id": "m-subind",
+   "c": "mind",
+   "k": "philosophical",
+   "g": "C",
+   "p": 60,
+   "t": "A mind running on non-biological hardware, such as a computer, could in principle be conscious.",
+   "r": [
+    [
+     "bld",
+     "m-physicalism"
+    ]
+   ]
+  },
+  {
+   "id": "m-determined",
+   "c": "mind",
+   "k": "philosophical",
+   "g": "S",
+   "p": 85,
+   "t": "Every human choice results from prior causes (genes, upbringing, brain states) plus, at most, random chance.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ],
+    [
+     "not",
+     "m-libfw"
+    ]
+   ]
+  },
+  {
+   "id": "m-libfw",
+   "c": "mind",
+   "k": "philosophical",
+   "g": "U",
+   "p": 15,
+   "t": "Humans have libertarian free will: some choices are neither determined by prior causes nor random.",
+   "r": [
+    [
+     "not",
+     "m-determined"
+    ]
+   ]
+  },
+  {
+   "id": "m-compat",
+   "c": "mind",
+   "k": "philosophical",
+   "g": "S",
+   "p": 70,
+   "t": "Even if our choices are caused, it still makes sense to hold people responsible for them.",
+   "r": [
+    [
+     "bld",
+     "m-determined"
+    ]
+   ]
+  },
+  {
+   "id": "m-unconscious",
+   "c": "mind",
+   "k": "empirical",
+   "g": "E",
+   "p": 90,
+   "t": "Much of what drives our behavior happens outside conscious awareness.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ]
+   ]
+  },
+  {
+   "id": "m-self",
+   "c": "mind",
+   "k": "philosophical",
+   "g": "S",
+   "p": 70,
+   "t": "The self is not a fixed, unchanging thing but an ongoing process constructed by the brain.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ],
+    [
+     "bld",
+     "m-unconscious"
+    ]
+   ]
+  },
+  {
+   "id": "m-animals",
+   "c": "mind",
+   "k": "empirical",
+   "g": "S",
+   "p": 95,
+   "t": "Mammals and birds have conscious experiences, including pain and pleasure.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ],
+    [
+     "bld",
+     "e-evolution"
+    ]
+   ]
+  },
+  {
+   "id": "m-fish",
+   "c": "mind",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Fish can feel pain.",
+   "r": [
+    [
+     "bld",
+     "m-animals"
+    ]
+   ]
+  },
+  {
+   "id": "m-insects",
+   "c": "mind",
+   "k": "empirical",
+   "g": "C",
+   "p": 40,
+   "t": "Insects have some form of conscious experience.",
+   "r": [
+    [
+     "bld",
+     "m-animals"
+    ]
+   ]
+  },
+  {
+   "id": "m-ai-now",
+   "c": "mind",
+   "k": "philosophical",
+   "g": "U",
+   "p": 10,
+   "t": "Today's most advanced AI systems have some form of conscious experience.",
+   "r": [
+    [
+     "imp",
+     "m-subind"
+    ],
+    [
+     "imp",
+     "m-ai-2050"
+    ]
+   ]
+  },
+  {
+   "id": "m-ai-2050",
+   "c": "mind",
+   "k": "forecast",
+   "g": "U",
+   "p": 35,
+   "t": "At least some AI systems will be conscious by 2050.",
+   "r": [
+    [
+     "imp",
+     "m-subind"
+    ],
+    [
+     "bld",
+     "f-agi50"
+    ]
+   ]
+  },
+  {
+   "id": "g-creator",
+   "c": "religion",
+   "k": "philosophical",
+   "g": "U",
+   "p": 25,
+   "t": "Our universe was created by some intelligence: God, gods, or a simulator.",
+   "r": [
+    [
+     "not",
+     "g-none"
+    ],
+    [
+     "bld",
+     "c-finetune"
+    ]
+   ]
+  },
+  {
+   "id": "g-none",
+   "c": "religion",
+   "k": "philosophical",
+   "g": "U",
+   "p": 75,
+   "t": "No intelligence of any kind created or designed our universe.",
+   "r": [
+    [
+     "not",
+     "g-creator"
+    ],
+    [
+     "bld",
+     "r-occam"
+    ]
+   ]
+  },
+  {
+   "id": "g-personal",
+   "c": "religion",
+   "k": "philosophical",
+   "g": "U",
+   "p": 12,
+   "t": "A personal God exists who is aware of individual people and acts in the world.",
+   "r": [
+    [
+     "imp",
+     "g-creator"
+    ]
+   ]
+  },
+  {
+   "id": "g-omni",
+   "c": "religion",
+   "k": "philosophical",
+   "g": "U",
+   "p": 8,
+   "t": "An all-powerful, all-knowing, perfectly good God exists.",
+   "r": [
+    [
+     "imp",
+     "g-personal"
+    ],
+    [
+     "con",
+     "g-evil"
+    ]
+   ]
+  },
+  {
+   "id": "g-evil",
+   "c": "religion",
+   "k": "philosophical",
+   "g": "S",
+   "p": 80,
+   "t": "The amount of apparently pointless suffering in the world is strong evidence against an all-powerful, perfectly good God.",
+   "r": [
+    [
+     "bld",
+     "v-suffering"
+    ]
+   ]
+  },
+  {
+   "id": "g-birthplace",
+   "c": "religion",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Which religion a person holds, if any, is mostly predicted by where and to whom they were born.",
+   "r": [
+    [
+     "bld",
+     "y-confirmation"
+    ]
+   ]
+  },
+  {
+   "id": "g-natural",
+   "c": "religion",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Religious belief can be largely explained by ordinary human psychology and culture, whether or not any religion is true.",
+   "r": [
+    [
+     "bld",
+     "m-unconscious"
+    ],
+    [
+     "bld",
+     "g-birthplace"
+    ]
+   ]
+  },
+  {
+   "id": "g-miracles",
+   "c": "religion",
+   "k": "historical",
+   "g": "U",
+   "p": 5,
+   "t": "Genuine miracles, events where a supernatural being overrode natural law, have occurred in recorded history.",
+   "r": [
+    [
+     "imp",
+     "g-personal"
+    ],
+    [
+     "con",
+     "r-induction"
+    ]
+   ]
+  },
+  {
+   "id": "g-prayer",
+   "c": "religion",
+   "k": "empirical",
+   "g": "S",
+   "p": 2,
+   "t": "Praying for someone's recovery measurably improves their health.",
+   "r": [
+    [
+     "imp",
+     "g-personal"
+    ],
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "g-afterlife",
+   "c": "religion",
+   "k": "philosophical",
+   "g": "U",
+   "p": 12,
+   "t": "Some form of conscious existence continues after death.",
+   "r": [
+    [
+     "con",
+     "m-brain"
+    ],
+    [
+     "con",
+     "m-physicalism"
+    ]
+   ]
+  },
+  {
+   "id": "g-reincarnation",
+   "c": "religion",
+   "k": "philosophical",
+   "g": "U",
+   "p": 3,
+   "t": "Consciousness is reborn into new bodies after death (reincarnation).",
+   "r": [
+    [
+     "imp",
+     "g-afterlife"
+    ]
+   ]
+  },
+  {
+   "id": "g-hell",
+   "c": "religion",
+   "k": "philosophical",
+   "g": "U",
+   "p": 2,
+   "t": "Some people will suffer eternal conscious punishment after death.",
+   "r": [
+    [
+     "imp",
+     "g-afterlife"
+    ],
+    [
+     "imp",
+     "g-personal"
+    ]
+   ]
+  },
+  {
+   "id": "g-scripture",
+   "c": "religion",
+   "k": "empirical",
+   "g": "E",
+   "p": 1,
+   "t": "Some religious scripture is literally true and without error in every claim it makes.",
+   "r": [
+    [
+     "con",
+     "e-age"
+    ],
+    [
+     "con",
+     "e-evolution"
+    ]
+   ]
+  },
+  {
+   "id": "g-moral-nogod",
+   "c": "religion",
+   "k": "empirical",
+   "g": "E",
+   "p": 97,
+   "t": "People can recognize right from wrong and live moral lives without believing in God.",
+   "r": [
+    [
+     "bld",
+     "v-alike"
+    ]
+   ]
+  },
+  {
+   "id": "g-meaning",
+   "c": "religion",
+   "k": "moral",
+   "g": "S",
+   "p": 90,
+   "t": "A human life can be deeply meaningful even if there is no God or afterlife.",
+   "r": [
+    [
+     "bld",
+     "g-moral-nogod"
+    ]
+   ]
+  },
+  {
+   "id": "g-attend",
+   "c": "religion",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Regular religious attendance is associated with better well-being and longer life on average.",
+   "r": [
+    [
+     "bld",
+     "l-relationships"
+    ]
+   ]
+  },
+  {
+   "id": "c-bigbang",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "The observable universe expanded from an extremely hot, dense state (the Big Bang).",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "c-age",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "The universe is between 13.7 and 13.9 billion years old.",
+   "r": [
+    [
+     "imp",
+     "c-bigbang"
+    ]
+   ]
+  },
+  {
+   "id": "c-laws",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "E",
+   "p": 98,
+   "t": "The same physical laws apply throughout the observable universe.",
+   "r": [
+    [
+     "bld",
+     "r-induction"
+    ]
+   ]
+  },
+  {
+   "id": "c-gr",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "General relativity correctly describes gravity in every precision test so far.",
+   "r": [
+    [
+     "bld",
+     "c-laws"
+    ]
+   ]
+  },
+  {
+   "id": "c-qm",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "E",
+   "p": 99.5,
+   "t": "Quantum mechanics correctly predicts the behavior of matter and light at small scales.",
+   "r": [
+    [
+     "bld",
+     "c-laws"
+    ]
+   ]
+  },
+  {
+   "id": "c-incomplete",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "S",
+   "p": 95,
+   "t": "Current physics is incomplete: a deeper theory is needed to unite gravity with quantum mechanics.",
+   "r": [
+    [
+     "bld",
+     "c-gr"
+    ],
+    [
+     "bld",
+     "c-qm"
+    ]
+   ]
+  },
+  {
+   "id": "c-darkmatter",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Most of the matter in the universe is invisible 'dark matter' rather than ordinary atoms.",
+   "r": [
+    [
+     "bld",
+     "c-gr"
+    ]
+   ]
+  },
+  {
+   "id": "c-ftl",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "S",
+   "p": 95,
+   "t": "Nothing, including information, can travel faster than light.",
+   "r": [
+    [
+     "bld",
+     "c-gr"
+    ]
+   ]
+  },
+  {
+   "id": "c-finetune",
+   "c": "cosmos",
+   "k": "philosophical",
+   "g": "S",
+   "p": 75,
+   "t": "Several physical constants appear finely tuned: small changes would make complex chemistry and life impossible.",
+   "r": [
+    [
+     "bld",
+     "c-laws"
+    ]
+   ]
+  },
+  {
+   "id": "c-multiverse",
+   "c": "cosmos",
+   "k": "philosophical",
+   "g": "U",
+   "p": 30,
+   "t": "Other universes exist beyond our own (a multiverse).",
+   "r": [
+    [
+     "bld",
+     "c-finetune"
+    ],
+    [
+     "bld",
+     "c-incomplete"
+    ]
+   ]
+  },
+  {
+   "id": "c-life",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "C",
+   "p": 70,
+   "t": "Life exists somewhere in the observable universe besides Earth.",
+   "r": [
+    [
+     "bld",
+     "e-abiogenesis"
+    ]
+   ]
+  },
+  {
+   "id": "c-life-solar",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "C",
+   "p": 20,
+   "t": "Life exists, or once existed, elsewhere in our solar system (for example Mars, Europa, or Enceladus).",
+   "r": [
+    [
+     "imp",
+     "c-life"
+    ]
+   ]
+  },
+  {
+   "id": "c-intel",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "U",
+   "p": 20,
+   "t": "Another technological civilization exists in our galaxy right now.",
+   "r": [
+    [
+     "imp",
+     "c-life"
+    ]
+   ]
+  },
+  {
+   "id": "c-ufo",
+   "c": "cosmos",
+   "k": "empirical",
+   "g": "S",
+   "p": 1,
+   "t": "Some UFOs (UAPs) are alien spacecraft that have visited Earth.",
+   "r": [
+    [
+     "imp",
+     "c-life"
+    ],
+    [
+     "con",
+     "c-ftl"
+    ]
+   ]
+  },
+  {
+   "id": "c-forever",
+   "c": "cosmos",
+   "k": "forecast",
+   "g": "S",
+   "p": 85,
+   "t": "The universe will keep expanding forever.",
+   "r": [
+    [
+     "bld",
+     "c-bigbang"
+    ]
+   ]
+  },
+  {
+   "id": "e-flat",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 0.001,
+   "t": "The Earth is flat.",
+   "r": [
+    [
+     "con",
+     "r-senses"
+    ]
+   ]
+  },
+  {
+   "id": "e-age",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 99.5,
+   "t": "The Earth is about 4.5 billion years old.",
+   "r": [
+    [
+     "bld",
+     "c-bigbang"
+    ],
+    [
+     "ex",
+     "e-young"
+    ]
+   ]
+  },
+  {
+   "id": "e-young",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 0.01,
+   "t": "The Earth is less than 10,000 years old.",
+   "r": [
+    [
+     "ex",
+     "e-age"
+    ]
+   ]
+  },
+  {
+   "id": "e-plates",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 99.9,
+   "t": "The continents move over geological time through plate tectonics.",
+   "r": [
+    [
+     "bld",
+     "e-age"
+    ]
+   ]
+  },
+  {
+   "id": "e-abiogenesis",
+   "c": "earth",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Life on Earth began from non-living chemistry through natural processes.",
+   "r": [
+    [
+     "bld",
+     "e-age"
+    ],
+    [
+     "bld",
+     "r-occam"
+    ]
+   ]
+  },
+  {
+   "id": "e-evolution",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 99.5,
+   "t": "Living things evolved over billions of years through natural processes, including natural selection.",
+   "r": [
+    [
+     "bld",
+     "e-age"
+    ]
+   ]
+  },
+  {
+   "id": "e-common",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "All known life on Earth descends from a single common ancestor.",
+   "r": [
+    [
+     "bld",
+     "e-evolution"
+    ],
+    [
+     "imp",
+     "e-apes"
+    ]
+   ]
+  },
+  {
+   "id": "e-apes",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 99.5,
+   "t": "Humans and the other great apes evolved from shared ancestors.",
+   "r": [
+    [
+     "bld",
+     "e-evolution"
+    ]
+   ]
+  },
+  {
+   "id": "e-africa",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Modern humans (Homo sapiens) first evolved in Africa roughly 300,000 years ago.",
+   "r": [
+    [
+     "bld",
+     "e-apes"
+    ]
+   ]
+  },
+  {
+   "id": "e-birds",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 98,
+   "t": "Birds are living dinosaurs: they evolved from small feathered theropods.",
+   "r": [
+    [
+     "imp",
+     "e-evolution"
+    ]
+   ]
+  },
+  {
+   "id": "e-asteroid",
+   "c": "earth",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "An asteroid impact was the main cause of the extinction of the non-bird dinosaurs 66 million years ago.",
+   "r": [
+    [
+     "bld",
+     "e-age"
+    ]
+   ]
+  },
+  {
+   "id": "e-iceages",
+   "c": "earth",
+   "k": "empirical",
+   "g": "E",
+   "p": 98,
+   "t": "The ice ages of the past few million years were paced by cyclical changes in Earth's orbit.",
+   "r": [
+    [
+     "bld",
+     "e-age"
+    ]
+   ]
+  },
+  {
+   "id": "e-flood",
+   "c": "earth",
+   "k": "historical",
+   "g": "E",
+   "p": 0.1,
+   "t": "A single flood covered all of Earth's land during human history.",
+   "r": [
+    [
+     "con",
+     "e-age"
+    ],
+    [
+     "con",
+     "h-agri"
+    ]
+   ]
+  },
+  {
+   "id": "e-sixth",
+   "c": "earth",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Humans are now driving species extinct far faster than the natural background rate.",
+   "r": [
+    [
+     "bld",
+     "e-evolution"
+    ]
+   ]
+  },
+  {
+   "id": "h-agri",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 97,
+   "t": "Farming was invented independently in several regions roughly 10,000 to 12,000 years ago.",
+   "r": [
+    [
+     "bld",
+     "r-time"
+    ],
+    [
+     "bld",
+     "e-africa"
+    ]
+   ]
+  },
+  {
+   "id": "h-jesus",
+   "c": "history",
+   "k": "historical",
+   "g": "S",
+   "p": 95,
+   "t": "Jesus of Nazareth was a real person who was crucified under Pontius Pilate.",
+   "r": [
+    [
+     "bld",
+     "r-time"
+    ],
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "h-resurrection",
+   "c": "history",
+   "k": "historical",
+   "g": "U",
+   "p": 3,
+   "t": "Jesus physically rose from the dead.",
+   "r": [
+    [
+     "imp",
+     "h-jesus"
+    ],
+    [
+     "imp",
+     "g-miracles"
+    ],
+    [
+     "ex",
+     "h-quran"
+    ]
+   ]
+  },
+  {
+   "id": "h-muhammad",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 97,
+   "t": "Muhammad was a real person who founded Islam in 7th-century Arabia.",
+   "r": [
+    [
+     "bld",
+     "r-time"
+    ],
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "h-quran",
+   "c": "history",
+   "k": "historical",
+   "g": "U",
+   "p": 1,
+   "t": "The Quran is the literal word of God revealed to Muhammad.",
+   "r": [
+    [
+     "imp",
+     "h-muhammad"
+    ],
+    [
+     "imp",
+     "g-omni"
+    ],
+    [
+     "ex",
+     "h-resurrection"
+    ],
+    [
+     "imp",
+     "g-scripture"
+    ],
+    [
+     "con",
+     "h-jesus"
+    ]
+   ]
+  },
+  {
+   "id": "h-americas",
+   "c": "history",
+   "k": "historical",
+   "g": "S",
+   "p": 90,
+   "t": "After 1492 the Indigenous population of the Americas fell by roughly 80 to 95%, mostly from introduced diseases.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "h-holocaust",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 99.9,
+   "t": "Nazi Germany systematically murdered about six million Jews in the Holocaust.",
+   "r": [
+    [
+     "bld",
+     "r-time"
+    ],
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "h-moon",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 99.9,
+   "t": "Humans walked on the Moon between 1969 and 1972.",
+   "r": [
+    [
+     "bld",
+     "r-senses"
+    ]
+   ]
+  },
+  {
+   "id": "h-pyramids",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 99.5,
+   "t": "The Egyptian pyramids were built by organized Egyptian workers using known ancient techniques.",
+   "r": [
+    [
+     "bld",
+     "r-occam"
+    ]
+   ]
+  },
+  {
+   "id": "h-atlantis",
+   "c": "history",
+   "k": "historical",
+   "g": "S",
+   "p": 2,
+   "t": "An advanced civilization existed during the last Ice Age and was later wiped out with almost no trace.",
+   "r": [
+    [
+     "con",
+     "h-agri"
+    ],
+    [
+     "bld",
+     "r-occam"
+    ]
+   ]
+  },
+  {
+   "id": "h-oswald",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 95,
+   "t": "Lee Harvey Oswald fired the shots that killed President John F. Kennedy.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "h-oswald-alone",
+   "c": "history",
+   "k": "historical",
+   "g": "S",
+   "p": 80,
+   "t": "Oswald acted alone, without a wider conspiracy.",
+   "r": [
+    [
+     "imp",
+     "h-oswald"
+    ]
+   ]
+  },
+  {
+   "id": "h-911",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 99.5,
+   "t": "The 9/11 attacks were planned and carried out by al-Qaeda, not by the US government.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "h-shakespeare",
+   "c": "history",
+   "k": "historical",
+   "g": "S",
+   "p": 95,
+   "t": "William Shakespeare of Stratford wrote the plays attributed to him, with some collaborators.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "h-poverty",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 97,
+   "t": "The share of humans in extreme poverty fell from most of humanity in 1800 to about one in ten today.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  },
+  {
+   "id": "h-lifeexp",
+   "c": "history",
+   "k": "historical",
+   "g": "E",
+   "p": 98,
+   "t": "Global life expectancy has more than doubled since 1900.",
+   "r": [
+    [
+     "bld",
+     "s-vaccines"
+    ]
+   ]
+  },
+  {
+   "id": "h-homicide",
+   "c": "history",
+   "k": "historical",
+   "g": "S",
+   "p": 90,
+   "t": "Murder rates in Europe fell more than tenfold between the late Middle Ages and today.",
+   "r": [
+    [
+     "bld",
+     "r-time"
+    ]
+   ]
+  },
+  {
+   "id": "h-war",
+   "c": "history",
+   "k": "historical",
+   "g": "C",
+   "p": 60,
+   "t": "The risk of dying in war has been lower in recent decades than in most of human history.",
+   "r": [
+    [
+     "bld",
+     "p-nukes"
+    ],
+    [
+     "bld",
+     "p-dempeace"
+    ]
+   ]
+  },
+  {
+   "id": "h-progress",
+   "c": "history",
+   "k": "historical",
+   "g": "S",
+   "p": 85,
+   "t": "Overall, the average human life today is better than at any earlier time in history.",
+   "r": [
+    [
+     "bld",
+     "h-poverty"
+    ],
+    [
+     "bld",
+     "h-lifeexp"
+    ],
+    [
+     "bld",
+     "h-homicide"
+    ]
+   ]
+  },
+  {
+   "id": "s-replication",
+   "c": "health",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "A large share of published findings in psychology and medicine fail to replicate when the study is repeated.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "s-smoking",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 99.9,
+   "t": "Smoking causes lung cancer.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "s-vaccines",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "Approved childhood vaccines are safe, and their benefits far outweigh their risks.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "s-autism",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 0.5,
+   "t": "Vaccines cause autism.",
+   "r": [
+    [
+     "con",
+     "s-vaccines"
+    ]
+   ]
+  },
+  {
+   "id": "s-mrna",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 97,
+   "t": "COVID-19 vaccines substantially reduced severe illness and death.",
+   "r": [
+    [
+     "bld",
+     "s-vaccines"
+    ]
+   ]
+  },
+  {
+   "id": "s-lableak",
+   "c": "health",
+   "k": "historical",
+   "g": "C",
+   "p": 30,
+   "t": "COVID-19 began with a laboratory accident rather than a natural spillover from animals.",
+   "r": [
+    [
+     "bld",
+     "r-degrees"
+    ]
+   ]
+  },
+  {
+   "id": "s-warming",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 99.5,
+   "t": "Earth's average surface temperature has risen by more than 1°C since the late 1800s.",
+   "r": [
+    [
+     "bld",
+     "r-senses"
+    ]
+   ]
+  },
+  {
+   "id": "s-human",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 98,
+   "t": "Human greenhouse-gas emissions are the main cause of global warming since 1950.",
+   "r": [
+    [
+     "imp",
+     "s-warming"
+    ],
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "s-severe",
+   "c": "health",
+   "k": "forecast",
+   "g": "S",
+   "p": 85,
+   "t": "Unchecked climate change will seriously harm hundreds of millions of people this century.",
+   "r": [
+    [
+     "imp",
+     "s-warming"
+    ],
+    [
+     "bld",
+     "s-human"
+    ]
+   ]
+  },
+  {
+   "id": "s-gmo",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 97,
+   "t": "Approved genetically modified foods are as safe to eat as conventional foods.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "s-homeopathy",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 0.5,
+   "t": "Homeopathic remedies work better than placebo.",
+   "r": [
+    [
+     "con",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "s-nuclear",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "Nuclear power has caused far fewer deaths per unit of energy than coal, oil, or gas.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "s-fluoride",
+   "c": "health",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Water fluoridation at the standard level (0.7 mg/L) is safe and reduces tooth decay.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "s-alcohol",
+   "c": "health",
+   "k": "empirical",
+   "g": "C",
+   "p": 60,
+   "t": "Moderate drinking has no real health benefit; earlier findings of benefit were mostly statistical artifacts.",
+   "r": [
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "s-antidep",
+   "c": "health",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Antidepressants work modestly better than placebo for depression on average.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ],
+    [
+     "con",
+     "y-serotonin"
+    ]
+   ]
+  },
+  {
+   "id": "s-glp1",
+   "c": "health",
+   "k": "empirical",
+   "g": "E",
+   "p": 97,
+   "t": "GLP-1 drugs such as semaglutide cause large, sustained weight loss while they are taken.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "s-phones",
+   "c": "health",
+   "k": "empirical",
+   "g": "S",
+   "p": 3,
+   "t": "Radio waves from mobile phones and 5G networks cause cancer.",
+   "r": [
+    [
+     "bld",
+     "c-qm"
+    ]
+   ]
+  },
+  {
+   "id": "v-suffering",
+   "c": "ethics",
+   "k": "moral",
+   "g": "E",
+   "p": 99,
+   "t": "Intense suffering is bad for the one who experiences it.",
+   "r": [
+    [
+     "bld",
+     "r-cogito"
+    ]
+   ]
+  },
+  {
+   "id": "v-alike",
+   "c": "ethics",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "All people share the same basic machinery of mind: each thinks, wants, and can suffer.",
+   "r": [
+    [
+     "bld",
+     "r-others"
+    ],
+    [
+     "bld",
+     "m-brain"
+    ]
+   ]
+  },
+  {
+   "id": "v-equal",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 95,
+   "t": "Every person's suffering and happiness matters equally, whatever their race, sex, nation, or status.",
+   "r": [
+    [
+     "bld",
+     "v-alike"
+    ],
+    [
+     "bld",
+     "v-suffering"
+    ]
+   ]
+  },
+  {
+   "id": "v-good",
+   "c": "ethics",
+   "k": "moral",
+   "g": "E",
+   "p": 97,
+   "t": "An action that reduces suffering or increases well-being, without causing greater harm, is good.",
+   "r": [
+    [
+     "bld",
+     "v-suffering"
+    ],
+    [
+     "bld",
+     "v-equal"
+    ]
+   ]
+  },
+  {
+   "id": "v-actions",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 75,
+   "t": "It is wiser to judge actions as good or bad than to sort people into the good and the evil.",
+   "r": [
+    [
+     "bld",
+     "m-determined"
+    ],
+    [
+     "bld",
+     "v-alike"
+    ]
+   ]
+  },
+  {
+   "id": "v-realism",
+   "c": "ethics",
+   "k": "philosophical",
+   "g": "U",
+   "p": 55,
+   "t": "There are objective moral truths that hold regardless of what anyone believes.",
+   "r": [
+    [
+     "bld",
+     "v-suffering"
+    ]
+   ]
+  },
+  {
+   "id": "v-veil",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 85,
+   "t": "A fair rule is one you would accept without knowing which person you would turn out to be (the veil of ignorance).",
+   "r": [
+    [
+     "bld",
+     "v-equal"
+    ]
+   ]
+  },
+  {
+   "id": "v-conseq",
+   "c": "ethics",
+   "k": "moral",
+   "g": "E",
+   "p": 97,
+   "t": "The consequences of actions matter a great deal morally.",
+   "r": [
+    [
+     "bld",
+     "v-good"
+    ]
+   ]
+  },
+  {
+   "id": "v-strict",
+   "c": "ethics",
+   "k": "moral",
+   "g": "C",
+   "p": 25,
+   "t": "Only consequences matter: an act is right exactly when it produces the best overall outcome.",
+   "r": [
+    [
+     "imp",
+     "v-conseq"
+    ]
+   ]
+  },
+  {
+   "id": "v-animals",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 95,
+   "t": "Animal suffering matters morally.",
+   "r": [
+    [
+     "bld",
+     "m-animals"
+    ],
+    [
+     "bld",
+     "v-suffering"
+    ]
+   ]
+  },
+  {
+   "id": "v-factory",
+   "c": "ethics",
+   "k": "moral",
+   "g": "C",
+   "p": 70,
+   "t": "Factory farming causes suffering on a scale that makes it one of the largest moral problems of our time.",
+   "r": [
+    [
+     "imp",
+     "v-animals"
+    ],
+    [
+     "bld",
+     "m-fish"
+    ]
+   ]
+  },
+  {
+   "id": "v-future",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 95,
+   "t": "The well-being of future generations matters morally.",
+   "r": [
+    [
+     "bld",
+     "v-equal"
+    ]
+   ]
+  },
+  {
+   "id": "v-xrisk",
+   "c": "ethics",
+   "k": "moral",
+   "g": "C",
+   "p": 70,
+   "t": "Reducing the risk of human extinction is among the most important things humanity can do.",
+   "r": [
+    [
+     "bld",
+     "v-future"
+    ],
+    [
+     "bld",
+     "f-ai-risk"
+    ]
+   ]
+  },
+  {
+   "id": "v-charity",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 90,
+   "t": "Some charities do many times more good per dollar than typical ones, so effectiveness should guide giving.",
+   "r": [
+    [
+     "bld",
+     "v-good"
+    ]
+   ]
+  },
+  {
+   "id": "v-fetal",
+   "c": "ethics",
+   "k": "empirical",
+   "g": "S",
+   "p": 75,
+   "t": "A fetus is very unlikely to be able to feel pain before about 24 weeks of gestation.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ]
+   ]
+  },
+  {
+   "id": "v-abortion",
+   "c": "ethics",
+   "k": "philosophical",
+   "g": "C",
+   "p": 85,
+   "t": "Whether abortion is morally permissible is a genuinely hard question on which careful, informed people disagree.",
+   "r": [
+    [
+     "bld",
+     "v-fetal"
+    ],
+    [
+     "bld",
+     "v-realism"
+    ]
+   ]
+  },
+  {
+   "id": "l-exercise",
+   "c": "life",
+   "k": "empirical",
+   "g": "E",
+   "p": 98,
+   "t": "Regular physical activity substantially lowers the risk of early death and improves mood.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-sleep",
+   "c": "life",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Regularly sleeping less than about six hours harms health, mood, and thinking.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-diet",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 92,
+   "t": "A diet built mostly on whole plant foods (vegetables, fruit, legumes, whole grains) lowers disease risk.",
+   "r": [
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "l-upf",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Diets high in ultra-processed food lead people to eat more and gain weight.",
+   "r": [
+    [
+     "bld",
+     "l-diet"
+    ]
+   ]
+  },
+  {
+   "id": "l-relationships",
+   "c": "life",
+   "k": "empirical",
+   "g": "E",
+   "p": 92,
+   "t": "Close relationships are among the strongest predictors of happiness and long life.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-lonely",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Chronic loneliness raises the risk of early death about as much as other well-known risk factors.",
+   "r": [
+    [
+     "bld",
+     "l-relationships"
+    ]
+   ]
+  },
+  {
+   "id": "l-therapy",
+   "c": "life",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Psychotherapy such as cognitive behavioral therapy helps many people with depression and anxiety.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-meditation",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Mindfulness meditation modestly reduces anxiety, depression, and stress.",
+   "r": [
+    [
+     "bld",
+     "l-therapy"
+    ]
+   ]
+  },
+  {
+   "id": "l-money",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "For most people, happiness keeps rising with income well above $75,000 a year; there is no hard plateau.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "l-children",
+   "c": "life",
+   "k": "empirical",
+   "g": "C",
+   "p": 40,
+   "t": "Having children makes parents happier on average.",
+   "r": [
+    [
+     "bld",
+     "l-relationships"
+    ]
+   ]
+  },
+  {
+   "id": "l-giving",
+   "c": "life",
+   "k": "empirical",
+   "g": "C",
+   "p": 65,
+   "t": "Spending money on other people raises happiness more than spending the same money on yourself.",
+   "r": [
+    [
+     "bld",
+     "l-relationships"
+    ],
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "l-purpose",
+   "c": "life",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "A strong sense of purpose is associated with better health and longer life.",
+   "r": [
+    [
+     "bld",
+     "g-meaning"
+    ]
+   ]
+  },
+  {
+   "id": "x-markets",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Competitive markets with free prices allocate most goods better than central planning.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "x-trade",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Free trade raises total income in the countries involved, though some workers and industries lose.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "x-pricecap",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 90,
+   "t": "Binding price ceilings, such as strict rent control, lead to shortages and lower quality over time.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "x-minwage",
+   "c": "econ",
+   "k": "empirical",
+   "g": "C",
+   "p": 65,
+   "t": "Moderate minimum-wage increases cause little or no job loss.",
+   "r": [
+    [
+     "con",
+     "x-pricecap"
+    ],
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "x-inflation",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Sustained high inflation is caused mainly by too much money and spending chasing too few goods.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "x-cb",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Independent central banks have made inflation lower and more stable.",
+   "r": [
+    [
+     "bld",
+     "x-inflation"
+    ]
+   ]
+  },
+  {
+   "id": "x-institutions",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Secure property rights, the rule of law, and inclusive institutions are major drivers of national prosperity.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ],
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  },
+  {
+   "id": "x-growth",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Long-run growth in living standards comes mainly from technological progress and better ways of organizing work.",
+   "r": [
+    [
+     "bld",
+     "x-institutions"
+    ]
+   ]
+  },
+  {
+   "id": "x-lvt",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "A tax on the value of land is among the least economically damaging ways to raise public revenue.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "x-inherit",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Receiving a large inheritance makes people noticeably more likely to stop working.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "x-cash",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Unconditional cash payments reduce work only modestly and are among the most effective forms of aid.",
+   "r": [
+    [
+     "bld",
+     "v-charity"
+    ]
+   ]
+  },
+  {
+   "id": "x-immigration",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Immigration raises the receiving country's total GDP, with small average effects on native workers' wages.",
+   "r": [
+    [
+     "bld",
+     "x-trade"
+    ]
+   ]
+  },
+  {
+   "id": "x-inequality",
+   "c": "econ",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Income inequality has risen substantially in the US and many other rich countries since 1980.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "x-gatsby",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Countries with more income inequality tend to have less movement between rich and poor across generations.",
+   "r": [
+    [
+     "bld",
+     "x-inequality"
+    ]
+   ]
+  },
+  {
+   "id": "x-automation",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Past waves of automation did not cause lasting mass unemployment.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  },
+  {
+   "id": "x-debt",
+   "c": "econ",
+   "k": "empirical",
+   "g": "C",
+   "p": 70,
+   "t": "Persistently high public debt eventually constrains growth and a government's room to act.",
+   "r": [
+    [
+     "bld",
+     "x-inflation"
+    ]
+   ]
+  },
+  {
+   "id": "p-power",
+   "c": "politics",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Concentrated, unchecked power tends to be abused.",
+   "r": [
+    [
+     "bld",
+     "v-alike"
+    ],
+    [
+     "bld",
+     "y-overconfidence"
+    ]
+   ]
+  },
+  {
+   "id": "p-democracy",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Democracies deliver better outcomes for their citizens on average (growth, health, rights) than autocracies.",
+   "r": [
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  },
+  {
+   "id": "p-dempeace",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Established democracies almost never go to war with each other.",
+   "r": [
+    [
+     "bld",
+     "p-democracy"
+    ]
+   ]
+  },
+  {
+   "id": "p-famine",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Democracies with a free press do not suffer major famines.",
+   "r": [
+    [
+     "bld",
+     "p-democracy"
+    ]
+   ]
+  },
+  {
+   "id": "p-voters",
+   "c": "politics",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Most voters know little about the details of the policies they vote on.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ]
+   ]
+  },
+  {
+   "id": "p-money",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Money in politics buys donors disproportionate access to lawmakers.",
+   "r": [
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  },
+  {
+   "id": "p-transparency",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Making government spending and decisions public measurably reduces corruption.",
+   "r": [
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  },
+  {
+   "id": "p-speech",
+   "c": "politics",
+   "k": "moral",
+   "g": "S",
+   "p": 85,
+   "t": "Protecting free speech, including offensive speech, leads to better long-run outcomes than letting governments decide what may be said.",
+   "r": [
+    [
+     "bld",
+     "y-confirmation"
+    ],
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  },
+  {
+   "id": "p-polar",
+   "c": "politics",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Political polarization in the United States has grown substantially since the 1990s.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "p-socialpolar",
+   "c": "politics",
+   "k": "empirical",
+   "g": "C",
+   "p": 35,
+   "t": "Social media is a major cause of rising political polarization.",
+   "r": [
+    [
+     "bld",
+     "p-polar"
+    ]
+   ]
+  },
+  {
+   "id": "p-fraud2020",
+   "c": "politics",
+   "k": "historical",
+   "g": "E",
+   "p": 1,
+   "t": "The outcome of the 2020 US presidential election was changed by fraud.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "p-deterrence",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 15,
+   "t": "The death penalty deters murder more effectively than long prison sentences.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "p-innocent",
+   "c": "politics",
+   "k": "historical",
+   "g": "S",
+   "p": 90,
+   "t": "At least one innocent person has been executed in the United States since 1976.",
+   "r": [
+    [
+     "bld",
+     "r-degrees"
+    ]
+   ]
+  },
+  {
+   "id": "p-guns",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Where more people own guns, more people die from guns, especially by suicide.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "p-immcrime",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Immigrants in the United States commit crimes at lower rates than native-born citizens.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "p-drugs",
+   "c": "politics",
+   "k": "empirical",
+   "g": "C",
+   "p": 60,
+   "t": "Decriminalizing personal drug possession does not substantially increase drug use.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "p-prison",
+   "c": "politics",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "The United States imprisons a far larger share of its people than any other wealthy democracy.",
+   "r": [
+    [
+     "bld",
+     "r-consensus"
+    ]
+   ]
+  },
+  {
+   "id": "p-nukes",
+   "c": "politics",
+   "k": "empirical",
+   "g": "C",
+   "p": 60,
+   "t": "Nuclear deterrence is a major reason there has been no war between great powers since 1945.",
+   "r": [
+    [
+     "bld",
+     "p-power"
+    ]
+   ]
+  },
+  {
+   "id": "p-debtfuture",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Governments routinely spend beyond their means, passing the bill to future generations.",
+   "r": [
+    [
+     "bld",
+     "x-debt"
+    ],
+    [
+     "bld",
+     "v-future"
+    ]
+   ]
+  },
+  {
+   "id": "y-confirmation",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 98,
+   "t": "People tend to seek out and favor evidence that confirms what they already believe.",
+   "r": [
+    [
+     "bld",
+     "m-unconscious"
+    ]
+   ]
+  },
+  {
+   "id": "y-overconfidence",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 90,
+   "t": "Most people are more confident in their beliefs than their accuracy justifies.",
+   "r": [
+    [
+     "bld",
+     "y-confirmation"
+    ]
+   ]
+  },
+  {
+   "id": "y-calibration",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Calibration and forecasting accuracy can be improved substantially with training.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ],
+    [
+     "bld",
+     "r-degrees"
+    ]
+   ]
+  },
+  {
+   "id": "y-dogmatism",
+   "c": "psych",
+   "k": "empirical",
+   "g": "C",
+   "p": 65,
+   "t": "People with extreme political or religious views tend to be worse at recognizing when they are wrong.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ]
+   ]
+  },
+  {
+   "id": "y-rigidity",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 75,
+   "t": "People generally become less willing to revise their beliefs as they age.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ]
+   ]
+  },
+  {
+   "id": "y-heritable",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Nearly all psychological traits are partly heritable: genes explain roughly a third to a half of the differences between people.",
+   "r": [
+    [
+     "bld",
+     "e-evolution"
+    ]
+   ]
+  },
+  {
+   "id": "y-iq",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "IQ tests measure a real general ability that predicts school, job, and health outcomes.",
+   "r": [
+    [
+     "bld",
+     "y-heritable"
+    ]
+   ]
+  },
+  {
+   "id": "y-education",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Each additional year of education raises measured IQ by a few points.",
+   "r": [
+    [
+     "bld",
+     "y-iq"
+    ]
+   ]
+  },
+  {
+   "id": "y-aces",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 95,
+   "t": "Severe adversity in childhood substantially raises the risk of mental and physical illness in adulthood.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
+    ]
+   ]
+  },
+  {
+   "id": "y-sexdiff",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 95,
+   "t": "On average men and women differ in some psychological traits (such as interest in people versus things), with large overlap.",
+   "r": [
+    [
+     "bld",
+     "y-heritable"
+    ]
+   ]
+  },
+  {
+   "id": "y-cooperate",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Most people are more honest and cooperative than pure self-interest would predict.",
+   "r": [
+    [
+     "bld",
+     "v-alike"
+    ]
+   ]
+  },
+  {
+   "id": "y-teens",
+   "c": "psych",
+   "k": "empirical",
+   "g": "C",
+   "p": 45,
+   "t": "Heavy social media use is a major cause of the rise in teenage depression and anxiety since about 2012.",
+   "r": [
+    [
+     "bld",
+     "s-replication"
+    ],
+    [
+     "bld",
+     "l-sleep"
+    ]
+   ]
+  },
+  {
+   "id": "y-serotonin",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 5,
+   "t": "Depression is caused simply by a chemical imbalance, such as low serotonin.",
+   "r": [
+    [
+     "con",
+     "s-antidep"
+    ]
+   ]
+  },
+  {
+   "id": "y-mindset",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 10,
+   "t": "Teaching a 'growth mindset' produces large improvements in students' grades.",
+   "r": [
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "y-depletion",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 15,
+   "t": "Willpower is a limited resource that gets used up with use ('ego depletion').",
+   "r": [
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "y-styles",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 3,
+   "t": "Teaching to individual 'learning styles' (visual, auditory, kinesthetic) improves learning.",
+   "r": [
+    [
+     "bld",
+     "s-replication"
+    ]
+   ]
+  },
+  {
+   "id": "f-agi35",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 45,
+   "t": "AI systems will match or beat human experts at most cognitive work by 2035.",
+   "r": [
+    [
+     "imp",
+     "f-agi50"
+    ]
+   ]
+  },
+  {
+   "id": "f-agi50",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 75,
+   "t": "AI systems will match or beat human experts at most cognitive work by 2050.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  },
+  {
+   "id": "f-ai-econ",
+   "c": "future",
+   "k": "forecast",
+   "g": "S",
+   "p": 75,
+   "t": "AI will be the most economically transformative technology of the 21st century.",
+   "r": [
+    [
+     "bld",
+     "f-agi50"
+    ]
+   ]
+  },
+  {
+   "id": "f-ai-jobs",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 50,
+   "t": "AI will displace enough work to cause a sustained rise in unemployment in rich countries by 2035.",
+   "r": [
+    [
+     "con",
+     "x-automation"
+    ],
+    [
+     "bld",
+     "f-agi35"
+    ]
+   ]
+  },
+  {
+   "id": "f-ai-risk",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 5,
+   "t": "Advanced AI will cause human extinction or a permanent loss of human control before 2100.",
+   "r": [
+    [
+     "bld",
+     "f-agi50"
+    ]
+   ]
+  },
+  {
+   "id": "f-extinct",
+   "c": "future",
+   "k": "forecast",
+   "g": "S",
+   "p": 2,
+   "t": "Humanity will go extinct before 2100.",
+   "r": [
+    [
+     "bld",
+     "f-ai-risk"
+    ],
+    [
+     "bld",
+     "f-nuclear"
+    ]
+   ]
+  },
+  {
+   "id": "f-climate-ext",
+   "c": "future",
+   "k": "forecast",
+   "g": "S",
+   "p": 0.2,
+   "t": "Climate change will cause human extinction before 2100.",
+   "r": [
+    [
+     "imp",
+     "f-extinct"
+    ],
+    [
+     "bld",
+     "s-severe"
+    ]
+   ]
+  },
+  {
+   "id": "f-nuclear",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 15,
+   "t": "A nuclear weapon will be used in war before 2050.",
+   "r": [
+    [
+     "con",
+     "p-nukes"
+    ]
+   ]
+  },
+  {
+   "id": "f-pandemic",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 30,
+   "t": "A new pandemic, emerging after 2026, will kill more than 10 million people by 2050.",
+   "r": [
+    [
+     "bld",
+     "s-lableak"
+    ],
+    [
+     "bld",
+     "s-mrna"
+    ]
+   ]
+  },
+  {
+   "id": "f-15c",
+   "c": "future",
+   "k": "forecast",
+   "g": "S",
+   "p": 90,
+   "t": "Long-term global warming will pass 1.5°C above pre-industrial levels by 2040.",
+   "r": [
+    [
+     "imp",
+     "s-warming"
+    ],
+    [
+     "bld",
+     "s-human"
+    ]
+   ]
+  },
+  {
+   "id": "f-mars",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 25,
+   "t": "Humans will land on Mars by 2040.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  },
+  {
+   "id": "f-fusion",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 10,
+   "t": "Fusion power will supply more than 1% of the world's electricity by 2050.",
+   "r": [
+    [
+     "bld",
+     "c-qm"
+    ]
+   ]
+  },
+  {
+   "id": "f-aging",
+   "c": "future",
+   "k": "forecast",
+   "g": "C",
+   "p": 25,
+   "t": "Medicine will substantially slow human aging by 2060.",
+   "r": [
+    [
+     "bld",
+     "f-agi50"
+    ]
+   ]
+  },
+  {
+   "id": "f-population",
+   "c": "future",
+   "k": "forecast",
+   "g": "S",
+   "p": 85,
+   "t": "World population will peak and begin to decline before 2100.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  }
+ ]
+}
