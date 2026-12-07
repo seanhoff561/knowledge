@@ -178,6 +178,8 @@ window.Learn = (function () {
   const on = (type, f) => { main['on' + type] = f; };
   const q3 = id => window.Quest && Quest.forDeck(id);   // the globe or 3D version of a deck's quiz
   const quizHref = id => q3(id) ? '#learn/3d/' + q3(id).id : '#learn/quiz/' + encodeURIComponent(id);
+  // models on the same subject as a deck, such as the engines with Great inventions
+  const near3 = id => { const L = window.Quest ? Quest.list().filter(m => m.rel === id) : []; return L.length ? `<h2>See it in 3D</h2><div class="chips">${L.map(m => `<a class="chip" href="#learn/3d/${m.id}">${esc(m.n)}</a>`).join('')}</div>` : ''; };
   const bar = (x, of) => `<div class="lbar" title="${of ? Math.round(x / of * 100) : 0}%"><i style="width:${of ? Math.min(100, x / of * 100) : 0}%"></i></div>`;
   // speaker buttons work on every Learn page
   function speakers(e) { const b = e.target.closest && e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say); return true; } return false; }
@@ -293,6 +295,7 @@ window.Learn = (function () {
           <button class="ic" data-act="known">${known()[id] ? '✓ Marked as known' : 'I know this already'}</button></div>
         </div>
         ${D.g ? `<div class="links" style="margin:10px 0 0"><a class="ic gold" href="${gk(D.g)}" target="_blank" rel="noopener">Read about it on Grokipedia ↗</a></div>` : ''}
+        ${near3(id)}
         <h2>The cards</h2>
         <div class="lcards">${D.cards.map(c => `<div class="lcard">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : c.big ? `<div class="lbig">${esc(c.big)}</div>` : ''}<div><div class="lq">${esc(c.q).replace(/\n/g, '<br>')} ${sayBtn(c.say)}</div><div class="la">${esc(c.a)}</div>${c.x ? `<div class="note">${esc(c.x)}</div>` : ''}${c.g || c.b ? `<div class="lx">${c.g ? `<a href="${gk(c.g)}" target="_blank" rel="noopener">Grokipedia ↗</a>` : ''}${c.b ? `<a href="#${esc(c.b)}">In this app</a>` : ''}</div>` : ''}</div></div>`).join('')}</div>`;
       on('click', e => {

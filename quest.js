@@ -391,7 +391,7 @@ ${x.s.n}: ${at}`}, steps: [
     const b = best()[id], lv = KStore.get('quiz3dLevel', 'big');
     main.innerHTML = `<div class="crumb"><a href="#learn">Learn</a> / <a href="#learn/3d">On the globe and in 3D</a></div><h1>${esc(m.n)}</h1><p class="lede">${esc(m.d)}${b ? ` Your best is ${b.best}%.` : ''}</p>
       ${m.levels ? `<div class="chips" style="margin:0 0 14px"><button class="chip${lv === 'big' ? ' on' : ''}" data-lv="big">The best known</button><button class="chip${lv !== 'big' ? ' on' : ''}" data-lv="all">All of them</button></div>` : ''}
-      <div class="btns" style="margin-top:0"><button class="btn" data-n="10">Start: 10 questions</button><button class="ic" data-n="25">25 questions</button>${m.deck ? `<a class="ic" href="#learn/deck/${m.deck}">Its cards</a>` : ''}</div>${m.explore ? '<div id="q3ex"></div>' : ''}`;
+      <div class="btns" style="margin-top:0"><button class="btn" data-n="10">Start: 10 questions</button><button class="ic" data-n="25">25 questions</button>${m.deck || m.rel ? `<a class="ic" href="#learn/deck/${m.deck || m.rel}">${m.deck ? 'Its cards' : 'Cards on the subject'}</a>` : ''}</div>${m.explore ? '<div id="q3ex"></div>' : ''}`;
     main.onclick = e => {
       const l = e.target.closest('[data-lv]'); if (l) { KStore.set('quiz3dLevel', l.dataset.lv); return render(main, id); }
       const n = e.target.closest('[data-n]'); if (n) start(main, m, +n.dataset.n);

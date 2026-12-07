@@ -198,7 +198,7 @@ window.Models = (function () {
     V.show(null, true); V.frame({now: true}); return V;
   }
 
-  const CAP = s => s[0].toUpperCase() + s.slice(1), low = n => n.toLowerCase();
+  const CAP = s => s[0].toUpperCase() + s.slice(1), low = n => n.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
   
   const art = n => (/^(Achilles)/.test(n) ? 'the ' + n : 'the ' + low(n));
   const many = n => /[^s]s$/.test(n) && !/^(Biceps|Triceps|Quadriceps|Pectoralis|Gluteus|Humerus|Radius|Trapezius|Sartorius|Soleus|Pelvis|Esophagus|Thymus|Epiglottis|Pancreas|Iris|Lens|Serratus|Tibialis|Thalamus|Hypothalamus|Hippocampus)/.test(n);
@@ -350,6 +350,6 @@ window.Models = (function () {
 
   list.push({id: 'body', n: 'The human body', deck: 'body-anatomy', scene: 'body', d: 'Type the body system, then find the part on a 3D body.', levels: true, make: bodyItems, explore},
     {id: 'heart', n: 'Inside the heart', scene: 'heart', d: 'Follow the blood: say whether it is fresh or used, then tap the part.', make: heartItems, explore});
-  function add(d) { defs[d.id] = d; list.push({id: d.id, n: d.n, d: d.d, deck: d.deck, scene: d.id, make: () => madeItems(d), explore}); }
+  function add(d) { defs[d.id] = d; list.push({id: d.id, n: d.n, d: d.d, deck: d.deck, rel: d.rel, scene: d.id, make: () => madeItems(d), explore}); }
   return {list, scene, add, open, defs, kit};
 })();
