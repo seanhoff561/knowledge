@@ -63,7 +63,7 @@ window.Study = (function () {
 
   /* ---------- drawing ---------- */
   let main = null;
-  const here = () => main && document.body.contains(main) && main.querySelector('#sttimer');
+  const here = () => main && main.offsetParent && main.querySelector('#sttimer');       // open and on screen, not just left behind in a hidden section
   function paint() {
     if (here()) {
       const day = S('studyLog', {})[ymd(new Date())] || 0;
