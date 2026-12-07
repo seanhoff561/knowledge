@@ -777,7 +777,7 @@ window.Personal = (function () {
   }
 
   /* ---------- About the author ---------- */
-  const CREATOR = {n: 'Sean Ryan Hoffman', about: 'I am nineteen and live in Boston, Massachusetts. I enjoy being productive.', venmo: 'Sean_rhm', ig: 'seanryanhoffman', x: 'seanryanhoffman', email: 'seanrhoffman11@gmail.com'};
+  const CREATOR = {n: 'Sean Ryan Hoffman', about: 'I was born on March 11, 2007, and live near Boston, Massachusetts. I enjoy being productive and helping others (be productive).', venmo: 'Sean_rhm', ig: 'seanryanhoffman', x: 'seanryanhoffman', email: 'seanrhoffman11@gmail.com'};
   function dSupport() {
     const c = CREATOR;
     main.innerHTML = `<h1>About the author</h1>
