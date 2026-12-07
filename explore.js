@@ -259,8 +259,9 @@ X.init = function (helpers) {
   fetch('data/geo/borders.json').then(r => r.json()).then(j => { BORDERS = {type: 'MultiLineString', coordinates: j.map(f => { const l = []; for (let i = 0; i < f.length; i += 2) l.push([f[i], f[i + 1]]); return l; })}; dirty = true; }).catch(() => {});
 };
 X.stops = () => STOPS;
-let wantFirst = false;   // the Universe opens at its first moment, before the Big Bang
-X.goFirst = () => { if (STOPS.length) X.goStop(STOPS[0].id, true); else wantFirst = true; };
+let wantFirst = false;   // the Universe opens at its first moment, before the Big Bang, once per page load;
+let uniSeen = false;     // after that it stays on the moment you were last on
+X.goFirst = () => { if (uniSeen) return; uniSeen = true; if (STOPS.length) X.goStop(STOPS[0].id, true); else wantFirst = true; };
 X.byId = id => SBYID[id];
 let pendingStop = null;
 
@@ -309,7 +310,7 @@ function build() {
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-stop]'); if (a) { e.preventDefault(); X.goStop(a.dataset.stop); }
     const p = e.target.closest('[data-pin]'); if (p) { e.preventDefault(); focusPin(+p.dataset.pin); }
-    const xm = e.target.closest('a[data-xm]'); if (xm && xm.dataset.xm === 'globe') { e.preventDefault(); if (xmode === 'globe') X.goFirst(); else location.hash = 'universe'; }
+    const xm = e.target.closest('a[data-xm]'); if (xm && xm.dataset.xm === 'globe') { e.preventDefault(); if (xmode !== 'globe') location.hash = 'universe'; }
     if (xm && xm.dataset.xm === 'current') { e.preventDefault(); if (location.hash !== '#explore') location.hash = 'explore'; else X.setMode('current'); }
     const z = e.target.closest('[data-zoomto]'); if (z) { e.preventDefault(); zlTarget = +z.dataset.zoomto; kick(); }
     if (!e.target.closest('#xpop') && !e.target.closest('canvas') && !e.target.closest('#xplace')) hidePop();
@@ -345,6 +346,7 @@ X.show = function (stopId) {
 };
 X.hide = function () { visible = false; stopPlay(); hidePop(); if (window.KGraph && xmode === 'graph') KGraph.hide(); if (window.Current) Current.hide(); };
 X.goStop = function (id, instant) {
+  uniSeen = true;
   const s = SBYID[id];
   if (!s) { pendingStop = id; return; }
   hidePop();

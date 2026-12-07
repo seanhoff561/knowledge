@@ -283,7 +283,8 @@ svg .nl.dim{display:none}
 .ymf button span{opacity:.7;font-size:11.5px}
 .ymf button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ymq{background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:5px 9px;font:inherit;font-size:13px;margin-bottom:6px}
-.yml{overflow:auto;min-height:0;flex:1;margin:0 -4px}
+.yml{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - var(--top) - 150px);margin:0 -4px;padding-right:4px;scrollbar-width:thin;scrollbar-color:#7a7a7a #1a1a1a}
+.yml::-webkit-scrollbar{width:8px}.yml::-webkit-scrollbar-thumb{background:#7a7a7a;border-radius:4px}.yml::-webkit-scrollbar-thumb:hover{background:#999}.yml::-webkit-scrollbar-track{background:transparent}
 .ymg{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut2);padding:10px 6px 4px}
 .yml a{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:baseline;padding:5px 6px;border-radius:6px;font-size:13px;line-height:1.35;color:var(--ink2)}
 .yml a:hover{background:#1d1d1d}
@@ -720,7 +721,7 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="config.js?v=1"></script>
 <script src="store.js?v=3"></script>
-<script src="explore.js?v=12"></script>
+<script src="explore.js?v=13"></script>
 <script src="current.js?v=7"></script>
 <script src="graph.js?v=4"></script>
 <script src="people.js?v=5"></script>
@@ -939,6 +940,8 @@ function init(data) {
   // signed in: open on Personal
   // a phone held upright opens on Personal; a wider screen opens on Explore → Current
   if (!location.hash && innerWidth < 760 && innerHeight > innerWidth) history.replaceState(null, '', '#personal');
+  // reloading on a moment in time starts the Universe from the beginning again (a link to a moment still opens it)
+  try { if (/^#t-/.test(location.hash) && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload') history.replaceState(null, '', '#universe'); } catch (e) {}
   window.addEventListener('hashchange', route);
   route();
   if (window.Personal) Personal.welcome();
