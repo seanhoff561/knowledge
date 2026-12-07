@@ -389,7 +389,7 @@ function panel(force) {
     const t = A.timeAt(pos);
     el.innerHTML = `<div class="xdt">${eraOn ? esc(A.dateLabel(t)) : 'All of time'}</div>
     <h2>${eraOn ? (act.length ? 'Topics from this time' : 'Nothing dated here') : 'The most connected topics'}</h2>
-    <p class="gsum">${eraOn ? (act.length ? `${act.length.toLocaleString('en-US')} topics are from around this time; things that came earlier stay in grey. Move the time bar to watch the web of knowledge grow.` : 'Few topics on Grokipedia are dated to this moment. Move the time bar, or show all eras.') : 'Every topic is shown. Turn the era filter back on to follow the time bar.'}</p>
+    ${eraOn && act.length ? `<p class="gsum">${act.length.toLocaleString('en-US')} topics</p>` : ''}
     ${(eraOn ? Object.keys(by).sort((a, b) => by[b].length - by[a].length) : CATS.map((_, i) => i)).map(ci => {
       const list = (eraOn ? by[ci] : N.filter(n => n.c == ci)).slice().sort((a, b) => b.d - a.d).slice(0, 8);
       if (!list.length || (hiCats.size && !hiCats.has(+ci))) return '';

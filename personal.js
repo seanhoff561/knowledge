@@ -18,10 +18,10 @@ window.Personal = (function () {
   function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 
   const TABS = [
-    ['Every day', [['today', 'Today'], ['recs', 'Recommended'], ['calendar', 'Calendar'], ['alarms', 'Alarms'], ['lists', 'Lists'], ['inbox', 'Inbox & notes']]],
+    ['Every day', [['today', 'Today'], ['recs', 'Next steps'], ['calendar', 'Calendar'], ['alarms', 'Alarms'], ['lists', 'Lists'], ['inbox', 'Inbox & notes']]],
     ['Learn and grow', [['cards', 'Flashcards'], ['track', 'Tracking'], ['mind', 'Beliefs & actions']]],
-    ['Guides', [['money', 'Money'], ['ai', 'AI models'], ['auto', 'Automations'], ['security', 'Passwords & security']]],
-    ['You', [['account', 'Account & app']]]
+    ['Guides', [['agent', 'Agent'], ['buy', 'What to get'], ['money', 'Money'], ['ai', 'AI models'], ['auto', 'Automations'], ['security', 'Passwords & security']]],
+    ['You', [['account', 'Account & app'], ['support', 'Support the creator']]]
   ];
   let el = null, main = null, tab = 'today', calSel = today(), calMonth = today().slice(0, 7), listSel = null, noteSel = null, deckSel = 'all', review = null, noteQ = '';
   let installEvt = null;
@@ -42,7 +42,7 @@ window.Personal = (function () {
     return false;
   };
   const eventsOn = d => S('events', []).filter(e => occurs(e, d)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-  function cardsDue() { const C = S('cards', {decks: [], cards: []}), now = Date.now(); return C.cards.filter(c => (c.due || 0) <= now); }
+  function cardsDue() { return dueList(S("cards", {decks: [], cards: []}), () => true); }
   function birthdaysSoon(days) {
     if (!window.People) return [];
     try { return People.all().filter(p => !p.hidden && (!p.base || p.fav || p.birthday) && (p.birthday || (p.fav && p.born))).map(p => [p, People.daysToBirthday(p.birthday || p.born)]).filter(x => x[1] <= days).sort((a, b) => a[1] - b[1]); } catch (e) { return []; }
@@ -81,7 +81,7 @@ window.Personal = (function () {
   }
   function draw() {
     main.onclick = main.oninput = main.onchange = main.onkeydown = null;
-    ({today: dToday, recs: dRecs, calendar: dCal, alarms: dAlarms, lists: dLists, inbox: dInbox, cards: dCards, track: dTrack, mind: dMind, money: dMoney, ai: dAI, auto: dAuto, security: dSec, account: dAccount}[tab])();
+    ({today: dToday, recs: dRecs, calendar: dCal, alarms: dAlarms, lists: dLists, inbox: dInbox, cards: dCards, track: dTrack, mind: dMind, money: dMoney, ai: dAI, auto: dAuto, security: dSec, account: dAccount, agent: dAgent, buy: dBuy, support: dSupport}[tab])();
     renderNav();
   }
   const on = (type, f) => { main['on' + type] = f; };   // one handler per event type for the tab on screen
@@ -100,7 +100,7 @@ window.Personal = (function () {
     main.innerHTML = `<h1>${greet}</h1><p class="lede">${DOW[now.getDay()]}day, ${now.getDate()} ${MON[now.getMonth()]} ${now.getFullYear()}.</p>
       <div class="qa"><input class="in" id="cap" placeholder="Capture…" autocomplete="off"><select class="sel" id="capto" aria-label="Where it goes"><option value="inbox">Inbox</option><option value="todo">To-do</option><option value="shop">Shopping</option></select></div>
       <div class="dash">
-        <div class="card"><h3>Recommended <a href="#personal/recs">All</a></h3>${recs().slice(0, 5).map(r => recRow(r, true)).join('') || '<div class="empty">Nothing pending.</div>'}</div>
+        <div class="card"><h3>Next steps <a href="#personal/recs">All</a></h3>${recs().slice(0, 5).map(r => recRow(r, true)).join('') || '<div class="empty">Nothing pending.</div>'}</div>
         <div class="card"><h3>Coming up <a href="#personal/calendar">Calendar</a></h3>
           ${al.map(a => `<div class="li"><span class="t">⏰ ${t12(a.time)} <small>${esc(a.label || 'Alarm')}</small></span></div>`).join('')}
           ${up.slice(0, 8).map(([d, e]) => `<div class="li"><span class="t">${esc(e.t)}<small>${d === today() ? 'Today' : nice(d)} · ${t12(e.time)}</small></span></div>`).join('') || (al.length ? '' : '<div class="empty">Nothing in the next week.</div>')}
@@ -208,8 +208,8 @@ window.Personal = (function () {
   /* ---------- Alarms ---------- */
   function dAlarms() {
     const AL = S('alarms', []).sort((a, b) => a.time.localeCompare(b.time));
-    main.innerHTML = `<h1>Alarms</h1><p class="note" style="margin:0 0 12px">Alarms ring while the app is open with sound on. For alarms that must wake a locked phone, use <b>Add all to my phone</b> or your Clock app.</p>
-      <div class="tb" style="margin-top:0">${notifBtn()}<button class="ic" data-act="test">Test the sound</button>${AL.length ? '<button class="ic" data-act="aics">Add all to my phone (.ics)</button>' : ''}</div>
+    main.innerHTML = `<h1>Alarms</h1>
+      <div class="tb" style="margin-top:0">${notifBtn()}<button class="ic" data-act="test">Test the sound</button>${AL.length ? '<button class="ic" data-act="aics" title="Alarms here ring only while the app is open. This adds them to your phone so they ring when it is locked.">Add all to my phone (.ics)</button>' : ''}</div>
       ${AL.map(a => `<div class="li"><input type="checkbox" data-act="aon" data-id="${a.id}"${a.on ? ' checked' : ''} aria-label="On"><span class="t"><b style="font-size:20px;font-weight:500">${t12(a.time)}</b><small>${esc(a.label || 'Alarm')} · ${a.days.length === 7 ? 'Every day' : a.days.length ? a.days.map(d => DOW[d]).join(' ') : 'Once'}</small></span><button class="x-btn" data-act="adel" data-id="${a.id}" aria-label="Delete">×</button></div>`).join('') || '<div class="empty">No alarms yet.</div>'}
       <h2>New alarm</h2>
       <div class="card"><div class="pform">
@@ -358,7 +358,7 @@ window.Personal = (function () {
     function saveNoteIfOpen() { if (noteSel && main.querySelector('#ntitle')) saveNote(); }
   }
 
-  /* ---------- Flashcards (SM-2 spaced repetition) ---------- */
+  /* ---------- Flashcards (FSRS spaced repetition) ---------- */
   const CD = () => S('cards', {decks: [], cards: []});
   function deckId(C, name) { let d = C.decks.find(x => x.n.toLowerCase() === name.toLowerCase()); if (!d) { d = {id: uid(), n: name}; C.decks.push(d); } return d.id; }
   function addCards(pairs, deckName) {
@@ -370,25 +370,61 @@ window.Personal = (function () {
     const pairs = String(t || '').split('\n').map(l => l.split(/\s*(?:::|\t|\s;\s)\s*/)).filter(p => p.length >= 2).map(p => [p[0].trim(), p.slice(1).join(' ').trim()]);
     return pairs.length ? addCards(pairs, deck) : 0;
   }
-  function grade(c, g) {     // g: 1 again, 3 hard, 4 good, 5 easy
-    const day = 864e5, sod = () => { const d = new Date(); d.setHours(4, 0, 0, 0); return d.getTime(); };
-    if (g < 3) { c.reps = 0; c.iv = 0; c.due = Date.now() + 60000; c.ef = Math.max(1.3, c.ef - 0.2); return; }
-    c.reps += 1;
-    c.iv = c.reps === 1 ? (g === 5 ? 3 : 1) : c.reps === 2 ? (g === 3 ? 3 : 6) : Math.round(c.iv * c.ef * (g === 3 ? 0.8 : g === 5 ? 1.3 : 1));
-    c.ef = Math.max(1.3, c.ef + (0.1 - (5 - g) * (0.08 + (5 - g) * 0.02)));
-    c.due = sod() + c.iv * day;
+  /* FSRS-4.5, the scheduler Anki uses: it models each card's memory stability and difficulty and
+     schedules the next review for when recall would drop to 90%. Learning steps 1 and 10 minutes. */
+  const FW = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
+  const RET = 0.9, FF = 19 / 81, DEC = -0.5, DAY = 864e5, MIN = 6e4, NEWDAY = 20;
+  const clampD = d => Math.min(10, Math.max(1, d)), d0 = G => clampD(FW[4] - (G - 3) * FW[5]);
+  const ivDays = st => Math.min(36500, Math.max(1, Math.round(st / FF * (Math.pow(RET, 1 / DEC) - 1))));
+  const sod = n => { const d = new Date(); d.setHours(4, 0, 0, 0); return d.getTime() + n * DAY; };
+  function mig(c) {
+    if (c.st != null) return c;
+    if (c.reps > 0) { c.st = 2; c.s = Math.max(c.iv || 1, 1); c.d = 5; c.last = (c.due || Date.now()) - c.s * DAY; }
+    else c.st = 0;
+    c.lapses = c.lapses || 0; return c;
+  }
+  function grade(c, g) {     // g: 1 again, 3 hard, 4 good, 5 easy  ->  FSRS rating 1..4
+    mig(c); const G = g === 1 ? 1 : g - 1, now = Date.now();
+    const grad = () => { c.st = 2; c.iv = ivDays(c.s); c.due = sod(c.iv); };
+    if (c.st === 0) {
+      c.s = FW[G - 1]; c.d = d0(G); c.st = 1; c.seen = now;
+      if (G === 4) grad(); else c.due = now + (G === 1 ? 1 : G === 2 ? 6 : 10) * MIN;
+    } else if (c.st === 1 || c.st === 3) {
+      if (G === 1) c.due = now + MIN;
+      else if (G === 2) c.due = now + 6 * MIN;
+      else { if (G === 4) c.s *= 1.3; grad(); }
+    } else {
+      const t = Math.max(0, (now - (c.last || now)) / DAY), R = Math.pow(1 + FF * t / c.s, DEC);
+      c.d = clampD(FW[7] * d0(4) + (1 - FW[7]) * (c.d - FW[6] * (G - 3)));
+      if (G === 1) {
+        c.s = Math.min(c.s, FW[11] * Math.pow(c.d, -FW[12]) * (Math.pow(c.s + 1, FW[13]) - 1) * Math.exp(FW[14] * (1 - R)));
+        c.lapses = (c.lapses || 0) + 1; c.st = 3; c.due = now + 10 * MIN;
+      } else {
+        c.s = c.s * (Math.exp(FW[8]) * (11 - c.d) * Math.pow(c.s, -FW[9]) * (Math.exp(FW[10] * (1 - R)) - 1) * (G === 2 ? FW[15] : 1) * (G === 4 ? FW[16] : 1) + 1);
+        grad();
+      }
+    }
+    c.reps = (c.reps || 0) + 1; c.last = now;
+  }
+  /* What is due: reviews and learning cards due now, plus up to 20 new cards a day (Anki's default). */
+  function dueList(C, inDeck, ahead) {
+    const now = Date.now(), t = today(), nd = C.newDay && C.newDay.d === t ? C.newDay.n : 0;
+    C.cards.forEach(mig);
+    const old = C.cards.filter(c => inDeck(c) && c.st !== 0 && c.due <= now + (ahead || 0)).sort((a, b) => a.due - b.due);
+    const fresh = C.cards.filter(c => inDeck(c) && c.st === 0).sort((a, b) => a.at - b.at).slice(0, Math.max(0, NEWDAY - nd));
+    return old.concat(fresh);
   }
   function dCards() {
     const C = CD(), now = Date.now();
     const inDeck = c => deckSel === 'all' || c.deck === deckSel;
-    const due = C.cards.filter(c => inDeck(c) && c.due <= now).sort((a, b) => a.due - b.due);
+    const due = dueList(C, inDeck), nNew = due.filter(c => c.st === 0).length;
     if (review) {
       const c = C.cards.find(x => x.id === review.id);
       if (!c) { review = null; return dCards(); }
-      main.innerHTML = `<h1>Review</h1><p class="note" style="margin:0 0 12px">${due.length} left today</p>
+      main.innerHTML = `<h1>Review</h1><p class="note" style="margin:0 0 12px">${due.length - nNew} to review · ${nNew} new</p>
         <div class="fc"><div class="q">${esc(c.f)}</div>${review.show ? `<div class="a">${esc(c.b).replace(/\n/g, '<br>')}</div>` : ''}</div>
         <div class="btns" style="justify-content:center">${review.show
-          ? `<div class="grade"><button class="btn g" data-g="1">Again<small>soon</small></button><button class="btn g" data-g="3">Hard<small>${nextIv(c, 3)}</small></button><button class="btn" data-g="4">Good<small>${nextIv(c, 4)}</small></button><button class="btn g" data-g="5">Easy<small>${nextIv(c, 5)}</small></button></div>`
+          ? `<div class="grade"><button class="btn g" data-g="1">Again<small>${nextIv(c, 1)}</small></button><button class="btn g" data-g="3">Hard<small>${nextIv(c, 3)}</small></button><button class="btn" data-g="4">Good<small>${nextIv(c, 4)}</small></button><button class="btn g" data-g="5">Easy<small>${nextIv(c, 5)}</small></button></div>`
           : '<button class="btn" data-act="show">Show answer (space)</button>'}<button class="ic" data-act="stop">Stop</button></div>`;
       on('click', e => {
         const g = e.target.closest('[data-g]'); if (g) return doGrade(+g.dataset.g);
@@ -399,9 +435,9 @@ window.Personal = (function () {
       return;
     }
     const counts = {}; C.cards.forEach(c => { counts[c.deck] = counts[c.deck] || [0, 0]; counts[c.deck][0]++; if (c.due <= now) counts[c.deck][1]++; });
-    main.innerHTML = `<h1>Flashcards</h1><p class="note" style="margin:0 0 12px">Spaced repetition (SM-2): each card returns just before you would forget it.</p>
+    main.innerHTML = `<h1>Flashcards</h1>
       <div class="tb" style="margin-top:0"><div class="chips"><button class="chip${deckSel === 'all' ? ' on' : ''}" data-act="deck" data-id="all">All decks<span class="c">${C.cards.length}</span></button>${C.decks.map(d => `<button class="chip${deckSel === d.id ? ' on' : ''}" data-act="deck" data-id="${d.id}">${esc(d.n)}<span class="c">${(counts[d.id] || [0])[0]}</span></button>`).join('')}</div></div>
-      <div class="card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div><div class="big-n">${due.length}</div><span class="note">due now</span></div>${due.length ? '<button class="btn" data-act="start">Start review</button>' : '<span class="note">Nothing due.</span>'}</div>
+      <div class="card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div><div class="big-n">${due.length - nNew}</div><span class="note">to review</span></div><div><div class="big-n">${nNew}</div><span class="note">new</span></div>${due.length ? '<button class="btn" data-act="start">Start review</button>' : '<span class="note">Nothing due.</span>'}</div>
       <h2>Add a card</h2>
       <div class="card"><div class="pform">
         <div><label>Front (question)</label><textarea class="ta" id="cf" rows="3"></textarea></div>
@@ -413,7 +449,7 @@ window.Personal = (function () {
       <h2>Learn from this site</h2>
       <div class="card"><p class="note" style="margin:0 0 8px">Cards that ask how likely a belief or action is; the site's number and reasoning on the back.</p>
         <div class="btns" style="margin-top:0"><button class="ic" data-act="fromb" data-p="b">20 beliefs</button><button class="ic" data-act="fromb" data-p="a">20 actions</button></div></div>
-      ${C.cards.filter(inDeck).length ? `<h2>Cards · ${C.cards.filter(inDeck).length}</h2>${C.cards.filter(inDeck).slice(0, 200).map(c => `<div class="li"><span class="t">${esc(c.f)}<small>${esc(c.b.slice(0, 120))} · next ${c.due <= now ? 'now' : new Date(c.due).toLocaleDateString()}</small></span><button class="x-btn" data-act="cdel" data-id="${c.id}" aria-label="Delete">×</button></div>`).join('')}${deckSel !== 'all' ? '<div class="btns"><button class="ic" data-act="ddel">Delete this deck</button></div>' : ''}` : ''}`;
+      ${C.cards.filter(inDeck).length ? `<h2>Cards · ${C.cards.filter(inDeck).length}</h2>${C.cards.filter(inDeck).slice(0, 200).map(c => `<div class="li"><span class="t">${esc(c.f)}<small>${esc(c.b.slice(0, 120))} · ${mig(c).st === 0 ? 'new' : 'next ' + (c.due <= now ? 'now' : new Date(c.due).toLocaleDateString())}</small></span><button class="x-btn" data-act="cdel" data-id="${c.id}" aria-label="Delete">×</button></div>`).join('')}${deckSel !== 'all' ? '<div class="btns"><button class="ic" data-act="ddel">Delete this deck</button></div>' : ''}` : ''}`;
     on('click', e => {
       const b = e.target.closest('[data-act]'); if (!b) return;
       const a = b.dataset.act;
@@ -434,10 +470,17 @@ window.Personal = (function () {
     const q = b => (b.part === 'a' ? 'How likely is this to help most people? ' : 'How likely is this? ') + b.t;
     const back = b => { const K = A(), s = K.plain ? K.plain(b.s || '') : ''; return (K.fmt ? K.fmt(b.p) : b.p + '%') + (s ? ' — ' + (s.length > 260 ? s.slice(0, 257).replace(/\s+\S*$/, '') + '…' : s) : ''); };
   }
-  function nextIv(c, g) { const x = Object.assign({}, c); grade(x, g); const d = Math.round((x.due - Date.now()) / 864e5); return d <= 0 ? 'today' : d === 1 ? '1 day' : d < 31 ? d + ' days' : Math.round(d / 30) + ' mo'; }
+  function nextIv(c, g) {
+    const x = Object.assign({}, c); grade(x, g); const ms = x.due - Date.now();
+    if (ms < 3600e3) return Math.max(1, Math.round(ms / MIN)) + ' min';
+    const d = x.iv || Math.round(ms / DAY); return d <= 1 ? '1 day' : d < 31 ? d + ' days' : d < 365 ? Math.round(d / 30) + ' mo' : (d / 365).toFixed(1) + ' yr';
+  }
   function doGrade(g) {
-    const C = CD(), c = C.cards.find(x => x.id === review.id); grade(c, g); W('cards', C);
-    const now = Date.now(), next = C.cards.filter(x => (deckSel === 'all' || x.deck === deckSel) && x.due <= now).sort((a, b) => a.due - b.due)[0];
+    const C = CD(), c = C.cards.find(x => x.id === review.id), wasNew = mig(c).st === 0; grade(c, g);
+    if (wasNew) { const t = today(); C.newDay = C.newDay && C.newDay.d === t ? {d: t, n: C.newDay.n + 1} : {d: t, n: 1}; }
+    W('cards', C);
+    const inDeck = x => deckSel === 'all' || x.deck === deckSel;
+    const next = dueList(C, inDeck)[0] || dueList(C, inDeck, 20 * MIN).filter(x => x.st === 1 || x.st === 3)[0];   // learn ahead 20 min, as Anki does
     review = next ? {id: next.id, show: false} : null;
     if (!next) toast('Done for today');
     draw();
@@ -498,7 +541,7 @@ window.Personal = (function () {
     const allC = K.CONS.b.concat(K.CONS.a, K.CONS.ab), checked = tot(allC);
     const row = ([t, a, b]) => `<div class="updrow"><span><a class="bl" href="#${a}">${K.esc(K.B[a].t)}</a> <span class="mut">${K.relText(t)}</span> <a class="bl" href="#${b}">${K.esc(K.B[b].t)}</a></span><span class="chg">you: <b style="color:${K.pc(K.myP(a))}">${K.fmt(K.myP(a))}</b> · <b style="color:${K.pc(K.myP(b))}">${K.fmt(K.myP(b))}</b></span><span class="w">${t === 'imp' ? 'The first should not be more likely than the second.' : t === 'ex' ? 'They cannot both be true, so together they should add up to at most 100%.' : 'Exactly one is true, so they should add up to 100%.'}</span></div>`;
     const dis = rb.concat(ra).map(id => [id, Math.abs(Math.log(Math.max(.001, K.myP(id) / 100) / Math.max(.001, 1 - K.myP(id) / 100)) - Math.log(Math.max(.001, K.B[id].p / 100) / Math.max(.001, 1 - K.B[id].p / 100)))]).sort((a, b) => b[1] - a[1]).slice(0, 12).filter(x => x[1] > 0.7);
-    main.innerHTML = `<h1>Beliefs & actions</h1><p class="note" style="margin:0 0 12px">Your estimates from Predictions → Yours (beliefs and actions), checked against each other.</p>
+    main.innerHTML = `<h1>Beliefs & actions</h1>
       <div class="stats" style="margin-top:0"><div class="stat"><b>${rb.length}</b><span>belief estimates</span></div><div class="stat"><b>${ra.length}</b><span>action estimates</span></div><div class="stat${checked && !bad.length ? ' ok' : ''}"><b>${checked ? checked - bad.length + ' / ' + checked : '—'}</b><span>logical links satisfied</span></div></div>
       <div class="btns"><a class="btn" href="#yours">Give belief numbers</a><a class="btn g" href="#acting-yours">Give action numbers</a></div>
       ${bad.length ? `<h2>Where your numbers contradict each other · ${bad.length}</h2><p class="note">Pairs of your own numbers that cannot both be right, whatever the truth is.</p>${bad.map(row).join('')}` : `<div class="okbox" style="margin-top:22px">${checked ? 'None of your numbers contradict each other.' : 'Once you give numbers for linked beliefs or actions, any contradictions between them show up here.'}</div>`}
@@ -623,7 +666,7 @@ window.Personal = (function () {
   ];
   function dSec() {
     const C = S('checks', {});
-    main.innerHTML = `<h1>Passwords & security</h1><p class="note" style="margin:0 0 12px">Passwords are not stored in this app. Use an audited password manager.</p>
+    main.innerHTML = `<h1>Passwords & security</h1>
       <div class="links"><a class="ic gold" href="https://bitwarden.com/download/" target="_blank" rel="noopener">Get Bitwarden (free) ↗</a><a class="ic" href="https://1password.com/downloads/" target="_blank" rel="noopener">1Password ↗</a><a class="ic" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned ↗</a></div>
       <div class="card ckl" style="margin-top:12px">${SEC.map(([t, h]) => `<label class="li${C['sec:' + t] ? ' done' : ''}"><input type="checkbox" data-k="sec:${esc(t)}"${C['sec:' + t] ? ' checked' : ''}><span class="t"><b>${esc(t)}</b><span class="how">${esc(h)}</span></span></label>`).join('')}</div>`;
     on('change', e => { const k = e.target.dataset.k; if (!k) return; const C2 = S('checks', {}); if (e.target.checked) C2[k] = Date.now(); else delete C2[k]; W('checks', C2); draw(); });
@@ -638,7 +681,8 @@ window.Personal = (function () {
       <h2>About you</h2>
       <div class="card"><div class="pform" id="prof">${PF.map(([k, l, t, ac2]) => `<div class="${k === 'address' || k === 'medical' ? 'full' : ''}"><label>${l}</label><input class="in" data-p="${k}" type="${t}" autocomplete="${ac2}" value="${esc(P[k] || (k === 'tz' ? Intl.DateTimeFormat().resolvedOptions().timeZone : ''))}"></div>`).join('')}
         <div class="full"><label>Goals and what matters to you</label><textarea class="ta" data-p="about" rows="4">${esc(P.about || '')}</textarea></div></div>
-        <p class="note" id="pst" style="margin:8px 0 0">Saved on this device${user ? ' and synced to your account' : ''}. Do not store card numbers, ID numbers or passwords.</p></div>
+        <p class="note" id="pst" style="margin:8px 0 0">Saved on this device${user ? ' and synced to your account' : ''}. Do not store card numbers, ID numbers or passwords.</p>
+        <div class="shr"><span class="note">Share:</span>${SHF.map(([k, l, on1]) => `<label class="chk"><input type="checkbox" data-sh="${k}"${(S('shareSel', null) || SHF.filter(x => x[2]).map(x => x[0])).includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}<button class="btn" data-act="share">Share my contact</button></div></div>
       <h2>Sign in and sync</h2>
       <div class="card">
         ${user ? `<div class="okbox" style="margin-top:0">Signed in as <b>${esc(user.email)}</b>. ${st === 'syncing' ? 'Syncing…' : st === 'error' ? 'The last sync failed; it will retry.' : ls ? 'Last synced ' + new Date(ls).toLocaleString() + '.' : ''}</div><div class="btns"><button class="btn" data-act="sync">Sync now</button><button class="btn g" data-act="out">Sign out</button></div>`
@@ -664,7 +708,7 @@ window.Personal = (function () {
       <h2>Start over</h2>
       <div class="card"><p class="note" style="margin:0 0 8px">Removes everything saved on this device. An account copy stays.</p><button class="ic" data-act="wipe">Clear this device</button></div>`;
     let deb = 0;
-    on('input', e => { const k = e.target.dataset.p; if (!k) return; clearTimeout(deb); deb = setTimeout(() => { const P2 = S('profile', {}); main.querySelectorAll('[data-p]').forEach(i => { P2[i.dataset.p] = i.value.trim(); }); W('profile', P2); const s = main.querySelector('#pst'); if (s) s.textContent = 'Saved.'; }, 400); });
+    on('input', e => { if (e.target.dataset.sh) { W('shareSel', Array.from(main.querySelectorAll('[data-sh]:checked')).map(i => i.dataset.sh)); return; } const k = e.target.dataset.p; if (!k) return; clearTimeout(deb); deb = setTimeout(() => { const P2 = S('profile', {}); main.querySelectorAll('[data-p]').forEach(i => { P2[i.dataset.p] = i.value.trim(); }); W('profile', P2); const s = main.querySelector('#pst'); if (s) s.textContent = 'Saved.'; }, 400); });
     on('change', e => {
       if (e.target.id !== 'imp' || !e.target.files[0]) return;
       KStore.importFile(e.target.files[0], true).then(n => { toast(n ? n + ' items restored' : 'Nothing newer in that file'); draw(); }).catch(err => alert(err.message));
@@ -673,6 +717,7 @@ window.Personal = (function () {
       const b = e.target.closest('[data-act]'); if (!b) return;
       const a = b.dataset.act;
       if (a === 'exp') KStore.exportFile();
+      if (a === 'share') shareMe();
       if (a === 'in') { const em = main.querySelector('#em').value.trim(), msg = main.querySelector('#inmsg'); if (!/^\S+@\S+\.\S+$/.test(em)) { msg.textContent = 'Enter a valid email.'; return; } msg.textContent = 'Sending…'; ac.signIn(em).then(() => { msg.textContent = 'Check your email for the sign-in link. Open it on this device.'; }).catch(err => { msg.textContent = 'Could not send it: ' + err.message; }); }
       if (a === 'out') ac.signOut().then(draw);
       if (a === 'sync') { ac.sync().then(draw); toast('Syncing'); }
@@ -681,6 +726,17 @@ window.Personal = (function () {
       if (a === 'notif') askNotif();
       if (a === 'wipe') { if (!confirm('Remove everything this app saved on this device? Download a backup first if you might want it. This cannot be undone.')) return; KStore.keys().forEach(k => localStorage.removeItem(k)); ['knowledge.meta', 'knowledge.sync'].forEach(k => localStorage.removeItem(k)); location.reload(); }
     });
+  }
+  const SHF = [['phone', 'Phone', 1], ['email', 'Email', 1], ['birthday', 'Birthday', 1], ['city', 'City', 1]];
+  function shareMe() {
+    const P = S('profile', {}); if (!P.name) return toast('Add your name first');
+    const sel = S('shareSel', null) || SHF.filter(x => x[2]).map(x => x[0]);
+    const c = {n: P.name}; if (sel.includes('phone') && P.phone) c.phone = P.phone; if (sel.includes('email') && P.email) c.email = P.email;
+    if (sel.includes('birthday') && P.birthday) c.birthday = P.birthday; if (sel.includes('city') && P.city) c.where = [P.city, P.country].filter(Boolean).join(', ');
+    const link = window.People ? People.shareLink(c) : location.href;
+    const text = [c.n, c.phone, c.email, c.birthday ? 'Birthday: ' + c.birthday : '', c.where].filter(Boolean).join('\n') + '\n\nTap to add me to your contacts in knowledge: ' + link;
+    if (navigator.share) navigator.share({title: c.n, text}).catch(() => {});
+    else navigator.clipboard.writeText(text).then(() => toast('Copied. Paste it in a text.'), () => prompt('Copy this:', text));
   }
   if (window.KStore) KStore.onChange(w => { if (w === 'status' && tab === 'account' && main && el && el.contains(main) && document.getElementById('v-personal').classList.contains('on')) dAccount(); });
 
@@ -720,7 +776,7 @@ window.Personal = (function () {
   function dRecs() {
     const all = recs(), R = Object.assign({done: {}, no: {}}, S('recs', {})), K = A();
     const doing = Object.keys(R.done).filter(id => id.startsWith('a:') && K.B && K.B[id.slice(2)]);
-    main.innerHTML = `<h1>Recommended</h1>
+    main.innerHTML = `<h1>Next steps</h1>
       ${all.map(r => recRow(r)).join('') || '<div class="empty">Nothing pending.</div>'}
       ${doing.length ? `<h2>Doing · ${doing.length}</h2>${doing.map(id => `<div class="li"><span class="t"><a href="#${id.slice(2)}">${esc(K.B[id.slice(2)].t)}</a></span><button class="x-btn" data-undo="${esc(id)}" aria-label="Remove">×</button></div>`).join('')}` : ''}
       ${Object.keys(R.no).length ? `<div class="btns"><button class="ic" data-act="reset">Show the ${Object.keys(R.no).length} dismissed again</button></div>` : ''}`;
@@ -730,25 +786,138 @@ window.Personal = (function () {
     });
   }
 
+  /* ---------- shared JSON loader ---------- */
+  const JS = {};
+  function json(name) { return JS[name] || (JS[name] = fetch('data/' + name + '.json').then(r => r.json()).catch(() => { delete JS[name]; return null; })); }
+  const ext = (u, l, cls) => `<a class="ic${cls ? ' ' + cls : ''}" href="${esc(u)}" target="_blank" rel="noopener">${l} ↗</a>`;
+
+  /* ---------- Agent ---------- */
+  const CAN = {messages: 'Messages', 'money-read': 'Money (read)', shopping: 'Shopping', calendar: 'Calendar', routines: 'Routines', summaries: 'Summaries', texting: 'Texting', browser: 'Browser'};
+  function brief(G) {
+    const P = S('profile', {}), K = A(), L = lists(), out = [], d = new Date();
+    const sec = (h, xs) => { xs = xs.filter(Boolean); if (xs.length) out.push('## ' + h, ...xs, ''); };
+    out.push('# Agent brief' + (P.name ? ' for ' + P.name : ''), 'Made ' + today() + ' from the knowledge app. Replaces any earlier brief.', '');
+    sec('How you work', [G.prompt]);
+    sec('My instructions', [S('agentIns', '') || G.instructions_template]);
+    sec('About me', [P.name && '- Name: ' + P.name, (P.city || P.country) && '- Lives in: ' + [P.city, P.country].filter(Boolean).join(', '), '- Time zone: ' + (P.tz || Intl.DateTimeFormat().resolvedOptions().timeZone), P.about && '- Goals and what matters: ' + P.about.replace(/\n+/g, ' ')]);
+    if (K.ORD) {
+      const R = S('recs', {done: {}}), doing = Object.keys(R.done || {}).filter(id => id.startsWith('a:') && K.B[id.slice(2)]).map(id => '- ' + K.B[id.slice(2)].t);
+      sec('Actions I am doing', doing);
+      const ra = K.rated('a').sort((x, y) => K.myP(y) - K.myP(x)).slice(0, 25).map(id => `- ${K.myP(id)}%: ${K.B[id].t}`);
+      sec('Actions I rated (my number = how likely it helps)', ra);
+      const rb = K.rated('b').slice(0, 40).map(id => `- ${K.myP(id)}%: ${K.B[id].t}`);
+      sec('My beliefs (my probability)', rb);
+    }
+    L.forEach(l => sec('List: ' + l.n, l.items.filter(i => !i.done).slice(0, 60).map(i => '- ' + i.t)));
+    sec('Habits I track', S('track', []).map(t => '- ' + t.n + (t.goal ? ' (goal ' + t.goal + (t.unit ? ' ' + t.unit : '') + ')' : '')));
+    const Sd = (K.D && K.D.schedule) || {};
+    sec('Routine: daily', (Sd.daily || []).map(r => `- ${r[0]} ${r[1]}: ${r[2]}`));
+    ['weekly', 'monthly', 'yearly'].forEach(k => sec('Routine: ' + k, (Sd[k] || []).map(r => `- ${r[0]}: ${r[1]}`)));
+    const ev = []; for (let i = 0; i < 30; i++) { const dd = addDays(today(), i); eventsOn(dd).forEach(e => ev.push(`- ${dd} ${e.time || 'all day'}: ${e.t}${e.rep ? ' (' + e.rep + ')' : ''}`)); }
+    sec('Calendar, next 30 days', ev.slice(0, 80));
+    sec('Alarms', S('alarms', []).filter(a => a.on).map(a => `- ${a.time} ${a.label || ''}${a.days && a.days.length ? ' (' + a.days.map(x => DOW[x]).join(' ') + ')' : ' (every day)'}`));
+    sec('Next steps to work through', recs().map(r => `- ${r.t}${r.d ? ': ' + r.d : ''}`));
+    const C = S('checks', {}), todo = AUTO.flatMap(([, xs]) => xs).concat(SEC).filter(([t]) => !C['auto:' + t] && !C['sec:' + t]).map(([t, h]) => `- ${t}: ${h}`);
+    sec('Setup not done yet (help me with these, asking first)', todo);
+    return out.join('\n');
+  }
+  function dAgent() {
+    main.innerHTML = '<h1>Agent</h1><div class="loading">Loading…</div>';
+    json('agent').then(G => {
+      if (tab !== 'agent') return;
+      if (!G) { main.innerHTML = '<h1>Agent</h1><div class="empty">Could not load the guide. Check your connection.</div>'; return; }
+      const P = S('profile', {}), ins = S('agentIns', '') || G.instructions_template.replace('Name: ___', 'Name: ' + (P.name || '___')).replace('Time zone: ___', 'Time zone: ' + (P.tz || Intl.DateTimeFormat().resolvedOptions().timeZone));
+      const picks = G.picks.slice().sort((a, b) => (b.rec ? 1 : 0) - (a.rec ? 1 : 0));
+      main.innerHTML = `<h1>Agent</h1>
+        <div class="apicks">${picks.map(x => `<div class="card apick${x.rec ? ' rec' : ''}"><div class="ah"><b>${esc(x.n)}</b><span class="mut">${esc(x.by || '')}</span>${x.rec ? '<span class="tagp">Start here</span>' : x.tech ? '<span class="tagp g">Technical</span>' : ''}</div>
+          <p>${esc(x.best)}</p><div class="cans">${(x.can || []).map(c => `<span>${esc(CAN[c] || c)}</span>`).join('')}</div>
+          <details><summary>Cost, channels, risks</summary><dl class="adl"><dt>Cost</dt><dd>${esc(x.cost || '')}</dd><dt>Runs</dt><dd>${esc(x.how || '')}</dd><dt>Reach it</dt><dd>${esc(x.channels || '')}</dd><dt>Watch for</dt><dd>${esc(x.risk || '')}</dd></dl></details>
+          ${x.url ? ext(x.url, 'Open') : ''}</div>`).join('')}</div>
+        <h2>Set up</h2>
+        <ol class="asteps">${G.steps.map(x => `<li><b>${esc(x.n)}</b><span>${esc(x.d)}</span>${(x.tips || []).length ? `<ul>${x.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>
+        <h2>Your instructions</h2>
+        <div class="card"><textarea class="ta mono" id="ains" rows="14" spellcheck="false">${esc(ins)}</textarea>
+          <div class="btns"><button class="btn" data-act="abrief">Copy brief for your agent</button><button class="ic" data-act="adl">Download (.md)</button><button class="ic" data-act="aprompt">Copy short prompt</button><button class="ic" data-act="areset">Reset</button><span class="note" id="ast"></span></div>
+          <p class="note" style="margin:8px 0 0">The brief holds the prompt, these instructions, your profile, priorities, numbers, lists, routines, calendar and next steps. Paste it into the agent's custom instructions or memory; send a new one monthly.</p></div>
+        <h2>Rules</h2>
+        <ul class="tips">${G.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+        <h2>Summaries it texts you</h2>
+        <dl class="adl wide">${['daily', 'weekly', 'monthly'].map(k => `<dt>${k[0].toUpperCase() + k.slice(1)}</dt><dd>${esc(G.summaries[k] || '')}</dd>`).join('')}</dl>
+        <details class="srcs"><summary>Sources · checked ${esc(G.built || '')}</summary><ul>${(G.sources || []).map(([t, u, d2]) => `<li><a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${d2 ? ' · ' + esc(d2) : ''}</li>`).join('')}</ul>${G.note ? `<p class="note">${esc(G.note)}</p>` : ''}</details>`;
+      let deb = 0;
+      on('input', e => { if (e.target.id !== 'ains') return; clearTimeout(deb); deb = setTimeout(() => { W('agentIns', e.target.value); const st = main.querySelector('#ast'); if (st) st.textContent = 'Saved'; }, 400); });
+      on('click', e => {
+        const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+        const ta = main.querySelector('#ains'); W('agentIns', ta.value);
+        const copy = (t, msg) => navigator.clipboard.writeText(t).then(() => toast(msg), () => KStore.download('agent-brief.md', t, 'text/markdown'));
+        if (a === 'abrief') copy(brief(G), 'Brief copied');
+        if (a === 'adl') KStore.download('agent-brief-' + today() + '.md', brief(G), 'text/markdown');
+        if (a === 'aprompt') copy(G.prompt, 'Prompt copied');
+        if (a === 'areset' && confirm('Replace your instructions with the blank template?')) { W('agentIns', ''); dAgent(); }
+      });
+    });
+  }
+
+  /* ---------- What to get ---------- */
+  function dBuy() {
+    main.innerHTML = '<h1>What to get</h1><div class="loading">Loading…</div>';
+    json('recs').then(R => {
+      if (tab !== 'buy') return;
+      if (!R) { main.innerHTML = '<h1>What to get</h1><div class="empty">Could not load the guide.</div>'; return; }
+      const C = S('checks', {});
+      main.innerHTML = `<h1>What to get</h1>
+        <div class="chips" style="margin-bottom:6px">${R.groups.map((g, i) => `<a class="chip" href="#" data-jump="g${i}">${esc(g.n)}</a>`).join('')}</div>
+        ${R.groups.map((g, i) => `<h2 id="g${i}">${esc(g.n)}</h2><div class="buys">${g.items.map(x => { const k = 'buy:' + x.item; return `<div class="card buy${C[k] ? ' have' : ''}">
+          <div class="bi">${esc(x.item)}</div><div class="bp">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.pick)}</a>` : esc(x.pick)}${x.price ? ` <span class="pr">${esc(x.price)}</span>` : ''}</div>
+          <p>${esc(x.why)}</p>${x.alt ? `<p class="alt">${esc(x.alt)}</p>` : ''}
+          <div class="bf"><label class="chk"><input type="checkbox" data-k="${esc(k)}"${C[k] ? ' checked' : ''}> Have it</label>${(x.src || []).map(([t, u]) => `<a class="src" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t)}">${esc(t.split(',')[0])}</a>`).join('')}</div></div>`; }).join('')}</div>`).join('')}
+        <p class="note" style="margin-top:16px">Checked ${esc(R.built || '')}. Prices change; no affiliate links.</p>`;
+      on('change', e => { const k = e.target.dataset.k; if (!k) return; const C2 = S('checks', {}); if (e.target.checked) C2[k] = Date.now(); else delete C2[k]; W('checks', C2); e.target.closest('.buy').classList.toggle('have', e.target.checked); });
+      on('click', e => { const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); const t = main.querySelector('#' + j.dataset.jump); if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'}); } });
+    });
+  }
+
+  /* ---------- Support the creator ---------- */
+  const CREATOR = {n: 'Sean Ryan Hoffman', about: 'I am nineteen and live in Boston, Massachusetts. I enjoy being productive.', venmo: 'Sean_rhm', ig: 'seanryanhoffman', x: 'seanryanhoffman'};
+  function dSupport() {
+    const c = CREATOR;
+    main.innerHTML = `<h1>Support the creator</h1>
+      <div class="card crt"><div class="cn">${esc(c.n)}</div><p>${esc(c.about)}</p>
+        <div class="links">${ext('https://instagram.com/' + c.ig, 'Instagram @' + c.ig)}${ext('https://x.com/' + c.x, 'X @' + c.x)}</div></div>
+      <div class="card crt"><p style="margin-top:0">This app is free, with no ads and no tracking. If it helps you, you can support it.</p>
+        <div class="btns" style="margin-top:0">${ext('https://venmo.com/u/' + c.venmo, 'Venmo @' + c.venmo, 'gold')}<button class="ic" data-act="cpv">Copy @${esc(c.venmo)}</button></div>
+        <p class="note" style="margin:10px 0 0">Venmo works in the US. Telling a friend about the app helps just as much.</p>
+        <div class="btns"><button class="ic" data-act="tell">Share the app</button></div></div>`;
+    on('click', e => {
+      if (act(e, 'cpv')) navigator.clipboard.writeText('@' + c.venmo).then(() => toast('Copied'));
+      if (act(e, 'tell')) { const u = 'https://seanhoff561.github.io/knowledge/'; if (navigator.share) navigator.share({title: 'knowledge', url: u}).catch(() => {}); else navigator.clipboard.writeText(u).then(() => toast('Link copied')); }
+    });
+  }
+
   /* ---------- first visit ---------- */
   function welcome() {
     if (!window.KStore || KStore.get('welcomed', 0)) return;
     const K = A(), nb = K.ORD ? K.ORD.b.length : '', na = K.ORD ? K.ORD.a.length : '';
     const d = document.createElement('div'); d.className = 'alarm-pop wel';
     d.innerHTML = `<div class="card" role="dialog" aria-label="Welcome">
-      <h2 style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 4px">knowledge</h2>
-      <p class="note" style="margin:0 0 14px;font-size:13.5px">What is known, how likely it is, and what to do about it, with your own day organised alongside.</p>
+      <h2 style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 6px">knowledge</h2>
+      <p style="margin:0 0 14px;font-size:14px;line-height:1.6;font-style:italic;color:var(--ink2)">This is an app that was created by Sean R. Hoffman to make you feel like Tony Stark: everything you could possibly want at your fingertips, in an organized and minimal fashion.</p>
       <dl class="wdl">
-        <dt>Personal</dt><dd>Today, calendar, alarms, lists, notes, flashcards, tracking, and what to buy and use.</dd>
-        <dt>Current events</dt><dd>Each month's main stories, judged for truth; charities; AI models.</dd>
-        <dt>Predictions</dt><dd>${nb} beliefs and ${na} actions, each with a probability, evidence and logical links; plus the largest betting markets.</dd>
-        <dt>Markets</dt><dd>Stocks, bonds, currencies, commodities and crypto, with daily to yearly changes.</dd>
-        <dt>People</dt><dd>Influential people and your own contacts.</dd>
-        <dt>Explore</dt><dd>The globe and timeline from the Big Bang to the far future; click a country for its key facts. Graph: 4,500 linked topics.</dd>
+        <dt>Explore</dt><dd><b>Current</b>: the world now. Switch lenses (terrain, wealth, alliances, danger, democracy…), click any country. <b>Universe</b>: the Big Bang to the far future. <b>Graph</b>: 4,500 linked topics.</dd>
+        <dt>Personal</dt><dd>Today, calendar, alarms, lists, notes, flashcards, habits, and guides. <b>Agent</b> sets up an AI assistant that knows your priorities and asks before it acts.</dd>
+        <dt>Predictions</dt><dd>${nb} beliefs and ${na} actions with probabilities and evidence, plus the largest betting markets. Give your own numbers in <b>Yours</b>; contradictions between them are flagged.</dd>
+        <dt>People</dt><dd>Your contacts first; public figures in their own tab.</dd>
+        <dt>Markets</dt><dd>Stocks, bonds, currencies, commodities and crypto.</dd>
+        <dt>Current events</dt><dd>Each month's stories with the chance each is true, and related betting markets.</dd>
       </dl>
-      <p style="font-size:13.5px;line-height:1.6;margin:14px 0 0;color:var(--ink2)"><b>Daily:</b> Personal → Today. <b>Weekly:</b> give your own numbers in Predictions → Yours. <b>Monthly:</b> read Current events.</p>
-      <p class="note" style="margin:8px 0 0">Saved on this device. Sign in under Personal → Account to sync; install it as an app from the same page.</p>
-      <div class="btns"><a class="btn" href="#personal" data-w="1">Open Personal</a><button class="btn g" data-w="1">Explore</button></div></div>`;
+      <ul class="tips" style="margin:14px 0 0;font-size:13.5px">
+        <li><b>Search</b> (top right, or press /) finds any belief, country, person, story or topic.</li>
+        <li>Most pages have views: <b>Yours</b>, <b>Index</b>, <b>Line</b>, <b>Graph</b> and <b>Info</b>.</li>
+        <li>Rate actions you do and they feed <b>Personal → Next steps</b> and your agent's brief.</li>
+        <li>Double-click any word for its definition and translation.</li>
+        <li>Saved on this device. Sign in under Personal → Account to sync, or install it as an app.</li>
+      </ul>
+      <div class="btns"><button class="btn" data-w="1">Start</button></div></div>`;
     document.body.appendChild(d);
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-w]')) { KStore.set('welcomed', Date.now()); d.remove(); } });
   }

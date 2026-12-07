@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="sections.css?v=4">
+<link rel="stylesheet" href="sections.css?v=9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
@@ -620,7 +620,7 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 <div class="hdr">
   <header class="top">
     <a class="brand" href="#explore">knowledge</a>
-    <div class="seg" id="seg"><a href="#personal" data-m="m">Personal</a><a href="#news" data-m="n"><span class="lg">Current events</span><span class="sm">News</span></a><a href="#intro" data-m="b">Predictions</a><a href="#markets" data-m="k">Markets</a><a href="#people" data-m="p">People</a><a href="#explore" data-m="x">Explore</a></div>
+    <div class="seg" id="seg"><a href="#explore" data-m="x">Explore</a><a href="#personal" data-m="m">Personal</a><a href="#yours" data-m="b">Predictions</a><a href="#people" data-m="p">People</a><a href="#markets" data-m="k">Markets</a><a href="#news" data-m="n"><span class="lg">Current events</span><span class="sm">News</span></a></div>
     <nav class="navr" id="nav"></nav>
     <div class="gs" id="gs"><input id="gq" type="search" placeholder="Search everything" autocomplete="off" aria-label="Search beliefs, actions, moments in time and topics"><div class="gres" id="gres" hidden></div></div>
   </header>
@@ -693,12 +693,14 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="config.js?v=1"></script>
 <script src="store.js?v=3"></script>
-<script src="explore.js?v=7"></script>
-<script src="graph.js?v=3"></script>
-<script src="people.js?v=3"></script>
-<script src="news.js?v=3"></script>
-<script src="personal.js?v=6"></script>
-<script src="markets.js?v=1"></script>
+<script src="explore.js?v=9"></script>
+<script src="current.js?v=4"></script>
+<script src="graph.js?v=4"></script>
+<script src="people.js?v=5"></script>
+<script src="news.js?v=6"></script>
+<script src="personal.js?v=9"></script>
+<script src="markets.js?v=8"></script>
+<script src="lookup.js?v=1" defer></script>
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -897,7 +899,7 @@ function init(data) {
     onStops: stops => { stops.forEach(st => (st.b || []).forEach(id => addUsed(id, `Timeline · ${stopDateShort(st)} · ${st.n}`, st.id, null))); STOPS = stops; },
     setHash: h => { curHash = h; if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); },
     setStop: id => { stopHash = id; if (view === 'explore' && !openId && location.hash.slice(1) !== id) { curHash = id; history.replaceState(null, '', '#' + id); } }});
-  window.KAPP = {B, CAT, D, ORD, CONS, CATS, esc, fmt, pc, gk, gkUrl, plain, check, docP, myP, catLabel,
+  window.KAPP = {B, CAT, D, ORD, CONS, CATS, esc, fmt, pc, gk, gkUrl, plain, check, docP, myP, catLabel, pctExplainer,
     inconsistencies(part) { return (part ? CONS[part] : CONS.b.concat(CONS.a, CONS.ab)).filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false); },
     rated(part) { return (part ? ORD[part] : ORD.b.concat(ORD.a)).filter(id => myP(id) != null); },
     stops: () => STOPS,
@@ -907,7 +909,8 @@ function init(data) {
   buildIntros();
   buildFilters();
   // signed in: open on Personal
-  if (!location.hash && window.KStore && KStore.account.hasSession()) history.replaceState(null, '', '#personal');
+  // a phone held upright opens on Personal; a wider screen opens on Explore → Current
+  if (!location.hash && innerWidth < 760 && innerHeight > innerWidth) history.replaceState(null, '', '#personal');
   window.addEventListener('hashchange', route);
   route();
   if (window.Personal) Personal.welcome();
@@ -1001,7 +1004,7 @@ function buildSearch() {
 
 /* ---------- routing ---------- */
 const ROUTES = {
-  explore: ['x', 'explore'],
+  explore: ['x', 'explore'], universe: ['x', 'explore'],
   intro: ['b', 'intro'], index: ['b', 'index'], graph: ['b', 'graph'], line: ['b', 'line'], spectrum: ['b', 'line'], yours: ['b', 'yours'],
   acting: ['a', 'intro'], 'acting-index': ['a', 'index'], 'acting-graph': ['a', 'graph'], 'acting-line': ['a', 'line'], 'acting-yours': ['a', 'yours'],
   metacognition: ['a', 'sec'], behavior: ['a', 'sec'], organization: ['a', 'sec'], schedule: ['a', 'sec'], places: ['a', 'sec']
@@ -1024,10 +1027,10 @@ function route() {
   hideTip();
   const changed = m !== mode || v !== view || s !== secId;
   if (changed) { mode = m; view = v; secId = s; showView(); }
-  else if (!openId && view !== 'explore') refreshView();
+  else if (!openId && view !== 'explore') { if (mode === 'e') renderNav(); refreshView(); }
   if (view === 'explore') {
     if (gTopic != null) Explore.setMode('graph', gTopic || null);
-    else if (!openId) Explore.setMode('globe');
+    else if (!openId) Explore.setMode(curHash === 'explore' ? 'current' : 'globe');
     if (goStop && goStop !== stopHash) Explore.goStop(goStop, !changed ? false : true);
     Explore.show();
   } else Explore.hide();
@@ -1045,13 +1048,15 @@ function renderNav() {
   document.body.dataset.mode = mode;
   $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode || (a.dataset.m === 'b' && (mode === 'a' || mode === 'e'))));
   const on1 = $('.seg a.on'); if (on1 && innerWidth <= 760) on1.scrollIntoView({block: 'nearest', inline: 'center'});
-  const items = mode !== 'a' && mode !== 'b' ? [] : [['intro', 'Introduction'], ['index', 'Index'], ['graph', 'Graph'], ['line', 'Line'], ['yours', 'Yours']]
-    .map(([v, l]) => [hashOf(mode, v), l, v]);
+  const SUBS = [['yours', 'Yours'], ['index', 'Index'], ['line', 'Line'], ['graph', 'Graph'], ['intro', 'Info']];
+  const betSub = mode === 'e' ? (window.Bets ? Bets.sub(subPath) : 'index') : null;
+  const items = mode === 'e' ? SUBS.map(([v, l]) => ['bets/' + (v === 'intro' ? 'info' : v), l, v === 'intro' ? 'info' : v])
+    : mode !== 'a' && mode !== 'b' ? [] : SUBS.map(([v, l]) => [hashOf(mode, v), l, v]);
   $('#nav').innerHTML = '';
-  const same = view === 'sec' || view === 'bets' ? 'intro' : view;
-  const ba = mode === 'a' || mode === 'b' || mode === 'e' ? `<span class="ba"><a href="#${hashOf('b', same)}" class="${mode === 'b' ? 'on' : ''}">Beliefs</a><a href="#${hashOf('a', same)}" class="${mode === 'a' ? 'on' : ''}">Acting</a><a href="#bets" class="${mode === 'e' ? 'on' : ''}">Betting markets</a></span>` : '';
+  const same = mode === 'e' ? (betSub === 'info' ? 'intro' : betSub) : view === 'sec' ? 'intro' : view;
+  const ba = mode === 'a' || mode === 'b' || mode === 'e' ? `<span class="ba"><a href="#${hashOf('b', same)}" class="${mode === 'b' ? 'on' : ''}">Beliefs</a><a href="#${hashOf('a', same)}" class="${mode === 'a' ? 'on' : ''}">Actions</a><a href="#bets/${same === 'intro' ? 'info' : same}" class="${mode === 'e' ? 'on' : ''}">Betting</a></span>` : '';
   const secs = mode === 'a' ? (D.sections || []).map(s => `<a href="#${s.id}" class="${secId === s.id ? 'on' : ''}">${esc(s.n.split(',')[0])}</a>`).join('') : '';
-  $('#sub').innerHTML = ba + items.map(([h, l, v]) => `<a href="#${h}" class="${view === v ? 'on' : ''}">${l}</a>`).join('') + (secs ? `<span class="dv"></span>${secs}` : '');
+  $('#sub').innerHTML = ba + items.map(([h, l, v]) => `<a href="#${h}" class="${(mode === 'e' ? betSub : view) === v ? 'on' : ''}">${l}</a>`).join('') + (secs ? `<span class="dv"></span>${secs}` : '');
   const on = $('#sub a.on'); if (on && on.scrollIntoView && innerWidth <= 760) on.scrollIntoView({block: 'nearest', inline: 'center'});
 }
 function showView() {
@@ -1111,64 +1116,50 @@ function buildIntros() {
 
   INTRO.b = `<div class="intro">
 <h1>Beliefs</h1>
-<p class="lede">The questions that matter most, each with an honest number, and every number connected to the others.</p>
-<p>Everyone lives by a set of beliefs: whether there is a God, how the world came to be, what makes a society work, what is right, what the future holds. Most of us hold them as all-or-nothing, absorbed from family, friends, and the mood of the moment, and we rarely check whether they fit together or what the evidence says.</p>
-<p>This document tries to do the opposite. It states ${n} of the most important claims plainly, gives each one a <b>probability of being true</b>, and shows the evidence and reasoning behind every number: the strongest case for, the strongest case against, and the more basic beliefs each one rests on. A second part, <a href="#acting">Acting</a>, turns these beliefs into ${na} actions for everyday life.</p>
-<h2>Why it matters</h2>
-<p><b>Numbers instead of yes and no.</b> “Probably” hides a lot. A claim at 60% and a claim at 99.9% deserve very different confidence, and treating both as simply “true” is how careful people end up confidently wrong. Numbers make beliefs comparable, checkable, and correctable, and they let you change your mind a little instead of all at once.</p>
-<p><b>Beliefs come in chains.</b> If you are fairly sure of something, you cannot be less sure of what it logically requires. Every belief here links to what it rests on, what it implies, and what it rules out, and that arithmetic is checked automatically. The chains move in small steps, so no number depends on a leap.</p>
-<p><b>Evidence over identity.</b> On the hardest questions people tend to believe what their group believes. The aim here is the view an informed, impartial person would reach by weighing everything consistently, and it is laid out so you can see exactly where you would part ways with it and why.</p>
-<div class="pull"><p>Treat this as a reference point, not a creed. The numbers are estimates from current evidence and will be wrong in places. But if your own confidence on a question strays far from the number here, in either direction, take that gap seriously: try to keep your personal doubts and certainties within reach of this document, and move away from it only for a reason that would persuade someone who did not share your starting point.</p></div>
-<p>Doubt and conviction are often driven by fear, hope, loneliness, or loyalty rather than evidence. That is human, and nothing to be ashamed of. Having a careful, explicit baseline is what lets you notice when it is happening.</p>
+<p class="ip">${n} important claims, each with a probability of being true, the evidence for and against, and its logical links to other claims. Your own numbers go in <a href="#yours">Yours</a>.</p>
 <div class="stats">
   <div class="stat"><b>${n}</b><span>beliefs</span></div>
-  <div class="stat"><b>${NLINKS.b}</b><span>links between them</span></div>
-  <div class="stat ok"><b>${ok} / ${CONS.b.length}</b><span>logical constraints satisfied</span></div>
+  <div class="stat"><b>${NLINKS.b}</b><span>links</span></div>
+  <div class="stat ok"><b>${ok} / ${CONS.b.length}</b><span>logic checks pass</span></div>
   <div class="stat"><b>${CATS.b.length}</b><span>categories</span></div>
 </div>
+<h2 id="x-pct">Reading the numbers</h2>
+<div class="scale"></div>
+<div class="scalel"><span>almost certainly false</span><span>a coin flip</span><span>almost certainly true</span></div>
+${pctExplainer()}
+<h2>Kinds of claim</h2>
+<dl class="defs">${['empirical', 'historical', 'philosophical', 'moral', 'forecast'].map(k => `<dt>${KN[k]}</dt><dd>${esc(D.kinds[k] || '')}</dd>`).join('')}</dl>
+<h2>Evidence grades</h2>
+<p class="ip">How firm the evidence is, separate from the number: 50% can be settled (a fair coin) or wide open.</p>
+<dl class="defs">${Object.keys(GN).map(g => `<dt>${GN[g]} <span class="mut">(${grades[g]})</span></dt><dd>${esc((D.grades[g] || '').replace(/^[^:]*:\s*/, ''))}</dd>`).join('')}</dl>
+<h2>Links</h2>
+${linkDefs}
+<p class="ip" style="margin-top:12px"><span class="ldot" style="background:#8cc3ee"></span> Blue: inside this app. <span class="ldot" style="background:#dcb866"></span> Gold: <a class="gk" href="https://grokipedia.com" target="_blank" rel="noopener">Grokipedia</a>.</p>
+<h2>Tips</h2>
+<ul class="tips">
+  <li>In <b>Yours</b>, set your own number on anything; pairs of your numbers that cannot both be right are flagged.</li>
+  <li><b>Line</b> puts every belief on one scale; <b>Graph</b> shows what rests on what.</li>
+  <li>If your number is far from the one here, read the article's case against before deciding.</li>
+  <li>The search box at the top finds any belief, action, person, place or story.</li>
+</ul>
+<h2>Categories</h2>
+<div class="cats">${catCards('b')}</div>
 <h2>Start here</h2>
 <a class="start" href="#${first.id}">
   <div class="k">The first question</div>
   <div class="s">${esc(first.t)}</div>
   <div class="pp" style="color:${pc(first.p)}">${fmt(first.p)}</div>
 </a>
-<p style="margin-top:16px">It is a good place to begin because it questions everything at once. Follow the thread and it leads, one small step at a time, through what we can know, what minds are, whether there is a God, how the universe and life began, what happened in history, and how to live and govern well.</p>
 <ol class="thread">${thread.map(id => `<li><a href="#${id}"><span class="pp" style="color:${pc(B[id].p)}">${fmt(B[id].p)}</span><span class="tx">${esc(B[id].t)}</span></a></li>`).join('')}</ol>
-<h2>Reading the numbers</h2>
-<div class="scale"></div>
-<div class="scalel"><span>almost certainly false</span><span>a coin flip</span><span>almost certainly true</span></div>
-<h2 id="x-pct">What a percentage means</h2>
-${pctExplainer()}
-<h2>Kinds of claim</h2>
-<p>A number means slightly different things for different kinds of claim:</p>
-<dl class="defs">${['empirical', 'historical', 'philosophical', 'moral', 'forecast'].map(k => `<dt>${KN[k]}</dt><dd>${esc(D.kinds[k] || '')}</dd>`).join('')}</dl>
-<p style="margin-top:18px">Each belief also has a grade for how firm the evidence is, separate from how likely it is. A claim can be 50% and settled (a fair coin) or 50% and wide open.</p>
-<dl class="defs">${Object.keys(GN).map(g => `<dt>${GN[g]} <span class="mut">(${grades[g]})</span></dt><dd>${esc((D.grades[g] || '').replace(/^[^:]*:\s*/, ''))}</dd>`).join('')}</dl>
-<h2>How the links work</h2>
-<p><span class="ldot" style="background:#8cc3ee"></span> <b>Blue links</b> go to other beliefs and actions in this app. <span class="ldot" style="background:#dcb866"></span> <b>Gold links</b> open the <a class="gk" href="https://grokipedia.com" target="_blank" rel="noopener">Grokipedia</a> article on a person, place, thing or idea in a new tab, so you can learn the background. Each is linked the first time it appears on a page. Between beliefs, the links have exact meanings:</p>
-${linkDefs}
-<p style="margin-top:16px">The <a href="#graph">graph</a> shows all of these at once, and the <a href="#line">line</a> places every belief on one scale. In <a href="#yours">Yours</a> you can enter your own numbers, see where you disagree most, and check whether your own beliefs are consistent with each other.</p>
-<h2>Categories</h2>
-<div class="cats">${catCards('b')}</div>
-<p class="foot">Estimates reflect evidence available as of December 2026. Every article lists its sources and what would change its number.</p>
+<p class="foot">Evidence as of December 2026. Each article lists its sources and what would change its number.</p>
 </div>`;
 
   const okA = CONS.a.filter(([t, a, b]) => check(t, a, b, docP, 1e-9)).length;
   const aGrades = {E: 0, S: 0, C: 0, U: 0}; ORD.a.forEach(id => aGrades[B[id].g]++);
   const core = ['a-pct', 'a-sleep', 'a-move', 'a-kind', 'a-money-order'];
   INTRO.a = `<div class="intro">
-<h1>Acting</h1>
-<p class="lede">What to actually do, every day, if the beliefs are roughly right. Each action has a number, and each number rests on evidence you can inspect.</p>
-<p>Beliefs only matter if they change what we do. This part takes the evidence from <a href="#intro">Beliefs</a> and turns it into ${na} concrete actions: how to think, how to treat people, how to deal with organizations and governments, what to eat, how to move and sleep for a long life, how to handle money and time, how to use technology, and how to balance your own good against everyone else's. Together they work as a set of laws for daily life, each with a stated degree of confidence instead of a command.</p>
-<h2>What the numbers mean</h2>
-<p>Every action has a <b>probability that it helps</b>: the chance that, for most people it applies to, following it leaves them and others better off than not following it. “Never seriously harm others to benefit yourself” sits near 99%. “Meditate 10 to 20 minutes a day” sits around 80%, because the benefits are real but modest and do not suit everyone. Each action also has an evidence grade, a short how-to, the evidence for it, the honest exceptions, and links down to the beliefs it rests on. Open any belief and you will find, at the end, the actions that follow from it.</p>
-<div class="pull"><p>Use this the way you would use good advice from someone who has read all the research and has no stake in your choices. If your own habits stray far from an action with a high number, that gap is worth examining. If you have a specific, evidence-based reason it does not fit you, you are probably right, and the article will usually say so.</p></div>
-<h2>How to use it</h2>
-<p><b>1. Start with the mind.</b> <a href="#metacognition">Metacognition</a> is the foundation: ask “percent true?” about every belief you form or hear, stop guessing what others are thinking, and train attention with a little meditation and regular review.</p>
-<p><b>2. Learn the order of priorities.</b> When things compete, the <a href="#organization" data-scroll="x-ladder">priority ladder</a> says what comes first: moral limits, then safety, basic needs, duties, stability, health, relationships, a clear mind, growth, contribution, and enjoyment.</p>
-<p><b>3. Find your starting point.</b> <a href="#places">Places, poverty, and upbringing</a> lays out step-by-step paths from 14 common situations, from extreme rural poverty to life inside a high-control group, toward a stable routine.</p>
-<p><b>4. Adopt the schedule.</b> The <a href="#schedule">Schedule</a> turns the actions into a day, a week, a month, and a year, and says how to automate most of it. Start with the minimum version and add to it.</p>
-<p><b>5. Behave well.</b> <a href="#behavior">Behavior</a> covers conduct in private and in public: honesty, listening, kindness, keeping commitments, and what we owe others.</p>
+<h1>Actions</h1>
+<p class="ip">${na} actions for everyday life, each with the probability that it helps most people it applies to, built on the evidence in <a href="#intro">Beliefs</a>. Your own ratings go in <a href="#acting-yours">Yours</a>; the actions also feed Personal → Today.</p>
 <div class="stats">
   <div class="stat"><b>${na}</b><span>actions</span></div>
   <div class="stat"><b>${NLINKS.ab}</b><span>links to beliefs</span></div>
@@ -1179,16 +1170,20 @@ ${linkDefs}
 <ol class="thread">${core.filter(id => B[id]).map(id => `<li><a href="#${id}"><span class="pp" style="color:${pc(B[id].p)}">${fmt(B[id].p)}</span><span class="tx">${esc(B[id].t)}</span></a></li>`).join('')}</ol>
 <h2>Sections</h2>
 <div class="secg">${(D.sections || []).map(s => `<a class="catc" href="#${s.id}"><div class="n">${esc(s.n)}</div><div class="d" style="margin-bottom:0">${esc(s.d)}</div></a>`).join('')}</div>
-<h2>Reading the numbers</h2>
+<h2 id="x-pct">Reading the numbers</h2>
 <div class="scale"></div>
 <div class="scalel"><span>probably harmful</span><span>a toss-up</span><span>almost always helps</span></div>
-<p style="margin-top:16px">Read each number as a count. An action at 90% should turn out to help about 9 times in 10, so about 1 in 10 actions rated 90% will be wrong for most people. An action at 70% is closer to 7 in 10. Every article shows its number as a count like this, and the <a href="#metacognition" data-scroll="x-pct">Metacognition</a> page explains how to read percentages in full, with a converter you can try.</p>
-<p style="margin-top:16px">Grades work as for beliefs: <b>Settled</b> (${aGrades.E}) means strong, converging evidence; <b>Supported</b> (${aGrades.S}) means good evidence with some debate about size or scope; <b>Contested</b> (${aGrades.C}) means the evidence is thinner or experts disagree.</p>
-<p><span class="ldot" style="background:#8cc3ee"></span> <b>Blue links</b> go to other actions and beliefs here. <span class="ldot" style="background:#dcb866"></span> <b>Gold links</b> open the <a class="gk" href="https://grokipedia.com" target="_blank" rel="noopener">Grokipedia</a> article on a person, place, thing or idea in a new tab, for background on anything you want to learn more about.</p>
-<p>These are general guidance for most people, not medical, legal, or financial advice for your particular case. Where your situation is unusual, the articles say what to watch for, and a professional who knows you should have the last word.</p>
+<p class="ip" style="margin-top:12px">Read a number as a count: an action at 90% helps about 9 in 10 people it applies to, so 1 in 10 actions at 90% will be wrong for most people. <b>Settled</b> (${aGrades.E}), <b>Supported</b> (${aGrades.S}) and <b>Contested</b> (${aGrades.C}) grade the evidence.</p>
+${pctExplainer()}
+<h2>Tips</h2>
+<ul class="tips">
+  <li>Start with <a href="#metacognition">Metacognition</a>, then the <a href="#schedule">Schedule</a>: it turns the actions into a day, week, month and year.</li>
+  <li>The <a href="#organization" data-scroll="x-ladder">priority ladder</a> says what comes first when things compete.</li>
+  <li><a href="#places">Places</a> gives step-by-step paths from 14 starting situations.</li>
+  <li>General guidance, not medical, legal or financial advice for your case.</li>
+</ul>
 <h2>Categories</h2>
 <div class="cats">${catCards('a')}</div>
-<p class="foot">The <a href="#acting-graph">graph</a> shows how actions rest on beliefs. The <a href="#acting-line">line</a> ranks every action by how likely it is to help. In <a href="#acting-yours">Yours</a> you can rate them yourself.</p>
 </div>`;
 }
 
@@ -1363,11 +1358,11 @@ function renderPanel() {
   <div class="trk"><div class="ln"></div>${tks.map(t => `<div class="tk" style="left:${X(t)}%"></div>`).join('')}<div class="mk" style="left:${X(b.p)}%;background:${pc(b.p)}"></div>${m != null ? `<div class="my" id="pmy" style="left:${X(m)}%" title="You"></div>` : '<div class="my" id="pmy" style="display:none"></div>'}</div>
   <div class="trkl">${tks.map(t => `<span style="left:${X(t)}%">${t}</span>`).join('')}</div>
   <div class="tags"><span class="tag" title="${esc(D.kinds[b.k] || '')}">${KN[b.k] || b.k}</span><span class="tag g-${b.g}" title="${esc(D.grades[b.g] || '')}">${GN[b.g]}</span><span class="tag" title="Links to other items">${DEG[id]} connection${DEG[id] === 1 ? '' : 's'}</span></div>
-  <p class="mean">${esc(D.kinds[b.k] || '')}</p>
   ${b.s ? `<p class="sum">${linkify(b.s, seen)}</p>` : ''}
   ${b.how && b.how.length ? `<h3>How to do it</h3><ol class="how">${b.how.map(x => `<li>${linkify(x, seen)}</li>`).join('')}</ol>` : ''}
   ${b.for && b.for.length ? `<h3>Evidence for</h3><ul class="ev for">${b.for.map(x => `<li>${linkify(x, seen)}</li>`).join('')}</ul>` : ''}
   ${b.against && b.against.length ? `<h3>${part === 'a' ? 'Exceptions, risks, and what remains uncertain' : 'Against, and what remains uncertain'}</h3><ul class="ev ag">${b.against.map(x => `<li>${linkify(x, seen)}</li>`).join('')}</ul>` : ''}
+  <div id="prel"></div>
   ${groups.length ? `<h3>Logical connections</h3>` + groups.map(([h, sub, items]) => `<div class="cg"><div class="h">${h} <span>· ${sub}</span></div>${items.join('')}</div>`).join('') : ''}
   ${acts.length ? `<h3>What to do about it</h3><div class="cg"><div class="h">Actions that rest on this belief</div>${acts.map(o => line(o)).join('')}</div>` : ''}
   ${used.length ? `<h3>Where it fits</h3><div class="used">${used.map(u => `<a href="#${u.hash}"${u.scroll ? ` data-scroll="${u.scroll}"` : ""}>${esc(u.label)} <span>→</span></a>`).join('')}</div>` : ''}
@@ -1381,6 +1376,7 @@ function renderPanel() {
 </article>`;
   panel.classList.add('open');
   panel.scrollTop = 0;
+  if (part === 'b' && window.KLive && window.Bets) KLive.load('predictions.json', 30 * 60e3).then(() => { const r = document.getElementById('prel'); if (r && openId === id) r.innerHTML = Bets.relatedHTML(b.t, 3); });
   const upd = () => {
     const v = myP(id);
     $('#pmcmp').innerHTML = v == null ? 'Drag the slider or type a number. It stays in this browser.' : `You: <b style="color:${pc(v)}">${fmt(v)}</b> · ${oddsText(v, b.p)}.` + userConflicts(id);
@@ -1595,7 +1591,7 @@ function renderYours() {
   const dis = rated.map(id => [id, Math.abs(lg(myP(id)) - lg(B[id].p))]).filter(x => x[1] > Math.log(1.3)).sort((a, b) => b[1] - a[1]).slice(0, 30);
   const checked = CONS[mode].filter(([t, a, b]) => myP(a) != null && myP(b) != null).length;
   $('#yo').innerHTML = `<div class="vh"><h1>Yours</h1>
-    <p>${mode === 'a' ? 'For each action, give your own estimate of how likely it is to help most people, before you see this document\'s. Nothing leaves this browser. Where you disagree, read the article: either you know something it does not, or it is worth changing what you do.' : 'Give your own number for each belief, before you see this document\'s. Nothing leaves this browser. The point is not to agree, but to find out exactly where you disagree, and whether your own beliefs are consistent with each other.'}</p></div>
+    ${rated.length ? '' : `<p>${mode === 'a' ? 'Your own chance that each action helps, given before you see the site’s.' : 'Your own chance for each belief, given before you see the site’s. Pairs that cannot both be right are flagged.'}</p>`}</div>
     ${card()}
     <div class="stats">
       <div class="stat"><b>${rated.length}</b><span>estimates given</span></div>

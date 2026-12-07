@@ -1,0 +1,486 @@
+/* Explore → Current: the world today. A WebGL Earth (NASA Blue Marble imagery and SRTM/GEBCO elevation),
+   coloured by a chosen lens, with every country clickable for its key facts, cities and landmarks,
+   and a side panel with this month's events and the markets.
+   Data: data/countries.json and data/geo/countries.json (tools/build_countries.py), data/lenses.json
+   (tools/build_lenses.py), data/places.json (tools/build_places.py), data/tex/* (NASA, public domain). */
+window.Current = (function () {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const K = () => window.KAPP || {};
+  const gk = t => 'https://grokipedia.com/page/' + encodeURIComponent(String(t).replace(/ /g, '_'));
+  const flag = iso2 => iso2 ? `<img class="flg" src="https://flagcdn.com/w40/${iso2.toLowerCase()}.png" alt="" loading="lazy">` : '';
+  const D2R = Math.PI / 180;
+
+  let root = null, glc, ovc, gl = null, prog = null, ctx, W = 0, H = 0, DPR = 1;
+  let rot = [-10, -25], k = 1, rotT = null, kT = null, fly = null, raf = 0, dirty = true, shown = false;
+  let C = null, GEO = null, LENS = null, PLACES = null, lens = 'natural', sel = null, hov = null, texReady = 0;
+  const proj = d3.geoOrthographic().clipAngle(90).precision(0.3);
+  let path = null;
+
+  /* ---------- data ---------- */
+  const j = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  let loading = null;
+  function load() {
+    if (loading) return loading;
+    loading = Promise.all([j('data/countries.json'), j('data/geo/countries.json'), j('data/lenses.json')]).then(([c, g, l]) => {
+      C = c || {c: {}, meta: {}}; LENS = l;
+      GEO = g ? g.features : [];
+      GEO.forEach(f => { f.b = d3.geoBounds(f); f.c = d3.geoCentroid(f); f.area = d3.geoArea(f); });
+      GEO.sort((a, b) => b.area - a.area);
+      dirty = true; kick(); renderPanel(); renderLenses();
+    });
+    j('data/places.json').then(p => { PLACES = p; if (sel) renderPanel(); kick(); });
+    return loading;
+  }
+
+  /* ---------- lenses ---------- */
+  const BASE = [{id: 'natural', n: 'Natural'}, {id: 'height', n: 'Height'}];
+  const ORDER = ['gdppc', 'gdp', 'blocs', 'conflict', 'homicide', 'density', 'dem', 'regime', 'fh', 'fh_score', 'lean', 'cpi', 'press', 'life', 'gini', 'military', 'co2', 'age', 'fertility', 'un_us', 'un_cn'];
+  const RENAME = {lean: 'Leader left–right (2020)', un_us: 'UN votes with the US', un_cn: 'UN votes with China'};
+  function lensList() {
+    const L = ((LENS && LENS.lenses) || []).map(x => RENAME[x.id] && !x.renamed ? Object.assign(x, {n: RENAME[x.id], renamed: 1}) : x);
+    const by = {}; L.forEach(x => by[x.id] = x);
+    const out = BASE.slice();
+    ORDER.forEach(id => { if (by[id]) out.push(by[id]); });
+    L.forEach(x => { if (!ORDER.includes(x.id)) out.push(x); });
+    if (LENS && LENS.blocs && !by.blocs) out.splice(3, 0, {id: 'blocs', n: 'Alliances', scale: 'cat'});
+    return out;
+  }
+  const curLens = () => lensList().find(x => x.id === lens) || BASE[0];
+  const scaleOf = L => {
+    if (!L || !L.v) return null;
+    if (L.scale === 'cat') return null;
+    const vals = Object.values(L.v).filter(v => typeof v === 'number');
+    const lo = L.lo != null ? L.lo : d3.quantile(vals.slice().sort(d3.ascending), 0.05), hi = L.hi != null ? L.hi : d3.quantile(vals.slice().sort(d3.ascending), 0.95);
+    const t = L.log ? (v => (Math.log10(Math.max(v, 1e-9)) - Math.log10(Math.max(lo, 1e-9))) / (Math.log10(hi) - Math.log10(Math.max(lo, 1e-9)))) : (v => (v - lo) / (hi - lo || 1));
+    const interp = L.scale === 'div' ? d3.interpolateRdBu : L.better === 'lo' ? (x => d3.interpolateYlOrRd(x)) : d3.interpolateViridis;
+    return v => interp(Math.max(0, Math.min(1, L.scale === 'div' ? 1 - t(v) : t(v))));
+  };
+  let colorFn = null;
+  function setLens(id) {
+    lens = id;
+    const L = curLens();
+    colorFn = scaleOf(L);
+    renderLenses(); renderLegend(); if (sel) renderPanel();
+    dirty = true; kick();
+  }
+  function blocsOf(iso) {
+    if (!LENS || !LENS.blocs) return [];
+    const PRI = ['nato', 'us_treaty', 'csto', 'sco', 'brics', 'eu', 'gcc', 'asean', 'au', 'quad', 'aukus', 'five_eyes', 'g7', 'g20'];
+    return Object.entries(LENS.blocs).filter(([, b]) => (b.m || []).includes(iso)).map(([kk, b]) => ({k: kk, n: b.n, c: b.c}))
+      .sort((a, b) => (PRI.indexOf(a.k) + 99) % 99 - (PRI.indexOf(b.k) + 99) % 99);
+  }
+  function fillOf(iso) {
+    const L = curLens();
+    if (L.id === 'natural' || L.id === 'height') return null;
+    if (L.id === 'blocs') {
+      if (sel && sel !== iso) {   // relationship to the selected country: how many blocs they share
+        const mine = new Set(blocsOf(sel).filter(b => b.k !== 'g20').map(b => b.k)); if (!mine.size) return null;
+        const n = blocsOf(iso).filter(b => mine.has(b.k)).length;
+        return n ? d3.interpolateRgb('#4a3d22', '#f0c869')(Math.min(1, n / Math.min(4, mine.size))) : null;
+      }
+      const b = blocsOf(iso).filter(x => x.k !== 'g20' && x.k !== 'g7'); return b.length ? b[0].c : null;
+    }
+    const v = L.v && L.v[iso];
+    if (v == null) return null;
+    if (L.scale === 'cat') { const c = (L.cats || []).find(x => x.k === (Array.isArray(v) ? v[0] : v)); return c ? c.c : null; }
+    return colorFn ? colorFn(v) : null;
+  }
+  function fmtV(L, v) {
+    if (v == null) return '–';
+    if (L.scale === 'cat') { const c = (L.cats || []).find(x => x.k === (Array.isArray(v) ? v[0] : v)); return c ? c.n : String(v); }
+    const f = L.fmt;
+    if (f === 'money') return '$' + (v >= 1e12 ? (v / 1e12).toFixed(2) + ' trillion' : v >= 1e9 ? (v / 1e9).toFixed(1) + ' billion' : Math.round(v).toLocaleString());
+    if (f === 'pct') return (+v).toFixed(v < 10 ? 1 : 0) + '%';
+    if (f === 'idx') return (+v).toFixed(2);
+    if (f === '1dp') return (+v).toFixed(1);
+    return Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : (+v).toFixed(Math.abs(v) < 1 ? 2 : 1);
+  }
+
+  /* ---------- WebGL Earth ---------- */
+  const VS = `#version 300 es
+  in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+  const FS = `#version 300 es
+  precision highp float;
+  uniform sampler2D uE, uH; uniform vec2 uC; uniform float uR; uniform vec2 uRot; uniform int uMode; uniform vec2 uTex;
+  out vec4 o;
+  vec3 ramp(float e){
+    vec3 c0=vec3(.16,.36,.22), c1=vec3(.45,.55,.28), c2=vec3(.72,.64,.38), c3=vec3(.58,.42,.30), c4=vec3(.92,.92,.95);
+    if(e<.08) return mix(c0,c1,e/.08); if(e<.25) return mix(c1,c2,(e-.08)/.17); if(e<.5) return mix(c2,c3,(e-.25)/.25); return mix(c3,c4,min(1.,(e-.5)/.35));
+  }
+  void main(){
+    vec2 p=(gl_FragCoord.xy-uC)/uR; float r2=dot(p,p);
+    if(r2>1.){ float d=sqrt(r2)-1.; float g=exp(-d*28.)*.55; o=vec4(.45,.62,.9,1.)*g; o.a=g; return; }
+    float z=sqrt(1.-r2);
+    float x=z, y=p.x, zc=p.y; float cp=cos(uRot.y), sp=sin(uRot.y);
+    float lam=atan(y, x*cp+zc*sp); float phi=asin(clamp(zc*cp-x*sp,-1.,1.));
+    float lon=lam-uRot.x;
+    vec2 uv=vec2(fract(lon/6.2831853+.5), .5-phi/3.1415927);
+    vec2 uv2=vec2(fract(uv.x+.5)-.5, uv.y);
+    vec2 dx=dFdx(uv), dy=dFdy(uv), dx2=dFdx(uv2), dy2=dFdy(uv2);
+    if(dot(dx2,dx2)<dot(dx,dx)) dx=dx2; if(dot(dy2,dy2)<dot(dy,dy)) dy=dy2;
+    vec3 col=textureGrad(uE,uv,dx,dy).rgb;
+    float h=textureGrad(uH,uv,dx,dy).r;
+    vec2 t=2.5/uTex;
+    float hx=texture(uH,uv+vec2(t.x,0.)).r-texture(uH,uv-vec2(t.x,0.)).r;
+    float hy=texture(uH,uv+vec2(0.,t.y)).r-texture(uH,uv-vec2(0.,t.y)).r;
+    float shade=clamp(1.+(-hx+hy)*4.,.6,1.3);
+    float light=.72+.28*dot(normalize(vec3(p,z)),normalize(vec3(-.35,.45,.82)));
+    if(uMode==1){ col = h>.006 ? ramp(h/.85)*shade : col*.55; }
+    else if(uMode==2){ float l=dot(col,vec3(.3,.59,.11)); col=vec3(l)*.42+vec3(.02,.03,.05); }
+    o=vec4(col*light,1.);
+  }`;
+  function initGL() {
+    gl = glc.getContext('webgl2', {antialias: true, premultipliedAlpha: false});
+    if (!gl) return false;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    gl.useProgram(prog);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    prog.u = n => gl.getUniformLocation(prog, n);
+    const tex = (unit, color) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(color)); return t; };
+    const tE = tex(0, [20, 34, 60, 255]), tH = tex(1, [0, 0, 0, 255]);
+    gl.uniform1i(prog.u('uE'), 0); gl.uniform1i(prog.u('uH'), 1); gl.uniform2f(prog.u('uTex'), 2048, 1024);
+    const big = Math.min(innerWidth, innerHeight) > 700 && (navigator.deviceMemory || 8) >= 4;
+    const put = (t, unit, src, then) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => {
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      if (unit === 1) gl.uniform2f(prog.u('uTex'), im.width, im.height);
+      texReady++; dirty = true; kick(); if (then) then(); }; im.src = src; };
+    put(tE, 0, 'data/tex/earth-2k.jpg', () => { if (big) put(tE, 0, 'data/tex/earth-4k.jpg'); });
+    put(tH, 1, 'data/tex/elev-2k.jpg', () => { if (big) put(tH, 1, 'data/tex/elev-4k.jpg'); });
+    return true;
+  }
+  function drawGL(cx, cy, R) {
+    if (!gl) return;
+    gl.viewport(0, 0, glc.width, glc.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(prog.u('uC'), cx * DPR, (H - cy) * DPR);
+    gl.uniform1f(prog.u('uR'), R * DPR);
+    gl.uniform2f(prog.u('uRot'), rot[0] * D2R, rot[1] * D2R);
+    gl.uniform1i(prog.u('uMode'), lens === 'natural' ? 0 : lens === 'height' ? 1 : 2);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  /* ---------- drawing ---------- */
+  const baseR = () => Math.min(W * (W > 760 ? 0.36 : 0.46), H * 0.44);
+  const center = () => [W > 760 ? (W - (W > 1100 ? 380 : 330)) / 2 + 10 : W / 2, W > 760 ? H / 2 + 8 : sel ? H * 0.2 : H * 0.42];
+  function draw() {
+    if (!ctx || !W) return;
+    const [cx, cy] = center(), R = baseR() * k;
+    proj.translate([cx, cy]).scale(R).rotate([rot[0], rot[1], 0]);
+    drawGL(cx, cy, R);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (!gl) { ctx.beginPath(); path({type: 'Sphere'}); ctx.fillStyle = '#16202c'; ctx.fill(); }
+    if (!GEO) return;
+    const L = curLens(), lensOn = L.id !== 'natural' && L.id !== 'height';
+    for (const f of GEO) {
+      const fill = lensOn ? fillOf(f.id) : (!gl ? '#3d3f43' : null);
+      const isSel = sel === f.id, isHov = hov === f.id;
+      if (!fill && !isSel && !isHov && !(lensOn || !gl) && k < 1.6 && !GEO_LINES) continue;
+      ctx.beginPath(); path(f);
+      if (fill) { ctx.globalAlpha = 0.78; ctx.fillStyle = fill; ctx.fill(); ctx.globalAlpha = 1; }
+      else if (lensOn) { ctx.globalAlpha = 0.5; ctx.fillStyle = '#2a2a2a'; ctx.fill(); ctx.globalAlpha = 1; }
+      if (isSel || isHov) { ctx.fillStyle = isSel ? 'rgba(201,161,74,.12)' : 'rgba(255,255,255,.07)'; ctx.fill(); }
+    }
+    // borders
+    ctx.beginPath(); for (const f of GEO) path(f);
+    ctx.strokeStyle = lensOn ? 'rgba(10,10,10,.65)' : 'rgba(255,255,255,.28)'; ctx.lineWidth = lensOn ? 0.6 : 0.45; ctx.stroke();
+    if (hov && hov !== sel) { const f = GEO.find(x => x.id === hov); if (f) { ctx.beginPath(); path(f); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1; ctx.stroke(); } }
+    if (sel) { const f = GEO.find(x => x.id === sel); if (f) { ctx.beginPath(); path(f); ctx.strokeStyle = '#e2c27a'; ctx.lineWidth = 1.6; ctx.stroke(); } }
+    drawPlaces(R);
+  }
+  const GEO_LINES = true;
+  let marks = [];
+  function visibleLL(ll) { const c = [-rot[0], -rot[1]]; return d3.geoDistance(ll, c) < Math.PI / 2 - 0.02; }
+  function drawPlaces(R) {
+    marks = [];
+    if (!PLACES || !PLACES.c) return;
+    const isos = sel ? [sel] : k > 2.6 ? Object.keys(PLACES.c) : [];
+    ctx.font = '500 11.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+    const taken = [];
+    const free = (x, y, w) => { for (const t of taken) if (Math.abs(t[0] - x) < (t[2] + w) / 2 + 4 && Math.abs(t[1] - y) < 14) return false; taken.push([x, y, w]); return true; };
+    for (const iso of isos) {
+      const P = PLACES.c[iso]; if (!P) continue;
+      const own = iso === sel;
+      (P.cities || []).forEach((c, i) => {
+        if (!own && !c[5] && (c[3] || 0) < 3e6) return;
+        const ll = [c[1], c[2]]; if (!visibleLL(ll)) return;
+        const [x, y] = proj(ll);
+        ctx.beginPath(); ctx.arc(x, y, c[5] ? 3.6 : 2.6, 0, 7); ctx.fillStyle = c[5] ? '#fff' : '#e8e8e8'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.stroke();
+        marks.push({x, y, r: 6, kind: 'city', d: c, iso});
+        const w = ctx.measureText(c[0]).width;
+        if ((own || c[5] || i < 2) && free(x + 6 + w / 2, y, w)) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(c[0], x + 6, y); ctx.fillStyle = '#f2f2f2'; ctx.fillText(c[0], x + 6, y); }
+      });
+      if (own) (P.sites || []).forEach(s => {
+        const ll = [s[1], s[2]]; if (!visibleLL(ll)) return;
+        const [x, y] = proj(ll);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#c9a14a'; ctx.fillRect(-3.2, -3.2, 6.4, 6.4); ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.strokeRect(-3.2, -3.2, 6.4, 6.4); ctx.restore();
+        marks.push({x, y, r: 7, kind: 'site', d: s, iso});
+        if (k > 3.2) { const w = ctx.measureText(s[0]).width; if (free(x + 7 + w / 2, y, w)) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(s[0], x + 7, y); ctx.fillStyle = '#e8d3a0'; ctx.fillText(s[0], x + 7, y); } }
+      });
+      if (own && P.peak) {
+        const pk = P.peak, ll = [pk[1], pk[2]];
+        if (visibleLL(ll)) { const [x, y] = proj(ll); ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 4.5, y + 3); ctx.lineTo(x - 4.5, y + 3); ctx.closePath(); ctx.fillStyle = '#d8dde6'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.stroke(); marks.push({x, y, r: 7, kind: 'peak', d: pk, iso}); }
+      }
+    }
+  }
+
+  /* ---------- animation ---------- */
+  function kick() { dirty = true; if (!raf && shown) raf = requestAnimationFrame(frame); }
+  function frame(now) {
+    raf = 0;
+    let more = false;
+    if (fly) {
+      const t = Math.min(1, (now - fly.t0) / fly.ms), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const ll = fly.i(e); rot = [-ll[0], -ll[1]];
+      k = fly.k0 * Math.pow(fly.k1 / fly.k0, e);
+      if (t >= 1) fly = null; else more = true; dirty = true;
+    }
+    if (spin && now > spinEnd) spin = false;   // a slow turn for the first 40 seconds, then still, to save battery
+    if (spin && !fly && !drag && !sel) { rot[0] += 0.04; dirty = true; more = true; }
+    if (dirty) { dirty = false; draw(); }
+    if (more) raf = requestAnimationFrame(frame);
+  }
+  let spin = !matchMedia('(prefers-reduced-motion: reduce)').matches, spinEnd = performance.now() + 40e3;
+  function flyTo(ll, k1, ms) {
+    const c0 = [-rot[0], -rot[1]];
+    fly = {i: d3.geoInterpolate(c0, ll), k0: k, k1: Math.max(0.6, Math.min(40, k1)), t0: performance.now(), ms: ms || 1100};
+    kick();
+  }
+  function fitCountry(f) {
+    const [[x0, y0], [x1, y1]] = f.b;
+    const c = f.c;
+    let span = Math.max(d3.geoDistance([x0, y0], [x1, y1]), d3.geoDistance([x0, y1], [x1, y0]));
+    if (x1 < x0) span = Math.max(span, 1.2);    // crosses the antimeridian
+    span = Math.max(span, 0.035);
+    const k1 = Math.max(1, Math.min(30, 1.35 / span));
+    flyTo([c[0], Math.max(-70, Math.min(75, c[1]))], k1);
+  }
+
+  /* ---------- interaction ---------- */
+  let drag = null;
+  function hit(e) {
+    const r = ovc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bd = 1e9;
+    for (const m of marks) { const d = Math.hypot(m.x - x, m.y - y); if (d < m.r && d < bd) { bd = d; best = m; } }
+    if (best) return {mark: best};
+    const ll = proj.invert([x, y]);
+    if (!ll || !visibleLL(ll) || !GEO) return null;
+    const [cx, cy] = center(); if (Math.hypot(x - cx, y - cy) > baseR() * k) return null;
+    for (const f of GEO) { const [[a, b], [c, d]] = f.b; if (ll[1] < b - .5 || ll[1] > d + .5) continue; if (c >= a && (ll[0] < a - .5 || ll[0] > c + .5)) continue; if (d3.geoContains(f, ll)) return {iso: f.id, ll}; }
+    return {ll};
+  }
+  function bind() {
+    const pts = new Map(); let moved = 0, pinch = null;
+    ovc.addEventListener('pointerdown', e => { ovc.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; spin = false; fly = null;
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), k}; } });
+    ovc.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) { hoverAt(e); return; }
+      const [px, py] = pts.get(e.pointerId), dx = e.clientX - px, dy = e.clientY - py;
+      pts.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
+      if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()]; k = Math.max(0.6, Math.min(40, pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); kick(); return; }
+      if (moved > 3) { drag = true; const s = 57.3 / (baseR() * k); rot[0] += dx * s; rot[1] = Math.max(-89, Math.min(89, rot[1] - dy * s)); hideTip(); kick(); }
+    });
+    const up = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (was && moved <= 4) click(e); drag = null; };
+    ovc.addEventListener('pointerup', up);
+    ovc.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pinch = null; drag = null; });
+    ovc.addEventListener('pointerleave', () => { if (hov) { hov = null; kick(); } hideTip(); });
+    ovc.addEventListener('wheel', e => { e.preventDefault(); spin = false; fly = null; const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY; k = Math.max(0.6, Math.min(40, k * Math.pow(0.998, d))); kick(); }, {passive: false});
+  }
+  function hoverAt(e) {
+    const h = hit(e);
+    const id = h && h.iso || null;
+    ovc.style.cursor = h && (h.iso || h.mark) ? 'pointer' : 'grab';
+    if (id !== hov) { hov = id; kick(); }
+    if (e.pointerType !== 'mouse') return;
+    if (h && h.mark) { const m = h.mark; tip(e, `<div class="tt">${esc(m.d[0])}</div><div class="tm">${m.kind === 'city' ? (m.d[3] ? fmtPop(m.d[3]) + ' people' : 'City') + (m.d[5] ? ' · capital' : '') : m.kind === 'peak' ? 'Highest point · ' + Math.round(m.d[3]).toLocaleString() + ' m' : esc(m.d[6] || '')}</div>`); return; }
+    if (h && h.iso && C && C.c[h.iso]) { const c = C.c[h.iso], L = curLens(); const v = L.v ? L.v[h.iso] : null;
+      tip(e, `<div class="tt">${esc(c.n)}</div>${L.v ? `<div class="tm">${esc(L.n)}: ${L.id === 'blocs' ? esc(blocsOf(h.iso).map(b => b.n).join(', ') || 'none') : fmtV(L, v)}</div>` : ''}`); }
+    else hideTip();
+  }
+  const tip = (e, html) => { const t = document.getElementById('ctip'); if (!t) return; t.innerHTML = html; t.hidden = false; const r = root.getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, W - 230) + 'px'; t.style.top = (e.clientY - r.top + 12) + 'px'; };
+  const hideTip = () => { const t = document.getElementById('ctip'); if (t) t.hidden = true; };
+  function click(e) {
+    const h = hit(e);
+    if (h && h.mark) { markCard(h.mark); return; }
+    closeCard();
+    if (h && h.iso) select(h.iso, true);
+    else if (sel) { sel = null; renderPanel(); renderLegend(); kick(); }
+  }
+  function select(iso, flyThere) {
+    sel = iso; spin = false; if (lens === 'blocs') renderLegend();
+    const f = GEO && GEO.find(x => x.id === iso);
+    if (f && flyThere) fitCountry(f);
+    renderPanel(); kick();
+    const p = document.getElementById('cpanel'); if (p) { p.scrollTop = 0; p.classList.add('open'); }
+  }
+  function markCard(m) {
+    const c = document.getElementById('ccard'); if (!c) return;
+    const d = m.d;
+    const img = m.kind === 'site' && d[5] ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(d[5])}?width=480" alt="" loading="lazy">` : '';
+    const title = m.kind === 'city' ? d[4] : m.kind === 'site' ? d[4] : d[4];
+    c.innerHTML = `<button class="ib" data-cc="x" aria-label="Close">×</button>${img}<div class="pn">${esc(d[0])}</div>
+      <p>${m.kind === 'city' ? `${d[5] ? 'Capital · ' : ''}${d[3] ? fmtPop(d[3]) + ' people' : ''}` : m.kind === 'peak' ? `Highest point of ${esc((C.c[m.iso] || {}).n || '')} · ${Math.round(d[3]).toLocaleString()} m` : esc(d[6] || '')}</p>
+      <div class="plinks">${title ? `<a class="xgk" href="${gk(title)}" target="_blank" rel="noopener">Grokipedia ↗</a>` : ''}<a class="glk" href="https://www.google.com/maps/search/?api=1&query=${d[2]},${d[1]}" target="_blank" rel="noopener">Google Maps ↗</a><button class="ic" data-cfly="${d[1]},${d[2]}">Zoom in</button></div>`;
+    c.hidden = false;
+  }
+  const closeCard = () => { const c = document.getElementById('ccard'); if (c) c.hidden = true; };
+  const fmtPop = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' billion' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + ' million' : n >= 1e3 ? Math.round(n / 1e3) + ' thousand' : String(Math.round(n));
+
+  /* ---------- side panel: the world now, or one country ---------- */
+  let hubData = {};
+  function renderPanel() {
+    const p = document.getElementById('cpanel'); if (!p) return;
+    p.innerHTML = sel && C && C.c[sel] ? countryHTML(sel) : hubHTML();
+  }
+  function hubHTML() {
+    const N = window.News, months = N && N.months ? N.months() : [];
+    const M = months && months[0] && N.month(months[0].month);
+    const mk = (window.Markets && Markets.data && Markets.data()) || (window.KLive && KLive.peek('markets.json'));
+    const bets = (window.Bets && Bets.data && Bets.data()) || (window.KLive && KLive.peek('predictions.json'));
+    const now = new Date();
+    const pc = p => K().pc ? K().pc(p) : '#ddd', fmt = p => K().fmt ? K().fmt(p) : Math.round(p) + '%';
+    const ROWS = [['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['^STOXX50E', 'Euro Stoxx 50'], ['^N225', 'Nikkei 225'], ['^TNX', 'US 10-year'], ['BZ=F', 'Brent oil'], ['GC=F', 'Gold'], ['BTC-USD', 'Bitcoin']];
+    const chg = q => q && q.prev != null ? (q.k === 'y' ? ((q.p - q.prev) * 100).toFixed(0) + ' bp' : ((q.p / q.prev - 1) * 100).toFixed(2) + '%') : '–';
+    const up = q => q && q.prev != null && q.p >= q.prev;
+    return `<div class="ch"><div class="chd">${now.toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}</div></div>
+      ${M ? `<h4><a href="#news/${M.month}">${esc(N.mlabel(M.month))} ↗</a></h4><p class="chl">${esc(M.headline || '')}</p>
+        <div class="cst">${(M.stories || []).slice().sort((a, b) => (b.impact || 0) - (a.impact || 0)).slice(0, 6).map(s => `<a href="#news/${M.month}/${esc(s.id)}"><b style="color:${pc(s.p)}">${fmt(s.p)}</b><span>${esc(s.t)}</span></a>`).join('')}</div>` : ''}
+      ${mk ? `<h4><a href="#markets">Markets ↗</a></h4><div class="cmk">${ROWS.filter(([s]) => mk.q[s]).map(([s, n]) => { const q = mk.q[s]; return `<a href="#markets"><span>${n}</span><b>${q.k === 'y' ? q.p.toFixed(2) + '%' : q.p >= 1000 ? Math.round(q.p).toLocaleString() : q.p.toFixed(2)}</b><em class="${up(q) ? 'up' : 'dn'}">${chg(q).replace(/^(?=\d)/, '+')}</em></a>`; }).join('')}</div>` : ''}
+      ${bets ? `<h4><a href="#bets">Betting markets ↗</a></h4><div class="cbt">${bets.p.filter(b => b.c !== 'Sports').slice(0, 5).map(b => `<a href="${esc(b.u)}" target="_blank" rel="noopener"><span>${esc(b.t)}</span><b>${b.o.length === 1 ? Math.round(b.o[0][1] * 100) + '%' : esc(b.o[0][0]) + ' ' + Math.round((b.o[0][1] || 0) * 100) + '%'}</b></a>`).join('')}</div>` : ''}
+`;
+  }
+  function countryHTML(iso) {
+    const c = C.c[iso], f = GEO.find(x => x.id === iso);
+    const L = curLens();
+    const n = (v, d) => v == null ? null : v >= 1e12 ? (v / 1e12).toFixed(2) + ' trillion' : v >= 1e9 ? (v / 1e9).toFixed(1) + ' billion' : v >= 1e6 ? (v / 1e6).toFixed(v >= 1e8 ? 0 : 1) + ' million' : Math.round(v).toLocaleString();
+    const row = (k1, v) => v ? `<dt>${k1}</dt><dd>${v}</dd>` : '';
+    const yr = y => y ? ` <small>${esc(y)}</small>` : '';
+    const lead = (c.lead || []).map(([r, w]) => `${esc(r)}: <a class="lk" href="${gk(w)}" target="_blank" rel="noopener">${esc(w)}</a>`).join('<br>') ||
+      [c.hos && c.hos.length ? 'Head of state: ' + c.hos.map(esc).join(', ') : '', c.hog && c.hog.length ? 'Government: ' + c.hog.map(esc).join(', ') : ''].filter(Boolean).join('<br>');
+    const meta = C.meta || {};
+    const lensRows = lensList().filter(x => x.v && x.v[iso] != null && x.id !== 'blocs').map(x => {
+      const vals = Object.values(x.v).filter(v => typeof v === 'number').sort((a, b) => x.better === 'lo' ? a - b : b - a);
+      const rk = typeof x.v[iso] === 'number' && x.better ? vals.indexOf(x.v[iso]) + 1 : 0;
+      return `<dt${x.id === lens ? ' class="on"' : ''}><a href="#" data-lens="${x.id}">${esc(x.n)}</a></dt><dd>${fmtV(x, x.v[iso])}${rk ? ` <small>#${rk} of ${vals.length}</small>` : ''}${x.y && x.y[iso] ? ` <small>${esc(x.y[iso])}</small>` : x.year ? ` <small>${esc(x.year)}</small>` : ''}</dd>`;
+    }).join('');
+    const blocs = blocsOf(iso);
+    const P = PLACES && PLACES.c && PLACES.c[iso];
+    const news = window.News && News.find ? News.find(c.n, 4) : [];
+    const BD = (window.Bets && Bets.data && Bets.data()) || (window.KLive && KLive.peek('predictions.json'));
+    const bets = BD ? BD.p.filter(b => new RegExp('\\b' + c.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(b.t + ' ' + (b.o || []).map(o => o[0]).join(' '))).slice(0, 4) : [];
+    return `<div class="ch"><button class="ib" data-cback="1" aria-label="Back">×</button>
+      <div class="cn">${flag(c.iso2)}<span>${esc(c.n)}</span></div>
+      <div class="note">${[(c.cont || []).join(', '), c.cap && c.cap.length ? 'capital ' + c.cap.join(', ') : ''].filter(Boolean).map(esc).join(' · ')}</div></div>
+      ${c.x ? `<p class="csum">${esc(c.x)}</p>` : ''}
+      <dl class="cdl">
+        ${row('Population', c.pop ? n(c.pop) + yr(c.popY) : '')}
+        ${row('Area', c.area ? Math.round(c.area).toLocaleString() + ' km²' : '')}
+        ${row('GDP', c.gdp ? '$' + n(c.gdp) + yr(c.gdpY) : '')}
+        ${row('Income per person', c.gni ? '$' + Math.round(c.gni).toLocaleString() + ' <small>GNI, PPP, 2025</small>' : c.gdppc ? '$' + Math.round(c.gdppc).toLocaleString() : '')}
+        ${row('Government', (c.gov || []).map(esc).join(', '))}
+        ${row('Leaders', lead)}
+        ${row('Languages', (c.lang || []).map(esc).join(', '))}
+        ${row('Currency', (c.cur || []).map(esc).join(', '))}
+        ${row('Alliances', blocs.map(b => `<span class="bloc" style="border-color:${b.c}">${esc(b.n)}</span>`).join(' '))}
+      </dl>
+      <h4>Quality of life</h4>
+      <dl class="cdl">
+        ${row('Human Development Index', c.hdi ? c.hdi.toFixed(3) + (c.hdiR ? ` <small>#${c.hdiR} of ${meta.hdiN || 193}</small>` : '') + yr(c.hdiY) : '')}
+        ${row('Happiness', c.whr ? c.whr.toFixed(2) + ' / 10' + (c.whrR ? ` <small>#${c.whrR} of ${meta.whrN || 147}</small>` : '') : '')}
+        ${row('Life expectancy', c.le ? c.le.toFixed(1) + ' years' + yr(c.leY) : '')}
+        ${row('Inequality (Gini)', c.gini ? c.gini.toFixed(1) + yr(c.giniY) : '')}
+      </dl>
+      ${lensRows ? `<h4>Compared</h4><dl class="cdl cmp">${lensRows}</dl>` : ''}
+      ${P && P.cities && P.cities.length ? `<h4>Cities</h4><div class="cpl">${P.cities.map(x => `<a href="#" data-cfly="${x[1]},${x[2]}" data-cz="1"><span>${esc(x[0])}${x[5] ? ' <small>capital</small>' : ''}</span><small>${x[3] ? fmtPop(x[3]) : ''}</small></a>`).join('')}</div>` : ''}
+      ${P && P.sites && P.sites.length ? `<h4>Landmarks</h4><div class="csites">${P.sites.map(s => `<a href="${gk(s[4] || s[0])}" target="_blank" rel="noopener" data-cfly2="${s[1]},${s[2]}">${s[5] ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s[5])}?width=240" alt="" loading="lazy">` : '<i></i>'}<span>${esc(s[0])}</span></a>`).join('')}</div>` : ''}
+      ${P && P.peak ? `<p class="note">Highest point: <a class="lk" href="${gk(P.peak[4] || P.peak[0])}" target="_blank" rel="noopener">${esc(P.peak[0])}</a>, ${Math.round(P.peak[3]).toLocaleString()} m</p>` : ''}
+      ${news.length ? `<h4>In the news</h4><div class="cst">${news.map(s => `<a href="#news/${s.month}/${esc(s.id)}"><b style="color:${K().pc ? K().pc(s.p) : '#ddd'}">${K().fmt ? K().fmt(s.p) : Math.round(s.p) + '%'}</b><span>${esc(s.t)}</span></a>`).join('')}</div>` : ''}
+      ${bets.length ? `<h4>Betting markets</h4><div class="cbt">${bets.map(b => `<a href="${esc(b.u)}" target="_blank" rel="noopener"><span>${esc(b.t)}</span><b>${b.o.length === 1 ? Math.round(b.o[0][1] * 100) + '%' : esc(b.o[0][0]) + ' ' + Math.round((b.o[0][1] || 0) * 100) + '%'}</b></a>`).join('')}</div>` : ''}
+      <div class="plinks" style="margin-top:14px">${c.wp ? `<a class="xgk" href="${gk(c.wp)}" target="_blank" rel="noopener">Grokipedia ↗</a><a class="glk" href="https://en.wikipedia.org/wiki/${encodeURIComponent(c.wp)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}${f ? `<a class="glk" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.n)}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}</div>
+      <p class="note" style="margin-top:10px">${esc(meta.credit || '')}</p>`;
+  }
+
+  function renderLenses() {
+    const el = document.getElementById('clens'); if (!el) return;
+    const L = lensList();
+    el.innerHTML = `<select class="sel" id="clsel" aria-label="Map lens">${L.map(x => `<option value="${x.id}"${x.id === lens ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select>
+      <input class="in" id="cfind" type="search" placeholder="Find a country" autocomplete="off" list="cfl"><datalist id="cfl">${C ? Object.values(C.c).map(c => `<option value="${esc(c.n)}">`).join('') : ''}</datalist>`;
+  }
+  function renderLegend() {
+    const el = document.getElementById('clegend'); if (!el) return;
+    const L = curLens();
+    if (L.id === 'natural') { el.innerHTML = '<span class="note">NASA Blue Marble</span>'; return; }
+    if (L.id === 'height') { el.innerHTML = `<div class="lg"><span>Sea level</span><i style="background:linear-gradient(90deg,#295c38,#738c47,#b8a361,#946b4d,#ebebf2)"></i><span>Highest</span></div><span class="note">Elevation: NASA SRTM / GEBCO</span>`; return; }
+    if (L.id === 'blocs' && LENS && LENS.blocs) {
+      if (sel && C && C.c[sel]) { el.innerHTML = `<div class="lg"><span>1 shared bloc</span><i style="background:linear-gradient(90deg,#4a3d22,#f0c869)"></i><span>4+</span></div><span class="note">Ties to ${esc(C.c[sel].n)}: alliances and blocs in common</span>`; return; }
+      el.innerHTML = `<div class="lgc">${Object.entries(LENS.blocs).filter(([kk]) => kk !== 'g20' && kk !== 'g7').map(([, b]) => `<span><i style="background:${b.c}"></i>${esc(b.n)}</span>`).join('')}</div><span class="note">Military alliances first. Tap a country to see its ties.</span>`; return; }
+    if (L.scale === 'cat') { el.innerHTML = `<div class="lgc">${(L.cats || []).map(c => `<span><i style="background:${c.c}"></i>${esc(c.n)}</span>`).join('')}</div><span class="note">${esc(L.src || '')}</span>`; return; }
+    const st = [0, .25, .5, .75, 1].map(t => { const f = scaleOf(L); const vals = Object.values(L.v || {}).filter(v => typeof v === 'number'); const lo = L.lo ?? d3.min(vals), hi = L.hi ?? d3.max(vals); return f ? f(L.log ? Math.pow(10, Math.log10(Math.max(lo, 1e-9)) + t * (Math.log10(hi) - Math.log10(Math.max(lo, 1e-9)))) : lo + t * (hi - lo)) : '#888'; });
+    el.innerHTML = `<div class="lg"><span>${fmtV(L, L.lo ?? d3.min(Object.values(L.v)))}</span><i style="background:linear-gradient(90deg,${st.join(',')})"></i><span>${fmtV(L, L.hi ?? d3.max(Object.values(L.v)))}</span></div>
+      <span class="note">${L.note ? esc(L.note) + ' · ' : ''}${L.url ? `<a href="${esc(L.url)}" target="_blank" rel="noopener">${esc(L.src || 'Source')}</a>` : esc(L.src || '')}</span>`;
+  }
+
+  /* ---------- mount ---------- */
+  function mount(el) {
+    if (root) return;
+    root = el;
+    root.innerHTML = `<canvas id="cgl"></canvas><canvas id="cov" aria-label="The world today. Drag to turn, scroll or pinch to zoom, tap a country."></canvas>
+      <div class="clens" id="clens"></div><div class="clegend" id="clegend"></div>
+      <aside class="cpanel" id="cpanel"></aside><div class="ccard xpop" id="ccard" hidden></div><div class="ctip" id="ctip" hidden></div>`;
+    glc = root.querySelector('#cgl'); ovc = root.querySelector('#cov'); ctx = ovc.getContext('2d');
+    path = d3.geoPath(proj, ctx);
+    try { if (!initGL()) gl = null; } catch (e) { console.warn(e); gl = null; }
+    new ResizeObserver(resize).observe(root);
+    resize(); bind();
+    root.addEventListener('click', e => {
+      const lz = e.target.closest('[data-lens]'); if (lz) { e.preventDefault(); setLens(lz.dataset.lens); return; }
+      if (e.target.closest('[data-cback]')) { sel = null; renderPanel(); renderLegend(); closeCard(); flyTo([-rot[0], -rot[1]], 1); return; }
+      if (e.target.closest('[data-cc]')) { closeCard(); return; }
+      const fl = e.target.closest('[data-cfly]'); if (fl) { e.preventDefault(); const [a, b] = fl.dataset.cfly.split(',').map(Number); flyTo([a, b], Math.max(k, 6)); return; }
+      if (e.target.closest('.cpanel .ch') && innerWidth <= 760) root.querySelector('#cpanel').classList.toggle('open');
+    });
+    root.addEventListener('change', e => {
+      if (e.target.id === 'clsel') setLens(e.target.value);
+      if (e.target.id === 'cfind') findCountry(e.target.value);
+    });
+    root.addEventListener('keydown', e => { if (e.target.id === 'cfind' && e.key === 'Enter') findCountry(e.target.value); });
+    renderLenses(); renderLegend(); renderPanel();
+    load();
+    // the hub reads news, markets and betting data; ask for them and redraw when they arrive
+    Promise.all([window.News && News.load ? News.load() : null, window.KLive ? KLive.load('markets.json') : null, window.KLive ? KLive.load('predictions.json') : null]).then(() => {
+      if (!sel) renderPanel();
+    });
+  }
+  function findCountry(q) {
+    if (!q || !C) return;
+    const s = q.trim().toLowerCase();
+    const hitc = Object.entries(C.c).find(([, c]) => c.n.toLowerCase() === s) || Object.entries(C.c).find(([, c]) => c.n.toLowerCase().startsWith(s));
+    if (hitc) { select(hitc[0], true); const i = root.querySelector('#cfind'); if (i) { i.value = ''; i.blur(); } }
+  }
+  function resize() {
+    if (!root) return;
+    const r = root.getBoundingClientRect();
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    for (const c of [glc, ovc]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); c.style.width = W + 'px'; c.style.height = H + 'px'; }
+    dirty = true; kick();
+  }
+  return {
+    mount,
+    show() { shown = true; if (root) { resize(); renderPanel(); } kick(); },
+    hide() { shown = false; hideTip(); closeCard(); },
+    select: iso => { load().then(() => select(iso, true)); },
+    lens: id => setLens(id),
+    refresh: () => { if (!sel) renderPanel(); }
+  };
+})();

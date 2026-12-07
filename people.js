@@ -5,7 +5,7 @@ window.People = (function () {
   const A = () => window.KAPP;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   let base = null, meta = {groups: {}}, loading = null, el = null;
-  let st = {q: '', sort: 'rank', g: 'all', showHidden: false};
+  let st = {q: '', sort: 'rank', g: 'all', showHidden: false}, pub = false;
   const U = () => Object.assign({added: [], edits: {}, hidden: [], fav: []}, KStore.get('people', {}));
   const saveU = u => KStore.set('people', u);
   const GORDER = ['politics', 'business', 'science', 'media', 'culture', 'sports', 'religion', 'activism', 'other'];
@@ -54,16 +54,17 @@ window.People = (function () {
   function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 
   /* ---------- list ---------- */
+  const mine = p => !p.base;
   function renderList() {
-    const ps = all(), u = U();
+    const ps = all().filter(p => pub ? p.base : mine(p)), u = U();
     const counts = {all: 0, yours: 0, fav: 0};
     ps.forEach(p => { if (p.hidden) return; counts.all++; if (!p.base || p.phone || p.email || p.notes) counts.yours++; if (p.fav) counts.fav++; counts[p.g] = (counts[p.g] || 0) + 1; });
     const w = st.q.toLowerCase().split(/\s+/).filter(Boolean);
     let list = ps.filter(p => (st.showHidden ? p.hidden : !p.hidden)
-      && (st.g === 'all' || (st.g === 'yours' ? (!p.base || p.phone || p.email || p.notes) : st.g === 'fav' ? p.fav : p.g === st.g))
+      && (!pub || st.g === 'all' || (st.g === 'yours' ? (p.phone || p.email || p.notes) : st.g === 'fav' ? p.fav : p.g === st.g))
       && w.every(x => (p.n + ' ' + (p.d || '') + ' ' + (p.ctry || []).join(' ') + ' ' + (p.tags || '') + ' ' + (p.notes || '')).toLowerCase().includes(x)));
     const S = {
-      rank: (a, b) => (b.fav - a.fav) || (a.rank || 9999) - (b.rank || 9999) || (b.at || 0) - (a.at || 0),
+      rank: (a, b) => (b.fav - a.fav) || (a.rank || 9999) - (b.rank || 9999) || (b.at || 0) - (a.at || 0) || a.n.localeCompare(b.n),
       name: (a, b) => a.n.localeCompare(b.n),
       last: (a, b) => (a.n.split(' ').pop()).localeCompare(b.n.split(' ').pop()),
       added: (a, b) => (b.at || 0) - (a.at || 0) || (a.rank || 9999) - (b.rank || 9999),
@@ -75,22 +76,21 @@ window.People = (function () {
     };
     list.sort(S[st.sort] || S.rank);
     const chip = (g, l) => counts[g] || g === 'all' ? `<button class="chip${st.g === g ? ' on' : ''}" data-g="${g}">${l}<span class="c">${counts[g] || 0}</span></button>` : '';
-    const nh = u.hidden.length;
+    const nh = pub ? u.hidden.length : 0;
     el.innerHTML = `<div class="pg">
-      <h1>People</h1>
-      <p class="note" style="margin:0 0 4px">The most influential living people, and your own contacts.</p>
+      <div class="ptop"><h1>People</h1><div class="pseg"><a href="#people" class="${pub ? '' : 'on'}">Yours<span class="c">${u.added.length}</span></a><a href="#people/public" class="${pub ? 'on' : ''}">Public figures</a></div></div>
       <div class="tb">
-        <input class="in grow" id="pq" type="search" placeholder="Search names, roles, countries, your notes" value="${esc(st.q)}" autocomplete="off">
+        <input class="in grow" id="pq" type="search" placeholder="${pub ? 'Search names, roles, countries, your notes' : 'Search your people'}" value="${esc(st.q)}" autocomplete="off">
         <select class="sel" id="psort" aria-label="Sort by">
           ${[['rank', 'Most influential'], ['name', 'Name, A–Z'], ['last', 'Last name, A–Z'], ['group', 'Field'], ['added', 'Recently added'], ['edited', 'Recently edited'], ['bday', 'Next birthday'], ['young', 'Youngest'], ['old', 'Oldest']]
             .map(([k, l]) => `<option value="${k}"${st.sort === k ? ' selected' : ''}>${l}</option>`).join('')}
         </select>
         <a class="btn" href="#people/new">Add a person</a>
       </div>
-      <div class="chips" id="pchips">${chip('all', 'Everyone')}${chip('yours', 'Yours')}${chip('fav', 'Starred')}${GORDER.map(g => chip(g, gname(g))).join('')}</div>
-      <p class="note" style="margin:12px 0 8px">${list.length} ${st.showHidden ? 'hidden' : 'shown'}${nh ? ` · <a class="lk" href="#" id="phid">${st.showHidden ? 'Back to the list' : `Show the ${nh} you removed`}</a>` : ''}</p>
-      <div class="pplist">${list.map(row).join('') || '<div class="empty">No one matches.</div>'}</div>
-      <p class="note" style="margin-top:18px">${esc(meta.credit || '')} Ranked by the number of Wikipedia language editions covering each person and their connections in the knowledge graph. Built ${esc(meta.built || '')}.</p>
+      <div class="chips" id="pchips">${pub ? chip('all', 'Everyone') + chip('fav', 'Starred') + chip('yours', 'With your notes') + GORDER.map(g => chip(g, gname(g))).join('') : ''}</div>
+      ${nh ? `<p class="note" style="margin:12px 0 8px"><a class="lk" href="#" id="phid">${st.showHidden ? 'Back to the list' : `Show the ${nh} you removed`}</a></p>` : ''}
+      <div class="pplist">${list.map(row).join('') || (pub || st.q ? '<div class="empty">No one matches.</div>' : '<div class="empty">No one yet. Add a person, or open a contact link someone shared with you.</div>')}</div>
+      ${pub ? `<p class="note" style="margin-top:18px">${esc(meta.credit || '')} Ranked by Wikipedia language editions and links in the knowledge graph. Built ${esc(meta.built || '')}.</p>` : ''}
     </div>`;
     const q = el.querySelector('#pq');
     q.addEventListener('input', () => { st.q = q.value; const pos = q.selectionStart; renderList(); const q2 = el.querySelector('#pq'); q2.focus(); q2.setSelectionRange(pos, pos); });
@@ -108,8 +108,8 @@ window.People = (function () {
     const tel = p.phone ? `<a class="ic" href="tel:${esc(p.phone.replace(/[^\d+]/g, ''))}" title="Call">Call</a><a class="ic" href="sms:${esc(p.phone.replace(/[^\d+]/g, ''))}" title="Text">Text</a>` : '';
     const ag = age(p.born || p.birthday);
     return `<div class="prow" data-id="${esc(p.id)}" role="link" tabindex="0">${avatar(p)}
-      <div style="min-width:0"><div><span class="nm">${esc(p.n)}</span><span class="tg">${esc(p.base ? gname(p.g) : 'Yours')}</span></div>
-      <div class="ds">${esc(p.d || p.notes || '')}${ag != null ? ` · ${ag}` : ''}${p.ctry && p.ctry.length ? ` · ${esc(p.ctry[p.ctry.length - 1])}` : ''}</div></div>
+      <div style="min-width:0"><div><span class="nm">${esc(p.n)}</span>${p.base ? `<span class="tg">${esc(gname(p.g))}</span>` : ''}</div>
+      <div class="ds">${esc([p.d || p.notes || '', ag != null ? ag : '', p.ctry && p.ctry.length ? p.ctry[p.ctry.length - 1] : p.where || ''].filter(x => x !== '').join(' · '))}</div></div>
       <span class="act">${tel}<button class="star${p.fav ? ' on' : ''}" data-id="${esc(p.id)}" title="${p.fav ? 'Unstar' : 'Star'}" aria-label="Star">${p.fav ? '★' : '☆'}</button></span></div>`;
   }
   function toggleFav(id) { const u = U(); const i = u.fav.indexOf(id); if (i < 0) u.fav.push(id); else u.fav.splice(i, 1); saveU(u); }
@@ -123,7 +123,7 @@ window.People = (function () {
     const gk = A() ? A().gkUrl : (t => 'https://grokipedia.com/page/' + encodeURIComponent(t));
     const mySoc = p.mysoc || [];
     el.innerHTML = `<div class="pg">
-      <div class="crumb"><a href="#people">People</a><span>›</span><span>${isNew ? 'New person' : esc(p.n)}</span></div>
+      <div class="crumb"><a href="#people${p.base ? '/public' : ''}">${p.base ? 'Public figures' : 'People'}</a><span>›</span><span>${isNew ? 'New person' : esc(p.n)}</span></div>
       ${isNew ? '<h1>Add a person</h1>' : `<div class="phead">${avatar(p, true)}<div><h1>${esc(p.n)}</h1><div class="mut">${esc(p.d || '')}${ag != null ? ` · age ${ag}` : ''}${p.ctry && p.ctry.length ? ' · ' + esc(p.ctry.join(', ')) : ''}</div></div></div>`}
       ${p.x ? `<p class="psum">${esc(p.x)}</p>` : ''}
       ${p.base ? `<div class="links"><a class="ic gold" href="${gk(p.wp)}" target="_blank" rel="noopener">Grokipedia ↗</a><a class="ic" href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.wp)}" target="_blank" rel="noopener">Wikipedia ↗</a>${(p.soc || []).map(([k, u]) => `<a class="ic" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join('')}<a class="ic" href="https://news.google.com/search?q=${encodeURIComponent(p.n)}" target="_blank" rel="noopener">Latest news ↗</a></div>` : ''}
@@ -191,12 +191,50 @@ window.People = (function () {
     return L.join('\r\n') + '\r\n';
   }
 
+  /* ---------- a contact someone shared: #people/add/<base64url JSON> ---------- */
+  function decodeShare(d) {
+    try { const b = d.replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4))))); } catch (e) { return null; }
+  }
+  function renderAdd(data) {
+    const c = decodeShare(data);
+    if (!c || !c.n) { el.innerHTML = `<div class="pg"><div class="crumb"><a href="#people">People</a></div><div class="empty">This contact link is incomplete. Ask for it again.</div></div>`; return; }
+    const have = U().added.find(x => x.n === c.n && (x.phone || '') === (c.phone || ''));
+    const sh = (k, l) => c[k] ? `<div><span class="mut">${l}</span> ${esc(c[k])}</div>` : '';
+    el.innerHTML = `<div class="pg">
+      <div class="crumb"><a href="#people">People</a><span>›</span><span>Add a contact</span></div>
+      <div class="phead">${avatar(c, true)}<div><h1>${esc(c.n)}</h1><div class="mut">${esc(c.d || '')}</div></div></div>
+      <div class="card shc">${sh('phone', 'Phone')}${sh('email', 'Email')}${sh('birthday', 'Birthday')}${sh('where', 'Lives in')}${(c.soc || []).map(([k, u]) => `<div><span class="mut">${esc(k)}</span> ${esc(u)}</div>`).join('')}</div>
+      ${have ? `<div class="okbox">Already in your people. <a class="lk" href="#people/${esc(have.id)}">Open</a></div>` : `
+      ${c.birthday ? '<label class="li" style="border:0"><input type="checkbox" id="pbd" checked><span class="t">Add their birthday to my calendar, every year</span></label>' : ''}
+      <div class="btns"><button class="btn" id="padd">Add to my people</button><a class="btn g" href="#people">Cancel</a></div>`}
+    </div>`;
+    const b = el.querySelector('#padd'); if (!b) return;
+    b.addEventListener('click', () => {
+      const u = U(), id = 'u' + Date.now().toString(36);
+      u.added.push({id, at: Date.now(), g: 'other', soc: [], n: c.n, d: c.d || '', phone: c.phone || '', email: c.email || '', birthday: c.birthday || '', where: c.where || '', mysoc: c.soc || [], notes: ''});
+      saveU(u);
+      const bd = el.querySelector('#pbd');
+      if (bd && bd.checked && /^\d{4}-\d\d-\d\d$/.test(c.birthday)) {
+        const ev = KStore.get('events', []);
+        ev.push({id: Date.now().toString(36) + 'b', t: c.n + "'s birthday", date: c.birthday, time: '', dur: 0, rep: 'yearly', alert: '', notes: ''});
+        KStore.set('events', ev);
+      }
+      toast('Added'); location.hash = 'people/' + id;
+    });
+  }
+  function shareLink(c) {
+    const j = JSON.stringify(c), b = btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return location.origin + location.pathname + '#people/add/' + b;
+  }
+
   function render(target, sub, force) {
     el = target;
     if (!base) { el.innerHTML = '<div class="loading">Loading…</div>'; load().then(() => render(target, sub, true)); return; }
     if (!force && el.dataset.sub === sub && el.innerHTML && sub) return;   // keep what you are typing
     el.dataset.sub = sub;
-    if (sub) renderPerson(decodeURIComponent(sub)); else renderList();
+    if (sub && sub.startsWith('add/')) return renderAdd(sub.slice(4));
+    pub = sub === 'public';
+    if (sub && !pub) renderPerson(decodeURIComponent(sub)); else renderList();
   }
-  return {load, render, find, all, byId, daysToBirthday, age};
+  return {load, render, find, all, byId, daysToBirthday, age, shareLink};
 })();

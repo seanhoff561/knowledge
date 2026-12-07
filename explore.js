@@ -269,7 +269,8 @@ function build() {
   root.innerHTML = `
   <canvas id="xc" aria-label="Globe and sky. Drag to spin, scroll or pinch to zoom."></canvas>
   <div class="kg" id="kg" hidden></div>
-  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="globe" class="on" role="tab">Globe</a><a href="#topics" data-xm="graph" role="tab">Graph</a></div>
+  <div class="cur" id="cur"></div>
+  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a></div>
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
   <aside class="xside" id="xside"></aside>
@@ -280,12 +281,12 @@ function build() {
   <div class="xbar">
     <div class="xctl">
       <button id="xprev" title="Previous moment (←)" aria-label="Previous">‹</button>
-      <button id="xplay" title="Play (space)" aria-label="Play">▶</button>
       <button id="xnext" title="Next moment (→)" aria-label="Next">›</button>
     </div>
     <div class="xtrack" id="xtrack"><div class="xbands" id="xbands"></div><div class="xticks" id="xticks"></div><div class="xhandle" id="xhandle"><span id="xhd"></span></div></div>
     <button class="xsrc" id="xsrc" title="Sources and credits">Sources</button>
   </div>
+  <form class="xwhen" id="xwhen" hidden><input id="xwq" placeholder="1969 · 3000 BC · 65 million years ago · in 1 billion years" autocomplete="off" aria-label="Go to a time"><button class="btn">Go</button><div class="xwq" id="xwerr"></div></form>
   <div class="xpop" id="xpop" hidden></div>
   <div class="xcred" id="xcred" hidden></div>`;
   canvas = document.getElementById('xc');
@@ -300,12 +301,13 @@ function build() {
   root.querySelector('#xzoom').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { zlTarget = +b.dataset.z; interacted(); kick(); } });
   root.querySelector('#xprev').addEventListener('click', () => step(-1));
   root.querySelector('#xnext').addEventListener('click', () => step(1));
-  root.querySelector('#xplay').addEventListener('click', togglePlay);
+  bindWhen();
   root.querySelector('#xsrc').addEventListener('click', toggleCredits);
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-stop]'); if (a) { e.preventDefault(); X.goStop(a.dataset.stop); }
     const p = e.target.closest('[data-pin]'); if (p) { e.preventDefault(); focusPin(+p.dataset.pin); }
     const xm = e.target.closest('a[data-xm]'); if (xm && xm.dataset.xm === 'globe' && cur) { e.preventDefault(); location.hash = cur.id; }
+    if (xm && xm.dataset.xm === 'current') { e.preventDefault(); if (location.hash !== '#explore') location.hash = 'explore'; else X.setMode('current'); }
     const z = e.target.closest('[data-zoomto]'); if (z) { e.preventDefault(); zlTarget = +z.dataset.zoomto; kick(); }
     if (!e.target.closest('#xpop') && !e.target.closest('canvas') && !e.target.closest('#xplace')) hidePop();
   });
@@ -314,13 +316,14 @@ function build() {
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
     if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
-    else if (e.key === ' ') { togglePlay(); e.preventDefault(); }
     else if (e.key === '+' || e.key === '=') { zlTarget = Math.max(ZMIN, zlTarget - 0.5); kick(); }
     else if (e.key === '-') { zlTarget = Math.min(ZMAX, zlTarget + 0.5); kick(); }
   });
   if (STOPS.length) { buildBar(); lastStop = null; update(true); }   // the timeline loaded first: draw its panels now
-  fetch('data/life.json').then(r => r.json()).then(j => { LIFE = j; renderLife(); }).catch(() => {});
+  if (xmode !== 'current') loadLife();
 }
+let lifeAsked = false;   // 0.8 MB of fossils and species: only once the Universe is opened
+function loadLife() { if (lifeAsked) return; lifeAsked = true; fetch('data/life.json').then(r => r.json()).then(j => { LIFE = j; renderLife(); }).catch(() => { lifeAsked = false; }); }
 function resize() {
   const r = canvas.parentNode.getBoundingClientRect();
   DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -334,9 +337,10 @@ X.show = function (stopId) {
   visible = true;
   if (!built) build();
   if (stopId) X.goStop(stopId, true);
+  if (xmode === 'current') { Current.show(); return; }
   resize(); kick();
 };
-X.hide = function () { visible = false; stopPlay(); hidePop(); if (window.KGraph && xmode === 'graph') KGraph.hide(); };
+X.hide = function () { visible = false; stopPlay(); hidePop(); if (window.KGraph && xmode === 'graph') KGraph.hide(); if (window.Current) Current.hide(); };
 X.goStop = function (id, instant) {
   const s = SBYID[id];
   if (!s) { pendingStop = id; return; }
@@ -405,14 +409,38 @@ function step(d) {
   const s = STOPS[Math.max(0, Math.min(STOPS.length - 1, i + d))];
   if (s) X.goStop(s.id);
 }
-function togglePlay() { playing ? stopPlay() : startPlay(); }
-function startPlay() {
-  playing = true; document.getElementById('xplay').textContent = '❚❚';
-  const go = () => { if (!playing) return; if (!cur || cur.i >= STOPS.length - 1) return stopPlay(); X.goStop(STOPS[cur.i + 1].id); playTimer = setTimeout(go, 6500); };
-  if (cur && cur.i >= STOPS.length - 1) X.goStop(STOPS[0].id);
-  playTimer = setTimeout(go, 900);
+function stopPlay() { playing = false; clearTimeout(playTimer); }
+/* type a time and travel there: "1969", "3000 BC", "65 million years ago", "in 1 billion years", "big bang", "now" */
+function parseWhen(q) {
+  q = q.trim().toLowerCase().replace(/,/g, '');
+  if (!q) return null;
+  if (/^(now|today|present)$/.test(q)) return {T: 0};
+  if (/big ?bang/.test(q)) return {tb: 1e-30};
+  const m = q.match(/^(in\s+)?(-?\d+(?:\.\d+)?)\s*(thousand|million|billion|trillion|k|m|bn|b)?\s*(years?|yrs?|y)?\s*(ago|bc|bce|ad|ce|from now|ahead|later|in the future)?$/);
+  if (!m) return null;
+  let n = parseFloat(m[2]);
+  const mult = {thousand: 1e3, k: 1e3, million: 1e6, m: 1e6, billion: 1e9, bn: 1e9, b: 1e9, trillion: 1e12}[m[3]] || 1;
+  n *= mult;
+  const tail = m[5] || '', fut = m[1] || /from now|ahead|later|future/.test(tail);
+  if (/bc/.test(tail)) return {T: -(n + NOW - 1)};
+  if (tail === 'ago') return n >= AGE ? {tb: 1e-30} : {T: -n};
+  if (fut) return {T: n};
+  if (mult === 1 && !m[4]) return {T: n - NOW};          // a calendar year, e.g. 1969 or -500
+  return {T: -n};                                        // "65 million years" means ago
 }
-function stopPlay() { playing = false; clearTimeout(playTimer); const b = document.getElementById('xplay'); if (b) b.textContent = '▶'; }
+function bindWhen() {
+  const f = document.getElementById('xwhen'), q = document.getElementById('xwq'), err = document.getElementById('xwerr');
+  document.getElementById('xhd').addEventListener('pointerdown', e => { e.stopPropagation(); f.hidden = !f.hidden; err.textContent = ''; if (!f.hidden) { q.value = ''; q.focus(); } });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const t = parseWhen(q.value);
+    if (!t) { err.textContent = 'Try 1969, 3000 BC, 65 million years ago or in 1 billion years'; return; }
+    f.hidden = true; posTarget = null; targetStop = null;
+    const p = posOf(t.tb != null ? {tb: t.tb} : {T: t.T, tb: t.T + AGE});
+    animatePos(p); interacted();
+  });
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') f.hidden = true; });
+}
 
 /* ---------------- the current moment ---------------- */
 let lastStop = null;
@@ -599,13 +627,21 @@ function focusPin(i) {
 }
 
 /* ---------------- globe or graph ---------------- */
-let xmode = 'globe';
+let xmode = 'current';
 X.setMode = function (m, key) {
   if (!built) build();
   const changed = m !== xmode;
   xmode = m;
   const root = document.getElementById('v-explore'); root.dataset.xm = m;
   $$('#xmode [data-xm]').forEach(a => a.classList.toggle('on', a.dataset.xm === m));
+  if (m === 'current') {
+    hidePop(); stopPlay();
+    if (window.KGraph) KGraph.hide();
+    Current.mount(document.getElementById('cur'));
+    if (visible) Current.show();
+    return;
+  }
+  if (window.Current) Current.hide();
   if (m === 'graph') {
     hidePop(); stopPlay();
     KGraph.mount(document.getElementById('kg'), graphApi());
@@ -613,6 +649,7 @@ X.setMode = function (m, key) {
     if (STOPS.length) KGraph.setTime(pos, curTime());
   } else {
     if (window.KGraph) KGraph.hide();
+    loadLife();
     if (changed) { resize(); kick(); }
   }
 };

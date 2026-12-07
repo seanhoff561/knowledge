@@ -17,7 +17,7 @@ window.KLive = (function () {
     cache[name] = {t: c ? c.t : 0, d: c && c.d, busy};
     return busy;
   }
-  return {load};
+  return {load, peek: name => cache[name] && cache[name].d};
 })();
 
 (function () {
@@ -151,11 +151,12 @@ window.KLive = (function () {
     }
   });
 
-  /* ================= Betting markets ================= */
+  /* ================= Betting markets: Yours · Index · Line · Graph · Info ================= */
   const SRC = {pm: 'Polymarket', ka: 'Kalshi', mf: 'Manifold'};
   const SORTS = [['sc', 'Most important'], ['v', 'Total volume'], ['v24', 'Volume, last 24 h'], ['move', 'Biggest 24 h move'], ['unc', 'Most uncertain'], ['end', 'Closing soonest']];
   const HOR = [['', 'Any close date'], ['7', 'Closes within a week'], ['31', 'Within a month'], ['365', 'Within a year'], ['>365', 'After a year']];
-  let P = null, bel = null, open = {}, bs = {q: '', cat: '', sort: 'sc', hor: '', src: {pm: 1, ka: 1, mf: 1}, n: 40};
+  const SUBS = ['yours', 'index', 'line', 'graph', 'info'];
+  let P = null, bel = null, open = {}, bs = {q: '', cat: '', sort: 'sc', hor: '', src: {pm: 1, ka: 1, mf: 1}, n: 40}, sub = 'index';
 
   const pct = p => p == null ? '–' : p < .01 ? '<1%' : p > .99 ? '>99%' : Math.round(p * 100) + '%';
   const money = (v, s) => {
@@ -166,6 +167,11 @@ window.KLive = (function () {
   const move = p => Math.max(0, ...(p.o || []).map(x => Math.abs(x[2] || 0)));
   const fmtDate = d => { if (!d) return ''; const t = new Date(d + 'T12:00:00Z'); return t.getFullYear() > 2090 ? 'no fixed date' : t.toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}); };
   const days = d => d ? (new Date(d + 'T12:00:00Z') - Date.now()) / 86400e3 : 1e9;
+  // your own estimates: {marketId: {o: outcome label, p: 0..1, at: time, m: market price then, t: title}}
+  const mine = () => (window.KStore ? KStore.get('betmine', {}) : {});
+  const saveMine = m => { if (window.KStore) KStore.set('betmine', m); };
+  // the headline chance of a market: its only outcome, or its leading one
+  const lead = p => (p.o || []).reduce((a, x) => (x[1] || 0) > (a[1] || 0) ? x : a, (p.o || [])[0] || ['', null]);
 
   function filtered() {
     const w = bs.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -175,9 +181,10 @@ window.KLive = (function () {
     return L.slice().sort((a, b) => key(a) - key(b));
   }
 
-  function outRow(o, i, p) {
-    const c = o[2];
-    return `<div class="bo"><span class="bl">${esc(o[0])}</span><span class="bb"><i style="width:${Math.max(1, (o[1] || 0) * 100)}%"></i></span><b>${pct(o[1])}</b>${c && Math.abs(c) >= .005 ? `<em class="${c > 0 ? 'up' : 'dn'}">${c > 0 ? '+' : ''}${Math.round(c * 100)}</em>` : '<em></em>'}</div>`;
+  function outRow(o, p) {
+    const c = o[2], my = mine()[p.id];
+    const isMine = my && my.o === o[0];
+    return `<div class="bo"><span class="bl">${esc(o[0])}</span><span class="bb"><i style="width:${Math.max(1, (o[1] || 0) * 100)}%"></i>${isMine ? `<u style="left:${my.p * 100}%" title="Yours: ${pct(my.p)}"></u>` : ''}</span><b>${pct(o[1])}</b>${c && Math.abs(c) >= .005 ? `<em class="${c > 0 ? 'up' : 'dn'}">${c > 0 ? '+' : ''}${Math.round(c * 100)}</em>` : '<em></em>'}</div>`;
   }
 
   function item(p) {
@@ -185,65 +192,172 @@ window.KLive = (function () {
     const isOpen = open[p.id];
     const single = o.length === 1;
     const shown = isOpen ? o : o.slice(0, single ? 1 : 3);
+    const my = mine()[p.id];
     return `<div class="bet${isOpen ? ' open' : ''}" data-bid="${esc(p.id)}">
-      <div class="bh"><div class="bt">${esc(p.t)}</div>${single ? `<div class="bp">${pct(o[0][1])}</div>` : ''}</div>
+      <div class="bh"><div class="bt">${esc(p.t)}</div>${single ? `<div class="bp">${pct(o[0][1])}${my ? `<small title="Yours">${pct(my.p)}</small>` : ''}</div>` : ''}</div>
       <div class="bm"><span class="src ${p.s}">${SRC[p.s]}</span><span>${esc(p.c)}</span><span>${money(p.v, p.s)} traded</span>${p.v24 ? `<span>${money(p.v24, p.s)} 24 h</span>` : ''}<span>${p.end ? 'closes ' + fmtDate(p.end) : ''}</span></div>
-      ${single ? '' : `<div class="bos">${shown.map((x, i) => outRow(x, i, p)).join('')}${!isOpen && p.n > 3 ? `<div class="note">+${p.n - 3} more</div>` : ''}</div>`}
-      ${isOpen ? `<div class="bx">${p.x ? `<div class="note" style="margin-bottom:4px">Terms</div><p>${esc(p.x)}</p>` : ''}
-        <p class="note">${p.n > o.length ? `Showing ${o.length} of ${p.n} outcomes. ` : ''}${p.lad ? 'Each line is a separate yes/no market. ' : ''}${p.s === 'ka' ? 'Kalshi volume counts $1 contracts. ' : ''}${p.s === 'mf' ? 'Play money. ' : ''}Changes are in percentage points over 24 hours.</p>
+      ${single ? '' : `<div class="bos">${shown.map(x => outRow(x, p)).join('')}${!isOpen && p.n > 3 ? `<div class="note">+${p.n - 3} more</div>` : ''}</div>`}
+      ${isOpen ? `<div class="bx">
+        <div class="bmine">Your chance <select class="sel" data-bmo="${esc(p.id)}">${o.map(x => `<option${my && my.o === x[0] ? ' selected' : ''}>${esc(x[0])}</option>`).join('')}</select>
+          <input class="in" type="number" min="0" max="100" step="1" placeholder="%" data-bmp="${esc(p.id)}" value="${my ? Math.round(my.p * 100) : ''}">${my ? `<button class="x-btn" data-bmx="${esc(p.id)}" title="Remove">×</button>` : ''}</div>
+        ${p.x ? `<div class="note" style="margin:10px 0 4px">Terms</div><p>${esc(p.x)}</p>` : ''}
+        <p class="note">${p.n > o.length ? `Showing ${o.length} of ${p.n} outcomes. ` : ''}${p.lad ? 'Each line is a separate yes/no market. ' : ''}${p.s === 'ka' ? 'Kalshi volume counts $1 contracts. ' : ''}${p.s === 'mf' ? 'Play money. ' : ''}Changes are percentage points over 24 hours.</p>
         <a class="lk" href="${esc(p.u)}" target="_blank" rel="noopener">Open on ${SRC[p.s]} ↗</a></div>` : ''}
     </div>`;
   }
 
-  function renderBets() {
-    if (!bel) return;
-    if (!P) { bel.innerHTML = '<div class="pg"><h1>Betting markets</h1><div class="empty">Loading…</div></div>'; return; }
-    const L = filtered();
-    const cats = P.cats.filter(c => P.p.some(p => p.c === c));
-    const keep = document.activeElement && document.activeElement.id === 'bq' ? document.activeElement.selectionStart : null;
-    bel.innerHTML = `<div class="pg bets">
-      <h1>Betting markets</h1>
-      <p class="note">Prices on Polymarket, Kalshi and Manifold, read as chances: 30¢ for $1 if it happens ≈ 30%. Updated ${ago(P.at)}; refreshed every 30 minutes.</p>
-      <div class="tb">
+  const filters = () => `<div class="tb">
         <input class="in grow" id="bq" placeholder="Search" value="${esc(bs.q)}">
         <select class="sel" id="bsort" title="Most important: money traded and recent activity, weighted by topic; sports, entertainment and near-certain markets rank lower">${SORTS.map(([k, l]) => `<option value="${k}"${bs.sort === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
         <select class="sel" id="bhor">${HOR.map(([k, l]) => `<option value="${k}"${bs.hor === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
       </div>
       <div class="tb" style="margin-top:-4px">
-        <button class="ic${!bs.cat ? ' on' : ''}" data-bc="">All</button>${cats.map(c => `<button class="ic${bs.cat === c ? ' on' : ''}" data-bc="${esc(c)}">${esc(c)}</button>`).join('')}
+        <button class="ic${!bs.cat ? ' on' : ''}" data-bc="">All</button>${P.cats.filter(c => P.p.some(p => p.c === c)).map(c => `<button class="ic${bs.cat === c ? ' on' : ''}" data-bc="${esc(c)}">${esc(c)}</button>`).join('')}
         <span style="flex:1"></span>${Object.entries(SRC).map(([k, l]) => `<label class="chk"><input type="checkbox" data-bs="${k}"${bs.src[k] ? ' checked' : ''}> ${l}</label>`).join('')}
-      </div>
+      </div>`;
+
+  function vIndex() {
+    const L = filtered();
+    return `<h1>Betting markets</h1><p class="note">Updated ${ago(P.at)}</p>${filters()}
       <p class="note">${L.length} markets</p>
       <div class="betl">${L.slice(0, bs.n).map(item).join('') || '<div class="empty">Nothing matches.</div>'}</div>
-      ${L.length > bs.n ? `<div class="btns"><button class="btn g" data-bmore="1">Show more</button></div>` : ''}
-      <p class="note" style="margin-top:24px">Prices from the platforms' public data. Market prices are not certainties and can be moved by a few large traders, especially in thin markets. Not betting or investment advice.</p>
-    </div>`;
-    if (keep != null) { const q = $('#bq'); q.focus(); q.setSelectionRange(keep, keep); }
+      ${L.length > bs.n ? `<div class="btns"><button class="btn g" data-bmore="1">Show more</button></div>` : ''}`;
   }
-  const $ = s => bel.querySelector(s);
+  function vYours() {
+    const M = mine(), ids = Object.keys(M);
+    const by = {}; P.p.forEach(p => by[p.id] = p);
+    const rows = ids.map(id => {
+      const m = M[id], p = by[id], o = p && (p.o || []).find(x => x[0] === m.o);
+      const now = o ? o[1] : null, gap = now != null ? m.p - now : null;
+      return {id, m, p, now, gap};
+    }).sort((a, b) => Math.abs(b.gap || 0) - Math.abs(a.gap || 0));
+    const top = P.p.filter(p => !M[p.id] && p.c !== 'Sports').slice(0, 8);
+    return `<h1>Your forecasts</h1>
+      ${rows.length ? `<p class="note">${rows.length} saved · sorted by how far you are from the market</p><div class="betl">${rows.map(r => `<div class="bet my" data-bid="${esc(r.id)}">
+        <div class="bh"><div class="bt">${esc(r.m.t || (r.p && r.p.t) || r.id)}${r.m.o && r.m.o !== 'Yes' ? ` <span class="mut">· ${esc(r.m.o)}</span>` : ''}</div>
+        <div class="bcmp"><span>You <b>${pct(r.m.p)}</b></span><span>Market <b>${r.now != null ? pct(r.now) : 'closed'}</b></span>${r.gap != null ? `<span class="${Math.abs(r.gap) >= .15 ? 'gold' : ''}">${r.gap > 0 ? '+' : ''}${Math.round(r.gap * 100)} pts</span>` : ''}</div></div>
+        <div class="bm">${r.p ? `<span class="src ${r.p.s}">${SRC[r.p.s]}</span><span>closes ${fmtDate(r.p.end)}</span>` : ''}<span>saved ${new Date(r.m.at).toLocaleDateString()}${r.m.m != null ? ` when the market said ${pct(r.m.m)}` : ''}</span></div></div>`).join('')}</div>` : ''}
+      <h2>${rows.length ? 'More to forecast' : 'Give your own chance'}</h2>
+      <div class="betl">${top.map(p => { const h = lead(p); return `<div class="bet quick"><div class="bh"><div class="bt">${esc(p.t)}${(p.o || []).length > 1 ? ` <span class="mut">· ${esc(h[0])}</span>` : ''}</div><div class="bq"><span class="mut">market ${pct(h[1])}</span><input class="in" type="number" min="0" max="100" placeholder="you %" data-bqp="${esc(p.id)}" data-bqo="${esc(h[0])}"></div></div></div>`; }).join('')}</div>`;
+  }
+  function vLine() {
+    const L = filtered().slice(0, 160);
+    const w = Math.min(980, (bel.clientWidth || 900) - 44), h = 34;
+    const cats = [...new Set(L.map(p => p.c))];
+    const vmax = Math.max(...L.map(p => p.v), 1);
+    const rows = cats.map(c => {
+      const pts = L.filter(p => p.c === c).map(p => { const hd = lead(p); const x = (hd[1] || 0) * w; const r = 2.5 + 7 * Math.sqrt(p.v / vmax); return `<a href="#bets/index" data-bline="${esc(p.id)}"><circle cx="${x.toFixed(1)}" cy="${h / 2}" r="${r.toFixed(1)}" class="s-${p.s}"><title>${esc(p.t)}${(p.o || []).length > 1 ? ' — ' + esc(hd[0]) : ''}: ${pct(hd[1])} · ${money(p.v, p.s)}</title></circle></a>`; }).join('');
+      return `<div class="lrow"><div class="lcat">${esc(c)}</div><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}" class="lax"/>${pts}</svg></div>`;
+    }).join('');
+    return `<h1>Line</h1>${filters()}
+      <div class="bline"><div class="lrow lscale"><div class="lcat"></div><div class="lsc" style="width:${w}px"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>${rows}</div>`;
+  }
+  function vGraph() {
+    return `<h1>Graph</h1>${filters()}<p class="note">Markets grouped by topic; size is money traded, colour is the leading chance. Tap one to open it.</p><div id="bgraph" class="bgraph"></div>`;
+  }
+  function drawGraph() {
+    const el = bel.querySelector('#bgraph'); if (!el || !window.d3) return;
+    const L = filtered().slice(0, 220);
+    const w = el.clientWidth || 900, h = Math.max(480, Math.min(760, w * 0.72));
+    const root = d3.hierarchy({children: [...new Set(L.map(p => p.c))].map(c => ({c, children: L.filter(p => p.c === c).map(p => ({p, v: Math.sqrt(p.v + 1)}))}))}).sum(d => d.v || 0);
+    d3.pack().size([w, h]).padding(d => d.depth === 0 ? 10 : 2)(root);
+    const col = p => { const x = lead(p)[1] || 0; return d3.interpolateRgbBasis(['#e87650', '#8a8a8a', '#7cc99a'])(x); };
+    el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${root.children.map(g => `<g><circle cx="${g.x}" cy="${g.y}" r="${g.r}" class="gcat"/>${g.children.map(n => `<a href="#bets/index" data-bline="${esc(n.data.p.id)}"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="${col(n.data.p)}" fill-opacity=".8"><title>${esc(n.data.p.t)}: ${pct(lead(n.data.p)[1])} · ${money(n.data.p.v, n.data.p.s)}</title></circle>${n.r > 26 ? `<text x="${n.x}" y="${n.y}" text-anchor="middle" dy=".35em" font-size="${Math.min(13, n.r / 4).toFixed(1)}">${esc(n.data.p.t.slice(0, Math.floor(n.r / 3.4)))}${n.data.p.t.length > n.r / 3.4 ? '…' : ''}</text>` : ''}</a>`).join('')}<text x="${g.x}" y="${g.y - g.r + 14}" text-anchor="middle" class="gcl">${esc(g.data.c)}</text></g>`).join('')}</svg>`;
+  }
+  function vInfo() {
+    const K = window.KAPP || {};
+    return `<div class="intro"><h1>Betting markets</h1>
+      <p class="ip">The largest open questions on Polymarket and Kalshi (real money) and Manifold (play money). A price is a chance: a contract that pays $1 if something happens and costs 30¢ means traders, together, put it at about 30%.</p>
+      <h2>Reading them</h2>
+      <ul class="tips">
+        <li><b>Volume</b> is money traded since the market opened; <b>24 h</b> is the last day. More money usually means a better-informed price.</li>
+        <li><b>Terms decide everything.</b> Open a market for its exact resolution rules: a headline can hide a narrow condition.</li>
+        <li>Prices include fees and a small premium for long shots, so a 2% market is often really nearer 1%.</li>
+        <li>Thin markets can be moved by one trader. Kalshi counts volume in $1 contracts.</li>
+        <li><b>Most important</b> ranks by money traded and recent activity, weighted by topic; sports, entertainment and near-certain markets rank lower.</li>
+        <li>In <b>Yours</b>, save your own chance on any outcome and see where you differ most from the market.</li>
+      </ul>
+      ${K.pctExplainer ? `<h2>What a percentage means</h2>${K.pctExplainer()}` : ''}
+      <h2>Sources</h2>
+      <p class="ip">${esc(Object.values(P.src || {}).join(' · '))}. Refreshed every 30 minutes from each platform's public data. Not betting or investment advice.</p></div>`;
+  }
+
+  function renderBets() {
+    if (!bel) return;
+    if (!P) { bel.innerHTML = '<div class="pg"><h1>Betting markets</h1><div class="empty">Loading…</div></div>'; return; }
+    const keep = document.activeElement && document.activeElement.id === 'bq' ? document.activeElement.selectionStart : null;
+    bel.innerHTML = `<div class="pg bets">${{yours: vYours, index: vIndex, line: vLine, graph: vGraph, info: vInfo}[sub]()}</div>`;
+    if (sub === 'graph') drawGraph();
+    if (keep != null) { const q = bel.querySelector('#bq'); q.focus(); q.setSelectionRange(keep, keep); }
+  }
 
   function loadBets(force) {
     return KLive.load('predictions.json', force ? 0 : undefined).then(d => { if (d) P = d; });
   }
+  const pickSub = s => SUBS.includes(s) ? s : Object.keys(mine()).length ? 'yours' : 'index';
 
   window.Bets = {
-    render(el, sub, force) {
-      bel = el;
+    render(el, s, force) {
+      bel = el; sub = pickSub(s);
       if (!timer) timer = setInterval(tick, 60e3);
       renderBets();
       loadBets(force).then(renderBets);
     },
-    data: () => P
+    sub: s => pickSub(s),
+    data: () => P,
+    /* markets that share distinctive words with a piece of text (for Current events and Predictions) */
+    related(text, n) {
+      const D = P || KLive.peek('predictions.json'); if (!D) return [];
+      const STOP = new Set(('will the a an of in on by to be is are was were for and or not with from at as that this than more most less before after end year years next over under any into its their there which what when who how does do did would could should have has had been between during against without about after also only other some such them they these those then than still while where your you his her him she he it its our out per one two three first second last new high higher low lower above below least many much very same each every both all who whom whose '
+        + 'united states state america american world global country countries nation national people person government official officially record largest biggest top number percent million billion trillion '
+        + 'january february march april may june july august september october november december week month day today date time announce announced report reported win wins won price prices market markets rate rates').split(' '));
+      const stem = w => w.length > 4 ? w.replace(/(?:['’]s|s)$/, '') : w;
+      const words = t => (t.toLowerCase().match(/[a-z][a-z'’-]{2,}/g) || []).filter(w => !STOP.has(w)).map(stem);
+      const want = new Set(words(text)); if (want.size < 2) return [];
+      // names: capitalised words (sentence starters like "The" are already stop words)
+      const caps = new Set((text.match(/\b[A-Z][a-zA-Z]{2,}/g) || []).map(w => w.toLowerCase()).filter(w => !STOP.has(w)).map(stem));
+      const seen = new Set();
+      return D.p.map(p => {
+        const ws = new Set(words(p.t)); let s = 0, cap = 0;
+        ws.forEach(w => { if (want.has(w)) { s++; if (caps.has(w)) cap++; } });
+        return {p, s, cap, ws: ws.size};
+      })
+        .filter(x => x.cap >= 1 && x.s >= 2 && x.s / Math.max(3, x.ws) >= .25)
+        .sort((a, b) => (b.s + b.cap) - (a.s + a.cap) || b.p.sc - a.p.sc)
+        .filter(x => { const k = x.p.t.toLowerCase().replace(/\W+/g, ' ').trim(); if (seen.has(k)) return false; seen.add(k); return true; })
+        .slice(0, n || 3).map(x => x.p);
+    },
+    /* a compact block of related markets; empty string when nothing matches */
+    relatedHTML(text, n) {
+      const xs = this.related(text, n || 3); if (!xs.length) return '';
+      return `<div class="relm"><div class="relh">Betting markets</div>${xs.map(p => { const o = lead(p); return `<a href="${esc(p.u)}" target="_blank" rel="noopener"><b>${pct(o[1])}</b><span>${esc(p.t)}${(p.o || []).length > 1 && o[0] ? ' · ' + esc(o[0]) : ''}</span><small>${SRC[p.s] || ''} · ${money(p.v || 0, p.s)}</small></a>`; }).join('')}</div>`;
+    },
+    pct, money, SRC
   };
+
+  function saveEst(id, oLabel, val) {
+    const p = P && P.p.find(x => x.id === id); if (!p) return;
+    const m = mine();
+    if (val === '' || val == null || isNaN(+val)) { delete m[id]; saveMine(m); return; }
+    const v = Math.max(0, Math.min(100, +val)) / 100;
+    const o = (p.o || []).find(x => x[0] === oLabel) || lead(p);
+    m[id] = {o: o[0], p: v, at: Date.now(), m: o[1], t: p.t};
+    saveMine(m);
+  }
 
   document.addEventListener('click', e => {
     if (!bel || !bel.contains(e.target)) return;
     const c = e.target.closest('[data-bc]');
     if (c) { bs.cat = c.dataset.bc; bs.n = 40; renderBets(); return; }
     if (e.target.closest('[data-bmore]')) { bs.n += 40; renderBets(); return; }
-    if (e.target.closest('a')) return;
+    const ln = e.target.closest('[data-bline]');
+    if (ln) { e.preventDefault(); const id = ln.dataset.bline; open[id] = true; const p = P.p.find(x => x.id === id); if (p) { bs.q = ''; bs.cat = ''; } location.hash = 'bets/index'; setTimeout(() => { const el = bel.querySelector(`[data-bid="${CSS.escape(id)}"]`); if (el) el.scrollIntoView({block: 'center'}); }, 80); return; }
+    const x = e.target.closest('[data-bmx]');
+    if (x) { const m = mine(); delete m[x.dataset.bmx]; saveMine(m); renderBets(); return; }
+    if (e.target.closest('a,input,select,button,.bmine')) return;
     const b = e.target.closest('[data-bid]');
-    if (b) { open[b.dataset.bid] = !open[b.dataset.bid]; renderBets(); }
+    if (b && !b.classList.contains('my')) { open[b.dataset.bid] = !open[b.dataset.bid]; renderBets(); }
+    else if (b) { location.hash = 'bets/index'; open[b.dataset.bid] = true; }
   });
   document.addEventListener('input', e => {
     if (!bel || !bel.contains(e.target)) return;
@@ -251,10 +365,15 @@ window.KLive = (function () {
   });
   document.addEventListener('change', e => {
     if (!bel || !bel.contains(e.target)) return;
-    if (e.target.id === 'bsort') bs.sort = e.target.value;
-    else if (e.target.id === 'bhor') bs.hor = e.target.value;
-    else if (e.target.dataset.bs) bs.src[e.target.dataset.bs] = e.target.checked ? 1 : 0;
+    const t = e.target;
+    if (t.dataset.bmp) { const sel = bel.querySelector(`[data-bmo="${CSS.escape(t.dataset.bmp)}"]`); saveEst(t.dataset.bmp, sel && sel.value, t.value); renderBets(); return; }
+    if (t.dataset.bmo) { const inp = bel.querySelector(`[data-bmp="${CSS.escape(t.dataset.bmo)}"]`); if (inp && inp.value !== '') { saveEst(t.dataset.bmo, t.value, inp.value); renderBets(); } return; }
+    if (t.dataset.bqp) { saveEst(t.dataset.bqp, t.dataset.bqo, t.value); renderBets(); return; }
+    if (t.id === 'bsort') bs.sort = t.value;
+    else if (t.id === 'bhor') bs.hor = t.value;
+    else if (t.dataset.bs) bs.src[t.dataset.bs] = t.checked ? 1 : 0;
     else return;
     bs.n = 40; renderBets();
   });
+  addEventListener('resize', () => { if (bel && sub === 'graph' && bel.classList.contains('on')) drawGraph(); });
 })();

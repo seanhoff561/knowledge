@@ -48,25 +48,21 @@ window.News = (function () {
     const now = new Date();
     if (!years[now.getFullYear()]) years[now.getFullYear()] = {};
     const top = L.slice().sort((a, b) => b.importance - a.importance).slice(0, 10);
+    const mcard = m => { const M = months[m.month] || m, top = (M.stories || []).slice().sort((a, b) => b.impact - a.impact).slice(0, 5);
+      return `<a class="card mcard" href="#news/${m.month}">
+        <div class="mhead"><div style="flex:1;min-width:220px"><div class="mlab">${mlabel(m.month)}</div><h3>${esc(M.headline || m.headline)}</h3></div><div class="imp"><b>${m.importance}</b><span>importance</span></div></div>
+        ${top.length ? `<div style="margin-top:10px">${top.map(s => `<div class="li"><b style="color:${pcol(s.p)};min-width:52px;font-variant-numeric:tabular-nums">${fmtp(s.p)}</b><span class="t">${esc(s.t)}</span></div>`).join('')}</div>` : ''}</a>`; };
     el.innerHTML = `<div class="pg">
       <h1>Current events</h1>
-      ${latest ? `<h2>Latest · ${mlabel(latest.month)}</h2>
-        <a class="card" href="#news/${latest.month}" style="display:block">
-          <div class="mhead"><div style="flex:1;min-width:240px"><h3>${esc(latest.headline)}</h3><p class="note" style="font-size:14px;margin:6px 0 0">${esc(latest.summary || '')}</p></div>
-          <div class="imp"><b>${latest.importance}</b><span>importance</span></div></div>
-          <div style="margin-top:12px">${(latest.stories || []).slice().sort((a, b) => b.impact - a.impact).slice(0, 4).map(s => `<div class="li"><b style="color:${pcol(s.p)};min-width:52px;font-variant-numeric:tabular-nums">${fmtp(s.p)}</b><span class="t">${esc(s.t)}</span></div>`).join('')}</div>
-          <div class="btns" style="margin-top:10px"><span class="btn">Read ${mlabel(latest.month)}</span></div>
-        </a>` : '<div class="empty">No months yet. The first one appears after the first monthly update.</div>'}
-      ${top.length > 1 ? `<h2>The most important months</h2><div class="toplist">${top.map(m => `<a href="#news/${m.month}"><span class="sc">${m.importance}</span><span class="mo">${mlabel(m.month)}</span><span>${esc(m.headline)}</span></a>`).join('')}</div>` : ''}
-      <h2>Archive</h2>
-      <p class="note">Brighter months mattered more.</p>
-      ${Object.keys(years).sort().reverse().map(y => `<div class="yr"><b>${y}</b><span class="note">${Object.keys(years[y]).length} month${Object.keys(years[y]).length === 1 ? '' : 's'}</span></div>
+      ${L.length ? L.slice(0, 3).map(mcard).join('') : '<div class="empty">No months yet.</div>'}
+      <h2>Calendar</h2>
+      ${Object.keys(years).sort().reverse().map(y => `<div class="yr"><b>${y}</b></div>
         <div class="months">${MN.map((n, i) => { const m = years[y][i];
           if (!m) return `<div class="mt none"><span class="m">${n.slice(0, 3)}</span></div>`;
           const w = Math.max(0.25, m.importance / 100);
           return `<a class="mt${m.importance >= 60 ? ' big' : ''}" href="#news/${m.month}" style="border-color:rgba(201,161,74,${(0.15 + w * 0.7).toFixed(2)});background:rgba(201,161,74,${(w * 0.13).toFixed(3)})" title="Importance ${m.importance}"><span class="m">${n.slice(0, 3)} · ${m.importance}</span><span class="h">${esc(m.headline)}</span><span class="i" style="width:${m.importance}%"></span></a>`; }).join('')}</div>`).join('')}
-      <h2>About</h2>
-      ${ABOUT}
+      ${top.length > 3 ? `<h2>Most important</h2><div class="toplist">${top.map(m => `<a href="#news/${m.month}"><span class="sc">${m.importance}</span><span class="mo">${mlabel(m.month)}</span><span>${esc(m.headline)}</span></a>`).join('')}</div>` : ''}
+      <details class="info"><summary>Info</summary>${ABOUT}${A().pctExplainer ? A().pctExplainer() : ''}</details>
     </div>`;
   }
 
@@ -93,7 +89,6 @@ window.News = (function () {
         <div class="chips" id="nar"><button class="chip${st.area === 'all' ? ' on' : ''}" data-a="all">All<span class="c">${S.length}</span></button>${Object.keys(AREAS).filter(a => cnt[a]).map(a => `<button class="chip${st.area === a ? ' on' : ''}" data-a="${a}">${AREAS[a]}<span class="c">${cnt[a]}</span></button>`).join('')}</div>
         <select class="sel" id="nsort" aria-label="Sort stories" style="margin-left:auto">${[['impact', 'Most impactful'], ['true', 'Most likely true'], ['false', 'Least likely true'], ['contested', 'Most uncertain']].map(([k, l]) => `<option value="${k}"${st.sort === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
       </div>
-      <p class="note">% = chance the claim is true. Tap a story for evidence, arguments and sources.</p>
       <div id="stories">${list.map(s => story(s, blink)).join('') || '<div class="empty">No stories in this area this month.</div>'}</div>
       ${(M.updates || []).length ? `<h2>What this month changed on the site</h2>
         ${M.updates.map(u => `<div class="updrow"><span>${blink(u.id)}</span><span class="chg">${u.from == null ? 'added' : typeof u.from === 'number' && typeof u.to === 'number' ? `<b style="color:${pcol(u.from)}">${fmtp(u.from)}</b> → <b style="color:${pcol(u.to)}">${fmtp(u.to)}</b>` : esc(u.from) + ' → ' + esc(u.to)}</span><span class="w">${esc(u.why)}</span></div>`).join('')}` : ''}
@@ -106,6 +101,7 @@ window.News = (function () {
     </div>`;
     el.querySelector('#nar').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { st.area = b.dataset.a; renderMonth(m); } });
     el.querySelector('#nsort').addEventListener('change', e => { st.sort = e.target.value; renderMonth(m); });
+    if (window.KLive && !KLive.peek('predictions.json')) KLive.load('predictions.json').then(() => { if (el.dataset.sub && el.dataset.sub.split('/')[0] === m) renderMonth(m); });
     el.querySelector('#stories').addEventListener('click', e => { const h = e.target.closest('.sh'); if (h && !e.target.closest('a')) h.parentNode.classList.toggle('open'); });
     if (focus) {
       const s = document.getElementById(focus);
@@ -123,6 +119,7 @@ window.News = (function () {
         ${s.credence ? `<h4>Who stands behind it</h4><p>${esc(s.credence)}</p>` : ''}
         ${s.evidence ? `<h4>The evidence</h4><p>${esc(s.evidence)}</p>` : ''}
         ${(s.for || []).length || (s.against || []).length ? `<div class="fa"><div class="f"><h4>For</h4><ul>${(s.for || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="a"><h4>Against</h4><ul>${(s.against || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
+        ${window.Bets && Bets.relatedHTML ? Bets.relatedHTML(s.t, 3) : ''}
         ${(s.b || []).length ? `<h4>Related beliefs and actions</h4><div class="srcs">${s.b.map(blink).join('')}</div>` : ''}
         ${(s.src || []).length ? `<h4>Sources</h4><div class="srcs">${s.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>` : ''}
         ${s.g && gk ? `<div class="links" style="margin-top:12px"><a class="ic gold" href="${gk(s.g)}" target="_blank" rel="noopener">${esc(s.g.replace(/_/g, ' '))} on Grokipedia ↗</a></div>` : ''}
@@ -134,11 +131,13 @@ window.News = (function () {
     if (prompt == null) { el.innerHTML = '<div class="loading">Loading…</div>'; fetch('prompts/monthly-update.md').then(r => r.text()).then(t => { prompt = t; renderHow(); }).catch(() => { prompt = ''; renderHow(); }); return; }
     const part = (a, b) => { const i = prompt.indexOf(a); if (i < 0) return ''; const j = b ? prompt.indexOf(b, i + a.length) : -1; return prompt.slice(i + a.length, j < 0 ? undefined : j).trim(); };
     const body = part('## The prompt', '---').split('\n').map(l => l.replace(/^> ?/, '')).join('\n').trim();
+    const model = ((prompt.match(/\*\*Model[^*]*\*\*\s*([^\n]+)/) || [])[1] || '').replace(/`/g, '');
     const fmtBlock = (part('## The format of a month').match(/```json\n([\s\S]*?)```/) || [])[1] || '';
     el.innerHTML = `<div class="pg">
       <div class="crumb"><a href="#news">Current events</a><span>›</span><span>How it is made</span></div>
       <h1>The monthly prompt</h1>
-      <p class="note">Used for every month. Run it in Claude Code inside this repository, with <code>{MONTH}</code> replaced by the month just ended (e.g. <code>2026-11</code>).</p>
+      <p class="note">Run it in Claude Code inside this repository, with <code>{MONTH}</code> replaced by the month just ended.</p>
+      ${model ? `<p class="note"><b>Model:</b> ${esc(model)}</p>` : ''}
       <div class="btns" style="margin:14px 0 10px"><button class="btn" id="cpp">Copy the prompt</button><a class="btn g" href="prompts/monthly-update.md" target="_blank" rel="noopener">Open the file</a></div>
       <div class="prompt" id="ptext">${esc(body || prompt)}</div>
       ${fmtBlock ? `<h2>The format each month is saved in</h2><div class="prompt">${esc(fmtBlock)}</div>` : ''}

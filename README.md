@@ -1,27 +1,20 @@
 # knowledge
 
-A globe you can spin through all of time, and the questions that matter most, each with an honest number, and every number connected to the others.
+A free, minimal everything app: the world now, all of time, what is likely true, what to do about it, and your own day, in one place. Made by Sean Ryan Hoffman.
 
-**Live site:** https://seanhoff561.github.io/knowledge/
+**Live site:** https://seanhoff561.github.io/knowledge/ (computers open on Explore, phones on Personal)
 
-Six parts:
+- **Explore**
+  - **Current** (the home page): a 3D Earth from NASA imagery and elevation data. Lenses: terrain, wealth, population, democracy and regime type, war and violence, life expectancy, inequality, corruption, press freedom, military spending, emissions, age, fertility, alliances and UN voting. Click any country for its leaders, government, figures, rankings, cities, landmarks with photos, news and related betting markets. The side panel has this month's events, markets and the biggest open questions.
+  - **Universe**: the globe and a time bar from before the Big Bang to the far future, with 175 moments, drifting continents and the life of each era. Click the date to travel to any time.
+  - **Graph**: about 4,500 linked Grokipedia topics.
+- **Personal**: Today, Next steps, Calendar, Alarms, Lists, Inbox & notes, Flashcards (FSRS, the scheduler Anki uses), Tracking, your own numbers, and guides: Agent (set up an always-on AI assistant with a brief built from your data), What to get, Money, AI models, Automations, Passwords & security. Share your contact as a link that adds you to someone's People, with your birthday on their calendar.
+- **Predictions**: 238 beliefs and 159 actions, each with a probability, evidence and logical links, plus the largest betting markets (Polymarket, Kalshi, Manifold). Each has Yours, Index, Line, Graph and Info.
+- **People**: your contacts, and about 290 of the most influential people alive in their own tab.
+- **Markets**: indices, bonds, currencies, commodities, crypto, the largest companies and US sectors, with 1-day to 1-year changes.
+- **Current events**: each month's most important stories as checkable claims with a chance of being true, sources and related markets.
 
-- **Explore** (the home page): a globe of Earth with a time bar along the bottom, from before the Big Bang to the end of the universe. Drag to spin it, scroll or pinch to zoom out to the Moon, the Solar System, nearby stars, the Milky Way, the Local Group and the whole observable universe. As time moves, everything changes with it: the continents drift (real plate reconstructions for the last billion years), ice ages come and go, the Moon was closer and days were shorter, the Sun brightens and later swells, the galaxy turns, and the universe expands. 175 moments in time each have a short explanation, places on the map you can click (each opens Grokipedia), the animals and plants alive then, and the beliefs most worth weighing at that point, with their probabilities. Early on it is about cosmology and the origin of life; later about evolution, then history and technology; at today, the biggest forecasts; and past today, predictions for the future.
-- **Beliefs**: 238 statements across 13 categories (reality, mind, religion, cosmos, Earth, history, health, ethics, living well, economics, politics, psychology, the future). Each has a probability of being true, a short explanation, evidence for and against, sources, and links to the beliefs it rests on, implies, or rules out. The logical links are checked so the numbers stay consistent.
-- **Acting**: 159 actions for everyday life, each with a probability that it helps, how-to steps, evidence, exceptions, and links to the beliefs it rests on. Organized into sections: Metacognition, Behavior, Organization (with a priority ladder), Schedule (daily, weekly, monthly, yearly, plus automation and money order), and Places, poverty, and upbringing (step-by-step paths from 14 common situations).
-
-- **Current events**: one page per month. The most impactful stories across every area, each as a checkable claim with how many people believe it, who stands behind it, the evidence, the best arguments on both sides and a percentage true. Then: which beliefs, actions and timeline moments the month changed (old and new numbers, and why), the most cost-effective charities per cause with donation links, and the best AI model for each job. Months are weighted by importance (0–100), so the ones that mattered most stand out in the archive. Every month is made with one published prompt, [`prompts/monthly-update.md`](prompts/monthly-update.md).
-- **People**: the most influential people alive today (about 290, from Wikipedia and Wikidata, with their official accounts), plus anyone you add. Keep phone numbers, emails, birthdays, social accounts and notes; call, text or save a contact card; star, hide, delete; sort by influence, name, field, recently added or edited, next birthday or age.
-- **Personal**: Today (one dashboard for everything), Calendar with reminders, Alarms, Lists (shopping, to-do and your own), Inbox & notes, Flashcards (spaced repetition, including cards made from the site's beliefs), Tracking (habits and numbers with 30-day charts), Beliefs & actions (your own numbers, checked for contradictions, including between beliefs and actions), Money (general evidence-based guidance and a fee calculator), AI models, Automations and Passwords & security checklists, and Account & app.
-
-Each of Beliefs and Acting has an Introduction, Index (sort and filter), Graph, Line, and Yours (enter your own numbers and see where you disagree or contradict yourself).
-
-Every article shows its number as a frequency too ("about 1 in 10"), and the introduction and Metacognition page explain what percentages mean, with a converter. Blue links go to other beliefs and actions; gold links open the [Grokipedia](https://grokipedia.com) article on a person, place, thing or idea mentioned in the text (the first mention on each page).
-
-  - **Find a place** (top right of the globe): search any place on Earth (OpenStreetMap), see it on the globe (where it was at the time shown, using the plate model), open it in Google Maps or on Grokipedia, and add it as a pin. Pins are kept in your browser.
-  - **Graph**: switch from Globe to Graph to see about 4,500 important topics on Grokipedia as a web of points: people, technology, science, life, places, history, ideas, society and the arts. Each point's size shows how many of the others its page links to, and lines are the links. Zoom and drag to explore, click a point for its connections, highlight categories to see the links between them (say people and technology), and arrange it by time. The time bar filters it by era: topics from the time shown light up, earlier ones stay grey, and later ones are hidden, so the web grows as you move forward.
-
-The search box at the top finds moments in time, beliefs, actions, people, current events, topics in the graph, and pages on Grokipedia. The look follows Grokipedia: dark, a serif for headings, pill-shaped controls.
+Double-click any word for its definition and a translation; hover a gold link for a picture and summary. The search box (or `/`) finds anything.
 
 ## Your data, accounts and the app
 
@@ -62,7 +55,11 @@ The site is an installable web app (it has a manifest and an offline service wor
 - `store.js` — saving on the device, backup files, and sync with Supabase; `config.js` — the Supabase project to sync with
 - `people.js`, `data/people.json` — the People section and its starting list, built by `python tools/build_people.py` from Wikipedia and Wikidata
 - `news.js`, `data/news/YYYY-MM.json`, `data/news/index.json` — Current events: one file per month (format in `prompts/monthly-update.md`), and the list of months that `build.py` writes after checking each one
-- `personal.js` — the Personal section; `sections.css` — styles for Current events, People and Personal
+- `personal.js` — the Personal section; `sections.css` — styles for every section except Beliefs and Acting
+- `current.js` — Explore → Current; `data/countries.json` (`tools/build_countries.py`, Wikidata and World Bank), `data/geo/countries.json` (outlines), `data/lenses.json` (`tools/build_lenses.py`), `data/places.json` (cities and landmarks, `tools/build_places.py`), `data/tex/` (NASA Blue Marble and SRTM elevation textures)
+- `markets.js` — Markets and betting markets; `tools/fetch_live.py` fetches them and `.github/workflows/live-data.yml` runs it every 30 minutes, publishing to the `data` branch (GitHub pauses scheduled workflows after 60 days without a commit; push anything, or run the workflow by hand, to restart it). `data/live/` is the fallback copy
+- `lookup.js` — the dictionary and picture cards (dictionaryapi.dev, MyMemory, Wikipedia)
+- `data/agent.json`, `data/recs.json` — the Agent and What to get guides, with their sources and dates
 - `manifest.webmanifest`, `sw.js`, `icons/` — the installable app
 - `prompts/monthly-update.md` — the exact monthly prompt
 - `build.py` — merges the skeleton and prose into `data/beliefs.json`, and the timeline into `data/time.json`
