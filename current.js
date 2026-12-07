@@ -197,6 +197,39 @@ window.Current = (function () {
     if (hov && hov !== sel) { const f = GEO.find(x => x.id === hov); if (f) { ctx.beginPath(); path(f); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1; ctx.stroke(); } }
     if (sel) { const f = GEO.find(x => x.id === sel); if (f) { ctx.beginPath(); path(f); ctx.strokeStyle = '#e2c27a'; ctx.lineWidth = 1.6; ctx.stroke(); } }
     drawPlaces(R);
+    drawPins();
+  }
+  /* ---------- a place you searched for, and your saved pins (shared with Universe, kept in this browser) ---------- */
+  const PKEY = 'knowledge.pins.v1';
+  const myPins = () => { try { return JSON.parse(localStorage.getItem(PKEY)) || []; } catch (e) { return []; } };
+  let spot = null;
+  function drawPins() {
+    const list = myPins().slice(); if (spot && !list.some(u => u.id === spot.id)) list.push(spot);
+    for (const u of list) {
+      if (!u.ll || !visibleLL(u.ll)) continue;
+      const [x, y] = proj(u.ll), on = spot && u.id === spot.id;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x - 7, y - 9, x - 6, y - 18, x, y - 18); ctx.bezierCurveTo(x + 6, y - 18, x + 7, y - 9, x, y); ctx.closePath();
+      ctx.fillStyle = on ? '#e87650' : '#c9a14a'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y - 12, 2.3, 0, 7); ctx.fillStyle = '#111'; ctx.fill();
+      marks.push({x, y: y - 10, r: 10, kind: 'pin', d: u});
+      if (on || k > 3) { ctx.font = '500 12px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(u.n, x + 9, y - 12); ctx.fillStyle = '#fff'; ctx.fillText(u.n, x + 9, y - 12); }
+    }
+  }
+  function pinCard(u) {
+    const c = document.getElementById('ccard'); if (!c) return;
+    const saved = myPins().some(x => x.id === u.id), [lo, la] = u.ll;
+    c.innerHTML = `<button class="ib" data-cc="x" aria-label="Close">×</button><div class="pn">${esc(u.n)}</div><p>${esc(u.a || '')}</p>
+      <div class="plinks"><a class="xgk" href="${gk(u.wp ? u.wp.replace(/^[a-z]+:/, '') : u.n)}" target="_blank" rel="noopener">Grokipedia ↗</a><a class="glk" href="https://www.google.com/maps/search/?api=1&query=${la},${lo}" target="_blank" rel="noopener">Google Maps ↗</a>
+      <button class="ic" data-cpin="${esc(u.id)}">${saved ? 'Remove pin' : 'Save pin'}</button></div>`;
+    c.hidden = false;
+  }
+  function place(u) {
+    spot = u; spin = false;
+    load().then(() => {
+      const f = GEO && GEO.find(g => { const [[a, b], [c2, d]] = g.b; if (u.ll[1] < b - .5 || u.ll[1] > d + .5) return false; return d3.geoContains(g, u.ll); });
+      if (f) { sel = f.id; renderPanel(); renderLegend(); }
+      flyTo(u.ll, Math.max(k, 6)); pinCard(u); kick();
+    });
   }
   const GEO_LINES = true;
   let marks = [];
@@ -302,6 +335,7 @@ window.Current = (function () {
     ovc.style.cursor = h && (h.iso || h.mark) ? 'pointer' : 'grab';
     if (id !== hov) { hov = id; kick(); }
     if (e.pointerType !== 'mouse') return;
+    if (h && h.mark && h.mark.kind === 'pin') { tip(e, `<div class="tt">${esc(h.mark.d.n)}</div><div class="tm">Pin</div>`); return; }
     if (h && h.mark) { const m = h.mark; tip(e, `<div class="tt">${esc(m.d[0])}</div><div class="tm">${m.kind === 'city' ? (m.d[3] ? fmtPop(m.d[3]) + ' people' : 'City') + (m.d[5] ? ' · capital' : '') : m.kind === 'peak' ? 'Highest point · ' + Math.round(m.d[3]).toLocaleString() + ' m' : esc(m.d[6] || '')}</div>`); return; }
     if (h && h.iso && C && C.c[h.iso]) { const c = C.c[h.iso], L = curLens(); const v = L.v ? L.v[h.iso] : null;
       tip(e, `<div class="tt">${esc(c.n)}</div>${L.v ? `<div class="tm">${esc(L.n)}: ${L.id === 'blocs' ? esc(blocsOf(h.iso).map(b => b.n).join(', ') || 'none') : fmtV(L, v)}</div>` : ''}`); }
@@ -311,7 +345,7 @@ window.Current = (function () {
   const hideTip = () => { const t = document.getElementById('ctip'); if (t) t.hidden = true; };
   function click(e) {
     const h = hit(e);
-    if (h && h.mark) { markCard(h.mark); return; }
+    if (h && h.mark) { if (h.mark.kind === 'pin') pinCard(h.mark.d); else markCard(h.mark); return; }
     closeCard();
     if (h && h.iso) select(h.iso, true);
     else if (sel) { sel = null; renderPanel(); renderLegend(); kick(); }
@@ -446,6 +480,14 @@ window.Current = (function () {
       const lz = e.target.closest('[data-lens]'); if (lz) { e.preventDefault(); setLens(lz.dataset.lens); return; }
       if (e.target.closest('[data-cback]')) { sel = null; renderPanel(); renderLegend(); closeCard(); flyTo([-rot[0], -rot[1]], 1); return; }
       if (e.target.closest('[data-cc]')) { closeCard(); return; }
+      const pb = e.target.closest('[data-cpin]'); if (pb) {
+        let L = myPins(); const id = pb.dataset.cpin, u = L.find(x => x.id === id) || (spot && spot.id === id ? spot : null);
+        const had = L.some(x => x.id === id);
+        if (had) { L = L.filter(x => x.id !== id); if (spot && spot.id === id) spot = null; } else if (u) L.push({id: u.id, n: u.n, a: u.a || '', ll: u.ll, wp: u.wp || null});
+        try { localStorage.setItem(PKEY, JSON.stringify(L)); } catch (er) {}
+        if (had) closeCard(); else if (u) pinCard(u);
+        kick(); return;
+      }
       const fl = e.target.closest('[data-cfly]'); if (fl) { e.preventDefault(); const [a, b] = fl.dataset.cfly.split(',').map(Number); flyTo([a, b], Math.max(k, 6)); return; }
       if (e.target.closest('.cpanel .ch') && innerWidth <= 760) root.querySelector('#cpanel').classList.toggle('open');
     });
@@ -480,6 +522,7 @@ window.Current = (function () {
     show() { shown = true; if (root) { resize(); renderPanel(); } kick(); },
     hide() { shown = false; hideTip(); closeCard(); },
     select: iso => { load().then(() => select(iso, true)); },
+    place,
     lens: id => setLens(id),
     refresh: () => { if (!sel) renderPanel(); }
   };

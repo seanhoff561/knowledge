@@ -277,7 +277,8 @@ function build() {
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
   <aside class="xside" id="xside"></aside>
-  <div class="xbot"><form class="xwhen" id="xwhen" hidden><input id="xwq" placeholder="1969 · 3000 BC · 65 million years ago · in 1 billion years" autocomplete="off" aria-label="Go to a time"><button class="btn">Go</button><div class="xwq" id="xwerr"></div></form><div class="xlife" id="xlife"></div></div>
+  <form class="xwhen" id="xwhen"><input id="xwq" type="search" placeholder="Find a time: 1969, 3000 BC, 65 million years ago" autocomplete="off" enterkeyhint="go" aria-label="Go to a time"><div class="xwq" id="xwerr"></div></form>
+  <div class="xlife" id="xlife"></div>
   <div class="xzoom" id="xzoom">${ZOOMS.map(([n, z], i) => `<button data-z="${z}" title="Zoom to ${n.toLowerCase()}"><i></i><span>${n}</span></button>`).join('')}</div>
   <div class="xhint" id="xhint">Drag to spin · ${matchMedia('(pointer:coarse)').matches ? 'pinch' : 'scroll'} to zoom out to the stars · move the time bar</div>
   <div class="xnote" id="xnote"></div>
@@ -308,7 +309,7 @@ function build() {
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-stop]'); if (a) { e.preventDefault(); X.goStop(a.dataset.stop); }
     const p = e.target.closest('[data-pin]'); if (p) { e.preventDefault(); focusPin(+p.dataset.pin); }
-    const xm = e.target.closest('a[data-xm]'); if (xm && xm.dataset.xm === 'globe' && cur) { e.preventDefault(); location.hash = cur.id; }
+    const xm = e.target.closest('a[data-xm]'); if (xm && xm.dataset.xm === 'globe') { e.preventDefault(); if (xmode === 'globe') X.goFirst(); else location.hash = 'universe'; }
     if (xm && xm.dataset.xm === 'current') { e.preventDefault(); if (location.hash !== '#explore') location.hash = 'explore'; else X.setMode('current'); }
     const z = e.target.closest('[data-zoomto]'); if (z) { e.preventDefault(); zlTarget = +z.dataset.zoomto; kick(); }
     if (!e.target.closest('#xpop') && !e.target.closest('canvas') && !e.target.closest('#xplace')) hidePop();
@@ -432,16 +433,18 @@ function parseWhen(q) {
 }
 function bindWhen() {
   const f = document.getElementById('xwhen'), q = document.getElementById('xwq'), err = document.getElementById('xwerr');
-  document.getElementById('xhd').addEventListener('pointerdown', e => { e.stopPropagation(); f.hidden = !f.hidden; err.textContent = ''; if (!f.hidden) { q.value = ''; q.focus(); } });
+  // clicking the date on the time bar jumps to the time search
+  document.getElementById('xhd').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); err.textContent = ''; q.value = ''; q.focus(); });
+  q.addEventListener('input', () => { err.textContent = ''; });
   f.addEventListener('submit', e => {
     e.preventDefault();
     const t = parseWhen(q.value);
     if (!t) { err.textContent = 'Try 1969, 3000 BC, 65 million years ago or in 1 billion years'; return; }
-    f.hidden = true; posTarget = null; targetStop = null;
+    q.value = ''; q.blur(); posTarget = null; targetStop = null;
     const p = posOf(t.tb != null ? {tb: t.tb} : {T: t.T, tb: t.T + AGE});
     animatePos(p); interacted();
   });
-  q.addEventListener('keydown', e => { if (e.key === 'Escape') f.hidden = true; });
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; err.textContent = ''; q.blur(); } });
 }
 
 /* ---------------- the current moment ---------------- */
@@ -698,7 +701,7 @@ function bindPlace() {
   const q = document.getElementById('xpq'), box = document.getElementById('xpres');
   let sel = 0, res = [], ctl = null;
   const show = html => { box.innerHTML = html; box.hidden = !html; };
-  const mine = () => UPINS.length ? `<div class="h">Your pins</div>${UPINS.map(u => `<a href="#" data-up="${K.esc(u.id)}"><b>${K.esc(u.n)}</b><span>${K.esc(u.a || '')}</span></a>`).join('')}` : '<div class="none">Type a place and press Enter. Pins you add are kept in this browser.</div>';
+  const mine = () => (UPINS = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || []; } catch (e) { return []; } })()).length ? `<div class="h">Your pins</div>${UPINS.map(u => `<a href="#" data-up="${K.esc(u.id)}"><b>${K.esc(u.n)}</b><span>${K.esc(u.a || '')}</span></a>`).join('')}` : '<div class="none">Type a place and press Enter. Pins you add are kept in this browser.</div>';
   q.addEventListener('focus', () => { if (!q.value.trim()) show(mine()); else if (res.length && q.dataset.done === q.value) box.hidden = false; });
   q.addEventListener('input', () => { if (!q.value.trim()) show(mine()); else if (!res.length) show('<div class="none">Press Enter to search</div>'); });
   q.addEventListener('keydown', e => {
@@ -725,7 +728,7 @@ function bindPlace() {
     const p = a.dataset.pr != null ? res[+a.dataset.pr] : UPINS.find(u => u.id === a.dataset.up);
     if (!p) return;
     box.hidden = true; q.value = ''; res = []; q.blur();
-    pickPlace(p);
+    if (xmode === 'current' && window.Current && Current.place) Current.place(p); else pickPlace(p);
   });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#xplace')) box.hidden = true; });
 }
