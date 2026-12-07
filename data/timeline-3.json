@@ -325,7 +325,8 @@
      -25.92
     ],
     "k": "life",
-    "d": "Home of Homo naledi, a small-brained species alive 335,000 to 236,000 years ago."
+    "d": "Home of Homo naledi, a small-brained species alive 335,000 to 236,000 years ago.",
+    "off": 1
    }
   ],
   "b": [
@@ -585,7 +586,8 @@
      51.32
     ],
     "k": "tech",
-    "d": "Svante Pääbo's lab in Leipzig, which sequenced the Neanderthal and Denisovan genomes."
+    "d": "Svante Pääbo's lab in Leipzig, which sequenced the Neanderthal and Denisovan genomes.",
+    "off": 1
    }
   ],
   "b": [
@@ -1139,7 +1141,8 @@
      53.69
     ],
     "k": "idea",
-    "d": "Irish passage tomb, about 3200 BCE, lit by the midwinter sunrise."
+    "d": "Irish passage tomb, about 3200 BCE, lit by the midwinter sunrise.",
+    "off": 1
    }
   ],
   "b": [
@@ -1182,7 +1185,8 @@
      -9.47
     ],
     "k": "place",
-    "d": "Plaza perhaps 5,500 years old, one of the oldest monuments in the Americas."
+    "d": "Plaza perhaps 5,500 years old, one of the oldest monuments in the Americas.",
+    "off": 1
    }
   ],
   "b": [
@@ -1802,7 +1806,8 @@
      34.38
     ],
     "k": "place",
-    "d": "Clay army of Qin Shi Huang, who first unified China in 221 BCE."
+    "d": "Clay army of Qin Shi Huang, who first unified China in 221 BCE.",
+    "off": 1
    },
    {
     "n": "Yumen Pass",
@@ -1919,7 +1924,8 @@
      17.75
     ],
     "k": "place",
-    "d": "Earlier Olmec centre, about 1200–900 BCE, known for colossal stone heads."
+    "d": "Earlier Olmec centre, about 1200–900 BCE, known for colossal stone heads.",
+    "off": 1
    }
   ],
   "b": [
@@ -1963,7 +1969,8 @@
      52.45
     ],
     "k": "idea",
-    "d": "Parchment radiocarbon-dated to 568–645 CE, among the oldest Quran fragments."
+    "d": "Parchment radiocarbon-dated to 568–645 CE, among the oldest Quran fragments.",
+    "off": 1
    },
    {
     "n": "Dome of the Rock",
@@ -2179,7 +2186,8 @@
      21.17
     ],
     "k": "place",
-    "d": "Contemporary Burmese capital with over 2,000 surviving temples."
+    "d": "Contemporary Burmese capital with over 2,000 surviving temples.",
+    "off": 1
    },
    {
     "n": "Borobudur",
@@ -2189,7 +2197,8 @@
      -7.61
     ],
     "k": "idea",
-    "d": "Javanese Buddhist monument built around 800 CE."
+    "d": "Javanese Buddhist monument built around 800 CE.",
+    "off": 1
    }
   ],
   "b": [
@@ -2505,7 +2514,7 @@
   "d": "In Mainz, Johannes Gutenberg combined metal movable type, oil-based ink and a screw press; his Bible, about 180 copies, was finished around 1455. By 1500 presses were working in over 250 European towns and had printed roughly 20 million books. Cheap print spread literacy, science and propaganda, and later carried the Protestant Reformation. Korea had printed with metal type in 1377.",
   "pins": [
    {
-    "n": "Gutenberg Museum",
+    "n": "Mainz (Gutenberg Museum)",
     "g": "Gutenberg_Museum",
     "ll": [
      8.28,
@@ -2532,7 +2541,8 @@
      36.65
     ],
     "k": "idea",
-    "d": "Printed with metal type at Heungdeok Temple in 1377, the oldest such book surviving."
+    "d": "Printed with metal type at Heungdeok Temple in 1377, the oldest such book surviving.",
+    "off": 1
    }
   ],
   "b": [
@@ -2586,7 +2596,8 @@
      38.66
     ],
     "k": "place",
-    "d": "Mississippian city near St. Louis, largest north of Mexico around 1100, abandoned by 1400."
+    "d": "Mississippian city near St. Louis, largest north of Mexico around 1100, abandoned by 1400.",
+    "off": 1
    }
   ],
   "b": [

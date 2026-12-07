@@ -14,7 +14,8 @@ const SY = 3.15576e7;               // seconds per year
 const LY = 9.4607e12;               // km per light year
 const AU = 1.496e8;                 // km
 const RE = 6371, RSUN = 695700;     // km
-const NOW = 2026;
+const BASE = 2026;                  // the year that 'ahead' in data/time.json counts from
+const NOW = Math.max(BASE, (d => d.getFullYear() + (d - new Date(d.getFullYear(), 0, 1)) / 3.15576e10)(new Date()));   // this moment, as a year
 
 /* ---------------- time: slider position <-> time ----------------
    The bar is piecewise logarithmic so every era gets room:
@@ -49,7 +50,8 @@ function timeAt(p) {            // returns {pre, tb, T}
   else T = Math.pow(10, 11 + (p - P[5]) / (1 - P[5]) * 90);
   return {tb: T + AGE, T};
 }
-const stopTime = s => s.pre ? {pre: true} : s.bb != null ? {tb: s.bb / SY} : s.ago != null ? {T: -s.ago} : s.yr != null ? {T: s.yr - NOW} : {T: s.ahead};
+const stopTime = s => s.pre ? {pre: true} : s.bb != null ? {tb: s.bb / SY} : s.ago != null ? {T: -s.ago} : s.id === 't-m-now' ? {T: 0}                  // 'Where we are now' is always today, after everything that has happened
+  : s.yr != null ? {T: Math.min((s.yr < 0 ? s.yr + 1 : s.yr) - NOW, -0.004)} : {T: s.ahead < 1000 ? BASE + s.ahead - NOW : s.ahead};
 
 /* ---------------- formatting ---------------- */
 const sup = n => String(n).replace(/-/g, '−').replace(/[0-9−]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || '⁻');
@@ -76,11 +78,12 @@ function dateLabel(t) {
   }
   const T = t.T;
   if (T < -15000) return num(-T) + ' years ago';
-  if (T <= 0.5) { const y = Math.round(NOW + T); return y >= NOW ? 'Today' : y <= 0 ? (1 - y).toLocaleString('en-US') + ' BCE' : y < 1000 ? y + ' CE' : String(y); }
-  if (T < 1000) return String(Math.round(NOW + T));
+  if (Math.abs(T) < 0.02) return 'Today';
+  if (T <= 0.5) { const y = Math.floor(NOW + T + 1e-4); return y <= 0 ? (1 - y).toLocaleString('en-US') + ' BCE' : y < 1000 ? y + ' CE' : String(y); }
+  if (T < 1000) return String(Math.floor(NOW + T + 1e-4));
   return 'In ' + num(T) + ' years';
 }
-const stopDate = s => s.pre ? 'Before the Big Bang' : dateLabel(stopTime(s).tb != null && s.bb != null ? stopTime(s) : (() => { const t = stopTime(s); return t.T != null ? {T: t.T, tb: t.T + AGE} : t; })());
+const stopDate = s => s.pre ? 'Before the Big Bang' : s.id === 't-m-now' ? 'Today' : s.yr >= 1000 ? String(Math.floor(s.yr)) : dateLabel(stopTime(s).tb != null && s.bb != null ? stopTime(s) : (() => { const t = stopTime(s); return t.T != null ? {T: t.T, tb: t.T + AGE} : t; })());
 
 /* ---------------- physics and history ---------------- */
 const H0INV = 14.43e9, OL = 0.689, OM = 0.311, TEQ = 51000;
@@ -122,13 +125,15 @@ const STARS = [ // nearby stars: distance ly, galactic longitude deg, name, Grok
 /* ---------------- state ---------------- */
 let STOPS = [], SBYID = {}, LIFE = [], SLICES = [], cur = null;
 let pos = 0.79, posTarget = null, posFrom = 0, posT0 = 0, targetStop = null, playing = false, playTimer = null;
-let zl = 3.93, zlTarget = 3.93;
+let zl = 3.9, zlTarget = 3.9;
 let rot = [-20, -12], rotTarget = null, autoSpin = true, lastInteract = 0;
 const COAST = {}, LOADING = {};
 let BORDERS = null;
-let canvas, ctx, W = 0, H = 0, DPR = 1, proj, path, raf = 0, dirty = true;
+let canvas, ctx, VH = 0, CY = 0, W = 0, H = 0, DPR = 1, proj, path, raf = 0, dirty = true;
 let pinHits = [], bodyHits = [], hoverPin = null;
-const ZOOMS = [['Earth', 3.93], ['Moon', 5.75], ['Solar system', 9.35], ['Nearby stars', 14.3], ['Galaxy', 17.95], ['Local Group', 19.9], ['Universe', 23.75]];
+let GDPR = 1, uview = 'sat';        // the modern globe: 'sat' (satellite) or 'terr' (coloured territories)
+try { if (JSON.parse(localStorage.getItem('knowledge.uview')) === 'terr') uview = 'terr'; } catch (e) {}
+const ZOOMS = [['Earth', 3.9], ['Moon', 5.75], ['Solar system', 9.35], ['Nearby stars', 14.3], ['Galaxy', 17.95], ['Local Group', 19.9], ['Universe', 23.75]];
 const ZMIN = 2.7, ZMAX = 24.2;
 
 /* ---------------- seeded randomness ---------------- */
@@ -175,15 +180,15 @@ function earthState(t) {
   const T = t.T;
   if (t.pre || T < -4.5405e9) return {exists: false};
   if (T > 7.59e9) return {exists: false, gone: true};
-  const s = {exists: true, ocean: '#17191c', land: '#3d3f43', edge: '#77797d', rim: 'rgba(200,215,235,.35)', ice: [], snow: false, lava: 0, schematic: false, slice: null, borders: false};
-  if (T < -4.4e9) { s.ocean = '#2a120c'; s.land = '#2a120c'; s.edge = '#2a120c'; s.lava = 1; s.rim = 'rgba(255,140,80,.45)'; s.label = 'Molten surface'; return s; }
-  if (T < -2.45e9) { s.rim = 'rgba(230,150,80,.42)'; s.ocean = T < -4.0e9 ? '#1b1a1a' : '#172019'; }   // hazy, oxygen-poor sky
-  const ma = -T / 1e6;
+  const s = {exists: true, ocean: '#10273b', land: T < -4.2e8 ? '#86705a' : '#66704a', edge: '#b9bba4', rim: 'rgba(200,215,235,.35)', ice: [], snow: false, lava: 0, schematic: false, slice: null, borders: false};
+  if (T < -4.42e9) { s.ocean = '#2a120c'; s.land = '#2a120c'; s.edge = '#2a120c'; s.lava = 1; s.rim = 'rgba(255,140,80,.45)'; s.label = 'Molten surface'; return s; }
+  if (T < -2.45e9) { s.rim = 'rgba(230,150,80,.42)'; s.ocean = T < -4.0e9 ? '#232a2c' : '#1b3a35'; }   // hazy, oxygen-poor sky
+  const ma = +(-T / 1e6).toPrecision(6);   // rounded, so that a moment halfway between two maps always gets the same one
   if (T > 0) {
     if (T < 5e7) { s.slice = 0; s.borders = T < 300; }
     else if (T < 1.5e9) { s.schematic = 'future'; }
     else { s.schematic = 'future'; s.ocean = '#3a2e24'; s.land = '#5a4535'; s.edge = '#6b5444'; s.rim = 'rgba(240,170,110,.35)'; s.label = 'Oceans gone'; }
-    if (T > 6e8 && T < 1.5e9) { s.ocean = '#202324'; }
+    if (T > 6e8 && T < 1.5e9) { s.ocean = '#16293a'; }
     if (T > 5e9) { s.ocean = '#4a2418'; s.land = '#6b3322'; s.edge = '#6b3322'; s.rim = 'rgba(255,120,60,.5)'; s.label = 'Scorched by the red giant Sun'; }
   } else if (ma < 2.5) { s.slice = 0; s.borders = T > -40; }
   else if (ma <= 1025) { s.slice = SLICES.reduce((b, x) => Math.abs(x - ma) < Math.abs(b - ma) ? x : b, SLICES[0]); }
@@ -254,7 +259,7 @@ X.init = function (helpers) {
     if (wantFirst) { wantFirst = false; pendingStop = null; X.goStop(STOPS[0].id, true); }
     else if (pendingStop) { const id = pendingStop; pendingStop = null; X.goStop(id, true); }
     else if (cur == null) { const today = STOPS.filter(s => s.pos <= 0.8001).pop(); setPos(today ? today.pos : 0.8); }
-    if (built) { buildBar(); update(true); }
+    if (built) { setCat(cat); update(true); }
   }).catch(e => { console.error(e); });
   fetch('data/geo/borders.json').then(r => r.json()).then(j => { BORDERS = {type: 'MultiLineString', coordinates: j.map(f => { const l = []; for (let i = 0; i < f.length; i += 2) l.push([f[i], f[i + 1]]); return l; })}; dirty = true; }).catch(() => {});
 };
@@ -271,25 +276,27 @@ function build() {
   buildScenery();
   const root = document.getElementById('v-explore');
   root.innerHTML = `
+  <canvas id="xgl" aria-hidden="true"></canvas>
   <canvas id="xc" aria-label="Globe and sky. Drag to spin, scroll or pinch to zoom."></canvas>
   <div class="kg" id="kg" hidden></div>
   <div class="cur" id="cur"></div>
   <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a></div>
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
-  <aside class="xside" id="xside"></aside>
+  <div class="xright"><aside class="xside" id="xside"></aside><aside class="xppl" id="xppl" hidden></aside><aside class="xppl xlife" id="xlife" hidden></aside></div>
   <form class="xwhen" id="xwhen"><input id="xwq" type="search" placeholder="Find a time: 1969, 3000 BC, 65 million years ago" autocomplete="off" enterkeyhint="go" aria-label="Go to a time"><div class="xwq" id="xwerr"></div></form>
-  <div class="xlife" id="xlife"></div>
-  <div class="xzoom" id="xzoom">${ZOOMS.map(([n, z], i) => `<button data-z="${z}" title="Zoom to ${n.toLowerCase()}"><i></i><span>${n}</span></button>`).join('')}</div>
+  <div class="xctls"><div class="xzoom" id="xzoom" role="group" aria-label="Map scale">${ZOOMS.map(([n, z]) => `<button data-z="${z}" title="${n}" aria-label="${n}"><i></i><span>${n}</span></button>`).join('')}</div>
+  <div class="xview" id="xview" hidden><button data-uv="sat">Satellite</button><button data-uv="terr">Territories</button></div></div>
+  <div class="xvn" id="xvn"></div>
   <div class="xhint" id="xhint">Drag to spin · ${matchMedia('(pointer:coarse)').matches ? 'pinch' : 'scroll'} to zoom out to the stars · move the time bar</div>
   <div class="xnote" id="xnote"></div>
-  <div class="xbar">
-    <div class="xctl">
-      <button id="xprev" title="Previous moment (←)" aria-label="Previous">‹</button>
-      <button id="xnext" title="Next moment (→)" aria-label="Next">›</button>
+  <div class="xbar" id="xbar">
+    <div class="xrow">
+      <div class="xctl"><button id="xprev" title="Previous moment (←)" aria-label="Previous moment">‹</button><button class="xhd" id="xhd" title="Type a time"></button><button id="xnext" title="Next moment (→)" aria-label="Next moment">›</button></div>
+      <div class="xcats" id="xcats" role="tablist" aria-label="Part of time"></div>
+      <button class="xsrc" id="xsrc" title="Sources and credits">Sources</button>
     </div>
-    <div class="xtrack" id="xtrack"><div class="xbands" id="xbands"></div><div class="xticks" id="xticks"></div><div class="xhandle" id="xhandle"><span id="xhd"></span></div></div>
-    <button class="xsrc" id="xsrc" title="Sources and credits">Sources</button>
+    <div class="xtrack" id="xtrack"><div class="xev" id="xev"></div><div class="xbands" id="xbands"></div><div class="xhandle" id="xhandle"></div></div>
   </div>
   <div class="xpop" id="xpop" hidden></div>
   <div class="xcred" id="xcred" hidden></div>`;
@@ -306,6 +313,7 @@ function build() {
   root.querySelector('#xprev').addEventListener('click', () => step(-1));
   root.querySelector('#xnext').addEventListener('click', () => step(1));
   bindWhen();
+  root.querySelector('#xview').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; uview = b.dataset.uv; try { localStorage.setItem('knowledge.uview', JSON.stringify(uview)); } catch (x) {} hidePop(); kick(); });
   root.querySelector('#xsrc').addEventListener('click', toggleCredits);
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-stop]'); if (a) { e.preventDefault(); X.goStop(a.dataset.stop); }
@@ -323,18 +331,23 @@ function build() {
     else if (e.key === '+' || e.key === '=') { zlTarget = Math.max(ZMIN, zlTarget - 0.5); kick(); }
     else if (e.key === '-') { zlTarget = Math.min(ZMAX, zlTarget + 0.5); kick(); }
   });
-  if (STOPS.length) { buildBar(); lastStop = null; update(true); }   // the timeline loaded first: draw its panels now
-  if (xmode !== 'current') loadLife();
+  if (STOPS.length) { setCat(cat); lastStop = null; update(true); }   // the timeline loaded first: draw its panels now
+  if (xmode !== 'current') { loadLife(); loadMedia(); }
 }
 let lifeAsked = false;   // 0.8 MB of fossils and species: only once the Universe is opened
 function loadLife() { if (lifeAsked) return; lifeAsked = true; fetch('data/life.json').then(r => r.json()).then(j => { LIFE = j; renderLife(); }).catch(() => { lifeAsked = false; }); }
+let MEDIA = {pins: {}, people: []}, mediaAsked = false;   // pictures of the places, and the people of each time
+function loadMedia() { if (mediaAsked) return; mediaAsked = true; fetch('data/time-media.json').then(r => r.json()).then(j => { MEDIA = j; lastStop = null; update(true); kick(); }).catch(() => { mediaAsked = false; }); }
 function resize() {
   const r = canvas.parentNode.getBoundingClientRect();
   DPR = Math.min(2, window.devicePixelRatio || 1);
   W = r.width; H = r.height;
+  // the free part of the screen, between the menu and the time bar (on phones also above the text): the globe is centred in it
+  if (W > 860) { VH = H - 124; CY = 66 + (VH - 66) / 2; } else { const free = Math.max(150, H * 0.62 - 194); CY = 88 + free / 2; VH = Math.min(free / 0.82, W * 0.98); }
   canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
   canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-  dirty = true; if (STOPS.length) placeTicks();
+  const g = document.getElementById('xgl'); GDPR = Math.min(DPR, 1.5); g.width = Math.round(W * GDPR); g.height = Math.round(H * GDPR); g.style.width = W + 'px'; g.style.height = H + 'px';
+  dirty = true; if (STOPS.length) buildBar();
   if (visible) { if (raf) cancelAnimationFrame(raf); raf = 0; draw(); kick(); }
 }
 X.show = function (stopId) {
@@ -351,58 +364,107 @@ X.goStop = function (id, instant) {
   if (!s) { pendingStop = id; return; }
   hidePop();
   const z = viewZoom(s);
-  targetStop = s;
+  targetStop = s; follow(s.pos);
   if (instant) { posTarget = null; setPos(s.pos); zl = zlTarget = z; targetStop = null; } else { animatePos(s.pos); zlTarget = z; update(); }
   const ll = stopCenter(s, stopTime(s)); if (ll) rotTarget = [-ll[0], -Math.max(-50, Math.min(50, ll[1]))];
   interacted();
 };
 function viewZoom(s) {
   const v = s.v || 'earth';
-  if (v === 'earth') return 3.93;
+  if (v === 'earth') return 3.9;
   if (v === 'solar') return s.ahead != null && s.ahead > 6e9 ? 10.3 : 9.35;
   if (v === 'galaxy') return s.ahead != null && s.ahead > 3e9 && s.ahead < 1e10 ? 19.9 : 17.95;
   return 23.75;
 }
 
 /* ---------------- time bar ---------------- */
-const BANDS = [
-  [{pre: true}, 'Before'], [{tb: 1e-50}, 'Big Bang'], [{tb: 380000}, 'First stars'], [{T: -12.787e9}, 'Galaxies'],
-  [{T: -4.568e9}, 'Sun & Earth'], [{T: -4.0e9}, 'Early life'], [{T: -5.39e8}, 'Animals'], [{T: -2.52e8}, 'Dinosaurs'],
-  [{T: -6.6e7}, 'Mammals'], [{T: -2.6e6}, 'Humans'], [{T: -12000}, 'Civilization'], [{T: -126}, 'Modern'],
-  [{T: 0}, 'Next century'], [{T: 100}, 'Deep future'], [{T: 1e11}, 'The end']];
+/* The bar shows one part of time (or all of it) at once: cat -1 is everything, otherwise an index into Eras.CATS. */
+const tOf = v => v === 'pre' ? {pre: true} : v[0] === 's' ? {tb: v[1] / SY} : v[0] === 'b' ? {tb: v[1]} : v[0] === 'a' ? {T: -v[1]} : v[0] === 'y' ? {T: (v[1] < 0 ? v[1] + 1 : v[1]) - NOW} : {T: v[1]};
+const yearOf = T => { const y = NOW + T; return y < 1 ? y - 1 : y; };   // as in 539 BC = -539; there was no year 0
+const tOfY = y => ({T: (y < 0 ? y + 1 : y || 1) - NOW, tb: AGE});
+const pOf = v => v === 'pre' ? 0 : posOf(tOf(v));
+const CATP = Eras.CATS.map(c => pOf(c[0])).concat([1]);
+const catOf = p => { let k = 0; while (k < CATP.length - 2 && CATP[k + 1] <= p + 1e-9) k++; return k; };
+let cat = -1, va = 0, vb = 1;
+const xOf = p => (p - va) / (vb - va);
+function setCat(k) {
+  cat = k; va = k < 0 ? 0 : CATP[k]; vb = k < 0 ? 1 : CATP[k + 1];
+  buildBar();
+  const el = document.getElementById('xcats'); if (!el) return;
+  if (!el.children.length) el.innerHTML = `<button data-cat="-1" role="tab">All of time</button>` + Eras.CATS.map((c, i) => `<button data-cat="${i}" role="tab">${c[1]}</button>`).join('');
+  paintCats();
+  const on = el.children[k + 1]; el.scrollTo({left: on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth'});
+}
+function paintCats() {
+  const el = document.getElementById('xcats'); if (!el || !el.children.length) return; const here = catOf(pos);
+  Array.from(el.children).forEach((b, i) => { b.classList.toggle('on', i - 1 === cat); b.setAttribute('aria-selected', i - 1 === cat); b.classList.toggle('here', i - 1 === here && cat !== here); });
+}
+/* the bar follows when you leave the part of time it shows */
+const follow = p => { if (cat >= 0 && catOf(p) !== cat) setCat(catOf(p)); };
+const spanTxt = e => { const f = v => v === 'pre' ? '' : dateLabel((t => ({tb: t.tb != null ? t.tb : t.T + AGE, T: t.T != null ? t.T : t.tb - AGE}))(tOf(v))); const a = f(e[0]), b = f(e[1]); return !a ? 'Before the Big Bang' : e[0][1] === 1e-50 ? 'Until ' + b : a + ' to ' + b; };
+let MEAS = null;
+const tw = (s, font) => { MEAS = MEAS || document.createElement('canvas').getContext('2d'); MEAS.font = font; return MEAS.measureText(s).width; };
 function buildBar() {
-  const bands = document.getElementById('xbands');
-  const ps = BANDS.map(([t]) => t.pre ? 0 : posOf(t)).concat([1]);
-  bands.innerHTML = BANDS.map(([, n], i) => `<div class="xb${i % 2 ? ' o' : ''}" style="left:${ps[i] * 100}%;width:${(ps[i + 1] - ps[i]) * 100}%" title="${n}"><span>${n}</span></div>`).join('');
-  document.getElementById('xticks').innerHTML = STOPS.map(s => `<i data-tk="${s.id}" style="left:${s.pos * 100}%"></i>`).join('');
-  placeTicks();
+  const bands = document.getElementById('xbands'), ev = document.getElementById('xev'); if (!bands || !STOPS.length) return;
+  const w = bands.clientWidth; if (!w) return;
+  // two rows of periods: eras above, ages below
+  const row = (L, c) => L.map((e, i) => {
+    const a = Math.max(0, xOf(pOf(e[0]))), b = Math.min(1, xOf(pOf(e[1]))); if (b - a < 0.0008) return '';
+    const px = (b - a) * w, name = px > tw(e[2], c === 'e' ? '600 11px Inter, system-ui' : '500 10.5px Inter, system-ui') + 12 ? e[2] : '';
+    return `<div class="xb ${c} z${e[3]}${i % 2 ? ' o' : ''}" data-era="${c}${i}" style="left:${a * 100}%;width:${(b - a) * 100}%">${name ? `<span>${name}</span>` : ''}</div>`;
+  }).join('');
+  bands.innerHTML = row(Eras.ERAS, 'e') + row(Eras.AGES, 'a');
+  // events: a mark for each, and names in two lines, the most important first, where they fit
+  const lanes = W > 860 ? 2 : 1, busy = [[], []], font = '500 11.5px Inter, system-ui, sans-serif', free = (l, a, b) => busy[l].every(([x, y]) => b < x || a > y);
+  const list = STOPS.filter(s => s.pos >= va - 1e-9 && (s.pos < vb - 1e-9 || vb === 1)).map(s => ({s, x: xOf(s.pos) * w, e: Eras.EV[s.id] || [clipT(s.n, 24), 1]}));
+  let html = '';
+  list.slice().sort((a, b) => b.e[1] - a.e[1] || a.x - b.x).forEach(o => {
+    const L = tw(o.e[0], font) + 12; let put = null;
+    for (let l = 0; l < lanes && !put; l++) for (const left of [false, true]) {          // lane 0 is the lower one
+      const a = left ? o.x - L + 4 : o.x - 4, b = a + L; if (a < -5 || b > w + 5 || !free(l, a, b)) continue;
+      if (l === 1 && !free(0, o.x - 2, o.x + 2)) continue;                                // its line would cross a name below
+      put = {l, left}; busy[l].push([a, b]); if (l === 1) busy[0].push([o.x - 2, o.x + 2]); break;
+    }
+    html += `<button class="xe w${o.e[1]}${put ? ` l${put.l}${put.left ? ' lf2' : ''}` : ''}" data-tk="${o.s.id}" style="left:${o.x.toFixed(1)}px" tabindex="-1" aria-label="${K.esc(o.s.n)}">${put ? `<span>${K.esc(o.e[0])}</span>` : ''}</button>`;
+  });
+  ev.innerHTML = html; tickOn(); moveHandle();
 }
-function placeTicks() {
-  $$('#xbands .xb').forEach(b => { const sp = b.querySelector('span'); sp.style.display = b.getBoundingClientRect().width < sp.textContent.length * 6.2 + 8 ? 'none' : ''; });
-}
+function tickOn() { $$('#xev .on').forEach(i => i.classList.remove('on')); const tk = cur && document.querySelector(`#xev [data-tk="${CSS.escape(cur.id)}"]`); if (tk) tk.classList.add('on'); }
+function moveHandle() { const h = document.getElementById('xhandle'); if (!h) return; const x = xOf(pos); h.style.left = Math.max(0, Math.min(1, x)) * 100 + '%'; h.style.opacity = x < -0.001 || x > 1.001 ? 0 : 1; }
 const $$ = s => Array.from(document.querySelectorAll(s));
+let dragging = false;
 function bindBar() {
   const tr = document.getElementById('xtrack');
-  let drag = false;
-  const at = e => { const r = tr.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+  const at = e => { const r = tr.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); return va + (vb - va) * f - (vb < 1 && f === 1 ? 1e-6 : 0); };
+  let want = null, q = 0;                       // at most one step per frame, however fast the pointer reports
+  const go = () => { q = 0; if (want != null) { setPos(want); want = null; } };
   tr.addEventListener('pointerdown', e => {
     const tk = e.target.closest('[data-tk]');
     if (tk) { X.goStop(tk.dataset.tk); return; }
-    drag = true; tr.setPointerCapture(e.pointerId); stopPlay(); posTarget = null; targetStop = null; setPos(at(e)); interacted();
+    dragging = true; tr.setPointerCapture(e.pointerId); stopPlay(); posTarget = null; targetStop = null; K.hideTip(); setPos(at(e)); interacted();
   });
   tr.addEventListener('pointermove', e => {
-    if (drag) { setPos(at(e)); return; }
-    const tk = e.target.closest('[data-tk]');
-    if (tk && e.pointerType === 'mouse') { const s = SBYID[tk.dataset.tk]; K.showTip(e, `<div class="tt">${K.esc(s.n)}</div><div class="tm">${K.esc(stopDate(s))}</div>`); }
+    if (dragging) { want = at(e); if (!q) q = requestAnimationFrame(go); return; }
+    if (e.pointerType !== 'mouse') return;
+    const tk = e.target.closest('[data-tk]'), er = e.target.closest('[data-era]');
+    if (tk) { const s = SBYID[tk.dataset.tk]; K.showTip(e, `<div class="tt">${K.esc(s.n)}</div><div class="tm">${K.esc(stopDate(s))}</div>`); }
+    else if (er) { const x = (er.dataset.era[0] === 'e' ? Eras.ERAS : Eras.AGES)[+er.dataset.era.slice(1)]; K.showTip(e, `<div class="tt">${K.esc(x[2])}</div><div class="tm">${K.esc(spanTxt(x))}</div>${x[4] ? `<div class="tx">${K.esc(x[4])}</div>` : ''}`); }
     else K.hideTip();
   });
   tr.addEventListener('pointerleave', () => K.hideTip());
   const end = () => {
-    if (!drag) return; drag = false;
+    if (!dragging) return; if (q) { cancelAnimationFrame(q); go(); } dragging = false;
     const near = STOPS.reduce((b, s) => Math.abs(s.pos - pos) < Math.abs(b.pos - pos) ? s : b, STOPS[0]);
-    if (near && Math.abs(near.pos - pos) < 0.006) X.goStop(near.id);
+    if (near && Math.abs(near.pos - pos) / (vb - va) * tr.clientWidth < 7 && (cat < 0 || catOf(near.pos) === cat)) X.goStop(near.id);
+    else { update(); kick(); }
+    if (cur && xmode === 'globe' && K.setStop) K.setStop(cur.id);
   };
   tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
+  document.getElementById('xcats').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.cat;
+    setCat(k); interacted();
+    if (k >= 0 && catOf(pos) !== k) { const s = STOPS.find(x => x.pos >= CATP[k] - 1e-9 && catOf(x.pos) === k); if (s) X.goStop(s.id); else animatePos(CATP[k] + 1e-6); }
+  });
 }
 function setPos(p) { pos = Math.max(0, Math.min(1, p)); update(); kick(); }
 function animatePos(p) { posTarget = p; posFrom = pos; posT0 = performance.now(); kick(); }
@@ -430,13 +492,13 @@ function parseWhen(q) {
   if (/bc/.test(tail)) return {T: -(n + NOW - 1)};
   if (tail === 'ago') return n >= AGE ? {tb: 1e-30} : {T: -n};
   if (fut) return {T: n};
-  if (mult === 1 && !m[4]) return {T: n - NOW};          // a calendar year, e.g. 1969 or -500
+  if (mult === 1 && !m[4] && Math.floor(n) === Math.floor(NOW)) return {T: 0};
+  if (mult === 1 && !m[4]) return {T: (n < 0 ? n + 1 : n) - NOW};          // a calendar year, e.g. 1969 or -500
   return {T: -n};                                        // "65 million years" means ago
 }
 function bindWhen() {
   const f = document.getElementById('xwhen'), q = document.getElementById('xwq'), err = document.getElementById('xwerr');
-  // clicking the date on the time bar jumps to the time search
-  document.getElementById('xhd').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); err.textContent = ''; q.value = ''; q.focus(); });
+  document.getElementById('xhd').addEventListener('click', () => { err.textContent = ''; q.value = ''; q.focus(); });
   q.addEventListener('input', () => { err.textContent = ''; });
   f.addEventListener('submit', e => {
     e.preventDefault();
@@ -444,13 +506,13 @@ function bindWhen() {
     if (!t) { err.textContent = 'Try 1969, 3000 BC, 65 million years ago or in 1 billion years'; return; }
     q.value = ''; q.blur(); posTarget = null; targetStop = null;
     const p = posOf(t.tb != null ? {tb: t.tb} : {T: t.T, tb: t.T + AGE});
-    animatePos(p); interacted();
+    follow(p); animatePos(p); interacted();
   });
   q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; err.textContent = ''; q.blur(); } });
 }
 
 /* ---------------- the current moment ---------------- */
-let lastStop = null;
+let lastStop = null, lastCat = -2;
 function curTime() { return timeAt(pos); }
 function update(force) {
   if (!STOPS.length) return;
@@ -460,14 +522,15 @@ function update(force) {
   if (!s) s = STOPS[0];
   if (targetStop && posTarget != null) s = targetStop;
   cur = s;
-  const h = document.getElementById('xhandle'); if (h) { h.style.left = pos * 100 + '%'; const hd = document.getElementById('xhd'); hd.textContent = dateLabel(t); hd.style.transform = `translateX(${pos < 0.08 ? -pos / 0.08 * 50 : pos > 0.92 ? -50 - (pos - 0.92) / 0.08 * 50 : -50}%)`; }
-  $$('#xticks i.on').forEach(i => i.classList.remove('on'));
-  const tk = document.querySelector(`#xticks i[data-tk="${CSS.escape(s.id)}"]`); if (tk) tk.classList.add('on');
-  if (s !== lastStop || force) { lastStop = s; renderInfo(); renderSide(); if (xmode === 'globe') K.setStop && K.setStop(s.id); }
+  const hd = document.getElementById('xhd'); if (hd) { const d = dateLabel(t); if (hd.textContent !== d) hd.textContent = d; }
+  moveHandle();
+  if (catOf(pos) !== lastCat) { lastCat = catOf(pos); paintCats(); }
+  if (s !== lastStop || force) { lastStop = s; renderInfo(); renderSide(); tickOn(); if (xmode === 'globe' && !dragging) K.setStop && K.setStop(s.id); }
   if (xmode === 'graph' && window.KGraph) KGraph.setTime(pos, t);
   renderStats(t);
   renderLife();
-  const st = earthState(t);
+  renderPeople(t);
+  const st = earthState(posTarget != null ? timeAt(posTarget) : t);   // on the way to a moment, only its own map is fetched
   if (st.slice != null) loadSlice(st.slice);
 }
 let lastNote = null;
@@ -493,28 +556,37 @@ function stopCenter(s, t) {
   if (n / pins.length < 0.35) return pins[0];
   return [Math.atan2(y, x) * 180 / Math.PI, Math.asin(z / n) * 180 / Math.PI];
 }
-/* where a pin was at time t (plate positions are precomputed per coastline slice) */
+/* where a pin was at time t (plate positions are precomputed per coastline slice).
+   A pin marked "off" is about the moment but not where it happened (a museum, a lab): it is listed, never drawn */
 function pinLL(s, i, t) {
-  const p = s.pins[i]; if (!p) return null;
+  const p = s.pins[i]; if (!p || p.off) return null;
   const st = earthState(t);
   if (!st.exists || st.schematic) return null;
-  if (st.slice === 0 || st.slice == null) return p.ll;
-  return p.pp && p.pp[st.slice] ? p.pp[st.slice] : null;
+  if (st.slice == null) return null;
+  if (st.slice === 0) return p.ll;
+  if (!p.pp) return null; if (p.pp[st.slice]) return p.pp[st.slice];
+  const k = Object.keys(p.pp).reduce((b, x) => Math.abs(x - st.slice) < Math.abs(b - st.slice) ? x : b, 1e9);   // or the closest map it was worked out for
+  return Math.abs(k - st.slice) <= 25 ? p.pp[k] : null;
 }
 function renderInfo() {
   const s = cur, el = document.getElementById('xinfo');
   if (!el || !s) { lastStop = null; return; }   // the globe is not built yet (the app opened on another page): draw it once it is
   const seen = new Set();
-  const pins = (s.pins || []).map((p, i) => `<li><a href="#" data-pin="${i}" title="Show on the globe"><b class="kd k-${K.esc(p.k)}"></b>${K.esc(p.n)}</a><a class="go" href="${K.gkUrl(p.g)}" target="_blank" rel="noopener" title="${K.esc(p.n)} on Grokipedia">↗</a><div class="pd">${K.esc(p.d || '')}</div></li>`).join('');
+  const item = (p, i, map) => `<li${MEDIA.pins[p.g] ? ' class="im"' : ''}>${MEDIA.pins[p.g] ? `<a class="pi" href="${K.gkUrl(p.g)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${K.esc(MEDIA.pins[p.g])}" alt="" loading="lazy" onerror="this.closest('li').classList.remove('im');this.parentNode.remove()"></a>` : ''}${map ? `<a href="#" data-pin="${i}" title="Show on the globe">${K.esc(p.n)}</a><a class="go" href="${K.gkUrl(p.g)}" target="_blank" rel="noopener" title="${K.esc(p.n)} on Grokipedia">↗</a>` : `<a href="${K.gkUrl(p.g)}" target="_blank" rel="noopener">${K.esc(p.n)} ↗</a>`}<div class="pd">${K.esc(p.d || '')}</div></li>`;
+  const on = [], now = [], away = [];   // drawn on the globe; real, but nobody knows where it lay on the globe then; and only related
+  (s.pins || []).forEach((p, i) => { const map = !!pinLL(s, i, stopTime(s)); (map ? on : p.off || s.v !== 'earth' ? away : now).push(item(p, i, map)); });
   el.innerHTML = `<div class="xdt">${K.esc(stopDate(s))}</div>
   <h2>${K.esc(s.n)}</h2>
   <p>${K.gk(s.d, seen)}</p>
   ${s.g ? `<a class="xgk" href="${K.gkUrl(s.g)}" target="_blank" rel="noopener">Read about ${K.esc(s.g.replace(/_/g, ' ').replace(/ \(.*\)$/, ''))} on Grokipedia ↗</a>` : ''}
-  ${pins ? `<h3>${earthState(stopTime(s)).schematic || !earthState(stopTime(s)).exists ? 'Where to see it today' : 'On the map'}</h3><ul class="xpins">${pins}</ul>` : ''}
+  ${on.length ? `<h3>Where it happened</h3><ul class="xpins">${on.join('')}</ul>` : ''}
+  ${now.length ? `<h3>Where to see it today</h3><ul class="xpins">${now.join('')}</ul>` : ''}
+  ${away.length ? `<h3>Related places</h3><ul class="xpins">${away.join('')}</ul>` : ''}
   <div class="xlifei" id="xlifei"></div>
   <div class="xbm">${sideList(s)}</div>
+  <div class="xbm" id="xppli"></div>
   <div class="xstats" id="xstats"></div>`;
-  el.scrollTop = 0; lifeKey = null;   // redraw both lists, even when the new moment has no animals
+  el.scrollTop = 0; pplKey = null; lifeKey = null;   // redraw both lists, even when the new moment has no animals
 }
 function renderSide() {
   const s = cur, el = document.getElementById('xside');
@@ -546,6 +618,22 @@ function renderStats(t) {
   }
   el.innerHTML = `<h3>At this moment</h3><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 }
+/* the people of a time: alive then, the most influential and closest to their best-known years first */
+let pplKey = '';
+const yTxt = y => y < 0 ? -y + ' BC' : y < 1000 ? 'AD ' + y : String(y);
+const lived = p => p.g === 'The_Beatles' ? 'Together 1960 to 1970' : p.b == null ? 'Born ' + p.a : (p.y < 1300 ? 'About ' : '') + (p.a < 0 && p.b < 0 ? `${-p.a} to ${-p.b} BC` : `${yTxt(p.a)} to ${p.a < 0 ? yTxt(p.b) : p.b}`);
+function renderPeople(t) {
+  const el = document.getElementById('xppl'); if (!el) return;
+  const y = yearOf(t.T); let L = [];
+  if (!t.pre && y > -3300 && y < NOW + 1.5) {
+    const near = y < -1000 ? 60 : y < 500 ? 30 : y < 1500 ? 12 : 1;       // early dates are only roughly known
+    L = MEDIA.people.filter(p => p.a + 14 <= y + near && (p.b == null || p.b + near >= y)).map(p => [p.w * 12 - Math.abs(p.y - y), p]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
+  }
+  const key = L.map(p => p.g).join(); if (key === pplKey) return; pplKey = key;
+  const html = L.length ? `<h3>People of this time</h3>${L.map(p => `<a class="xp" href="${K.gkUrl(p.g)}" target="_blank" rel="noopener"><span class="xpi"><em>${K.esc(p.n.replace(/^The /, '')[0])}</em>${p.i ? `<img src="${K.esc(p.i)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span><b>${K.esc(p.n)}</b><small>${lived(p)}</small>${K.esc(p.d)}</span></a>`).join('')}` : '';
+  el.innerHTML = html; el.hidden = !html; el.scrollTop = 0;
+  const e2 = document.getElementById('xppli'); if (e2) e2.innerHTML = html;
+}
 let lifeKey = '';
 function renderLife() {
   const el = document.getElementById('xlife'); if (!el || !LIFE.length) return;
@@ -557,15 +645,16 @@ function renderLife() {
   const key = list.map(o => o.k).join();
   if (key === lifeKey) return; lifeKey = key;
   const el2 = document.getElementById('xlifei');
-  el.innerHTML = list.length ? `<div class="xlh">Alive at this time</div><div class="xlr">${list.map(o => `<a class="lf" href="${K.gkUrl(o.g)}" target="_blank" rel="noopener" title="${K.esc(o.n)} · silhouette: ${K.esc(o.credit)}"><svg viewBox="${o.vb}" preserveAspectRatio="xMidYMid meet"><g transform="${o.tf}">${o.d.map(d => `<path d="${d}"/>`).join('')}</g></svg><span>${K.esc(o.n.replace(/,.*$/, ''))}</span><small>${o.size >= 1 ? +o.size.toFixed(1) + ' m' : Math.round(o.size * 100) + ' cm'} ${K.esc(o.what)}</small></a>`).join('')}</div>` : '';
-  if (el2) el2.innerHTML = el.innerHTML;
+  el.innerHTML = list.length ? `<h3>Alive at this time</h3><div class="xlr">${list.map(o => `<a class="lf" href="${K.gkUrl(o.g)}" target="_blank" rel="noopener" title="${K.esc(o.n)} · silhouette: ${K.esc(o.credit)}"><svg viewBox="${o.vb}" preserveAspectRatio="xMidYMid meet"><g transform="${o.tf}">${o.d.map(d => `<path d="${d}"/>`).join('')}</g></svg><span>${K.esc(o.n.replace(/,.*$/, ''))}</span><small>${o.size >= 1 ? +o.size.toFixed(1) + ' m' : Math.round(o.size * 100) + ' cm'} ${K.esc(o.what)}</small></a>`).join('')}</div>` : '';
+  el.hidden = !list.length; if (el2) el2.innerHTML = el.innerHTML;
 }
 function toggleCredits() {
   const el = document.getElementById('xcred');
   if (!el.hidden) { el.hidden = true; return; }
   const by = {}; LIFE.forEach(o => { (by[o.credit] = by[o.credit] || []).push(o.n.replace(/,.*$/, '')); });
   el.innerHTML = `<button class="ib" id="xcredc" aria-label="Close">×</button><h3>Sources</h3>
-  <p>Coastlines from 5 million to 1 billion years ago: plate reconstructions from the <a class="lk" href="https://gws.gplates.org" target="_blank" rel="noopener">GPlates Web Service</a> using the model of Merdith et al. (2021). Earlier continents and the far-future supercontinent are schematic: their shapes are not known. Ice sheets and land bridges are approximate. Today's map: Natural Earth.</p>
+  <p>Coastlines from 5 million to 1 billion years ago: plate reconstructions from the <a class="lk" href="https://gws.gplates.org" target="_blank" rel="noopener">GPlates Web Service</a> using the model of Merdith et al. (2021). Earlier continents and the far-future supercontinent are schematic: their shapes are not known. Ice sheets and land bridges are approximate. Today's coast: Natural Earth. The satellite view is NASA's Blue Marble, so it shows the land as it looks today.</p>
+  <p>Territories: <a class="lk" href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> by the Seshat Global History Databank, <a class="lk" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, changed here: simplified, recoloured and drawn for chosen years. Old borders were often zones instead of lines, and early ones are estimates. Gray land had no state in this data, which does not mean nobody lived there. Pictures of places and people: Wikimedia Commons, through Wikipedia.</p>
   <p>Cosmic history uses the standard ΛCDM model (Planck 2018 parameters). The Sun's future follows Sackmann et al. (1993) and Schröder &amp; Smith (2008). Day length, Moon distance and oxygen are rounded estimates from published reconstructions; values before 540 million years ago are very uncertain. Population: HYDE and UN World Population Prospects. The galaxy, Andromeda and the cosmic web are drawn to scale but their detailed structure is illustrative.</p>
   <p>Silhouettes from <a class="lk" href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a>: ${Object.entries(by).map(([c, ns]) => `${K.esc(ns.join(', '))} (${K.esc(c)})`).join('; ')}.</p>`;
   el.hidden = false;
@@ -584,7 +673,7 @@ function bindCanvas() {
     moved += Math.abs(dx) + Math.abs(dy);
     if (pts.size === 2 && pinch0) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); zlTarget = clampZ(zl0 - Math.log10(d / pinch0)); zl = zlTarget; kick(); return; }
     if (moved > 3) {
-      interacted(); rotTarget = null;
+      interacted(); rotTarget = null; K.hideTip();
       const R = globeR(); const k = 57.3 / Math.max(R, 60);
       rot[0] += dx * k; rot[1] = Math.max(-89, Math.min(89, rot[1] - dy * k)); kick();
     }
@@ -592,7 +681,7 @@ function bindCanvas() {
   const up = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (was && moved <= 3) click(e); };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pinch0 = null; });
   canvas.addEventListener('wheel', e => { e.preventDefault(); const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY; zlTarget = clampZ(zlTarget + d * 0.0022); interacted(); kick(); }, {passive: false});
-  canvas.addEventListener('pointerleave', () => { if (hoverPin != null) { hoverPin = null; dirty = true; kick(); } canvas.style.cursor = ''; K.hideTip(); });
+  canvas.addEventListener('pointerleave', () => { he = null; if (hoverPin != null || hoverT) { hoverPin = hoverT = null; dirty = true; kick(); } canvas.style.cursor = ''; K.hideTip(); });
 }
 const clampZ = z => Math.max(ZMIN, Math.min(ZMAX, z));
 function hitAt(e) {
@@ -601,36 +690,53 @@ function hitAt(e) {
   for (const h of pinHits.concat(bodyHits)) { const d = Math.hypot(h.x - x, h.y - y) - (h.r || 0); if (d < bd) { bd = d; best = h; } }
   return best;
 }
-function hover(e) {
-  const h = hitAt(e);
-  canvas.style.cursor = h ? 'pointer' : 'grab';
+const years = r => `${dateLabel(tOfY(r.a))} to ${r.b >= 2024 ? 'today' : dateLabel(tOfY(r.b))}`;
+function terrAt(e) {                         // the state under the pointer, on the globe of the last 5,400 years
+  if (!terrNow || !view3) return [];
+  const r = canvas.getBoundingClientRect(), ll = Terr.unproject(e.clientX - r.left, e.clientY - r.top, view3);
+  return ll ? Terr.find(terrNow, ll) : [];
+}
+const terrTip = T => { const r = T[0], more = T.slice(1).filter(x => x.n !== r.n && x.n !== r.grp); return `<div class="tt">${K.esc(r.n)}</div><div class="tm">${r.grp && r.grp !== r.n ? 'Part of ' + K.esc(r.grp) + ' · ' : ''}about ${K.esc(years(r))}</div>${r.no ? `<div class="tx">${K.esc(r.no)}</div>` : ''}${more.length ? `<div class="tx">Also held or claimed by ${K.esc(more.map(x => x.n).join(' and '))}.</div>` : ''}`; };
+const picOf = g => g && MEDIA.pins[g] ? `<img class="tpic" src="${K.esc(MEDIA.pins[g])}" alt="">` : '';
+let hoverT = null, hq = 0, he = null;
+function hover(e) { he = e; if (!hq) hq = requestAnimationFrame(() => { hq = 0; if (he) hoverNow(he); }); }
+function hoverNow(e) {
+  const h = hitAt(e), T = h ? [] : terrAt(e);
+  canvas.style.cursor = h || T.length ? 'pointer' : 'grab';
   const id = h ? h.key : null;
-  if (id !== hoverPin) { hoverPin = id; dirty = true; kick(); }
-  if (h && e.pointerType === 'mouse') K.showTip(e, `<div class="tt">${K.esc(h.n)}</div>${h.d ? `<div class="tx">${K.esc(h.d)}</div>` : ''}<div class="tm">Click for more</div>`); else K.hideTip();
+  if (id !== hoverPin || (T[0] || null) !== hoverT) { hoverPin = id; hoverT = T[0] || null; dirty = true; kick(); }
+  if (e.pointerType !== 'mouse') return;
+  if (h) K.showTip(e, `${picOf(h.g)}<div class="tt">${K.esc(h.n)}</div>${h.d ? `<div class="tx">${K.esc(h.d)}</div>` : ''}<div class="tm">${h.place != null ? 'Click for more' : 'Click to read on Grokipedia'}</div>`);
+  else if (T.length) K.showTip(e, terrTip(T) + '<div class="tm">Click to read on Grokipedia</div>'); else K.hideTip();
 }
 function click(e) {
-  const h = hitAt(e);
-  if (!h) { hidePop(); return; }
+  const h = hitAt(e), mouse = e.pointerType === 'mouse';
   K.hideTip();
+  if (!h) {
+    const T = terrAt(e); if (!T.length) { hidePop(); return; }
+    if (mouse) { hidePop(); window.open(K.gkUrl(T[0].g), '_blank', 'noopener'); return; }
+    const r = canvas.getBoundingClientRect(); hoverT = T[0]; kick();
+    popAt(`${terrTip(T).replace('class="tt"', 'class="pn"')}<a class="xgk" href="${K.gkUrl(T[0].g)}" target="_blank" rel="noopener">Read on Grokipedia ↗</a>`, e.clientX - r.left, e.clientY - r.top); return;
+  }
   if (h.place != null) { const p = UPINS.find(u => u.id === h.place) || placeSel; if (p) placeCard(p); return; }
+  if (mouse && h.g) { hidePop(); window.open(K.gkUrl(h.g), '_blank', 'noopener'); return; }
   showPop(h, e);
 }
-function showPop(h, e) {
-  const pop = document.getElementById('xpop');
-  pop.classList.remove('pl');
-  pop.innerHTML = `<button class="ib" aria-label="Close">×</button><div class="pn">${K.esc(h.n)}</div>${h.d ? `<p>${K.esc(h.d)}</p>` : ''}<a class="xgk" href="${K.gkUrl(h.g)}" target="_blank" rel="noopener">Read on Grokipedia ↗</a>${h.pin != null && zl > 3.3 ? `<button class="zin" data-pin="${h.pin}">Zoom in</button>` : ''}`;
-  pop.hidden = false;
-  const r = canvas.getBoundingClientRect();
-  const x = Math.min(r.width - 270, Math.max(10, h.x + 14)), y = Math.min(r.height - 160, Math.max(10, h.y - 20));
-  pop.style.left = x + 'px'; pop.style.top = y + 'px';
+function popAt(html, x, y) {
+  const pop = document.getElementById('xpop'); pop.classList.remove('pl');
+  pop.innerHTML = `<button class="ib" aria-label="Close">×</button>${html}`; pop.hidden = false;
+  pop.style.left = Math.min(W - 270, Math.max(10, x + 14)) + 'px'; pop.style.top = Math.min(H - pop.offsetHeight - 10, Math.max(10, y - 20)) + 'px';
   pop.querySelector('.ib').onclick = hidePop;
+}
+function showPop(h) {
+  popAt(`${picOf(h.g)}<div class="pn">${K.esc(h.n)}</div>${h.d ? `<p>${K.esc(h.d)}</p>` : ''}<a class="xgk" href="${K.gkUrl(h.g)}" target="_blank" rel="noopener">Read on Grokipedia ↗</a>${h.pin != null && zl > 3.3 ? `<button class="zin" data-pin="${h.pin}">Zoom in</button>` : ''}`, h.x, h.y);
 }
 function hidePop() { const p = document.getElementById('xpop'); if (p) { p.hidden = true; p.classList.remove('pl'); } }
 function focusPin(i) {
   const ll = pinLL(cur, i, curTime()) || null;
   hidePop();
   if (!ll) { const p = cur.pins[i]; if (p) window.open(K.gkUrl(p.g), '_blank', 'noopener'); return; }
-  rotTarget = [-ll[0], -ll[1]]; zlTarget = Math.min(zlTarget, 3.35); if (zlTarget > 3.93) zlTarget = 3.35; interacted(); kick();
+  rotTarget = [-ll[0], -ll[1]]; zlTarget = Math.min(zlTarget, 3.35); if (zlTarget > 3.9) zlTarget = 3.35; interacted(); kick();
 }
 
 /* ---------------- globe or graph ---------------- */
@@ -656,7 +762,7 @@ X.setMode = function (m, key) {
     if (STOPS.length) KGraph.setTime(pos, curTime());
   } else {
     if (window.KGraph) KGraph.hide();
-    loadLife();
+    loadLife(); loadMedia();
     if (changed) { resize(); kick(); }
   }
 };
@@ -664,13 +770,13 @@ X.mode = () => xmode;
 X.graphFind = (q, n) => window.KGraph ? KGraph.find(q, n) : [];
 X.loadGraph = () => { if (!window.KGraph) return null; if (!built) build(); KGraph.mount(document.getElementById('kg'), graphApi()); return KGraph.load(); };
 function graphApi() {
-  return {K, posOf, timeAt, dateLabel, short: x => num(x), stopDate, stops: () => STOPS,
+  return {K, NOW, posOf, timeAt, dateLabel, short: x => num(x), stopDate, stops: () => STOPS,
     setPos: p => { animatePos(p); },
     goStop: id => { location.hash = id; },
     setHash: h => K.setHash(h),
     goGlobe: (ll, name) => { placeSel = {id: 'g:' + ll.join(), n: name, a: '', ll, g: null}; location.hash = cur ? cur.id : 'explore'; setTimeout(() => { flyTo(ll); }, 60); }};
 }
-function flyTo(ll) { rotTarget = [-ll[0], -Math.max(-60, Math.min(60, ll[1]))]; zlTarget = Math.min(zlTarget, 3.6); if (zlTarget < 2.9) zlTarget = 3.2; if (zlTarget > 3.93) zlTarget = 3.6; interacted(); kick(); }
+function flyTo(ll) { rotTarget = [-ll[0], -Math.max(-60, Math.min(60, ll[1]))]; zlTarget = Math.min(zlTarget, 3.6); if (zlTarget < 2.9) zlTarget = 3.2; if (zlTarget > 3.9) zlTarget = 3.6; interacted(); kick(); }
 
 /* ---------------- find a place, and your own pins ---------------- */
 const PKEY = 'knowledge.pins.v1';
@@ -789,14 +895,14 @@ function frame(now) {
     let dl = ((rotTarget[0] - rot[0] + 540) % 360) - 180, dp = rotTarget[1] - rot[1];
     if (Math.abs(dl) + Math.abs(dp) < 0.05) { rot = rotTarget.slice(); rotTarget = null; } else { rot[0] += dl * k * 0.7; rot[1] += dp * k * 0.7; moving = true; }
   }
-  if (!autoSpin && performance.now() - lastInteract > 12000 && !playing) autoSpin = true;
+  if (!autoSpin && performance.now() - lastInteract > 12000 && !playing && earthState(curTime()).slice !== 0) autoSpin = true;
   if (autoSpin && zl < 7 && !rotTarget) { rot[0] += 0.0027 * dt; moving = true; }
   draw();
   if (moving || playing) raf = requestAnimationFrame(frame); else lastFrame = 0;
 }
 
 /* ---------------- drawing ---------------- */
-function globeR() { return RE * (H * 0.5) / Math.pow(10, zl); }
+function globeR() { return RE * (VH * 0.5) / Math.pow(10, zl); }
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const band = (a, b, c, d, x) => smooth(a, b, x) * (1 - smooth(c, d, x));
 function sunState(T) {
@@ -812,9 +918,9 @@ function draw() {
   if (!ctx || !W) return;
   const t = curTime(), T = t.T;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  ctx.fillStyle = '#0b0b0c'; ctx.fillRect(0, 0, W, H);
-  pinHits = []; bodyHits = [];
-  const ppk = (H * 0.5) / Math.pow(10, zl);       // pixels per km
+  ctx.clearRect(0, 0, W, H);                      // the globe itself is on the canvas below
+  pinHits = []; bodyHits = []; view3 = null; terrNow = null;
+  const ppk = (VH * 0.5) / Math.pow(10, zl);       // pixels per km
   // world positions (galactic frame, km)
   const ga = galaxyAngle(T), RS = 26000 * LY;
   const sun = [RS * Math.cos(ga), RS * Math.sin(ga)];
@@ -826,18 +932,19 @@ function draw() {
   const f1 = smooth(6.2, 8.2, zl), f2 = smooth(16.0, 18.2, zl);
   let cx = earth[0] + (sun[0] - earth[0]) * f1, cy = earth[1] + (sun[1] - earth[1]) * f1;
   cx = cx * (1 - f2); cy = cy * (1 - f2);
-  const SX = x => W / 2 + (x - cx) * ppk, SYp = y => H / 2 + (y - cy) * ppk;
+  const SX = x => W / 2 + (x - cx) * ppk, SYp = y => CY + (y - cy) * ppk;
 
   const early = !t.pre && t.tb < 380000, dark = !t.pre && t.tb >= 380000 && t.tb < 2e8;
   // background stars (not before stars existed, not after they die)
   const starA = t.pre || t.tb < 1.5e8 ? 0 : T > 1e14 ? Math.max(0, 1 - (Math.log10(T) - 14) / 2) : 1;
   if (starA > 0 && zl < 21) {
     ctx.fillStyle = '#fff';
-    for (const [x, y, s, a] of SKY) { ctx.globalAlpha = (0.12 + a * 0.35) * starA * (1 - smooth(19, 21, zl)); ctx.fillRect(x * W, y * H, s, s); }
+    const eR = zl < 6 && earthState(t).exists ? globeR() * 1.02 : 0;
+    for (const [x, y, s, a] of SKY) { if (eR && Math.hypot(x * W - W / 2, y * H - CY) < eR) continue; ctx.globalAlpha = (0.12 + a * 0.35) * starA * (1 - smooth(19, 21, zl)); ctx.fillRect(x * W, y * H, s, s); }
     ctx.globalAlpha = 1;
   }
-  if (t.pre) { drawPre(); emptyCheck(t, {}); return; }
-  if (early) { drawPlasma(t); emptyCheck(t, {}); return; }
+  if (t.pre) { drawPre(); emptyCheck(t, {}); glOff(); drawScale(ppk); return; }
+  if (early) { drawPlasma(t); emptyCheck(t, {}); glOff(); drawScale(ppk); return; }
   if (dark) { const k = 1 - smooth(380000, 5e7, t.tb); ctx.fillStyle = `rgba(120,30,20,${0.25 * k})`; ctx.fillRect(0, 0, W, H); }
 
   // universe: cosmic web (comoving positions scaled by a(t))
@@ -858,6 +965,7 @@ function draw() {
   // Earth and Moon
   const st = earthState(t);
   emptyCheck(t, st);
+  if (!st.exists || RE * ppk < 12) glOff();
   if (st.exists) {
     const ex = SX(earth[0]), ey = SYp(earth[1]), R = RE * ppk;
     if (zl < 8.6 && T > -4.51e9) drawMoon(T, ex, ey, ppk, R);
@@ -872,7 +980,7 @@ function drawPre() {
   g.addColorStop(0, 'rgba(255,255,255,.05)'); g.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = 'rgba(245,245,245,.5)'; ctx.font = `italic 500 ${Math.round(Math.min(W, H) * 0.18)}px Newsreader, Georgia, serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', W / 2, H / 2);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', W / 2, CY);
 }
 function drawPlasma(t) {
   const s = t.tb * SY, k = tempK(t.tb);
@@ -1026,9 +1134,36 @@ function drawMoon(T, ex, ey, ppk, R) {
   label(mx + mr + 6, my + 4, `Moon · ${num(Math.round(lerpTab(MOON_D, T) / 1000) * 1000)} km away`, A * 0.85);
   bodyHit(mx, my, 'The Moon', 'Moon', T < -4e9 ? 'Much closer to Earth than today: it drifts away about 3.8 cm a year.' : 'It drifts away from Earth by about 3.8 cm a year.', A, mr);
 }
-function drawEarth(ex, ey, R, st, t) {
+/* borders and names of the states of the time */
+function drawStates(sat, R) {
+  ctx.beginPath(); Terr.trace(ctx, Terr.borders(terrNow, sea), view3);
+  ctx.strokeStyle = sat ? 'rgba(255,255,255,.5)' : 'rgba(12,14,16,.75)'; ctx.lineWidth = R > 700 ? 1.2 : 0.8; ctx.stroke();
+  if (hoverT && terrNow.t.includes(hoverT)) { ctx.beginPath(); Terr.trace(ctx, Terr.outline(hoverT), view3); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke(); }
+  const k = R * Math.PI / 180, taken = []; let n = 0, rank = 0;
+  (cur && cur.pins || []).forEach(p => { if (p.off) return; const q = Terr.project(p.ll, view3); if (q[2]) taken.push([q[0] - 18, q[1] - 18, q[0] + 24 + p.n.length * 6.6, q[1] + 18]); });   // leave the pins readable
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  for (const r of terrNow.t) {
+    if (n > 70) break;
+    const px = r.w * k, size = Math.max(11, Math.min(16, Math.round(px / 13))); if (px < (rank++ < 14 ? 14 : 30)) continue;      // the largest states keep their names when seen from afar
+    const q = Terr.project(r.ll, view3); if (!q[2] || q[0] < -60 || q[1] < -20 || q[0] > W + 60 || q[1] > H + 20) continue;
+    const name = r.n.replace(/ \(.*\)$/, ''), f = `600 ${size}px Inter, system-ui, sans-serif`;
+    const w = r['m' + size] || (r['m' + size] = tw(name, f)); if (w > px * 1.6 + (rank < 15 ? 70 : 18)) continue;
+    const b = [q[0] - w / 2 - 3, q[1] - size / 2 - 2, q[0] + w / 2 + 3, q[1] + size / 2 + 2];
+    if (taken.some(x => b[0] < x[2] && b[2] > x[0] && b[1] < x[3] && b[3] > x[1])) continue;
+    taken.push(b); n++;
+    ctx.font = f; ctx.strokeStyle = 'rgba(8,10,12,.72)'; ctx.lineWidth = 3; ctx.strokeText(name, q[0], q[1]); ctx.fillStyle = r === hoverT ? '#fff' : 'rgba(255,255,255,.92)'; ctx.fillText(name, q[0], q[1]);
+  }
+}
+/* a round picture of a place, once it has loaded */
+const PICS = {};
+function pic(g) {
+  const u = MEDIA.pins[g]; if (!u) return null;
+  if (!PICS[g]) { const im = PICS[g] = new Image(); im.onload = () => { im.ok = im.naturalWidth > 0; kick(); }; im.src = u; }
+  return PICS[g].ok ? PICS[g] : null;
+}
+/* without WebGL 2, and for the tiny Earth seen from far away */
+function flatEarth(ex, ey, R, st, t) {
   const T = t.T;
-  proj.translate([ex, ey]).scale(R).rotate([rot[0], rot[1], 0]);
   // atmosphere glow
   const halo = ctx.createRadialGradient(ex, ey, R * 0.96, ex, ey, R * 1.12);
   halo.addColorStop(0, st.rim); halo.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1050,8 +1185,8 @@ function drawEarth(ex, ey, R, st, t) {
       else { ctx.strokeStyle = st.land; ctx.lineWidth = 0.8; ctx.stroke(); }
     }
     if (st.lgm && st.slice === 0) { ctx.beginPath(); path(LANDBRIDGE); ctx.fillStyle = st.land; ctx.fill(); }
-    if (st.borders && BORDERS && R > 90) { ctx.beginPath(); path(BORDERS); ctx.strokeStyle = 'rgba(245,245,245,.16)'; ctx.lineWidth = 0.5; ctx.stroke(); }
-    if (st.lava) drawLava(T);
+    if (st.borders && !terrNow && BORDERS && R > 90) { ctx.beginPath(); path(BORDERS); ctx.strokeStyle = 'rgba(245,245,245,.16)'; ctx.lineWidth = 0.5; ctx.stroke(); }
+    if (st.lava) drawLava(T, ctx, path, 1.2);
     // ice
     // ice: a few translucent layers so caps fade out at the edge instead of ending in a hard white disc
     for (const [pole, deg] of st.ice) {
@@ -1068,20 +1203,112 @@ function drawEarth(ex, ey, R, st, t) {
     ctx.restore();
   }
   ctx.beginPath(); path({type: 'Sphere'}); ctx.strokeStyle = 'rgba(245,245,245,.18)'; ctx.lineWidth = 1; ctx.stroke();
+}
+/* The globe. Land, ice and territories are painted once onto a flat map, which WebGL wraps round the sphere, so turning it costs almost nothing. */
+let GLE, glOn = false, terrNow = null, view3 = null, PC = null, paintKey = null, paintAt = 0, paintWait = 0;
+function glOff() {
+  if (glOn) { document.getElementById('xgl').style.visibility = 'hidden'; glOn = false; }
+  viewUI(false);
+}
+let vKey = '';
+function viewUI(on, note) {
+  const k = on + uview + (note || ''); if (k === vKey) return; vKey = k;
+  const v = document.getElementById('xview'); v.hidden = !on; v.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.uv === uview); b.setAttribute('aria-pressed', b.dataset.uv === uview); });
+  document.getElementById('xvn').textContent = on && note || '';
+}
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const LANDC = {};
+function landMap(w) {                      // today's land, gray, on a flat map
+  if (LANDC[w] || !COAST[0]) return LANDC[w];
+  const c = cv(w, w / 2), x = c.getContext('2d'), p = d3.geoPath(d3.geoEquirectangular().translate([w / 2, w / 4]).scale(w / 2 / Math.PI).precision(0.3), x);
+  x.fillStyle = '#6c6c69'; x.beginPath(); p(COAST[0]); x.fill();
+  return (LANDC[w] = c);
+}
+let SEA = null;
+function sea(lo, la) {                     // is there sea within a quarter of a degree or so?
+  if (!SEA) { const l = landMap(2048); if (!l) return false; const c = cv(1440, 720), x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(l, 0, 0, 1440, 720); const d = x.getImageData(0, 0, 1440, 720).data; SEA = new Uint8Array(1440 * 720); for (let i = 0; i < SEA.length; i++) SEA[i] = d[i * 4 + 3] < 200 ? 1 : 0; }
+  const x = Math.floor((lo + 180) * 4), y = Math.floor((90 - la) * 4);
+  for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (SEA[Math.max(0, Math.min(719, y + b)) * 1440 + (x + a + 1440) % 1440]) return true;
+  return false;
+}
+function paintEarth(st, t, sat) {
+  const T = t.T, terr = st.slice === 0 && !sat, w = dragging || posTarget != null ? 1024 : GLE.big ? 4096 : 2048;
+  if (st.slice != null && !COAST[st.slice]) return;                 // keep the last picture until the new one is here
+  const sch = st.schematic ? st.schematic + (st.schematic === 'early' ? Math.round(-T / 1e8) : Math.round(T / 5e7)) : '';
+  const key = [st.slice, sch, st.lava && Math.round(T / 2e7), st.snow, st.ice.join('/'), st.lgm, st.ocean, st.land, sat, terr && terrNow ? terrNow.y : ''].join('|');
+  if (paintKey && paintKey.k === key && paintKey.w >= w) return;
+  const now = performance.now(); if (paintKey && w === 1024 && now - paintAt < 60) { if (!paintWait) paintWait = setTimeout(() => { paintWait = 0; kick(); }, 70); return; }
+  paintAt = now; paintKey = {k: key, w};
+  const h = w / 2; if (!PC || PC.width !== w) PC = cv(w, h);
+  const c = PC.getContext('2d'), p = d3.geoPath(d3.geoEquirectangular().translate([w / 2, h / 2]).scale(w / 2 / Math.PI).precision(0.3), c), s = w / 2048;
+  const fill = (g, col) => { c.beginPath(); p(g); c.fillStyle = col; c.fill(); };
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, w, h);
+  if (sat) { if (st.lgm) { fill(LANDBRIDGE, '#5d5c40'); fill(LGM, 'rgba(228,234,240,.88)'); } GLE.paint(PC); return; }
+  if (terr) {
+    if (terrNow) { Terr.paint(c, terrNow, w); c.globalCompositeOperation = 'destination-in'; c.drawImage(landMap(w), 0, 0); }
+    c.globalCompositeOperation = 'destination-over'; if (st.lgm) fill(LANDBRIDGE, '#6c6c69'); c.drawImage(landMap(w), 0, 0); c.fillStyle = '#10273b'; c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = 'source-over';
+  } else {
+    c.fillStyle = st.ocean; c.fillRect(0, 0, w, h);
+    const land = st.lava ? null : st.schematic ? schematicLand(st.schematic, T) : COAST[st.slice];
+    if (land) {                                                     // a light coast first, then the land over it, so that seams between plates do not show
+      const col = st.snow ? '#d9dde2' : st.land; c.lineJoin = 'round';
+      c.beginPath(); p(land); c.strokeStyle = st.snow ? '#eef1f4' : st.edge; c.globalAlpha = 0.45; c.lineWidth = 2.6 * s; c.stroke(); c.globalAlpha = 1;
+      c.fillStyle = c.strokeStyle = col; c.fill(); c.lineWidth = 0.9 * s; c.stroke();
+    }
+    if (st.lava) drawLava(T, c, p, 1.6 * s);
+  }
+  if (!terr) for (const [pole, deg] of st.ice) for (const [f, a] of [[1, 0.14], [0.85, 0.18], [0.7, 0.22], [0.55, 0.26]]) fill(d3.geoCircle().center([0, pole]).radius(deg * f)(), `rgba(214,222,232,${a})`);
+  if (st.lgm) fill(LGM, 'rgba(214,222,232,.6)');
+  if (st.snow) { c.fillStyle = 'rgba(206,214,224,.6)'; c.fillRect(0, 0, w, h); }
+  GLE.paint(PC);
+}
+const rgb = s => { const m = s.match(/[\d.]+/g).map(Number); return [m[0] / 255, m[1] / 255, m[2] / 255]; };
+let CL = null;                             // today's coast as quick lines
+function drawEarth(ex, ey, R, st, t) {
+  const T = t.T;
+  proj.translate([ex, ey]).scale(R).rotate([rot[0], rot[1], 0]);
+  if (GLE === undefined && R >= 12) { try { GLE = Current.earth(document.getElementById('xgl'), () => kick()); } catch (e) { console.warn(e); GLE = null; } }
+  const modern = st.slice === 0, sat = modern && uview === 'sat', yr = yearOf(T);
+  view3 = {cx: ex, cy: ey, R, rot, W, H};
+  if (modern && T < 100) terrNow = Terr.at(Math.floor(yr + 0.05), kick, dragging || posTarget != null);
+  if (R >= 12) viewUI(modern && zl < 5.4, uview !== 'terr' ? '' : yr < Terr.MIN ? 'No states are known this early, so the land is gray.' : T > 0.5 ? 'Today’s borders. Nobody knows the future ones.' : terrNow ? `Borders around ${dateLabel(tOfY(terrNow.y))}` : '');
+  if (GLE && R >= 12) {
+    if (!glOn) { document.getElementById('xgl').style.visibility = 'visible'; glOn = true; }
+    paintEarth(st, t, sat);
+    GLE.draw(ex, ey, R, rot, !paintKey ? 2 : modern ? sat ? st.lgm ? 4 : 0 : 6 : 5, H, GDPR, st.rim && !modern ? rgb(st.rim) : null);
+    ctx.lineJoin = 'round';
+    if (modern && !sat && R > 700 && COAST[0]) {     // close up, a sharp coast over the painted one
+      CL = CL || Terr.lines(COAST[0].coordinates.map(q => [].concat(...q[0])));
+      ctx.beginPath(); Terr.trace(ctx, CL, view3); ctx.strokeStyle = 'rgba(12,20,28,.7)'; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+  } else flatEarth(ex, ey, R, st, t);
+  if (terrNow && R > 90 && COAST[0]) drawStates(sat, R);
   if (st.label && R > 60) label(ex, ey + R + 22, st.label, 0.7, 'center');
-  // pins
+  // the places of this moment, with a picture where there is room
   if (cur && R > 40) {
-    const center = [-rot[0], -rot[1]];
+    const big = [], used = [], late = [], clash = b => used.some(x => b[0] < x[2] && b[2] > x[0] && b[1] < x[3] && b[3] > x[1]);
     (cur.pins || []).forEach((p, i) => {
-      const ll = pinLL(cur, i, t); if (!ll) return;
-      if (d3.geoDistance(ll, center) > Math.PI / 2 - 0.03) return;
-      const [x, y] = proj(ll), key = cur.id + ':' + i, hov = hoverPin === key;
-      ctx.fillStyle = 'rgba(220,184,102,.25)'; ctx.beginPath(); ctx.arc(x, y, hov ? 10 : 7.5, 0, 7); ctx.fill();
-      ctx.fillStyle = '#dcb866'; ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#0b0b0c'; ctx.lineWidth = 1; ctx.stroke();
-      label(x + 9, y + 4, p.n, hov ? 1 : 0.92, 'left', true);
-      pinHits.push({x, y, n: p.n, d: p.d, g: p.g, pin: i, key});
+      const ll = pinLL(cur, i, t); if (!ll) return; const q = Terr.project(ll, view3); if (!q[2]) return;
+      const [x, y] = q, key = cur.id + ':' + i, hov = hoverPin === key;
+      const im = R > 115 && !big.some(b => Math.hypot(b[0] - x, b[1] - y) < 42) ? pic(p.g) : null, r = im ? hov ? 22 : 17 : 3.4;
+      if (im) {
+        big.push([x, y]);
+        const m = Math.min(im.naturalWidth, im.naturalHeight);
+        ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip(); ctx.drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, x - r, y - r, 2 * r, 2 * r); ctx.restore();
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.strokeStyle = '#0b0b0c'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = '#dcb866'; ctx.lineWidth = 2; ctx.stroke();
+      } else {
+        ctx.fillStyle = 'rgba(220,184,102,.25)'; ctx.beginPath(); ctx.arc(x, y, hov ? 10 : 7.5, 0, 7); ctx.fill();
+        ctx.fillStyle = '#dcb866'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#0b0b0c'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      used.push([x - r, y - r, x + r, y + r]); late.push({x, y, r, n: p.n, hov});
+      pinHits.push({x, y, r: im ? r - 6 : 0, n: p.n, d: p.d, g: p.g, pin: i, key});
     });
+    for (const o of late.sort((a, b) => b.hov - a.hov)) {              // its name to the right, left, below or above, where it is free
+      const w = tw(o.n, '500 12px system-ui, -apple-system, "Segoe UI", sans-serif'), at = [[o.x + o.r + 6, o.y + 4], [o.x - o.r - 6 - w, o.y + 4], [o.x - w / 2, o.y + o.r + 14], [o.x - w / 2, o.y - o.r - 6]];
+      const q = at.find(a => a[0] > 4 && a[0] + w < W - 4 && !clash([a[0], a[1] - 10, a[0] + w, a[1] + 3])) || (o.hov ? at[0] : null); if (!q) continue;
+      used.push([q[0], q[1] - 10, q[0] + w, q[1] + 3]); label(q[0], q[1], o.n, o.hov ? 1 : 0.95, 'left', true);
+    }
   }
   if (R > 40) drawPlaces(t);
 }
@@ -1100,24 +1327,25 @@ function drawPlaces(t) {
   }
 }
 let GRAT = null;
-function drawLava(T) {
-  const r = rng(41), heat = 1 - smooth(-4.54e9, -4.4e9, T);
-  ctx.strokeStyle = `rgba(255,${120 + heat * 60},60,${0.35 + heat * 0.4})`; ctx.lineWidth = 1.2;
+function drawLava(T, ctx, path, lw) {
+  const r = rng(41), heat = 1 - smooth(-4.54e9, -4.42e9, T);
+  ctx.strokeStyle = `rgba(255,${120 + heat * 60},60,${0.35 + heat * 0.4})`; ctx.lineWidth = lw;
   for (let i = 0; i < 70; i++) {
     let lon = r() * 360 - 180, lat = r() * 160 - 80; const line = [[lon, lat]];
     for (let j = 0; j < 8; j++) { lon += (r() - 0.5) * 18; lat += (r() - 0.5) * 12; line.push([lon, Math.max(-85, Math.min(85, lat))]); }
     ctx.beginPath(); path({type: 'LineString', coordinates: line}); ctx.stroke();
   }
 }
+let zKey = '';
 function drawScale(ppk) {
   const km = Math.pow(10, zl) * 0.4;
   let txt;
   if (km < 1e6) txt = num(Math.round(km / Math.pow(10, Math.floor(Math.log10(km)))) * Math.pow(10, Math.floor(Math.log10(km)))) + ' km';
   else if (km < 0.05 * LY) txt = (km / AU < 10 ? (km / AU).toFixed(1) : Math.round(km / AU).toLocaleString('en-US')) + ' × Earth–Sun distance';
   else txt = num(km / LY) + ' light years';
-  const el = document.getElementById('xhint');
-  const z = document.getElementById('xzoom');
-  if (z) { let best = 0; ZOOMS.forEach(([, v], i) => { if (Math.abs(v - zl) < Math.abs(ZOOMS[best][1] - zl)) best = i; }); z.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === best)); z.dataset.scale = txt; z.setAttribute('data-scale', 'Across: ' + txt); }
+  let best = 0; ZOOMS.forEach(([, v], i) => { if (Math.abs(v - zl) < Math.abs(ZOOMS[best][1] - zl)) best = i; });
+  if (best + txt === zKey) return; zKey = best + txt;
+  const z = document.getElementById('xzoom'); z.title = 'Across: ' + txt; z.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === best));
 }
 function dot(x, y, r, col, a) { ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
 function label(x, y, s, a, align, halo) {

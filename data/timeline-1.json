@@ -690,7 +690,8 @@
      19.54
     ],
     "k": "tech",
-    "d": "Has measured the air's carbon dioxide continuously since 1958."
+    "d": "Has measured the air's carbon dioxide continuously since 1958.",
+    "off": 1
    },
    {
     "n": "Amazon rainforest",

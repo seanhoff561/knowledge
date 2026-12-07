@@ -24,7 +24,7 @@ Run it once a month in Claude Code inside this repository, with `{MONTH}` replac
 > **5. Charities and AI models.** List the most cost-effective charities per dollar for each cause area from independent evaluators (GiveWell, Giving What We Can, Animal Charity Evaluators, Giving Green, Founders Pledge), with cost per outcome and the charity's own donation link. Update the best AI model for each use (everyday, writing, coding, research, maths, images, video, voice, local and private, cheapest good option) from this month's releases, benchmarks and reviews, with a runner-up.
 >
 > **6. Refresh everything the month made outdated.** For each stale fact found in steps 1 and 2:
-> - Beliefs and actions: move `p` in `data/skeleton.json` or `data/acting.json`, and the prose if the reasoning changed. Add a belief only for a question that became important. Add timeline moments (with map pins) for events history will remember.
+> - Beliefs and actions: move `p` in `data/skeleton.json` or `data/acting.json`, and the prose if the reasoning changed. Add a belief only for a question that became important. Add timeline moments (in `data/timeline-4.json`) for events history will remember: give `yr` as a decimal for events of this year (November 2026 is about 2026.89), so they keep their order; the app always puts them before Today. A pin must be where the thing itself happened; mark a museum, a lab that studied it or any other related place with `"off": 1`, which keeps it off the globe. If someone who shaped the age died or became important, update `tools/figures.txt`; after any of this run `python build.py`, then `python tools/build_time_media.py`, and give the moment a short name in `EV` in `eras.js`.
 > - Countries: re-run `python tools/build_countries.py` (leaders, government, figures from Wikidata) and `python tools/build_lenses.py` if a source published new yearly data; then always `python tools/build_more.py` (it puts the UN population counts back into countries.json) and `python tools/build_years.py`; fix overrides in those scripts for leaders who changed this month.
 > - People: re-run `python tools/build_people.py` if someone on the list died, took or lost major office, or became newly prominent.
 > - Learn: run `python tools/build_learn.py` after the steps above, so the decks made from the site's data (leaders, people, timeline, beliefs) match. Fix any hand-written card in `data/learn/decks/` that this month made wrong (a record broken, a country renamed, a new leader).
@@ -80,5 +80,6 @@ Run it once a month in Claude Code inside this repository, with `{MONTH}` replac
 
 ## Changelog
 
+- 2026-12-07: Timeline moments of the current year get a decimal year and come before Today; pins only where it happened, with `off` for related places.
 - 2026-12-07: Added parallel research by area, a site-wide refresh of stale facts (countries, people, guides, agents), and a self-update step that keeps the model choice and prompting current.
 - 2026-12-07: Late-month rule: stories confirmed only after their month ends go in the next month with their real date (`when`); weak late stories are marked `recheck` and revisited.

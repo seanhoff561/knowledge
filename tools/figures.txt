@@ -1,0 +1,355 @@
+# People shown in Explore -> Universe, next to the moment they lived in. Read by tools/build_time_media.py.
+# page on Wikipedia and Grokipedia [= name to show] | year they are best known for (negative: BC) | 1 to 3, how far their influence reaches | one line
+# Optional last field: years alive (from,to) where Wikidata has none or is unsure.
+Narmer | -3100 | 2 | King who is thought to have united Upper and Lower Egypt. | -3150,-3100
+Djoser | -2660 | 1 | Pharaoh buried in the first Egyptian pyramid, the stepped one at Saqqara. | -2690,-2640
+Imhotep | -2650 | 3 | Adviser to Djoser, credited with designing the first pyramid; later worshipped as a god of medicine. | -2690,-2610
+Khufu | -2560 | 3 | Pharaoh who had the Great Pyramid of Giza built. | -2600,-2540
+Gilgamesh | -2700 | 2 | Probably a real king of Uruk; hero of the oldest long story that survives. | -2750,-2650
+Sargon of Akkad | -2330 | 3 | Conquered the cities of Sumer and built one of the first empires. | -2370,-2279
+Enheduanna | -2280 | 3 | Priestess of Ur and the earliest author known by name. | -2310,-2240
+Ur-Nammu | -2100 | 1 | King of Ur; his is the oldest law code that survives. | -2140,-2094
+Hammurabi | -1755 | 3 | King of Babylon, known for one of the first long written codes of law. | -1810,-1750
+Hatshepsut | -1470 | 3 | A woman who ruled Egypt as pharaoh for about twenty years, mostly in peace and trade. | -1507,-1458
+Thutmose III | -1450 | 1 | Pharaoh who took Egypt's empire to its largest size. | -1481,-1425
+Akhenaten | -1345 | 2 | Pharaoh who tried to replace Egypt's many gods with one, the sun disc. | -1380,-1335
+Nefertiti | -1340 | 2 | Queen of Egypt beside Akhenaten, famous for her painted bust. | -1370,-1330
+Tutankhamun | -1327 | 2 | Became pharaoh as a child; his almost untouched tomb was found in 1922. | -1341,-1323
+Ramesses II | -1250 | 3 | Ruled Egypt for 66 years, built Abu Simbel and made an early peace treaty with the Hittites. | -1303,-1213
+Fu Hao | -1210 | 2 | Shang general, priestess and queen, known from oracle bones and her own tomb. | -1240,-1200
+Wu Ding | -1220 | 1 | Shang king whose court left the first large body of Chinese writing. | -1270,-1192
+David | -1000 | 2 | King of Israel in the Bible; an inscription from the 9th century BC names his dynasty. | -1040,-970
+Homer | -750 | 3 | The Greeks named Homer as the poet of the Iliad and the Odyssey; little else is certain. | -800,-700
+Ashurbanipal | -650 | 2 | King of Assyria who collected a great library at Nineveh. | -685,-631
+Sappho | -600 | 2 | Greek poet of love whose work survives mostly in fragments. | -630,-570
+Nebuchadnezzar II | -587 | 2 | King of Babylon who destroyed Jerusalem and deported many of its people. | -642,-562
+Zoroaster | -1000 | 2 | Iranian prophet whose teaching became Zoroastrianism; when he lived is debated. | -1050,-970
+Thales of Miletus = Thales | -585 | 2 | Often called the first Greek philosopher: he looked for natural causes instead of gods. | -624,-546
+Cyrus the Great | -539 | 3 | Founded the Persian Empire and let deported peoples, the Jews among them, go home. | -600,-530
+Pythagoras | -525 | 2 | Greek thinker whose followers treated numbers as the key to the world. | -570,-495
+The Buddha = The Buddha | -480 | 3 | Siddhartha Gautama taught that craving causes suffering, and a path to end it. | -563,-400
+Mahavira | -500 | 2 | Teacher of Jainism, whose first rule is to harm no living thing. | -599,-468
+Laozi | -500 | 2 | Traditional author of the Tao Te Ching; he may be a legend. | -571,-471
+Confucius | -500 | 3 | His teaching on duty, family and good government shaped China for over 2,000 years. | -551,-479
+Darius the Great | -500 | 2 | Organised the Persian Empire with provinces, roads and a common coinage. | -550,-486
+Sun Tzu | -500 | 2 | Traditional author of The Art of War. | -544,-470
+Leonidas I | -480 | 1 | King of Sparta who died holding the pass at Thermopylae. | -540,-480
+Pericles | -440 | 2 | Led Athens at its height and had the Parthenon built. | -495,-429
+Herodotus | -440 | 2 | Greek writer often called the first historian. | -484,-425
+Sophocles | -430 | 1 | Wrote tragedies, such as Oedipus Rex, that are still performed. | -496,-406
+Hippocrates | -400 | 2 | Greek physician who looked for natural causes of disease; doctors' oaths still carry his name. | -460,-370
+Socrates | -420 | 3 | Taught by asking questions; Athens put him to death for it. | -470,-399
+Plato | -380 | 3 | Pupil of Socrates, founder of the Academy and author of the Republic. | -427,-348
+Aristotle | -340 | 3 | Wrote on logic, biology, ethics and politics; his work framed learning for 2,000 years. | -384,-322
+Alexander the Great | -330 | 3 | Conquered from Greece to India by the age of 30 and spread Greek culture. | -356,-323
+Mencius | -320 | 1 | Confucian who argued that people are born good. | -372,-289
+Chandragupta Maurya | -310 | 2 | Founded the Mauryan Empire, the first to cover most of India. | -340,-297
+Euclid | -300 | 3 | His Elements taught geometry, by proof, until modern times. | -330,-270
+Ashoka | -260 | 3 | After a bloody war this Indian emperor turned to Buddhism and carved his laws on stone. | -304,-232
+Archimedes | -240 | 3 | Found how to measure spheres, levers and floating bodies. | -287,-212
+Eratosthenes | -240 | 2 | Measured the size of the Earth with shadows. | -276,-194
+Qin Shi Huang | -221 | 3 | First emperor of China; he joined its walls and was buried with the terracotta army. | -259,-210
+Hannibal | -216 | 2 | Carthaginian general who took elephants over the Alps against Rome. | -247,-183
+Emperor Wu of Han | -120 | 2 | Expanded Han China and opened the Silk Road. | -156,-87
+Sima Qian | -100 | 2 | Wrote the first full history of China. | -145,-86
+Spartacus | -72 | 2 | Gladiator who led the largest slave revolt against Rome. | -103,-71
+Cicero | -50 | 2 | Roman lawyer and speaker who defended the republic. | -106,-43
+Julius Caesar | -48 | 3 | Conquered Gaul, took sole power in Rome and was murdered for it. | -100,-44
+Cleopatra | -40 | 3 | Last queen of independent Egypt, ally of Caesar and Mark Antony. | -69,-30
+Virgil | -20 | 1 | Wrote the Aeneid, Rome's national poem. | -70,-19
+Augustus | -10 | 3 | First Roman emperor; his rule began two centuries of relative peace. | -63,14
+Jesus | 30 | 3 | Jewish preacher from Nazareth, crucified by Rome; Christians believe he is the son of God. | -4,30
+Mary, mother of Jesus = Mary | 20 | 2 | Mother of Jesus, honoured by Christians and Muslims. | -18,45
+Paul the Apostle = Paul | 50 | 3 | Carried Christianity beyond its Jewish beginnings; his letters are in the Bible. | 5,64
+Boudica | 60 | 1 | Queen who led a revolt of the Britons against Rome. | 30,61
+Trưng sisters = The Trưng sisters | 40 | 1 | Led a Vietnamese revolt against Han rule. | 14,43
+Cai Lun | 105 | 3 | Han court official credited with a better way to make paper. | 50,121
+Ban Zhao | 100 | 2 | Historian who completed the history of the Han dynasty. | 45,117
+Trajan | 112 | 2 | Under this emperor the Roman Empire reached its largest size. | 53,117
+Zhang Heng | 132 | 1 | Built an instrument that detected distant earthquakes. | 78,139
+Ptolemy | 150 | 3 | His maps and his Earth-centred astronomy were used for 1,400 years. | 100,170
+Marcus Aurelius | 170 | 2 | Roman emperor and Stoic, who wrote the Meditations for himself. | 121,180
+Galen | 180 | 2 | Physician whose books ruled medicine for over a thousand years. | 129,216
+Zenobia | 270 | 1 | Queen of Palmyra who broke away from Rome and took Egypt. | 240,274
+Diophantus | 250 | 1 | Wrote one of the first books on algebra. | 214,298
+Constantine the Great | 325 | 3 | First Christian Roman emperor; he founded Constantinople. | 272,337
+Samudragupta | 360 | 1 | Expanded the Gupta Empire in India. | 320,380
+Ezana of Axum | 340 | 1 | King who made Aksum, in Ethiopia, one of the first Christian states. | 303,360
+Augustine of Hippo | 410 | 3 | North African bishop whose writing shaped Western Christianity. | 354,430
+Hypatia | 400 | 2 | Taught mathematics and philosophy in Alexandria until a mob killed her. | 355,415
+Kālidāsa = Kalidasa | 420 | 1 | The great poet and playwright of classical Sanskrit. | 375,445
+Attila | 450 | 2 | Led the Huns against both halves of the Roman Empire. | 406,453
+Aryabhata | 499 | 2 | Indian mathematician who taught that the Earth turns. | 476,550
+Justinian I = Justinian | 540 | 3 | Byzantine emperor who gathered Roman law into one code and built Hagia Sophia. | 482,565
+Theodora (wife of Justinian I) = Theodora | 535 | 2 | Byzantine empress who helped rule and widened women's legal rights. | 490,548
+Khosrow I | 550 | 1 | Sasanian king under whom Persia flourished. | 512,579
+Muhammad | 622 | 3 | Founder of Islam; Muslims believe he is the last prophet. | 570,632
+Khadija bint Khuwaylid = Khadija | 610 | 2 | Merchant, first wife of Muhammad and the first to accept Islam. | 555,619
+Emperor Taizong of Tang | 630 | 2 | Made Tang China strong, open and well governed. | 598,649
+Brahmagupta | 628 | 2 | Set out the rules for calculating with zero. | 598,668
+Umar | 640 | 2 | Second caliph; under him Islam spread from Arabia to Persia and Egypt. | 583,644
+Xuanzang | 640 | 1 | Monk who walked from China to India and back for Buddhist texts. | 602,664
+K'inich Janaab' Pakal = Pakal the Great | 650 | 1 | Ruled the Maya city of Palenque for 68 years. | 603,683
+Wu Zetian | 690 | 3 | The only woman to rule China as emperor in her own name. | 624,705
+Li Bai | 750 | 1 | One of China's best loved poets. | 701,762
+Du Fu | 755 | 1 | Tang poet who wrote about war and ordinary lives. | 712,770
+Charlemagne | 800 | 3 | Joined much of western Europe and was crowned emperor in Rome. | 748,814
+Harun al-Rashid | 800 | 2 | Caliph of Baghdad at its richest. | 763,809
+al-Khwarizmi | 830 | 3 | Wrote the book that named algebra; the word algorithm comes from his name. | 780,850
+Al-Ma'mun | 825 | 1 | Caliph who paid for science and translation in Baghdad. | 786,833
+Hunayn ibn Ishaq | 850 | 1 | Translated Greek medicine into Arabic. | 809,873
+Alfred the Great | 886 | 1 | King of Wessex who held off the Vikings and promoted learning in English. | 849,899
+Abu Bakr al-Razi | 900 | 2 | Persian doctor who told smallpox and measles apart. | 865,925
+Al-Farabi | 930 | 1 | Philosopher who carried Aristotle's work into the Islamic world. | 872,950
+Otto the Great | 962 | 1 | German king who became Holy Roman Emperor. | 912,973
+Murasaki Shikibu | 1005 | 3 | Wrote The Tale of Genji, often called the first novel. | 973,1025
+Leif Erikson | 1000 | 2 | Norse explorer who reached North America about 500 years before Columbus. | 970,1020
+Ibn al-Haytham | 1021 | 3 | Showed how we see, by experiment, and wrote on testing ideas. | 965,1040
+Al-Biruni | 1030 | 2 | Measured the Earth and wrote a careful study of India. | 973,1050
+Avicenna | 1025 | 3 | His Canon of Medicine was a standard textbook for 600 years. | 980,1037
+Brian Boru | 1010 | 1 | High king who brought most of Ireland under one rule. | 941,1014
+Rajaraja I | 1000 | 1 | Chola king who built a sea power in south India. | 947,1014
+Bi Sheng | 1044 | 2 | Invented printing with movable type. | 990,1051
+Shen Kuo | 1088 | 2 | Song official who described the magnetic compass and true north. | 1031,1095
+William the Conqueror | 1066 | 2 | Norman duke who took the throne of England. | 1028,1087
+Omar Khayyam | 1080 | 2 | Persian poet and mathematician who made an accurate calendar. | 1048,1131
+Al-Ghazali | 1095 | 2 | Muslim thinker who weighed philosophy against faith. | 1058,1111
+Suryavarman II | 1150 | 2 | Khmer king who built Angkor Wat. | 1094,1150
+Hildegard of Bingen | 1150 | 2 | Abbess, composer and writer on nature and medicine. | 1098,1179
+Eleanor of Aquitaine | 1160 | 2 | Queen of France, then of England, and a patron of poets. | 1122,1204
+Averroes | 1180 | 2 | His commentaries brought Aristotle back to Europe. | 1126,1198
+Maimonides | 1180 | 2 | Jewish philosopher, lawyer and physician in Egypt. | 1138,1204
+Saladin | 1187 | 2 | Sultan who retook Jerusalem from the Crusaders. | 1137,1193
+Minamoto no Yoritomo | 1192 | 1 | First shogun of Kamakura Japan. | 1147,1199
+Fibonacci | 1202 | 2 | Helped bring Hindu-Arabic numerals to Europe. | 1170,1245
+Genghis Khan | 1206 | 3 | United the Mongols and began the largest land empire in history. | 1162,1227
+Francis of Assisi | 1210 | 2 | Gave up wealth to live with the poor and founded the Franciscans. | 1181,1226
+Sundiata Keita | 1235 | 2 | Founded the Mali Empire. | 1217,1255
+Rumi | 1250 | 2 | Persian poet and Sufi, still among the most read. | 1207,1273
+Thomas Aquinas | 1265 | 3 | Joined Christian belief with Aristotle's philosophy. | 1225,1274
+Kublai Khan | 1275 | 3 | Mongol ruler who conquered all of China and founded the Yuan dynasty. | 1215,1294
+Marco Polo | 1290 | 2 | Venetian whose book told Europe about China. | 1254,1324
+Osman I | 1300 | 2 | Founded the Ottoman dynasty. | 1258,1326
+Dante Alighieri = Dante | 1310 | 2 | Wrote the Divine Comedy and helped shape Italian. | 1265,1321
+Mansa Musa | 1324 | 3 | Ruler of Mali whose gold-laden pilgrimage to Mecca became famous. | 1280,1337
+Ibn Battuta | 1340 | 2 | Travelled farther than anyone known before him, from Morocco to China. | 1304,1369
+William of Ockham | 1330 | 2 | Argued for the simplest explanation that works. | 1287,1347
+Petrarch | 1345 | 1 | His love of ancient books helped start the Renaissance. | 1304,1374
+Ibn Khaldun | 1377 | 2 | Looked for the causes behind the rise and fall of states. | 1332,1406
+Hongwu Emperor | 1375 | 1 | Peasant who drove out the Mongols and founded the Ming dynasty. | 1328,1398
+Geoffrey Chaucer | 1390 | 1 | Wrote The Canterbury Tales in everyday English. | 1343,1400
+Timur | 1395 | 2 | Conqueror who built an empire from Samarkand. | 1336,1405
+Zheng He | 1415 | 3 | Admiral who led huge Ming fleets as far as East Africa. | 1371,1433
+Yongle Emperor | 1410 | 1 | Moved China's capital to Beijing and built the Forbidden City. | 1360,1424
+Joan of Arc | 1429 | 3 | Teenage peasant who led French troops and was burned at the stake. | 1412,1431
+Jan van Eyck | 1434 | 1 | Made oil paint do things no one had seen. | 1390,1441
+Sejong the Great | 1443 | 2 | King of Korea under whom its alphabet, Hangul, was made. | 1397,1450
+Itzcoatl | 1430 | 1 | Aztec ruler who began the empire's expansion. | 1380,1440
+Pachacuti | 1450 | 3 | Turned the Inca state into an empire; Machu Picchu was probably his. | 1418,1471
+Johannes Gutenberg | 1455 | 3 | Brought movable-type printing to Europe and printed the Bible. | 1400,1468
+Mehmed II | 1453 | 2 | Ottoman sultan who took Constantinople. | 1432,1481
+Isabella I of Castile | 1492 | 2 | Queen who united Spain with Ferdinand, paid for Columbus and expelled the Jews. | 1451,1504
+Christopher Columbus | 1492 | 3 | His crossings of the Atlantic joined two worlds, with terrible results for Native Americans. | 1451,1506
+Vasco da Gama | 1498 | 2 | Opened the sea route from Europe to India. | 1469,1524
+Leonardo da Vinci | 1503 | 3 | Painter of the Mona Lisa who filled notebooks with anatomy and machines. | 1452,1519
+Michelangelo | 1512 | 3 | Carved David and painted the ceiling of the Sistine Chapel. | 1475,1564
+Niccolò Machiavelli | 1513 | 2 | Wrote The Prince, on how power really works. | 1469,1527
+Guru Nanak | 1510 | 2 | Founder of Sikhism. | 1469,1539
+Martin Luther | 1517 | 3 | His protest against the Church began the Reformation. | 1483,1546
+Hernán Cortés | 1521 | 2 | Led the Spanish conquest of the Aztec Empire. | 1485,1547
+Moctezuma II | 1519 | 2 | Aztec ruler when the Spanish arrived. | 1466,1520
+Ferdinand Magellan | 1520 | 2 | Led the voyage that first went round the world; he died on the way. | 1480,1521
+Babur | 1526 | 2 | Founded the Mughal Empire in India. | 1483,1530
+Henry VIII | 1534 | 2 | Broke the Church of England away from Rome. | 1491,1547
+Suleiman the Magnificent | 1540 | 2 | Ruled the Ottoman Empire at its height and reformed its laws. | 1494,1566
+Nicolaus Copernicus | 1543 | 3 | Put the Sun, not the Earth, at the centre. | 1473,1543
+Andreas Vesalius | 1543 | 2 | Corrected human anatomy by dissecting bodies himself. | 1514,1564
+John Calvin | 1550 | 2 | Protestant thinker in Geneva with followers worldwide. | 1509,1564
+Akbar | 1580 | 2 | Mughal emperor known for tolerance between religions. | 1542,1605
+Elizabeth I | 1588 | 3 | Queen of England for 44 years, through the Spanish Armada. | 1533,1603
+Tycho Brahe | 1590 | 1 | Made the best star measurements before the telescope. | 1546,1601
+Toyotomi Hideyoshi | 1590 | 1 | Completed the unification of Japan. | 1537,1598
+William Shakespeare | 1600 | 3 | Wrote Hamlet, Macbeth and about 37 other plays. | 1564,1616
+Tokugawa Ieyasu | 1603 | 2 | His shogunate gave Japan 250 years of peace. | 1543,1616
+Miguel de Cervantes | 1605 | 2 | Wrote Don Quixote. | 1547,1616
+Johannes Kepler | 1609 | 3 | Found that planets move in ellipses. | 1571,1630
+Galileo Galilei = Galileo | 1610 | 3 | Saw Jupiter's moons through a telescope and backed Copernicus, for which the Church tried him. | 1564,1642
+Pocahontas | 1610 | 1 | Powhatan woman who became a link between her people and English settlers. | 1596,1617
+Francis Bacon | 1620 | 2 | Argued that knowledge should come from experiment. | 1561,1626
+Nzinga of Ndongo and Matamba = Queen Nzinga | 1630 | 2 | Queen who resisted the Portuguese in Angola for decades. | 1583,1663
+William Harvey | 1628 | 2 | Showed that the heart pumps blood round the body. | 1578,1657
+Shah Jahan | 1640 | 2 | Mughal emperor who built the Taj Mahal. | 1592,1666
+René Descartes | 1637 | 3 | “I think, therefore I am”; he joined algebra to geometry. | 1596,1650
+Rembrandt | 1642 | 2 | Dutch painter known for light, shadow and honest faces. | 1606,1669
+Oliver Cromwell | 1653 | 2 | Led England as a republic after the king was executed. | 1599,1658
+Blaise Pascal | 1654 | 2 | Began the mathematics of chance with Fermat. | 1623,1662
+Robert Hooke | 1665 | 2 | Named the cell after seeing it in a microscope. | 1635,1703
+Antonie van Leeuwenhoek | 1676 | 3 | Was the first to see bacteria. | 1632,1723
+Maria Sibylla Merian | 1705 | 1 | Drew insects from life and showed how they change. | 1647,1717
+Louis XIV | 1680 | 2 | Ruled France for 72 years from Versailles. | 1638,1715
+Baruch Spinoza | 1670 | 2 | Saw God and nature as one thing. | 1632,1677
+John Locke | 1689 | 3 | Argued for natural rights and government by consent. | 1632,1704
+Isaac Newton | 1687 | 3 | Explained motion and gravity with one set of laws. | 1643,1727
+Gottfried Wilhelm Leibniz = Leibniz | 1690 | 2 | Invented calculus separately from Newton, and worked on binary numbers. | 1646,1716
+Kangxi Emperor | 1700 | 2 | Ruled China for 61 years, one of its most stable times. | 1654,1722
+Peter the Great | 1703 | 2 | Turned Russia towards Europe and founded St Petersburg. | 1672,1725
+Johann Sebastian Bach | 1725 | 2 | Composer whose music is a foundation of the Western tradition. | 1685,1750
+Voltaire | 1751 | 3 | Attacked intolerance with wit. | 1694,1778
+Émilie du Châtelet | 1749 | 2 | Translated and explained Newton, and worked on energy. | 1706,1749
+Carl Linnaeus | 1753 | 2 | Gave living things their two-part names. | 1707,1778
+Benjamin Franklin | 1752 | 3 | Studied lightning, and helped found the United States. | 1706,1790
+Denis Diderot | 1751 | 2 | Edited the Encyclopédie. | 1713,1784
+Leonhard Euler | 1750 | 2 | One of the most productive mathematicians ever. | 1707,1783
+David Hume | 1748 | 2 | Asked how we can know that one thing causes another. | 1711,1776
+Jean-Jacques Rousseau = Rousseau | 1762 | 2 | Wrote The Social Contract. | 1712,1778
+Catherine the Great | 1775 | 2 | Empress who enlarged Russia and wrote to Enlightenment thinkers. | 1729,1796
+James Cook | 1770 | 2 | Mapped the Pacific, New Zealand and eastern Australia. | 1728,1779
+James Watt | 1776 | 3 | Made the steam engine efficient enough to power industry. | 1736,1819
+Adam Smith | 1776 | 3 | Explained markets in The Wealth of Nations. | 1723,1790
+Antoine Lavoisier | 1783 | 3 | Founded modern chemistry and named oxygen. | 1743,1794
+Immanuel Kant | 1781 | 3 | Asked what reason can and cannot know. | 1724,1804
+George Washington | 1789 | 3 | Led the American army and was the first US president. | 1732,1799
+Thomas Jefferson | 1776 | 2 | Wrote most of the Declaration of Independence, while holding people in slavery. | 1743,1826
+Wolfgang Amadeus Mozart = Mozart | 1786 | 2 | Wrote over 600 works in 35 years. | 1756,1791
+Maximilien Robespierre = Robespierre | 1793 | 1 | Led the French Revolution into the Terror. | 1758,1794
+Olympe de Gouges | 1791 | 2 | Wrote a Declaration of the Rights of Woman in revolutionary France. | 1748,1793
+Mary Wollstonecraft | 1792 | 2 | Argued that women deserve the same education as men. | 1759,1797
+Toussaint Louverture | 1794 | 3 | Led the only slave revolt that created a free state, Haiti. | 1743,1803
+Jean-Jacques Dessalines | 1804 | 2 | Declared Haiti independent. | 1758,1806
+Edward Jenner | 1796 | 3 | Tested the first vaccine, against smallpox. | 1749,1823
+Napoleon | 1804 | 3 | French emperor who conquered much of Europe and rewrote its laws. | 1769,1821
+Ludwig van Beethoven = Beethoven | 1808 | 3 | Wrote some of his greatest music when nearly deaf. | 1770,1827
+Jane Austen | 1813 | 2 | Wrote Pride and Prejudice. | 1775,1817
+Simón Bolívar | 1819 | 3 | Led much of South America to independence from Spain. | 1783,1830
+Shaka | 1820 | 2 | Built the Zulu kingdom into a military power. | 1787,1828
+Mary Shelley | 1818 | 1 | Wrote Frankenstein at 18. | 1797,1851
+William Wilberforce | 1807 | 2 | Led the fight in Parliament against the British slave trade. | 1759,1833
+Michael Faraday | 1831 | 3 | Found how to make electricity from magnetism. | 1791,1867
+Ada Lovelace | 1843 | 2 | Published what is often called the first computer program. | 1815,1852
+Frederick Douglass | 1845 | 2 | Escaped slavery and became the great voice against it. | 1818,1895
+Karl Marx | 1848 | 3 | His criticism of capitalism inspired revolutions worldwide. | 1818,1883
+Queen Victoria | 1860 | 2 | British queen while its empire was at its largest. | 1819,1901
+Florence Nightingale | 1856 | 2 | Used care and statistics to make hospitals safer. | 1820,1910
+Charles Darwin | 1859 | 3 | Showed how species change by natural selection. | 1809,1882
+Alfred Russel Wallace | 1858 | 1 | Reached natural selection on his own. | 1823,1913
+Harriet Tubman | 1858 | 2 | Escaped slavery and went back to lead others out. | 1822,1913
+Abraham Lincoln | 1863 | 3 | US president who kept the union together and ended slavery in it. | 1809,1865
+James Clerk Maxwell | 1865 | 3 | Showed that light is an electromagnetic wave. | 1831,1879
+Gregor Mendel | 1866 | 3 | Found the rules of heredity by growing peas. | 1822,1884
+Otto von Bismarck | 1871 | 2 | United Germany. | 1815,1898
+Emperor Meiji | 1870 | 2 | Emperor of Japan as it became a modern power. | 1852,1912
+Dmitri Mendeleev | 1869 | 2 | Made the periodic table and predicted missing elements. | 1834,1907
+Leo Tolstoy | 1869 | 2 | Wrote War and Peace. | 1828,1910
+Louis Pasteur | 1876 | 3 | Proved that germs spoil food and cause disease, and made vaccines. | 1822,1895
+Robert Koch | 1882 | 3 | Found the bacteria behind tuberculosis and cholera. | 1843,1910
+Joseph Lister | 1870 | 2 | Made surgery far safer by killing germs. | 1827,1912
+Alexander Graham Bell | 1876 | 2 | Patented the telephone. | 1847,1922
+Thomas Edison | 1882 | 3 | Built the light bulb and power stations into a working system. | 1847,1931
+Nikola Tesla | 1888 | 3 | His alternating-current motor helped electricity travel far. | 1856,1943
+Vincent van Gogh | 1889 | 2 | Painted The Starry Night; he sold little while alive. | 1853,1890
+Friedrich Nietzsche | 1885 | 2 | Questioned where morals come from once belief in God fades. | 1844,1900
+Menelik II | 1896 | 2 | Emperor who kept Ethiopia free of colonial rule at Adwa. | 1844,1913
+Susan B. Anthony | 1890 | 1 | Campaigned for American women's right to vote. | 1820,1906
+Sigmund Freud | 1905 | 2 | Made the unconscious mind a subject of study; much of his theory has not held up. | 1856,1939
+Marie Curie | 1905 | 3 | Discovered radium and won Nobel Prizes in two sciences. | 1867,1934
+Wright brothers = The Wright brothers | 1903 | 3 | Flew the first powered, controlled aeroplane. | 1867,1948
+Emmeline Pankhurst | 1912 | 2 | Led the fight for women's votes in Britain. | 1858,1928
+Sun Yat-sen | 1912 | 2 | First president of the Republic of China. | 1866,1925
+Henry Ford | 1913 | 2 | His assembly line made cars cheap. | 1863,1947
+Woodrow Wilson | 1918 | 1 | US president who proposed the League of Nations. | 1856,1924
+Wilhelm II | 1914 | 2 | German emperor when the First World War began. | 1859,1941
+Franz Ferdinand, Archduke of Austria = Franz Ferdinand | 1914 | 2 | His murder in Sarajevo set off the First World War. | 1863,1914
+Fritz Haber | 1913 | 2 | Made fertiliser from air, which helps feed billions; he also led work on poison gas. | 1868,1934
+Albert Einstein | 1916 | 3 | His relativity changed how we understand space, time and gravity. | 1879,1955
+Vladimir Lenin | 1917 | 3 | Led the Bolsheviks to power in Russia. | 1870,1924
+Nicholas II | 1917 | 1 | Last tsar of Russia. | 1868,1918
+Leon Trotsky | 1918 | 1 | Built the Red Army; Stalin later drove him out and had him killed. | 1879,1940
+Emmy Noether | 1918 | 2 | Proved that the symmetries of nature and its conservation laws go together. | 1882,1935
+Mustafa Kemal Atatürk = Atatürk | 1923 | 2 | Founded modern Turkey. | 1881,1938
+Alexander Fleming | 1928 | 3 | Noticed that a mould killed bacteria: penicillin. | 1881,1955
+Edwin Hubble | 1929 | 2 | Showed that there are other galaxies and that the universe is expanding. | 1889,1953
+Mahatma Gandhi | 1940 | 3 | Led India to independence by non-violent protest. | 1869,1948
+John Maynard Keynes | 1936 | 2 | Argued that governments should spend to end a slump. | 1883,1946
+Herbert Hoover | 1930 | 1 | US president when the Great Depression began. | 1874,1964
+Frida Kahlo | 1939 | 1 | Mexican painter known for her self-portraits. | 1907,1954
+Pablo Picasso | 1937 | 2 | Helped invent Cubism; painted Guernica. | 1881,1973
+Amelia Earhart | 1932 | 1 | First woman to fly alone across the Atlantic. | 1897,1937
+Franklin D. Roosevelt | 1938 | 3 | US president through the Depression and most of the Second World War. | 1882,1945
+Joseph Stalin | 1940 | 3 | Soviet dictator; millions died under him, and his armies helped defeat Germany. | 1878,1953
+Adolf Hitler | 1940 | 3 | Dictator of Germany who began the Second World War and the Holocaust. | 1889,1945
+Winston Churchill | 1941 | 3 | Led Britain through the Second World War. | 1874,1965
+Benito Mussolini | 1935 | 2 | Founded fascism and ruled Italy as dictator. | 1883,1945
+Hirohito | 1941 | 2 | Emperor of Japan through war, defeat and recovery. | 1901,1989
+Chiang Kai-shek | 1938 | 1 | Led China against Japan, then Taiwan. | 1887,1975
+Anne Frank | 1943 | 3 | Wrote her diary in hiding; she died in a Nazi camp at 15. | 1929,1945
+Raoul Wallenberg | 1944 | 1 | Swedish diplomat who saved thousands of Hungarian Jews. | 1912,1947
+Howard Florey | 1941 | 2 | Led the team that turned penicillin into a medicine. | 1898,1968
+Alan Turing | 1942 | 3 | Laid the basis of computer science and broke wartime codes. | 1912,1954
+J. Robert Oppenheimer | 1945 | 3 | Led the laboratory that built the first atomic bomb. | 1904,1967
+Harry S. Truman | 1946 | 2 | US president who ordered the atomic bombings and began the Marshall Plan. | 1884,1972
+Jawaharlal Nehru | 1950 | 3 | First prime minister of independent India. | 1889,1964
+Muhammad Ali Jinnah | 1947 | 2 | Founder of Pakistan. | 1876,1948
+Eleanor Roosevelt | 1948 | 3 | Chaired the writing of the Universal Declaration of Human Rights. | 1884,1962
+B. R. Ambedkar | 1949 | 2 | Led the drafting of India's constitution and fought caste. | 1891,1956
+George Orwell | 1949 | 2 | Wrote Animal Farm and Nineteen Eighty-Four. | 1903,1950
+David Ben-Gurion | 1948 | 1 | First prime minister of Israel. | 1886,1973
+Mao Zedong | 1955 | 3 | Founded communist China; his policies led to a famine that killed tens of millions. | 1893,1976
+Rosalind Franklin | 1952 | 3 | Her X-ray pictures were key to finding the shape of DNA. | 1920,1958
+Francis Crick | 1953 | 2 | Worked out the structure of DNA with James Watson. | 1916,2004
+James Watson | 1953 | 2 | Worked out the structure of DNA with Francis Crick. | 1928,2025
+Jonas Salk | 1955 | 2 | Made the first polio vaccine that worked. | 1914,1995
+Rosa Parks | 1955 | 2 | Would not give up her bus seat, and helped start the civil rights movement. | 1913,2005
+Kwame Nkrumah | 1957 | 2 | Led Ghana to independence. | 1909,1972
+Elvis Presley | 1957 | 1 | Made rock and roll popular around the world. | 1935,1977
+Gregory Goodwin Pincus | 1960 | 2 | Helped develop the contraceptive pill. | 1903,1967
+Margaret Sanger | 1955 | 1 | Campaigned for birth control and backed work on the pill; her support for eugenics is condemned today. | 1879,1966
+Yuri Gagarin | 1961 | 3 | First human in space. | 1934,1968
+John F. Kennedy | 1962 | 3 | US president through the Cuban missile crisis; he set the goal of the Moon. | 1917,1963
+Nikita Khrushchev | 1961 | 2 | Soviet leader in the Cuban missile crisis. | 1894,1971
+Fidel Castro | 1962 | 2 | Led Cuba's revolution and ruled it for almost 50 years. | 1926,2016
+Rachel Carson | 1962 | 2 | Her Silent Spring helped start the environmental movement. | 1907,1964
+Martin Luther King Jr. | 1963 | 3 | Led the American civil rights movement without violence. | 1929,1968
+The Beatles | 1965 | 1 | The best-selling band in history. | 1960,1970
+Norman Borlaug | 1968 | 3 | Bred wheat that saved many from hunger. | 1914,2009
+Neil Armstrong | 1969 | 3 | First person to walk on the Moon. | 1930,2012
+Katherine Johnson | 1966 | 2 | Worked out orbits for NASA's first crewed flights. | 1918,2020
+Muhammad Ali | 1974 | 1 | Boxing champion who refused to fight in Vietnam. | 1942,2016
+Richard Nixon | 1972 | 2 | US president who opened relations with China and resigned over Watergate. | 1913,1994
+Ho Chi Minh | 1960 | 2 | Led Vietnam's fight for independence. | 1890,1969
+Jane Goodall | 1975 | 2 | Found that wild chimpanzees make tools. | 1934,2025
+Deng Xiaoping | 1980 | 3 | Opened China's economy, which lifted hundreds of millions from poverty; he also ordered the 1989 crackdown. | 1904,1997
+Ruhollah Khomeini | 1979 | 2 | Led Iran's Islamic revolution. | 1902,1989
+Donald Henderson | 1977 | 2 | Led the campaign that wiped out smallpox. | 1928,2016
+Margaret Thatcher | 1984 | 2 | Britain's first woman prime minister. | 1925,2013
+Ronald Reagan | 1985 | 2 | US president in the last years of the Cold War. | 1911,2004
+Mikhail Gorbachev | 1988 | 3 | His reforms ended the Cold War and, against his plans, the Soviet Union. | 1931,2022
+Pope John Paul II | 1985 | 2 | Polish pope who encouraged resistance to communism. | 1920,2005
+Lech Wałęsa | 1989 | 2 | Led Solidarity and then Poland. | 1943,
+Nelson Mandela | 1994 | 3 | After 27 years in prison he became South Africa's first Black president. | 1918,2013
+Tim Berners-Lee | 1991 | 3 | Invented the World Wide Web and gave it away. | 1955,
+Steve Jobs | 2007 | 3 | Led Apple to the personal computer and the iPhone. | 1955,2011
+Bill Gates | 1995 | 2 | Co-founded Microsoft, then gave billions to global health. | 1955,
+Stephen Hawking | 1990 | 2 | Showed that black holes give off radiation. | 1942,2018
+Diana, Princess of Wales = Princess Diana | 1990 | 1 | Brought attention to AIDS and landmines. | 1961,1997
+Wangari Maathai | 2004 | 2 | Led women in Kenya to plant tens of millions of trees. | 1940,2011
+Francis Collins | 2003 | 2 | Led the public Human Genome Project. | 1950,
+Craig Venter | 2001 | 1 | Led the private race to read the human genome. | 1946,2026
+Osama bin Laden | 2001 | 2 | Planned the attacks of 11 September 2001. | 1957,2011
+Barack Obama | 2010 | 3 | First Black president of the United States. | 1961,
+Ben Bernanke | 2008 | 2 | Led the US central bank through the 2008 crisis. | 1953,
+Jennifer Doudna | 2013 | 3 | Helped turn CRISPR into a tool for editing genes. | 1964,
+Emmanuelle Charpentier | 2012 | 2 | Shared the Nobel Prize for CRISPR with Jennifer Doudna. | 1968,
+Malala Yousafzai | 2014 | 2 | Survived a shooting by the Taliban and campaigns for girls' schooling. | 1997,
+Angela Merkel | 2012 | 2 | Led Germany for 16 years. | 1954,
+Tu Youyou | 2015 | 2 | Found the malaria drug artemisinin, starting from an old Chinese text. | 1930,
+Xi Jinping | 2021 | 3 | Leader of China since 2012. | 1953,
+Vladimir Putin | 2022 | 3 | Leader of Russia since 2000; he ordered the invasion of Ukraine. | 1952,
+Donald Trump | 2025 | 3 | US president from 2017 to 2021 and again since 2025. | 1946,
+Katalin Karikó | 2021 | 3 | Her work on RNA made the COVID-19 vaccines possible. | 1955,
+Volodymyr Zelenskyy | 2022 | 2 | Has led Ukraine through Russia's invasion. | 1978,
+Greta Thunberg | 2019 | 1 | Began the school strikes for the climate. | 2003,
+Narendra Modi | 2020 | 2 | Prime minister of India since 2014. | 1950,
+Geoffrey Hinton | 2020 | 3 | His work on neural networks is a foundation of modern AI. | 1947,
+Demis Hassabis | 2024 | 2 | Led the AI that predicts the shapes of proteins. | 1976,
+Elon Musk | 2023 | 2 | Leads Tesla and SpaceX, whose rockets land and fly again. | 1971,
+Sam Altman | 2024 | 2 | Leads OpenAI, which made ChatGPT. | 1985,

@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="sections.css?v=23">
+<link rel="stylesheet" href="sections.css?v=24">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +27,7 @@
   --top:52px;
   color-scheme:dark;
 }
-body[data-mode="a"],body[data-mode="b"],body[data-mode="e"]{--top:93px}
+body[data-mode="a"],body[data-mode="b"],body[data-mode="e"],body[data-mode="n"],body[data-mode="k"],body[data-mode="p"]{--top:93px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -42,14 +42,13 @@ button{cursor:pointer}
 .seg a:hover{color:var(--ink)}
 .seg a.on{background:var(--ink);color:var(--bg);font-weight:500}
 .seg a{white-space:nowrap}
-.seg .sm{display:none}
 .navr{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .navr::-webkit-scrollbar{display:none}
 .navr a{padding:5px 11px;border-radius:999px;color:var(--mut);font-size:14px;white-space:nowrap}
 .navr a:hover{color:var(--ink)}
 .navr a.on{color:var(--ink);background:var(--bg3)}
 .sub{display:none;align-items:center;height:40px;padding:0 14px;border-top:1px solid var(--line)}
-body[data-mode="a"] .sub,body[data-mode="b"] .sub,body[data-mode="e"] .sub{display:flex}
+body[data-mode="a"] .sub,body[data-mode="b"] .sub,body[data-mode="e"] .sub,body[data-mode="n"] .sub,body[data-mode="k"] .sub,body[data-mode="p"] .sub{display:flex}
 .ba{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:2px;flex:none;margin-right:6px}
 .ba a{padding:2px 11px!important;font-size:13px!important}
 .ba a.on{background:var(--ink)!important;color:var(--bg)!important;font-weight:500}
@@ -405,19 +404,23 @@ a.gk:hover{border-bottom:1px solid #dcb866}
 
 /* explorer */
 body[data-mode="x"]{--top:52px;overflow:hidden}
-body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[data-mode="m"] .sub,body[data-mode="k"] .sub{display:none!important}
+body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub{display:none!important}
 #v-explore.on{position:fixed;top:var(--top);left:0;right:0;bottom:0;overflow:hidden;background:#0b0b0c}
+#v-explore{--xb:124px}
+#xgl{position:absolute;inset:0;display:block;visibility:hidden}
 #xc{position:absolute;inset:0;touch-action:none;cursor:grab;display:block}
 #xc:active{cursor:grabbing}
-.xglass{background:rgba(18,18,18,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2a2a2a}
-.xinfo,.xside{position:absolute;top:16px;max-height:calc(100% - 112px);overflow-y:auto;border-radius:16px;padding:18px 20px 16px;scrollbar-width:thin;background:rgba(18,18,18,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2a2a2a}
-.xinfo{left:16px;width:370px}
-.xside{right:16px;width:320px;max-height:calc(100% - 360px)}
+.xinfo,.xside,.xppl{overflow-y:auto;border-radius:16px;padding:18px 20px 16px;scrollbar-width:thin;background:rgba(18,18,18,.93);border:1px solid #2a2a2a}
+.xinfo{position:absolute;top:16px;left:16px;width:370px;max-height:calc(100% - var(--xb) - 28px)}
+.xright{position:absolute;right:16px;top:66px;bottom:calc(var(--xb) + 12px);width:320px;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.xright>*{pointer-events:auto}
+.xside{flex:0 1 auto;min-height:120px}
+.xppl{flex:0 1 auto;min-height:190px;padding:14px 14px 8px}
 .xdt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .xinfo h2{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;letter-spacing:-.6px;margin:6px 0 10px}
 .xinfo p{font-size:14.5px;line-height:1.75;color:#e6e6e6;margin:0 0 10px}
-.xinfo h3,.xside h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);font-weight:600;margin:16px 0 6px}
-.xside h3{margin-top:0}
+.xinfo h3,.xside h3,.xppl h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);font-weight:600;margin:16px 0 6px}
+.xside h3,.xppl h3{margin-top:0}
 .xgk{color:#dcb866;font-size:13.5px}
 .xgk:hover{text-decoration:underline}
 .xpins{list-style:none;margin:0;padding:0}
@@ -425,8 +428,7 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 .xpins li a{font-size:14px;color:var(--ink)}
 .xpins li a:hover{color:#fff}
 .xpins .go{color:#dcb866;font-size:13px}
-.xpins .pd{grid-column:1/-1;font-size:12.5px;color:var(--mut);line-height:1.45;padding-left:15px}
-.kd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#dcb866;margin-right:8px;vertical-align:1px}
+.xpins .pd{grid-column:1/-1;font-size:12.5px;color:var(--mut);line-height:1.45}
 .xstats dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:0;font-size:13px}
 .xstats dt{color:var(--mut)}
 .xstats dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -435,48 +437,15 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 .xbel b{font-variant-numeric:tabular-nums;font-size:15px;font-weight:600}
 .xbel span{font-size:14px;line-height:1.45;color:#e6e6e6}
 .xbel i{grid-column:2;font-style:normal;font-size:11px;color:var(--mut2)}
-.xnav{display:flex;flex-direction:column;gap:5px;margin-top:14px;padding-top:12px;border-top:1px solid #232323;font-size:12.5px;color:var(--mut2)}
-.xnav a{color:var(--ink2)}
-.xnav a:hover{color:#fff}
 .xbm{display:none}
-.xlifei{display:none;margin-top:14px}
-.xlifei .xlh{text-align:left;text-shadow:none}
-.xlifei .xlr{justify-content:flex-start}
-.xlifei .lf{width:84px;background:#1a1a1a}
-.xlife{position:absolute;left:50%;transform:translateX(-50%);bottom:82px;max-width:calc(100% - 820px);pointer-events:auto}
-.xlh{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);text-align:center;margin-bottom:6px;text-shadow:0 1px 4px #000}
-.xlr{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.lf{width:92px;border-radius:12px;padding:8px 6px 6px;display:flex;flex-direction:column;align-items:center;background:rgba(18,18,18,.8);border:1px solid #2a2a2a;transition:border-color .15s}
+.lf{width:92px;border-radius:12px;padding:8px 6px 6px;display:flex;flex-direction:column;align-items:center;background:rgba(18,18,18,.93);border:1px solid #2a2a2a;transition:border-color .15s}
 .lf:hover{border-color:#dcb866}
 .lf svg{width:76px;height:42px;fill:#e8e8e8}
 .lf span{font-size:11.5px;text-align:center;line-height:1.2;margin-top:5px;color:var(--ink)}
 .lf small{font-size:10.5px;color:var(--mut2);text-align:center}
-.xzoom{position:absolute;right:16px;bottom:84px;display:flex;flex-direction:column;gap:1px;border-radius:14px;padding:6px;width:150px;background:rgba(18,18,18,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2a2a2a}
-.xzoom button{display:flex;align-items:center;gap:9px;background:none;border:0;padding:4px 8px;border-radius:8px;color:var(--mut);font-size:12.5px;text-align:left}
-.xzoom button i{width:7px;height:7px;border-radius:50%;border:1px solid #666;flex:none}
-.xzoom button:hover{color:var(--ink);background:#222}
-.xzoom button.on{color:var(--ink)}
-.xzoom button.on i{background:#f5f5f5;border-color:#f5f5f5}
-.xzoom::after{content:attr(data-scale);display:block;font-size:10.5px;color:var(--mut2);padding:5px 8px 1px;border-top:1px solid #262626;margin-top:4px}
-.xbar{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(rgba(11,11,12,0),rgba(14,14,14,.94) 38%)}
-.xctl{display:flex;gap:6px;flex:none}
-.xctl button{width:34px;height:34px;border-radius:50%;border:1px solid #333;background:rgba(18,18,18,.85);color:var(--ink);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center}
-.xctl button:hover{border-color:#666}
-#xplay{background:#f5f5f5;color:#121212;border-color:#f5f5f5;font-size:12px}
-.xtrack{position:relative;flex:1;height:46px;cursor:pointer;touch-action:none;min-width:0}
-.xbands{position:absolute;left:0;right:0;top:18px;height:22px;border-radius:7px;overflow:hidden}
-.xb{position:absolute;top:0;bottom:0;background:#1b1b1b;border-right:1px solid #101010}
-.xb.o{background:#232323}
-.xb span{position:absolute;left:6px;top:5px;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:#8a8a8a;white-space:nowrap;pointer-events:none}
-.xticks{position:absolute;left:0;right:0;top:6px;height:10px}
-.xticks i{position:absolute;top:0;width:2px;height:9px;margin-left:-1px;background:#5c5c5c;border-radius:1px;cursor:pointer}
-.xticks i::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;bottom:-4px}
-.xticks i:hover,.xticks i.on{background:#dcb866;height:11px;top:-1px}
-.xhandle{position:absolute;top:4px;bottom:2px;width:2px;margin-left:-1px;background:#f5f5f5;pointer-events:none;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
-.xhandle span{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#f5f5f5;color:#121212;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
 .xsrc{font-size:12px;color:var(--mut);background:none;border:0;flex:none}
 .xsrc:hover{color:var(--ink)}
-.xhint{position:absolute;left:50%;top:16px;transform:translateX(-50%);font-size:12.5px;color:var(--ink2);background:rgba(18,18,18,.75);padding:6px 14px;border-radius:999px;transition:opacity .8s;white-space:nowrap;pointer-events:none}
+.xhint{position:absolute;left:50%;top:122px;transform:translateX(-50%);font-size:12.5px;color:var(--ink2);background:rgba(18,18,18,.75);padding:6px 14px;border-radius:999px;transition:opacity .8s;white-space:nowrap;pointer-events:none}
 .xhint.gone{opacity:0}
 .xnote{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);color:var(--ink2);font-size:15px;text-align:center;background:rgba(18,18,18,.7);padding:10px 16px;border-radius:14px}
 .xnote button{margin-left:10px;background:#f5f5f5;color:#121212;border:0;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500}
@@ -485,16 +454,15 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 .xpop p{font-size:13px;color:var(--ink2);line-height:1.55;margin:6px 0 8px}
 .xpop .ib{position:absolute;right:6px;top:6px}
 .zin{display:block;margin-top:10px;background:#f5f5f5;color:#121212;border:0;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:500}
-.xcred{position:absolute;right:16px;bottom:80px;width:min(560px,calc(100% - 32px));max-height:60%;overflow:auto;background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:16px 18px;z-index:6;font-size:13px;color:var(--ink2);line-height:1.6}
+.xcred{position:absolute;right:16px;bottom:calc(var(--xb) + 8px);width:min(560px,calc(100% - 32px));max-height:60%;overflow:auto;background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:16px 18px;z-index:6;font-size:13px;color:var(--ink2);line-height:1.6}
 .xcred h3{font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 8px}
 .xcred .ib{position:absolute;right:8px;top:8px}
-.xmode{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;padding:3px;border-radius:999px;background:rgba(18,18,18,.85);border:1px solid #2a2a2a;z-index:4;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.xmode{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;padding:3px;border-radius:999px;background:rgba(18,18,18,.85);border:1px solid #2a2a2a;z-index:4;}
 .xmode a{padding:5px 16px;border-radius:999px;font-size:13.5px;color:var(--mut)}
 .xmode a:hover{color:var(--ink)}
 .xmode a.on{background:var(--ink);color:var(--bg);font-weight:500}
-.xhint{top:62px}
 .xplace{position:absolute;right:16px;top:16px;width:320px;z-index:6}
-#xpq{width:100%;background:rgba(18,18,18,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23a3a3a3' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 13px center;border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px 8px 34px;outline:none;font-size:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#xpq{width:100%;background:rgba(18,18,18,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23a3a3a3' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 13px center;border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px 8px 34px;outline:none;font-size:14px;}
 #xpq:focus{border-color:#4a4a4a}
 .xpres{margin-top:6px;background:#1a1a1a;border:1px solid var(--line2);border-radius:14px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55);max-height:50vh;overflow:auto}
 .xpres a{display:block;padding:7px 10px;border-radius:9px}
@@ -504,21 +472,20 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 .xpres .h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);padding:6px 10px 2px}
 .xpres .none{padding:10px;color:var(--mut);font-size:13px;line-height:1.5}
 .xpres .cr{font-size:10.5px;color:var(--mut2);padding:4px 10px 2px;text-align:right}
-.xside{top:66px;max-height:calc(100% - 410px)}
 .xpop.pl{left:auto!important;right:16px;top:62px!important;width:320px}
 .pnote{color:var(--mut)!important;font-size:12px!important}
 .plinks{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:4px 0 2px}
 .glk{color:#9fd0ff;font-size:13.5px}
 .glk:hover{text-decoration:underline}
 .pm{font-size:12px;color:var(--mut2)}
-#v-explore[data-xm="graph"] #xc,#v-explore[data-xm="graph"] .xinfo,#v-explore[data-xm="graph"] .xside,#v-explore[data-xm="graph"] .xlife,#v-explore[data-xm="graph"] .xzoom,#v-explore[data-xm="graph"] .xhint,#v-explore[data-xm="graph"] .xnote,#v-explore[data-xm="graph"] .xplace,#v-explore[data-xm="graph"] .xpop{display:none}
+#v-explore[data-xm="graph"] #xc,#v-explore[data-xm="graph"] .xinfo,#v-explore[data-xm="graph"] .xside,#v-explore[data-xm="graph"] .xzoom,#v-explore[data-xm="graph"] .xhint,#v-explore[data-xm="graph"] .xnote,#v-explore[data-xm="graph"] .xplace,#v-explore[data-xm="graph"] .xpop{display:none}
 .kg{position:absolute;inset:0}
 .kg[hidden]{display:none}
 #gc{position:absolute;inset:0;touch-action:none;cursor:grab;display:block}
 #gc:active{cursor:grabbing}
-.gi,.gs2{position:absolute;top:16px;overflow-y:auto;border-radius:16px;padding:18px 20px 16px;scrollbar-width:thin;background:rgba(18,18,18,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2a2a2a}
-.gi{left:16px;width:370px;max-height:calc(100% - 112px)}
-.gs2{right:16px;width:264px;max-height:calc(100% - 250px);padding:14px 14px 12px}
+.gi,.gs2{position:absolute;top:16px;overflow-y:auto;border-radius:16px;padding:18px 20px 16px;scrollbar-width:thin;background:rgba(18,18,18,.93);border:1px solid #2a2a2a}
+.gi{left:16px;width:370px;max-height:calc(100% - var(--xb) - 28px)}
+.gs2{right:16px;width:264px;max-height:calc(100% - var(--xb) - 110px);padding:14px 14px 12px}
 .gi h2{font-family:var(--serif);font-weight:500;font-size:27px;line-height:1.15;letter-spacing:-.6px;margin:6px 26px 10px 0}
 .gi h3,.gs2 h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);font-weight:600;margin:16px 0 6px}
 .gs2 h3{margin-top:0}
@@ -548,25 +515,17 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 .gopts button:hover{border-color:#666}
 .gopts button.on{background:#f5f5f5;color:#121212;border-color:#f5f5f5;font-weight:500}
 .gnote{font-size:11.5px;color:var(--mut2);line-height:1.5;margin:12px 2px 0}
-.gz{position:absolute;right:16px;bottom:84px;display:flex;flex-direction:column;gap:4px}
+.gz{position:absolute;right:16px;bottom:calc(var(--xb) + 12px);display:flex;flex-direction:column;gap:4px}
 .gz button{width:34px;height:34px;border-radius:50%;border:1px solid #333;background:rgba(18,18,18,.85);color:var(--ink);font-size:17px;line-height:1}
 .gz button:hover{border-color:#666}
 .gload{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:var(--mut);font-size:14px}
-@media (max-width:1180px){.xlife{display:none}.xlifei{display:block}.xside{width:290px}.xinfo{width:340px}}
+@media (max-width:1180px){.xright{width:290px}.xinfo{width:330px}}
 @media (max-width:860px){
-  .xside{display:none}
+  .xright{display:none}
   .xbm{display:block}
-  .xinfo{left:8px;right:8px;width:auto;top:auto;bottom:74px;max-height:40%;padding:14px 16px}
+  .xinfo{left:8px;right:8px;width:auto;top:auto;bottom:calc(var(--xb) + 4px);max-height:38%;padding:14px 16px}
   .xinfo h2{font-size:22px}
-  .xzoom{bottom:auto;top:10px;right:8px;width:auto;padding:4px}
-  .xzoom button span{display:none}
-  .xzoom button{padding:6px}
-  .xzoom::after{display:none}
-  .xhint{top:auto;bottom:calc(40% + 84px);font-size:11.5px}
-  .xbar{padding:0 10px;gap:8px}
-  .xctl button{width:30px;height:30px}
   .xsrc{display:none}
-  .xb span{display:none}
   .xmode{top:10px}
   .xmode a{padding:4px 13px}
   .xplace{left:8px;right:auto;top:10px;width:36px}
@@ -576,7 +535,7 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
   .xplace:focus-within #xpq{padding-right:14px;background-color:#1c1c1c}
   .xplace:focus-within #xpq::placeholder{color:var(--mut)}
   .xpop.pl{left:8px!important;right:8px;width:auto;top:54px!important}
-  .gi{left:8px;right:8px;width:auto;top:auto;bottom:74px;max-height:40%;padding:14px 16px}
+  .gi{left:8px;right:8px;width:auto;top:auto;bottom:calc(var(--xb) + 4px);max-height:38%;padding:14px 16px}
   .gi h2{font-size:22px}
   .gs2{left:8px;right:8px;width:auto;top:54px;max-height:none;padding:6px;border-radius:999px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .gs2::-webkit-scrollbar{display:none}
@@ -594,13 +553,11 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
   .ixm{padding:16px 16px 80px}
 }
 @media (max-width:760px){
-  :root,body[data-mode="a"],body[data-mode="b"],body[data-mode="e"]{--top:93px}
-  body[data-mode="x"],body[data-mode="n"],body[data-mode="p"],body[data-mode="m"],body[data-mode="k"]{--top:52px}
+  :root,body[data-mode="a"],body[data-mode="b"],body[data-mode="e"],body[data-mode="n"],body[data-mode="k"],body[data-mode="p"]{--top:93px}
+  body[data-mode="x"],body[data-mode="m"],body[data-mode="l"]{--top:52px}
   .seg{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
   .seg::-webkit-scrollbar{display:none}
   .seg a{white-space:nowrap}
-  .seg .lg{display:none}
-  .seg .sm{display:inline}
   .gs{flex:1 1 auto}
   .brand{font-size:22px}
   .top{padding:0 12px;gap:10px}
@@ -647,7 +604,7 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 <div class="hdr">
   <header class="top">
     <a class="brand" href="#explore" id="brand" title="What is this app?">knowledge</a>
-    <div class="seg" id="seg"><a href="#explore" data-m="x">Explore</a><a href="#learn" data-m="l">Learn</a><a href="#personal" data-m="m">Personal</a><a href="#yours" data-m="b">Predictions</a><a href="#people" data-m="p">People</a><a href="#markets" data-m="k">Markets</a><a href="#news" data-m="n"><span class="lg">Current events</span><span class="sm">News</span></a></div>
+    <div class="seg" id="seg"><a href="#personal" data-m="m">Personal</a><a href="#learn" data-m="l">Learn</a><a href="#explore" data-m="x">Explore</a><a href="#yours" data-m="b">Predictions</a><a href="#news" data-m="n">Data</a></div>
     <nav class="navr" id="nav"></nav>
     <div class="gs" id="gs"><input id="gq" type="search" placeholder="Search everything" autocomplete="off" aria-label="Search beliefs, actions, moments in time and topics"><div class="gres" id="gres" hidden></div></div>
   </header>
@@ -721,21 +678,22 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="config.js?v=1"></script>
 <script src="store.js?v=4"></script>
-<script src="explore.js?v=13"></script>
-<script src="layers.js?v=2"></script>
-<script src="compare.js?v=1"></script>
-<script src="current.js?v=12"></script>
-<script src="graph.js?v=5"></script>
-<script src="people.js?v=5"></script>
+<script src="terr.js?v=1"></script>
+<script src="eras.js?v=1"></script>
+<script src="explore.js?v=14"></script>
+<script src="layers.js?v=3"></script>
+<script src="compare.js?v=2"></script>
+<script src="current.js?v=13"></script>
+<script src="graph.js?v=6"></script>
+<script src="people.js?v=6"></script>
 <script src="news.js?v=7"></script>
-<script src="models.js?v=4"></script>
-<script src="machines.js?v=1"></script>
-<script src="quest.js?v=3"></script>
-<script src="study.js?v=2"></script>
-<script src="learn.js?v=5"></script>
-<script src="personal.js?v=15"></script>
-<script src="guide.js?v=4"></script>
-<script src="markets.js?v=9"></script>
+<script src="models.js?v=5"></script>
+<script src="machines.js?v=2"></script>
+<script src="quest.js?v=4"></script>
+<script src="study.js?v=3"></script>
+<script src="learn.js?v=6"></script>
+<script src="personal.js?v=16"></script>
+<script src="markets.js?v=10"></script>
 <script src="lookup.js?v=1" defer></script>
 <script>
 {
@@ -978,7 +936,7 @@ function stopDateShort(st) {
   if (st.bb != null) return 'the first moments';
   const n = x => x >= 1e9 ? +(x / 1e9).toPrecision(3) + ' billion' : x >= 1e6 ? +(x / 1e6).toPrecision(3) + ' million' : Math.round(x).toLocaleString('en-US');
   if (st.ago != null) return n(st.ago) + ' years ago';
-  if (st.yr != null) return st.yr < 0 ? -st.yr + ' BCE' : String(st.yr);
+  if (st.yr != null) return st.id === 't-m-now' ? 'Today' : st.yr < 0 ? -st.yr + ' BCE' : String(Math.floor(st.yr));
   return st.ahead > 3000 ? 'in ' + n(st.ahead) + ' years' : String(2026 + st.ahead);
 }
 /* ---------- global search ---------- */
@@ -1005,7 +963,7 @@ function buildSearch() {
       const b = B[h.id];
       return `<a href="#${h.id}"><span class="k"><b style="color:${pc(b.p)}">${fmt(b.p)}</b></span><span class="t">${esc(b.t)}</span><span class="s">${b.part === 'a' ? 'Action' : 'Belief'} · ${esc(CAT[b.c].n)}</span></a>`;
     }).join('');
-    if (ppl.length) html += '<div class="h">People</div>' + ppl.map(p => `<a href="#people/${encodeURIComponent(p.id)}"><span class="k" style="color:#e8b04a">Person</span><span class="t">${esc(p.n)}</span><span class="s">${esc(p.d || '')}</span></a>`).join('');
+    if (ppl.length) html += '<div class="h">People</div>' + ppl.map(p => `<a href="#${People.hrefOf(p)}"><span class="k" style="color:#e8b04a">${p.base ? 'Person' : 'Contact'}</span><span class="t">${esc(p.n)}</span><span class="s">${esc(p.d || '')}</span></a>`).join('');
     if (nws.length) html += '<div class="h">Current events</div>' + nws.map(n => `<a href="#news/${n.month}/${encodeURIComponent(n.id)}"><span class="k"><b style="color:${pc(n.p)}">${fmt(n.p)}</b></span><span class="t">${esc(n.t)}</span><span class="s">${esc(n.label)}</span></a>`).join('');
     if (graph.length) html += '<div class="h">In the graph</div>' + graph.map(g => `<a href="#topic/${encodeURIComponent(g.k)}"><span class="k" style="color:${g.col}">Graph</span><span class="t">${esc(g.t)}</span><span class="s">${esc(g.c)} · ${g.d} connections</span></a>`).join('');
     html += '<div id="gkres"><div class="h">On Grokipedia</div><div class="none">Searching…</div></div>';
@@ -1086,7 +1044,7 @@ function doScroll() {
 }
 function renderNav() {
   document.body.dataset.mode = mode;
-  $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode || (a.dataset.m === 'b' && (mode === 'a' || mode === 'e'))));
+  $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode || (a.dataset.m === 'b' && (mode === 'a' || mode === 'e')) || (a.dataset.m === 'n' && (mode === 'k' || mode === 'p'))));
   const on1 = $('.seg a.on'); if (on1 && innerWidth <= 760) on1.scrollIntoView({block: 'nearest', inline: 'center'});
   const SUBS = [['yours', 'Yours'], ['index', 'Index'], ['line', 'Line'], ['graph', 'Graph'], ['intro', 'Info']];
   const betSub = mode === 'e' ? (window.Bets ? Bets.sub(subPath) : 'index') : null;
@@ -1094,7 +1052,8 @@ function renderNav() {
     : mode !== 'a' && mode !== 'b' ? [] : SUBS.map(([v, l]) => [hashOf(mode, v), l, v]);
   $('#nav').innerHTML = '';
   const same = mode === 'e' ? (betSub === 'info' ? 'intro' : betSub) : view === 'sec' ? 'intro' : view;
-  const ba = mode === 'a' || mode === 'b' || mode === 'e' ? `<span class="ba"><a href="#${hashOf('b', same)}" class="${mode === 'b' ? 'on' : ''}">Beliefs</a><a href="#${hashOf('a', same)}" class="${mode === 'a' ? 'on' : ''}">Actions</a><a href="#bets/${same === 'intro' ? 'info' : same}" class="${mode === 'e' ? 'on' : ''}">Betting</a></span>` : '';
+  const ba = mode === 'a' || mode === 'b' || mode === 'e' ? `<span class="ba"><a href="#${hashOf('b', same)}" class="${mode === 'b' ? 'on' : ''}">Beliefs</a><a href="#${hashOf('a', same)}" class="${mode === 'a' ? 'on' : ''}">Actions</a><a href="#bets/${same === 'intro' ? 'info' : same}" class="${mode === 'e' ? 'on' : ''}">Betting</a></span>`
+    : 'nkp'.includes(mode) ? `<span class="ba">${[['n', 'news', 'Current events'], ['k', 'markets', 'Markets'], ['p', 'people', 'Public figures']].map(([m, h, l]) => `<a href="#${h}" class="${mode === m ? 'on' : ''}">${l}</a>`).join('')}</span>` : '';
   const secs = mode === 'a' ? (D.sections || []).map(s => `<a href="#${s.id}" class="${secId === s.id ? 'on' : ''}">${esc(s.n.split(',')[0])}</a>`).join('') : '';
   $('#sub').innerHTML = ba + items.map(([h, l, v]) => `<a href="#${h}" class="${(mode === 'e' ? betSub : view) === v ? 'on' : ''}">${l}</a>`).join('') + (secs ? `<span class="dv"></span>${secs}` : '');
   const on = $('#sub a.on'); if (on && on.scrollIntoView && innerWidth <= 760) on.scrollIntoView({block: 'nearest', inline: 'center'});
@@ -1200,7 +1159,7 @@ ${linkDefs}
   const core = ['a-pct', 'a-sleep', 'a-move', 'a-kind', 'a-money-order'];
   INTRO.a = `<div class="intro">
 <h1>Actions</h1>
-<p class="ip">${na} actions for everyday life, each with the probability that it helps most people it applies to, built on the evidence in <a href="#intro">Beliefs</a>. Your own ratings go in <a href="#acting-yours">Yours</a>; the actions also feed Personal → Today.</p>
+<p class="ip">${na} actions for everyday life, each with the probability that it helps most people it applies to, built on the evidence in <a href="#intro">Beliefs</a>. Your own ratings go in <a href="#acting-yours">Yours</a>; they also decide your next steps in Personal.</p>
 <div class="stats">
   <div class="stat"><b>${na}</b><span>actions</span></div>
   <div class="stat"><b>${NLINKS.ab}</b><span>links to beliefs</span></div>

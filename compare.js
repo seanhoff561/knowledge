@@ -70,7 +70,7 @@ window.Compare = (function () {
 
   /* ---------- the sheet ---------- */
   function mount(root, api) {
-    A = api; box = document.createElement('section'); box.className = 'cmp'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Compare'); root.appendChild(box);
+    A = api; box = document.createElement('section'); box.className = 'cmpw'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Compare'); root.appendChild(box);
     root.addEventListener('click', e => {
       const b = e.target.closest('[data-cmp]'); if (!b) return; const a = b.dataset.cmp, me = A.sel();
       if (a === 'open') open();

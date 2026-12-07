@@ -1,4 +1,4 @@
-/* Study guide (Learn → How to study): a timer, radio without words, where to go, and the habits that help.
+/* Studying (Personal → Guides): a time and a minimum, music, places, the review first, and how to do flashcards.
    The music is each station's own public stream, played straight from the station; nothing is stored.
    The timer and the radio keep going on other pages, with a small control in the corner. */
 window.Study = (function () {
@@ -40,8 +40,7 @@ window.Study = (function () {
 
   /* ---------- timer ---------- */
   let T = null, tick = null;                   // {end, min, kind: 'work' | 'rest'}
-  const REST = {25: 5, 50: 10, 90: 20};
-  const len = () => S('studyLen', 25);
+  const len = () => S('studyPlan', {min: 20}).min, rest = m => Math.max(3, Math.round(m / 5));
   function start(min, kind) { T = {end: Date.now() + min * 6e4, min, kind}; clearInterval(tick); tick = setInterval(beat, 500); paint(); }
   function halt() { T = null; clearInterval(tick); tick = null; paint(); }
   function left() { const s = Math.max(0, Math.ceil((T.end - Date.now()) / 1000)); return Math.floor(s / 60) + ':' + pad(s % 60); }
@@ -51,7 +50,7 @@ window.Study = (function () {
     const was = T; chime();
     if (was.kind === 'work') {
       const L = S('studyLog', {}), d = ymd(new Date()); L[d] = (L[d] || 0) + was.min; W('studyLog', L);
-      toast('Block done. Take a break away from the screen.'); start(REST[was.min] || 5, 'rest');
+      toast('Done for today’s minimum. Take a break, then go on if you like.'); start(rest(was.min), 'rest');
     } else { toast('Break over.'); halt(); }
   }
   function chime() {
@@ -70,7 +69,7 @@ window.Study = (function () {
       const day = S('studyLog', {})[ymd(new Date())] || 0;
       main.querySelector('#sttimer').innerHTML = T
         ? `<div class="big-n" data-left>${left()}</div><p class="note">${T.kind === 'work' ? 'One thing at a time. Anything else that comes to mind goes on paper.' : 'Break: stand up, drink some water, look out of a window.'}</p><button class="ic" data-st="halt">${T.kind === 'work' ? 'Stop' : 'End the break'}</button>`
-        : `<div class="chips">${[25, 50, 90].map(m => `<button class="chip${len() === m ? ' on' : ''}" data-st="len" data-m="${m}">${m} min</button>`).join('')}</div><p class="note">Then a ${REST[len()]}-minute break.${day ? ` ${day} minutes done today.` : ''}</p><button class="btn" data-st="go">Start</button>`;
+        : `<div class="stgo"><button class="btn" data-st="go">Start ${len()} minutes</button><span class="note">Then a break. Write down anything else that comes to mind, and look later.${day ? ` ${day} minutes done today.` : ''}</span></div>`;
       main.querySelector('#stradio').innerHTML = RADIO.map(([g, L]) => `<div><h3 class="sth">${g}</h3>${L.map(([id, n, d, , site]) => { const me = cur === id; return `<div class="li strow"><button class="stp${me && state !== 'failed' ? ' on' : ''}" data-st="play" data-id="${id}" aria-label="${me && state !== 'failed' ? 'Stop' : 'Play'} ${esc(n)}">${me && state !== 'failed' ? '■' : '▶'}</button><span class="t">${esc(n)}<small>${me && state === 'loading' ? 'Connecting…' : me && state === 'on' ? 'Playing' : me && state === 'failed' ? 'It would not play here. Open the station’s own site.' : esc(d)}</small></span><a class="ic" href="${site}" target="_blank" rel="noopener">Site ↗</a></div>`; }).join('')}</div>`).join('');
     }
     corner();
@@ -81,84 +80,72 @@ window.Study = (function () {
     const want = !here() && (T || (cur && state !== 'failed'));
     if (!want) { if (c) c.remove(); return; }
     if (!c) { c = document.createElement('div'); c.id = 'stcorner'; c.addEventListener('click', act); document.body.appendChild(c); }
-    c.innerHTML = `<a href="#learn/study">${T ? `<b data-left>${left()}</b>${T.kind === 'rest' ? ' break' : ''}` : ''}${cur ? `<span>♪ ${esc(station(cur)[1])}</span>` : ''}</a><button data-st="all" aria-label="Stop the timer and the radio">✕</button>`;
+    c.innerHTML = `<a href="#personal/study">${T ? `<b data-left>${left()}</b>${T.kind === 'rest' ? ' break' : ''}` : ''}${cur ? `<span>♪ ${esc(station(cur)[1])}</span>` : ''}</a><button data-st="all" aria-label="Stop the timer and the radio">✕</button>`;
   }
   function act(e) {
     const b = e.target.closest('[data-st]'); if (!b) return;
     const k = b.dataset.st;
-    if (k === 'len') { W('studyLen', +b.dataset.m); paint(); }
     if (k === 'go') start(len(), 'work');
     if (k === 'halt') halt();
     if (k === 'all') { hush(); halt(); }
     if (k === 'play') { if (cur === b.dataset.id && state !== 'failed') { hush(); paint(); } else play(b.dataset.id); }
-    if (k === 'block') {
-      const time = main.querySelector('#stt').value, dur = +main.querySelector('#std').value, rep = main.querySelector('#str').value;
-      if (!time) return toast('Pick a time');
-      const E = S('events', []).filter(x => x.id !== 'study-block'), d = new Date();
-      if (rep === 'weekdays') while (d.getDay() % 6 === 0) d.setDate(d.getDate() + 1);
-      E.push({id: 'study-block', t: 'Study', date: ymd(d), time, dur, rep, alert: '10', notes: 'Phone in another room. Decide what to work on before you sit down.'}); W('events', E);
-      toast('In your calendar'); block();
-    }
-  }
-  function block() {
-    const ev = S('events', []).find(x => x.id === 'study-block');
-    const DUR = [[30, '30 minutes'], [60, '1 hour'], [90, '1½ hours'], [120, '2 hours']];
-    main.querySelector('#stblock').innerHTML = `<input class="in" type="time" id="stt" value="${esc(ev ? ev.time : '17:00')}" aria-label="Time"><select class="sel" id="std" aria-label="Length">${DUR.map(([v, l]) => `<option value="${v}"${(ev ? ev.dur : 60) === v ? ' selected' : ''}>${l}</option>`).join('')}</select><select class="sel" id="str" aria-label="Days"><option value="daily">Every day</option><option value="weekdays"${ev && ev.rep === 'weekdays' ? ' selected' : ''}>Monday to Friday</option></select><button class="btn" data-st="block">${ev ? 'Change it' : 'Put it in my calendar'}</button>${ev ? `<a class="lk" href="#personal/calendar">Set for ${esc(ev.time)}</a>` : ''}`;
   }
 
   function render(el) {
     main = el;
-    el.innerHTML = `<div class="crumb"><a href="#learn">Learn</a></div><h1>How to study</h1>
-      <p class="lede">Same time every day, somewhere quiet, phone in another room, and test yourself instead of rereading. The rest of this page is detail.</p>
-      <div class="stgrid"><div class="card"><h3>Study now</h3><div id="sttimer"></div></div>
-        <div class="card"><h3>Before you press start</h3><ol class="stl"><li>Write down the one thing you will finish.</li><li>Put the phone in another room.</li><li>Close every tab you don’t need.</li><li>Get water, so you have no reason to get up.</li></ol></div></div>
+    const P = S('studyPlan', {time: '17:00', min: 20}), n = window.Learn ? Learn.due() : 0;
+    el.innerHTML = `<h1>Studying</h1>
+      <p class="lede">A fixed time, somewhere quiet, the review first and then something new. That is the whole method.</p>
 
-      <h2>A fixed block every day</h2>
-      <p class="tx">Pick one time and keep it, weekends too if you can. Once it is a habit you stop having to decide. Start smaller than you think you need: thirty minutes that happen beat two hours that don’t. If you miss a day, do the next one as normal.</p>
-      <div class="stform" id="stblock"></div>
+      <h2>1. Choose a time and a minimum</h2>
+      <p class="tx">Pick one time of day and the least you will do, and keep both every day. Make the minimum small enough for a bad day: twenty minutes that happen beat two hours that don’t. You can always go on for longer.</p>
+      <div class="stform"><label class="note">Every day at <input class="in" type="time" id="stt" value="${esc(P.time)}"></label><label class="note">for at least <select class="sel" id="stm">${[5, 10, 15, 20, 30, 45, 60, 90].map(m => `<option value="${m}"${P.min === m ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></label></div>
+      <p class="note">Set a daily alarm on your phone for that time. If you miss a day, do the next one as normal.</p>
 
-      <h2>Keep the phone away</h2>
-      <ul class="stl"><li>Another room is best; a bag across the room is next. Face down on the desk still leaves it in reach.</li><li>${a('a-notif', 'Turn off notifications')} on the computer too.</li><li>If you need the phone for music or a timer, use this page on a computer, or turn on airplane mode or a focus mode first.</li><li>Want to look something up that isn’t the task? Write it on paper and look later.</li></ul>
-      <p class="note">This is ${a('a-environment', 'putting temptation out of reach')}, which works better than trying harder to resist it.</p>
-
-      <h2>Where to go</h2>
+      <h2>2. Find a place</h2>
+      <p class="tx">Use the same place each time, with your phone in another room.</p>
       <div class="stplaces">${[
-        ['Public library', 'Free, quiet and warm, and everyone around you is working. Ask about silent rooms and study rooms you can book.', 'public library'],
-        ['University library', 'Often the quietest, with long hours. Many let visitors in; check the rules first.', 'university library'],
-        ['Museum or garden café', 'Calmer than most cafés, especially on weekday mornings.', 'museum cafe'],
-        ['Café', 'Good for lighter work if some noise helps you. Bring headphones.', 'quiet cafe'],
-        ['Park', 'For reading on paper, or for going over what you learned while you walk.', 'park']
-      ].map(([n, d, s]) => `<div class="card"><h3>${n}</h3><p class="note">${d}</p><a class="ic" href="https://www.google.com/maps/search/${encodeURIComponent(s + ' near me')}" target="_blank" rel="noopener">Find one near me ↗</a></div>`).join('')}
-        <div class="card"><h3>At home</h3><p class="note">Use one spot only for studying, facing a wall or window, with good light. Keep the bed for sleep. Tell people when you’ll be done.</p></div></div>
+        ['At home', 'One spot only for studying, facing a wall or window, with good light. Not the bed.', ''],
+        ['Public library', 'Free and quiet, and everyone around you is working. Ask about silent rooms.', 'public library'],
+        ['University library', 'Often the quietest, with long hours. Many let visitors in.', 'university library'],
+        ['Café', 'If a little noise helps you. Bring headphones.', 'quiet cafe']
+      ].map(([h, d, s]) => `<div class="card"><h3>${h}</h3><p class="note">${d}</p>${s ? `<a class="ic" href="https://www.google.com/maps/search/${encodeURIComponent(s + ' near me')}" target="_blank" rel="noopener">Find one near me ↗</a>` : ''}</div>`).join('')}</div>
 
-      <h2>Music</h2>
-      <p class="tx">Words in music get in the way of reading and writing, so choose music without them and keep it low. For the hardest reading, try silence. The radio keeps playing while you use the rest of the app.</p>
+      <h2>3. Put on music, or nothing</h2>
+      <p class="tx">Words in music get in the way of reading, so choose music without them and keep it low. For hard reading, try silence. It keeps playing while you use the rest of the app.</p>
       <label class="stvol note">Volume <input type="range" min="0" max="1" step="0.02" id="stv" value="${vol()}"></label>
       <div id="stradio" class="stradio"></div>
-      <p class="note" style="margin:14px 0 6px">More, on their own sites:</p><div class="chips">${OUT.map(([n, u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div>
+      <p class="note" style="margin:14px 0 6px">More, on their own sites:</p><div class="chips">${OUT.map(([n2, u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener">${esc(n2)} ↗</a>`).join('')}</div>
 
-      <h2>What to do in the block</h2>
-      <ul class="stl">
-        <li><b>Test yourself.</b> Close the book and write down what you remember, then check. ${a('a-learn', 'Testing and spacing')} beat rereading and highlighting. The <a class="lk" href="#learn/due">quizzes</a> and <a class="lk" href="#learn/review">flashcards</a> here handle the spacing for you.</li>
-        <li><b>Explain it simply.</b> Say it out loud as if to a child. Where you get stuck is what to study next.</li>
-        <li><b>Mix similar kinds of problems</b> once you know the basics, so you practice choosing the method as well as using it.</li>
-        <li><b>Tie it to something real.</b> Find it on the <a class="lk" href="#learn/3d">globe or a 3D model</a>, see what else was happening <a class="lk" href="#universe">at the time</a>, or follow its links in the <a class="lk" href="#topics">graph</a>.</li>
-        <li><b>Hardest thing first,</b> while you are fresh.</li>
-        <li><b>Stop with a note</b> saying exactly where to start tomorrow.</li>
-      </ul>
+      <h2>4. Do the review, then learn</h2>
+      <p class="tx"><b>Review first, every day.</b> It brings back what you are about to forget, which is the best moment to see it again. <b>Then learn something new</b> for as long as you like: read the summary, do its flashcards, take the quiz without looking anything up.</p>
+      <div class="card stnow"><div id="sttimer"></div></div>
+      <div class="btns"><a class="btn" href="${n ? '#learn/review' : '#learn'}">${n ? `Review the ${n} due` : 'Nothing due: learn something new'}</a></div>
 
-      <h2>Breaks, sleep and exams</h2>
+      <h2>How to do flashcards</h2>
+      <ol class="stl"><li>Read the question and <b>say the answer before you turn the card</b>, out loud if you can. Trying to remember is what makes it stick, even when you fail.</li>
+        <li>Turn it, compare honestly, and press the button for how it felt. The button decides when the card comes back.</li></ol>
+      <table class="aitab stgr"><tr><th>How it felt</th><th>Press</th><th>What happens</th></tr>
+        <tr><td>I didn’t know it, or got it wrong</td><td><b class="g1">Again</b></td><td>It comes back in a minute, until you know it.</td></tr>
+        <tr><td>I got it, but it was a struggle, or only partly right</td><td><b class="g2">Hard</b></td><td>It comes back sooner than usual.</td></tr>
+        <tr><td>I got it after a moment’s thought</td><td><b class="g3">Good</b></td><td>The normal gap, longer each time. Use this for most cards.</td></tr>
+        <tr><td>I knew it at once, without thinking</td><td><b class="g4">Easy</b></td><td>A much longer gap.</td></tr></table>
+      <p class="note">Don’t press Hard for a card you got wrong: the app then thinks you knew it. If a card keeps failing, read its summary again.</p>
+      <label class="stform note">New cards added to your review each day <select class="sel" id="stn">${[5, 10, 15, 20, 30, 50].map(x => `<option${S('newPerDay', 20) === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+      <p class="note">If the review gets too long, lower this number. It is better than skipping days.</p>
+
+      <h2>Good habits</h2>
       <ul class="stl">
-        <li>${a('a-focus', 'Work in blocks with short breaks')}. The best length varies from person to person, so try 25, 50 and 90 minutes. Scrolling is a poor break; walking is a good one.</li>
-        <li>${a('a-sleep', 'Sleep 7 to 9 hours')}. Sleep is when much of what you learned settles, so staying up all night before a test usually costs more than it gains.</li>
-        <li>${a('a-move', 'Move every day')}. Even a short walk beforehand helps many people settle.</li>
-        <li>For an exam, start weeks ahead in short sessions, and do past papers with a clock running.</li>
-        <li>Stuck for twenty minutes? Ask someone, or an AI, for a hint and not the answer.</li>
-      </ul>
-      <p class="note">If you can’t concentrate for weeks however you set things up, or it comes with low mood or poor sleep, talk to a doctor or your school. There may be a cause you can treat.</p>`;
+        <li>${a('a-environment', 'Put temptation out of reach')}: the phone in another room, and no tabs open that you don’t need.</li>
+        <li>${a('a-focus', 'Take short breaks')} between blocks. Walking is a good break and scrolling is a poor one.</li>
+        <li>${a('a-sleep', 'Sleep 7 to 9 hours')}. Much of what you learned settles while you sleep.</li>
+        <li>${a('a-learn', 'Test yourself')} instead of rereading. Explain what you learned out loud, simply; where you get stuck is what to read again.</li>
+      </ul>`;
     el.onclick = act;
     el.querySelector('#stv').oninput = e => { W('studyVol', +e.target.value); if (au) au.volume = +e.target.value; };
-    block(); paint();
+    const plan = () => W('studyPlan', {time: el.querySelector('#stt').value || '17:00', min: +el.querySelector('#stm').value});
+    el.onchange = e => { if (e.target.id === 'stt') plan(); if (e.target.id === 'stm') { plan(); paint(); } if (e.target.id === 'stn') W('newPerDay', +e.target.value); };
+    paint();
   }
   addEventListener('hashchange', () => setTimeout(corner, 60));
   return {render};

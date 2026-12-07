@@ -167,7 +167,7 @@ window.Current = (function () {
   in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
   const FS = `#version 300 es
   precision highp float;
-  uniform sampler2D uE, uH, uO; uniform vec2 uC; uniform float uR; uniform vec2 uRot; uniform int uMode; uniform vec2 uTex;
+  uniform sampler2D uE, uH, uO; uniform vec2 uC; uniform float uR; uniform vec2 uRot; uniform int uMode; uniform vec2 uTex; uniform vec3 uG;
   out vec4 o;
   vec3 ramp(float e){
     vec3 c0=vec3(.16,.36,.22), c1=vec3(.45,.55,.28), c2=vec3(.72,.64,.38), c3=vec3(.58,.42,.30), c4=vec3(.92,.92,.95);
@@ -175,7 +175,7 @@ window.Current = (function () {
   }
   void main(){
     vec2 p=(gl_FragCoord.xy-uC)/uR; float r2=dot(p,p);
-    if(r2>1.){ float d=sqrt(r2)-1.; float g=exp(-d*28.)*.55; o=vec4(.45,.62,.9,1.)*g; o.a=g; return; }
+    if(r2>1.){ float d=sqrt(r2)-1.; float g=exp(-d*28.)*.55; o=vec4(uG,1.)*g; o.a=g; return; }
     float z=sqrt(1.-r2);
     float x=z, y=p.x, zc=p.y; float cp=cos(uRot.y), sp=sin(uRot.y);
     float lam=atan(y, x*cp+zc*sp); float phi=asin(clamp(zc*cp-x*sp,-1.,1.));
@@ -192,6 +192,7 @@ window.Current = (function () {
     float shade=clamp(1.+(-hx+hy)*4.,.6,1.3);
     float light=.72+.28*dot(normalize(vec3(p,z)),normalize(vec3(-.35,.45,.82)));
     if(uMode==1){ col = h>.006 ? ramp(h/.85)*shade : col*.55; }
+    else if(uMode>=4){ vec4 c=textureGrad(uO,uv,dx,dy); col = uMode==4 ? col*(1.-c.a)+c.rgb : uMode==5 ? c.rgb : c.rgb*(.62+shade*.38); }
     else if(uMode>=2){ float l=dot(col,vec3(.3,.59,.11)); col=vec3(l)*.42+vec3(.02,.03,.05);
       if(uMode==3){ vec4 c=textureGrad(uO,uv,dx,dy); col=col*(1.-c.a*.86)+c.rgb*.86*(.82+shade*.18); } }
     o=vec4(col*light,1.);
@@ -207,7 +208,7 @@ window.Current = (function () {
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    prog.u = n => gl.getUniformLocation(prog, n);
+    const loc = {}; prog.u = n => n in loc ? loc[n] : (loc[n] = gl.getUniformLocation(prog, n));
     const tex = (unit, color) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(color)); return t; };
     const tE = tex(0, [20, 34, 60, 255]), tH = tex(1, [0, 0, 0, 255]), tO = tex(2, [0, 0, 0, 0]); let oSrc = null;
@@ -225,6 +226,13 @@ window.Current = (function () {
     put(tE, 0, 'data/tex/earth-2k.jpg', () => { if (big) put(tE, 0, 'data/tex/earth-4k.jpg'); });
     put(tH, 1, 'data/tex/elev-2k.jpg', () => { if (big) put(tH, 1, 'data/tex/elev-4k.jpg'); });
     return {
+      big,
+      paint(cv) {          // the same from a canvas, at once (modes 4 to 6)
+        oSrc = null; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tO); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      },
       over(src) {          // a see-through picture of the whole Earth for mode 3
         if (src === oSrc) return; oSrc = src; const im = new Image();
         im.onload = () => { if (src !== oSrc) return; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tO); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -233,9 +241,12 @@ window.Current = (function () {
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); onTex(); };
         im.onerror = () => { if (src === oSrc) oSrc = null; }; im.src = src;
       },
-      draw(cx, cy, R, rot, mode, H, DPR) {   // mode 0 natural, 1 height, 2 grey, 3 grey under the picture given to over()
+      draw(cx, cy, R, rot, mode, H, DPR, glow) {   // mode 0 natural, 1 height, 2 grey, 3 grey under the picture of over(); 4 natural under it, 5 only the picture, 6 the picture with relief
         gl.viewport(0, 0, glc.width, glc.height);
-        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        const q = R * 1.25 * DPR, x0 = Math.max(0, Math.floor(cx * DPR - q)), y0 = Math.max(0, Math.floor((H - cy) * DPR - q));   // only the pixels the globe and its glow can touch
+        gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, Math.max(0, Math.min(glc.width, Math.ceil(cx * DPR + q)) - x0), Math.max(0, Math.min(glc.height, Math.ceil((H - cy) * DPR + q)) - y0));
+        gl.uniform3fv(prog.u('uG'), glow || [.45, .62, .9]);
         gl.uniform2f(prog.u('uC'), cx * DPR, (H - cy) * DPR);
         gl.uniform1f(prog.u('uR'), R * DPR);
         gl.uniform2f(prog.u('uRot'), rot[0] * D2R, rot[1] * D2R);
@@ -260,23 +271,26 @@ window.Current = (function () {
     ctx.clearRect(0, 0, W, H);
     if (!gl) { ctx.beginPath(); path({type: 'Sphere'}); ctx.fillStyle = '#16202c'; ctx.fill(); }
     if (!GEO) return;
-    const L = curLens(), lensOn = !!L.v || L.id === 'blocs';
+    const L = curLens(), lensOn = !!L.v || L.id === 'blocs', v3 = {cx, cy, R, rot, W, H};
+    if (!GEO.lines) shapes();
+    const shape = f => { ctx.beginPath(); for (const s of f.s) Terr.cover(ctx, s, v3); };
     for (const f of GEO) {
       const fill = lensOn ? fillOf(f.id) : (!gl ? '#3d3f43' : null);
       const isSel = sel === f.id, isHov = hov === f.id;
-      if (!fill && !isSel && !isHov && !(lensOn || !gl) && k < 1.6 && !GEO_LINES) continue;
-      ctx.beginPath(); path(f);
-      if (fill) { ctx.globalAlpha = 0.78; ctx.fillStyle = fill; ctx.fill(); ctx.globalAlpha = 1; }
-      else if (lensOn) { ctx.globalAlpha = 0.5; ctx.fillStyle = '#2a2a2a'; ctx.fill(); ctx.globalAlpha = 1; }
-      if (isSel || isHov) { ctx.fillStyle = isSel ? 'rgba(201,161,74,.12)' : 'rgba(255,255,255,.07)'; ctx.fill(); }
+      if (!fill && !isSel && !isHov && !lensOn) continue;
+      shape(f);
+      if (fill) { ctx.globalAlpha = 0.78; ctx.fillStyle = fill; ctx.fill('evenodd'); ctx.globalAlpha = 1; }
+      else if (lensOn) { ctx.globalAlpha = 0.5; ctx.fillStyle = '#2a2a2a'; ctx.fill('evenodd'); ctx.globalAlpha = 1; }
+      if (isSel || isHov) { ctx.fillStyle = isSel ? 'rgba(201,161,74,.12)' : 'rgba(255,255,255,.07)'; ctx.fill('evenodd'); }
     }
     // borders
-    ctx.beginPath(); for (const f of GEO) path(f);
+    ctx.beginPath(); Terr.trace(ctx, GEO.lines, v3);
     ctx.strokeStyle = lensOn ? 'rgba(10,10,10,.65)' : 'rgba(255,255,255,.28)'; ctx.lineWidth = lensOn ? 0.6 : 0.45; ctx.stroke();
-    if (hov && hov !== sel) { const f = GEO.find(x => x.id === hov); if (f) { ctx.beginPath(); path(f); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1; ctx.stroke(); } }
-    if (sel) { const f = GEO.find(x => x.id === sel); if (f) { ctx.beginPath(); path(f); ctx.strokeStyle = '#e2c27a'; ctx.lineWidth = 1.6; ctx.stroke(); } }
-    if (window.Layers) Layers.draw(ctx, {path, proj, k, R, W, rot, see: visibleLL});
-    drawPlaces(R);
+    if (hov && hov !== sel) { const f = GEO.find(x => x.id === hov); if (f) { ctx.beginPath(); Terr.trace(ctx, f.l, v3); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1; ctx.stroke(); } }
+    if (sel) { const f = GEO.find(x => x.id === sel); if (f) { ctx.beginPath(); Terr.trace(ctx, f.l, v3); ctx.strokeStyle = '#e2c27a'; ctx.lineWidth = 1.6; ctx.stroke(); } }
+    if (window.Layers) Layers.draw(ctx, {path, proj, k, R, W, H, cx, cy, rot, see: visibleLL});
+    const names = drawPlaces(R) || [];
+    if (window.Layers) Layers.labels(ctx, {proj, k, R, W, H, cx, cy, rot, see: visibleLL}, names.map(t => [t[0] - t[2] / 2, t[1], t[0] + t[2] / 2]));
     drawPins();
   }
   /* ---------- a place you searched for, and your saved pins (shared with Universe, kept in this browser) ---------- */
@@ -311,7 +325,17 @@ window.Current = (function () {
       flyTo(u.ll, Math.max(k, 6)); pinCard(u); kick();
     });
   }
-  const GEO_LINES = true;
+  /* every country once as quick shapes and border lines, so that turning the globe stays smooth */
+  function shapes() {
+    const cut = (a, b) => Math.abs(a[0]) > 179.99 && Math.abs(b[0]) > 179.99 || a[1] < -89.9 || b[1] < -89.9;      // where the flat map was cut, not a border
+    GEO.lines = [];
+    for (const f of GEO) {
+      const rings = (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).flat(), open = [];
+      f.s = rings.map(r => Terr.area(Terr.split([].concat(...r.slice(0, -1)))));
+      rings.forEach(r => { let cur = [r[0]]; const end = () => { if (cur.length > 1) open.push(Terr.split([].concat(...cur), true)); }; for (let i = 1; i < r.length; i++) { if (cut(r[i - 1], r[i])) { end(); cur = [r[i]]; } else cur.push(r[i]); } end(); });
+      f.l = Terr.lines(open); GEO.lines.push(...f.l);
+    }
+  }
   let marks = [];
   function visibleLL(ll) { const c = [-rot[0], -rot[1]]; return d3.geoDistance(ll, c) < Math.PI / 2 - 0.02; }
   function drawPlaces(R) {
@@ -351,6 +375,7 @@ window.Current = (function () {
         if (visibleLL(ll)) { const [x, y] = proj(ll); ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 4.5, y + 3); ctx.lineTo(x - 4.5, y + 3); ctx.closePath(); ctx.fillStyle = '#d8dde6'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.stroke(); marks.push({x, y, r: 7, kind: 'peak', d: pk, iso}); label(x, y + 1, pk[0], 7, '#d8dde6'); }
       }
     }
+    return taken;                              // where the names are, so that the layers' names keep clear
   }
 
   /* ---------- animation ---------- */
@@ -411,7 +436,7 @@ window.Current = (function () {
     let best = null, bd = 1e9;
     for (const m of marks) { const d = Math.hypot(m.x - x, m.y - y); if (d < m.r && d < bd) { bd = d; best = m; } }
     if (best) return {mark: best};
-    const lm = window.Layers && Layers.hit(x, y); if (lm) return {layer: lm, iso: lm.iso && C && C.c[lm.iso] ? lm.iso : null};
+    const lm = window.Layers && Layers.hit(x, y); if (lm && lm.place) return {mark: {kind: 'land', d: lm.place}}; if (lm) return {layer: lm, iso: lm.iso && C && C.c[lm.iso] ? lm.iso : null};
     const ll = proj.invert([x, y]);
     if (!ll || !visibleLL(ll) || !GEO) return null;
     const [cx, cy] = center(); if (Math.hypot(x - cx, y - cy) > baseR() * k) return null;
@@ -463,6 +488,7 @@ window.Current = (function () {
   /* a place on the map: what it is, a picture and the start of its article; a click opens it on Grokipedia */
   const markKind = m => { const d = m.d;
     return m.kind === 'city' ? (d[5] ? 'Capital · ' : 'City · ') + (d[3] ? fmtPop(d[3]) + ' people' : '')
+      : m.kind === 'land' ? d[3]
       : m.kind === 'peak' ? 'Highest point · ' + Math.round(d[3]).toLocaleString() + ' m'
       : ({heritage: 'World Heritage Site', building: 'Landmark', mountain: 'Mountain', park: 'Park or reserve', nature: 'Natural wonder', other: 'Historic site'}[d[3]] || 'Landmark') + (d[6] ? ' · ' + d[6] : ''); };
   const markTitle = m => m.d[4] || m.d[0];
@@ -533,13 +559,10 @@ window.Current = (function () {
     const bets = (window.Bets && Bets.data && Bets.data()) || (window.KLive && KLive.peek('predictions.json'));
     const now = new Date();
     const pc = p => K().pc ? K().pc(p) : '#ddd', fmt = p => K().fmt ? K().fmt(p) : Math.round(p) + '%';
-    const ROWS = [['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['^STOXX50E', 'Euro Stoxx 50'], ['^N225', 'Nikkei 225'], ['^TNX', 'US 10-year'], ['BZ=F', 'Brent oil'], ['GC=F', 'Gold'], ['BTC-USD', 'Bitcoin']];
-    const chg = q => q && q.prev != null ? (q.k === 'y' ? ((q.p - q.prev) * 100).toFixed(0) + ' bp' : ((q.p / q.prev - 1) * 100).toFixed(2) + '%') : '–';
-    const up = q => q && q.prev != null && q.p >= q.prev;
     return `<div class="ch"><div class="chd">${now.toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}</div></div>
       ${M ? `<h4><a href="#news/${M.month}">${esc(N.mlabel(M.month))} ↗</a></h4><p class="chl">${esc(M.headline || '')}</p>
         <div class="cst">${(M.stories || []).slice().sort((a, b) => (b.impact || 0) - (a.impact || 0)).slice(0, 6).map(s => `<a href="#news/${M.month}/${esc(s.id)}"><b style="color:${pc(s.p)}">${fmt(s.p)}</b><span>${esc(s.t)}</span></a>`).join('')}</div>` : ''}
-      ${mk ? `<h4><a href="#markets">Markets ↗</a></h4><div class="cmk">${ROWS.filter(([s]) => mk.q[s]).map(([s, n]) => { const q = mk.q[s]; return `<a href="#markets"><span>${n}</span><b>${q.k === 'y' ? q.p.toFixed(2) + '%' : q.p >= 1000 ? Math.round(q.p).toLocaleString() : q.p.toFixed(2)}</b><em class="${up(q) ? 'up' : 'dn'}">${chg(q).replace(/^(?=\d)/, '+')}</em></a>`; }).join('')}</div>` : ''}
+      ${mk ? `<h4><a href="#markets">Markets, past month ↗</a></h4><div class="cmk">${Markets.mini('m')}</div>` : ''}
       ${bets ? `<h4><a href="#bets">Betting markets ↗</a></h4><div class="cbt">${bets.p.filter(b => b.c !== 'Sports').slice(0, 5).map(b => `<a href="${esc(b.u)}" target="_blank" rel="noopener"><span>${esc(b.t)}</span><b>${b.o.length === 1 ? Math.round(b.o[0][1] * 100) + '%' : esc(b.o[0][0]) + ' ' + Math.round((b.o[0][1] || 0) * 100) + '%'}</b></a>`).join('')}</div>` : ''}
 `;
   }

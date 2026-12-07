@@ -349,7 +349,7 @@ window.Models = (function () {
   addEventListener('hashchange', () => { if (seenEx && !/^#learn\/3d\//.test(location.hash)) { seenEx.free(); seenEx = null; } });
 
   list.push({id: 'body', n: 'The human body', deck: 'body-anatomy', scene: 'body', d: 'Type the body system, then find the part on a 3D body.', levels: true, make: bodyItems, explore},
-    {id: 'heart', n: 'Inside the heart', scene: 'heart', d: 'Follow the blood: say whether it is fresh or used, then tap the part.', make: heartItems, explore});
+    {id: 'heart', n: 'Inside the heart', rel: 'body-physiology', scene: 'heart', d: 'Follow the blood: say whether it is fresh or used, then tap the part.', make: heartItems, explore});
   function add(d) { defs[d.id] = d; list.push({id: d.id, n: d.n, d: d.d, deck: d.deck, rel: d.rel, scene: d.id, make: () => madeItems(d), explore}); }
   return {list, scene, add, open, defs, kit};
 })();

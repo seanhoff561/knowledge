@@ -126,6 +126,15 @@ window.KLive = (function () {
     if (visible(bel)) loadBets().then(renderBets);
   }
 
+  const MINI = [['^GSPC', 'S&P 500'], ['^IXIC', 'Nasdaq'], ['^STOXX50E', 'Euro Stoxx 50'], ['^N225', 'Nikkei 225'], ['^TNX', 'US 10-year'], ['BZ=F', 'Brent oil'], ['GC=F', 'Gold'], ['BTC-USD', 'Bitcoin']];
+  function mini(per) {
+    const D = M || KLive.peek('markets.json'); if (!D) return '';
+    return MINI.filter(([s]) => D.q[s]).map(([s, n]) => {
+      const q = D.q[s], c = chg(q, per), t = c == null ? '–' : (c >= 0 ? '+' : '') + (q.k === 'y' ? c.toFixed(0) + ' bp' : c.toFixed(per === 'd' ? 2 : 1) + '%');
+      return `<a href="#markets"><span>${esc(n)}</span><b>${q.k === 'y' ? q.p.toFixed(2) + '%' : q.p >= 1000 ? Math.round(q.p).toLocaleString() : q.p.toFixed(2)}</b><em class="${c >= 0 ? 'up' : 'dn'}">${t}</em></a>`;
+    }).join('');
+  }
+
   window.Markets = {
     render(el, sub, force) {
       mel = el;
@@ -133,6 +142,7 @@ window.KLive = (function () {
       renderMarkets();
       loadMarkets(force).then(renderMarkets);
     },
+    load: loadMarkets, mini,
     data: () => M
   };
 

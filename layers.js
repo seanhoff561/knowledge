@@ -1,7 +1,7 @@
 /* The map layers of Explore → Current: the side list that sorts every filter and overlay by category, and the overlays
-   themselves (latitude and longitude, day and night, trade routes, flights, places, and live earthquakes, storms and volcanoes). Filters color the whole map, so one shows at a
+   themselves (latitude and longitude, rivers, mountains, roads, day and night, trade routes, flights, places, and live earthquakes, storms and volcanoes). Filters color the whole map, so one shows at a
    time; overlays are drawn on top, any number at once. The filters' own numbers and colors live in current.js.
-   Data: data/over/ (tools/build_land.py, build_trade.py, build_more.py); trade and flights load when first switched on.
+   Data: data/over/ (tools/build_land.py, build_trade.py, build_more.py, build_terrain.py); rivers, mountains, roads, trade and flights load when first switched on.
    Live: earthquakes from the US Geological Survey, storms and volcanoes from NASA EONET, asked for again every ten minutes. */
 window.Layers = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -15,12 +15,15 @@ window.Layers = (function () {
     storms: {n: 'Storms now', d: 'Hurricanes, typhoons and cyclones, and the way they came'},
     volc: {n: 'Active volcanoes', d: 'Erupting or restless in the past year'},
     night: {n: 'Day and night now', d: 'Where it is dark at this moment'},
+    rivers: {n: 'Rivers', d: 'The world’s rivers, with more of them as you zoom in'},
+    mountains: {n: 'Mountains', d: 'Ranges and peaks, with their heights'},
+    roads: {n: 'Roads', d: 'Expressways and main roads, with famous ones named'},
     places: {n: 'Cities and landmarks', d: 'Zoom in or pick a country to see them'},
     trade: {n: 'Trade routes', d: 'Who sells what to whom, and the way it travels'},
     fly: {n: 'Flights between countries', d: 'Direct passenger routes in 2014'}
   };
   const CATS = [
-    ['Map', ['grid', 'places'], ['natural', 'height']],
+    ['Map', ['places', 'rivers', 'mountains', 'roads', 'grid'], ['natural', 'height']],
     ['Live now', ['quakes', 'storms', 'volc', 'night'], []],
     ['Climate and nature', [], ['zones', 'climate', 'tropical', 'temp', 'rain', 'shift', 'forest', 'parks', 'water', 'air']],
     ['Farming and food', [], ['cropmap', 'crops', 'arable', 'yield', 'irrig', 'farmjobs', 'foodnet', 'wheatp', 'ricep', 'calories', 'hunger', 'meat']],
@@ -120,11 +123,66 @@ window.Layers = (function () {
   function need(id) {
     if (LIVE[id]) { live(id); return; }
     const get = id === 'trade' ? () => Promise.all([j('data/over/sea.json'), j('data/over/trade.json')]).then(([s, t]) => { SEA = prep(s); TR = t; })
-      : id === 'fly' ? () => j('data/over/flights.json').then(f => { FL = f; }) : null;
-    if (!get || busy[id] || (id === 'trade' ? TR : FL)) return;
+      : id === 'fly' ? () => j('data/over/flights.json').then(f => { FL = f; }) : READ[id] ? () => j(`data/over/${id}.json`).then(x => { TN[id] = READ[id](x); }) : null;
+    if (!get || busy[id] || (id === 'trade' ? TR : id === 'fly' ? FL : TN[id])) return;
     failed[id] = false; busy[id] = true; get().catch(e => { console.warn(e); failed[id] = true; }).then(() => { busy[id] = false; A.changed(); });
   }
   const nm = iso => A.name(iso) || (TR && TR.names[iso]) || (iso[0] === '~' ? iso.slice(1) : {HKG: 'Hong Kong', MAC: 'Macau', SGP: 'Singapore'}[iso] || iso);
+
+  /* ---------- rivers, mountains and roads (Natural Earth): more of them, and more names, the closer you are ---------- */
+  const TN = {};                               // what has loaded: rivers, mountains, roads
+  const undelta = (d, u) => { const f = new Float64Array(d.length); let x = 0, y = 0; for (let i = 0; i < d.length; i += 2) { x += d[i]; y += d[i + 1]; f[i] = x / u; f[i + 1] = y / u; } return f; };
+  const ranks = (list, rank, lines) => { const B = []; list.forEach((x, i) => { const L = Terr.lines(lines(x)); L.forEach(q => { q.of = i; }); (B[rank(x)] = B[rank(x)] || []).push(...L); }); return B; };
+  const READ = {
+    rivers: j => ({l: j.l, b: ranks(j.l, x => x[0], x => x[4].map(d => undelta(d, j.u)))}),
+    mountains: j => ({r: j.r.map(x => x.slice(0, 5).concat([x[5].map(d => Terr.area(undelta(d, j.u)))])), p: j.p}),
+    roads: j => ({t: j.t.map(t => Terr.lines(t.map(d => undelta(d, j.u)))), n: j.n, f: j.f})
+  };
+  const depth = k => 4 + 2 * Math.log2(Math.max(.5, k));      // the lowest rank to draw: 4 from afar, 10 up close
+  function drawTerrain(ctx, v) {
+    const k = v.k, dp = depth(k);
+    if (on('mountains') && TN.mountains) {
+      ctx.beginPath(); TN.mountains.r.forEach(r => { if (r[0] <= dp) r[5].forEach(f => Terr.cover(ctx, f, v)); });
+      ctx.fillStyle = 'rgba(236,196,140,.2)'; ctx.fill(); ctx.strokeStyle = 'rgba(236,196,140,.45)'; ctx.lineWidth = .8; ctx.stroke();
+    }
+    if (on('rivers') && TN.rivers) TN.rivers.b.forEach((L, r) => { if (!L || r > dp) return; ctx.beginPath(); Terr.trace(ctx, L, v); ctx.strokeStyle = '#7cc8ff'; ctx.globalAlpha = r <= 4 ? .95 : .75; ctx.lineWidth = Math.max(.7, (dp - r) * .32 + .7); ctx.stroke(); ctx.globalAlpha = 1; });
+    if (on('roads') && TN.roads) [[2, 3.2, '#cfc6b4', .7], [1, 1.5, '#f1e6cc', .9], [0, 0, '#ffc95e', 1.2]].forEach(([t, at, c, w]) => { if (k < at) return; ctx.beginPath(); Terr.trace(ctx, TN.roads.t[t], v); if (k > 2) { ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = w * Math.min(2.2, .7 + k * .12) + 1.6; ctx.stroke(); } ctx.strokeStyle = c; ctx.lineWidth = w * Math.min(2.2, .7 + k * .12); ctx.globalAlpha = k < 1.5 ? .8 : 1; ctx.stroke(); ctx.globalAlpha = 1; });
+  }
+  const FT = m => `${m.toLocaleString()} m (${Math.round(m * 3.2808).toLocaleString()} ft)`;
+  function nameTerrain(ctx, v, say) {
+    const k = v.k, dp = depth(k), at = ll => Terr.project(ll, v), inside = q => q[2] && q[0] > 0 && q[1] > 0 && q[0] < v.W && q[1] < v.H && Math.hypot(q[0] - v.cx, q[1] - v.cy) < v.R * .94;   // names crowd at the very edge
+    const mark = (b, n, t, g, ll) => { if (b) marks.push({x: (b[0] + b[2]) / 2, y: b[1], box: [b[0] - 3, b[1] - 8, b[2] + 3, b[1] + 8], r: 0, n, t, more: true, place: g ? [n, ll[0], ll[1], t, g] : null}); };
+    if (on('mountains') && TN.mountains) {
+      TN.mountains.p.forEach(p => {
+        if (p[0] > dp - 2) return; const ll = [p[3], p[4]], q = at(ll); if (!inside(q)) return; const [x, y] = q;
+        ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 4.5, y + 3); ctx.lineTo(x - 4.5, y + 3); ctx.closePath(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.stroke();
+        const t = 'Mountain · ' + FT(p[5]); marks.push({x, y, r: 8, n: p[1], t, more: true, place: p[2] ? [p[1], ll[0], ll[1], t, p[2]] : null});
+        mark(say(k > 2.4 ? `${p[1]} ${p[5].toLocaleString()} m` : p[1], x + 8, y, '#fff'), p[1], t, p[2], ll);
+      });
+      TN.mountains.r.forEach(r => { if (r[0] > dp - 1.4) return; const ll = [r[3], r[4]], q = at(ll); if (inside(q)) mark(say(r[1], q[0], q[1], '#f3d3a2', 'center', r[0] < 3 ? 13 : 12), r[1], 'Mountain range', r[2], ll); });
+    }
+    if (on('rivers') && TN.rivers) { const had = new Set(); TN.rivers.l.forEach(r => {
+      if (r[0] > dp - 1 || had.has(r[1])) return;
+      for (let i = 0; i < r[3].length; i += 2) { const ll = [r[3][i], r[3][i + 1]], q = at(ll); if (!inside(q)) continue; const b = say(r[1], q[0], q[1], '#b5e0ff', 'center', 11.5, 'italic '); if (b) { had.add(r[1]); mark(b, r[1], 'River', r[2], ll); break; } } }); }
+    if (on('roads') && TN.roads) {
+      TN.roads.f.forEach(f => { const ll = [f[2], f[3]], q = at(ll); if (inside(q)) mark(say(f[0], q[0], q[1], '#ffe0a0', 'center', 12), f[0], 'Road', f[1], ll); });
+      const put = []; if (k > 2.6) TN.roads.n.forEach(n => { if (n[3] && k < 2.6 + n[3] * 2) return; const q = at([n[1], n[2]]); if (!inside(q) || put.some(p => Math.hypot(p[0] - q[0], p[1] - q[1]) < (p[2] === n[0] ? 220 : 62))) return; if (say(n[0], q[0], q[1], '#111', 'center', 10, '', '#ffd98a')) put.push([q[0], q[1], n[0]]); });
+    }
+  }
+  /* the river under the pointer, if its line is a few pixels away */
+  function riverAt(x, y) {
+    const v = lastView; if (!v || !on('rivers') || !TN.rivers) return null;
+    const ll = Terr.unproject(x, y, v); if (!ll) return null;
+    const q = Math.cos(ll[1] * D), a = q * Math.cos(ll[0] * D), b = q * Math.sin(ll[0] * D), c = Math.sin(ll[1] * D), dp = depth(v.k); let best = 5 / v.R, hit = null;
+    TN.rivers.b.forEach((L, r) => { if (!L || r > dp) return; for (const s of L) {
+      if (Math.hypot(s.a - a, s.b - b, s.c - c) > s.w + best) continue; const p = s.p;
+      for (let i = 3; i < p.length; i += 3) {
+        const ux = p[i] - p[i - 3], uy = p[i + 1] - p[i - 2], uz = p[i + 2] - p[i - 1], wx = a - p[i - 3], wy = b - p[i - 2], wz = c - p[i - 1], m = ux * ux + uy * uy + uz * uz, t = m ? Math.max(0, Math.min(1, (ux * wx + uy * wy + uz * wz) / m)) : 0, d = Math.hypot(wx - t * ux, wy - t * uy, wz - t * uz);
+        if (d < best) { best = d; hit = s.of; }
+      } } });
+    if (hit == null) return null; const r = TN.rivers.l[hit]; return r[1] ? {x, y, r: 5, n: r[1], t: 'River', more: true, place: r[2] ? [r[1], ll[0], ll[1], 'River', r[2]] : null} : null;
+  }
+  let lastView = null;
 
   /* ---------- sea routes: the shortest way through the lane network ---------- */
   function prep(s) {
@@ -197,8 +255,8 @@ window.Layers = (function () {
     return [((ra - gmst) % 360 + 540) % 360 - 180, dec];
   };
   let marks = [];
-  function draw(ctx, v) {                     // v: {path, proj, k, R, W, see(ll), rot}
-    marks = []; const {path, proj, k} = v;
+  function draw(ctx, v) {                     // v: {path, proj, k, R, W, H, cx, cy, see(ll), rot}
+    marks = []; lastView = v; const {path, proj, k} = v;
     if (on('grid')) {
       const s = k > 14 ? 1 : k > 6 ? 5 : k > 2.4 ? 10 : 15;
       ctx.save(); ctx.beginPath(); path({type: 'Sphere'}); [[0, 90], [0, -90]].forEach(c => path(d3.geoCircle().center(c).radius(90 - TROPIC)())); ctx.fillStyle = 'rgba(255,170,80,.10)'; ctx.fill('evenodd'); ctx.restore();
@@ -212,6 +270,7 @@ window.Layers = (function () {
       if (v.see(u)) { const [x, y] = proj(u); ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fillStyle = '#ffdf80'; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.strokeStyle = 'rgba(255,223,128,.6)'; ctx.lineWidth = 1.5; ctx.stroke(); }
     }
     ctx.lineCap = ctx.lineJoin = 'round';
+    drawTerrain(ctx, v);
     if (on('fly') && FL) {
       const F = flyView();
       F.lines.forEach(b => { ctx.beginPath(); path(b.g); ctx.strokeStyle = `rgba(190,150,255,${(F.key ? .3 : .2) + b.w * .1})`; ctx.lineWidth = .5 + b.w * .3; ctx.stroke(); });
@@ -229,7 +288,6 @@ window.Layers = (function () {
         marks.push({x, y, r: 9, n, t: `About ${pc}% of the world’s trade in ${low(T.g.n)} goes this way, if ships take the shortest route`}); });
     }
     drawLive(ctx, v);
-    labels(ctx, v);
   }
   const QR = m => 2 + Math.pow(Math.max(0, m - 4), 1.5) * 2.6;
   function drawLive(ctx, v) {
@@ -244,9 +302,15 @@ window.Layers = (function () {
       ctx.restore();
     });
   }
-  function labels(ctx, v) {
-    const {proj} = v, taken = []; ctx.font = '500 11px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
-    const say = (t, x, y, c, al) => { const w = ctx.measureText(t).width, l = al === 'center' ? x - w / 2 : x; if (l < 4 || l + w > v.W - 4 || taken.some(q => l < q[2] + 5 && l + w > q[0] - 5 && Math.abs(y - q[1]) < 14)) return; taken.push([l, y, l + w]); ctx.textAlign = 'left'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(t, l, y); ctx.fillStyle = c; ctx.fillText(t, l, y); };
+  function labels(ctx, v, taken) {            // taken: [left, middle, right] of names that are already there
+    const {proj} = v; ctx.textBaseline = 'middle';
+    const say = (t, x, y, c, al, size, style, plate) => {     // writes t where nothing else is written; gives back [left, middle, right]
+      ctx.font = `${style || ''}${plate ? 600 : 500} ${size || 11}px Inter, system-ui, sans-serif`;
+      const w = ctx.measureText(t).width, l = al === 'center' ? x - w / 2 : x; if (l < 4 || l + w > v.W - 4 || taken.some(q => l < q[2] + 5 && l + w > q[0] - 5 && Math.abs(y - q[1]) < 14)) return null;
+      const b = [l, y, l + w]; taken.push(b); ctx.textAlign = 'left';
+      if (plate) { ctx.fillStyle = plate; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(l - 3, y - 7, w + 6, 13, 3) : ctx.rect(l - 3, y - 7, w + 6, 13); ctx.fill(); }
+      else { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(t, l, y); }
+      ctx.fillStyle = c; ctx.fillText(t, l, y); return b; };
     if (on('trade') && TR && !A.sel()) { const T = tradeView(); Object.entries(T.g.p).sort((a, b) => b[1] - a[1]).forEach(([i, pc]) => { if (pc < 3) return; const [n, ll] = TR.pass[i]; if (v.see(ll)) { const [x, y] = proj(ll); say(`${n} ${pc}%`, x + 9, y, '#fff'); } }); }
     if (on('storms') && LIVE.storms.l) LIVE.storms.l.forEach(e => { if (v.see(e.ll)) { const [x, y] = proj(e.ll); say(e.n, x + 16, y, '#d9f3ff'); } });
     if (on('quakes') && LIVE.quakes.l) LIVE.quakes.l.slice().reverse().forEach(e => { if (e.m >= 6 && v.see(e.ll)) { const [x, y] = proj(e.ll); say(e.m.toFixed(1), x + QR(e.m) + 4, y, '#ffe9a8'); } });
@@ -257,10 +321,11 @@ window.Layers = (function () {
       const row = Math.abs(lat) < span ? 0 : Math.round(lat / s) * s;
       for (let o = Math.ceil((lon - span) / s) * s; o <= lon + span; o += s) { const ll = [nl(o), row]; if (v.see(ll)) { const [x, y] = proj(ll); say(lonT(nl(o)), x + 4, y + 8, 'rgba(255,255,255,.75)'); } }
     }
+    nameTerrain(ctx, v, say);
   }
   const low = n => /^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
   const money = m => '$' + (m >= 1e6 ? (m / 1e6).toFixed(1) + ' trillion' : m >= 1e3 ? (m / 1e3).toFixed(m >= 1e4 ? 0 : 1) + ' billion' : m + ' million');
-  const hit = (x, y) => { let b = null, bd = 1e9; for (const m of marks) { const d = Math.hypot(m.x - x, m.y - y); if (d < m.r && d < bd) { bd = d; b = m; } } return b; };
+  const hit = (x, y) => { let b = null, bd = 1e9; for (const m of marks) { const d = Math.hypot(m.x - x, m.y - y); if ((d < m.r || (m.box && x > m.box[0] && x < m.box[2] && y > m.box[1] && y < m.box[3])) && d < bd) { bd = d; b = m; } } return b || riverAt(x, y); };
 
   /* ---------- the key for each overlay in use ---------- */
   const card = (id, t, body) => `<section class="lyc"><div class="lyt"><b>${t}</b><button class="ib" data-off="${id}" aria-label="Turn off: ${esc(OVER[id].n)}" title="Turn off">×</button></div>${body}</section>`;
@@ -293,10 +358,15 @@ window.Layers = (function () {
     if (on('quakes')) h += told('quakes', L => { const b = L[L.length - 1]; return card('quakes', 'Earthquakes this week', fold(`${L.length}${b ? `, the strongest ${b.m.toFixed(1)}` : ''}`, `${b ? `<p>${L.length} of magnitude 4.5 or more. The strongest was <b>${b.m.toFixed(1)}</b>: ${esc(b.place)}, ${ago(b.at)}.</p>` : '<p>None of magnitude 4.5 or more.</p>'}<div class="lgc"><span><i style="background:#ffd04a;border-radius:50%"></i>Last 24 hours</span><span><i style="box-shadow:inset 0 0 0 1.5px #ffd04a;border-radius:50%"></i>Earlier</span><span>Bigger is stronger</span></div>${by('US Geological Survey', 'https://earthquake.usgs.gov/earthquakes/map/')}`)); });
     if (on('storms')) h += told('storms', L => card('storms', 'Storms now', fold(L.length ? L.length + (L.length === 1 ? ' storm' : ' storms') : 'None', `${L.length ? L.slice().reverse().map(e => `<p><b>${esc(e.n)}</b> ${esc(e.t)}</p>`).join('') : '<p>No tropical storms right now.</p>'}${L.length ? '<span class="note">The line is the way each one came.</span>' : ''}${by('NASA EONET', 'https://eonet.gsfc.nasa.gov/')}`)));
     if (on('volc')) h += told('volc', L => card('volc', 'Active volcanoes', fold(L.length + ' this year', `<p>${L.length} with eruptions or unrest reported in the past year.</p>${by('NASA EONET', 'https://eonet.gsfc.nasa.gov/')}`)));
+    const NE = 'Source: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>', ter = (id, body) => { h += TN[id] ? card(id, OVER[id].n, body) : wait(id); };
+    const last = ['roads', 'mountains', 'rivers'].find(on), more = id => id !== last ? '' : fold('About', `<span class="note">Zoom in for more. Click a name to read about it.${on('roads') ? ' Most road numbers are from Europe and North America.' : ''} ${NE}</span>`);
+    if (on('rivers')) ter('rivers', more('rivers'));
+    if (on('mountains')) ter('mountains', `<div class="lgc"><span><i style="background:rgba(236,196,140,.7)"></i>Range</span><span>▲ Peak</span></div>${more('mountains')}`);
+    if (on('roads')) ter('roads', `<div class="lgc"><span><i style="background:#ffc95e"></i>Expressway</span><span><i style="background:#f1e6cc"></i>Main road</span></div>${more('roads')}`);
     if (on('night')) { const d = new Date(), u = sunAt(+d); h += card('night', 'Day and night', `<p>At ${d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})} your time the Sun is overhead at ${latT(Math.round(u[1] * 10) / 10)}, ${lonT(Math.round(u[0]))}.</p>${sm ? '' : '<span class="note">The Sun is always overhead somewhere between the tropics. That is why they are warm.</span>'}`); }
     if (on('grid') && !sm) h += card('grid', 'Latitude and longitude', '<div class="lgc"><span><i style="background:#ffaa50"></i>The tropics, 23.4° N to 23.4° S</span><span><i style="background:#96d2ff"></i>Polar circles, 66.6°</span></div><span class="note">Point at the map to read a position.</span>');
     return h;
   }
   const where = ll => on('grid') && ll ? `${latT(Math.round(ll[1] * 10) / 10)}, ${lonT(Math.round(ll[0] * 10) / 10)}` : '';
-  return {CATS, mount, render, draw, legend, hit, on, toggle, where, latT, width: () => A && isOpen() && !small() ? 276 : 0, name: nm, money};
+  return {CATS, mount, render, draw, legend, labels, hit, on, toggle, where, latT, width: () => A && isOpen() && !small() ? 276 : 0, name: nm, money};
 })();

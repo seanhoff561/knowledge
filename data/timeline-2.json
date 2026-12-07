@@ -15,7 +15,8 @@
      35.03
     ],
     "k": "place",
-    "d": "Fragments of the Canyon Diablo iron meteorite from here gave Clair Patterson his 1956 age for Earth."
+    "d": "Fragments of the Canyon Diablo iron meteorite from here gave Clair Patterson his 1956 age for Earth.",
+    "off": 1
    },
    {
     "n": "Argonne National Laboratory",
@@ -25,7 +26,8 @@
      41.71
     ],
     "k": "tech",
-    "d": "Where Patterson measured meteorite lead isotopes in 1953."
+    "d": "Where Patterson measured meteorite lead isotopes in 1953.",
+    "off": 1
    },
    {
     "n": "Allende meteorite fall site",
@@ -35,7 +37,8 @@
      26.97
     ],
     "k": "life",
-    "d": "Its calcium-aluminum-rich inclusions, 4.567 billion years old, are the oldest solids known from the solar system."
+    "d": "Its calcium-aluminum-rich inclusions, 4.567 billion years old, are the oldest solids known from the solar system.",
+    "off": 1
    },
    {
     "n": "Murchison meteorite fall site",
@@ -45,7 +48,8 @@
      -36.62
     ],
     "k": "life",
-    "d": "Contains amino acids and stardust grains older than the Sun."
+    "d": "Contains amino acids and stardust grains older than the Sun.",
+    "off": 1
    }
   ],
   "b": [
@@ -70,7 +74,8 @@
      29.56
     ],
     "k": "tech",
-    "d": "Stores most of the 382 kg of rock brought back by Apollo."
+    "d": "Stores most of the 382 kg of rock brought back by Apollo.",
+    "off": 1
    },
    {
     "n": "Launch Complex 39A",
@@ -80,7 +85,8 @@
      28.61
     ],
     "k": "tech",
-    "d": "Launch pad of the Apollo missions that collected the samples."
+    "d": "Launch pad of the Apollo missions that collected the samples.",
+    "off": 1
    },
    {
     "n": "Wenchang Space Launch Site",
@@ -90,7 +96,8 @@
      19.61
     ],
     "k": "tech",
-    "d": "Launched Chang'e 5 and 6, which returned young lunar basalts and the first far-side samples."
+    "d": "Launched Chang'e 5 and 6, which returned young lunar basalts and the first far-side samples.",
+    "off": 1
    }
   ],
   "b": [
@@ -124,7 +131,8 @@
      -35.28
     ],
     "k": "tech",
-    "d": "Where the SHRIMP ion microprobe used to date single zircon grains was built."
+    "d": "Where the SHRIMP ion microprobe used to date single zircon grains was built.",
+    "off": 1
    },
    {
     "n": "University of Wisconsin–Madison",
@@ -134,7 +142,8 @@
      43.08
     ],
     "k": "idea",
-    "d": "Where the 2001 oxygen-isotope study argued for early liquid water."
+    "d": "Where the 2001 oxygen-isotope study argued for early liquid water.",
+    "off": 1
    }
   ],
   "b": [
@@ -233,7 +242,8 @@
      -26.4
     ],
     "k": "life",
-    "d": "Living stromatolites in Shark Bay show what these ancient mats looked like."
+    "d": "Living stromatolites in Shark Bay show what these ancient mats looked like.",
+    "off": 1
    }
   ],
   "b": [
@@ -1134,7 +1144,8 @@
      51.38
     ],
     "k": "event",
-    "d": "A 100 km crater about 214 million years old, once blamed for the extinction but too early."
+    "d": "A 100 km crater about 214 million years old, once blamed for the extinction but too early.",
+    "off": 1
    }
   ],
   "b": [
@@ -1310,7 +1321,8 @@
      45.6
     ],
     "k": "life",
-    "d": "Romanian beds with island-dwarf sauropods such as Magyarosaurus."
+    "d": "Romanian beds with island-dwarf sauropods such as Magyarosaurus.",
+    "off": 1
    }
   ],
   "b": [
@@ -1498,7 +1510,8 @@
      49.92
     ],
     "k": "life",
-    "d": "A 47 million-year-old lake deposit with complete mammals and birds."
+    "d": "A 47 million-year-old lake deposit with complete mammals and birds.",
+    "off": 1
    }
   ],
   "b": [
@@ -1542,7 +1555,8 @@
      29.4
     ],
     "k": "life",
-    "d": "Egyptian fossil beds with early anthropoid primates."
+    "d": "Egyptian fossil beds with early anthropoid primates.",
+    "off": 1
    }
   ],
   "b": [
@@ -1596,7 +1610,8 @@
      38.4
     ],
     "k": "life",
-    "d": "Maryland cliffs that yield megalodon teeth."
+    "d": "Maryland cliffs that yield megalodon teeth.",
+    "off": 1
    }
   ],
   "b": [
@@ -1738,7 +1753,8 @@
      -27.55
     ],
     "k": "life",
-    "d": "South African quarry where the Taung Child, Australopithecus africanus, was found in 1924."
+    "d": "South African quarry where the Taung Child, Australopithecus africanus, was found in 1924.",
+    "off": 1
    }
   ],
   "b": [
@@ -1806,7 +1822,8 @@
      -75.1
     ],
     "k": "idea",
-    "d": "EPICA ice cores here record eight glacial cycles over 800,000 years."
+    "d": "EPICA ice cores here record eight glacial cycles over 800,000 years.",
+    "off": 1
    },
    {
     "n": "Hudson Bay",
@@ -1881,7 +1898,8 @@
      -30.24
     ],
     "k": "tech",
-    "d": "Chilean telescope surveying the sky for near-Earth asteroids."
+    "d": "Chilean telescope surveying the sky for near-Earth asteroids.",
+    "off": 1
    }
   ],
   "b": [
@@ -1990,7 +2008,8 @@
      -9.23
     ],
     "k": "place",
-    "d": "Where the Australian plate is already colliding with the islands of Southeast Asia."
+    "d": "Where the Australian plate is already colliding with the islands of Southeast Asia.",
+    "off": 1
    }
   ],
   "b": [
@@ -2059,7 +2078,8 @@
      19.54
     ],
     "k": "tech",
-    "d": "Where atmospheric carbon dioxide has been measured continuously since 1958."
+    "d": "Where atmospheric carbon dioxide has been measured continuously since 1958.",
+    "off": 1
    },
    {
     "n": "Amazon rainforest",

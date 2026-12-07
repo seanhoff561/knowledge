@@ -6,14 +6,14 @@
   currencies, population, leaders), cities and landmarks (data/places.json, if present), the
   timeline (data/time.json), public figures (data/people.json), and the beliefs and actions with
   the site's own numbers.
-- Writes data/learn/index.json: the areas and every deck's id, name, area, level and size.
+- Runs tools/build_course.py, which writes data/learn/course.json: the order of the subjects and their summaries.
 
 Run it after build_countries.py, build_people.py or a timeline change (the monthly prompt does).
 Deck format: {"id", "n", "area", "g" (Grokipedia page), "lvl", "d" (one line), "cards": [
   {"q": question, "a": answer, "w": [three wrong options], "x": optional explanation,
    "g": optional Grokipedia page, "img": optional picture, "b": optional belief/action id}]}
 """
-import json, os, random, re, sys, glob
+import json, os, random, re, runpy, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import learn_basics
 
@@ -40,20 +40,6 @@ AREAS = [
     ('app', 'This app', "The site's own beliefs, actions and timeline, with its numbers.", None, []),
 ]
 AREA_IDS = [a[0] for a in AREAS]
-# School stages, in the order of the recommended route. 'pre' is the very basics (learning to read and count), which can be hidden.
-STAGES = [('pre', 'Starting out', 'Learning to read and count. Ages about 4 to 7.'),
-          ('el', 'Elementary school', 'Grades 1 to 5. Ages about 6 to 11.'),
-          ('ms', 'Middle school', 'Grades 6 to 8. Ages about 11 to 14.'),
-          ('hs', 'High school', 'Grades 9 to 12. Ages about 14 to 18.'),
-          ('app', 'Beyond school', 'The world today and this app’s own beliefs and actions.')]
-ST_OF = {'world-flags': 'el', 'world-continents': 'el', 'world-landmarks': 'ms', 'world-capitals': 'ms', 'world-languages': 'ms', 'world-currencies': 'ms',
-         'world-population': 'ms', 'world-cities': 'ms', 'timeline-dates': 'ms', 'timeline-deep': 'hs', 'world-leaders': 'app', 'people-faces': 'app',
-         'people-who': 'app', 'app-beliefs': 'app', 'app-actions': 'app',
-         # hand-written decks a primary-school child can start with
-         'geo-continents-oceans': 'el', 'space-solar-system': 'el', 'life-animals': 'el', 'math-arithmetic': 'el', 'life-plants-fungi': 'el', 'body-health': 'el', 'geo-maps-skills': 'el',
-         'tech-inventions': 'ms', 'money-basics': 'hs', 'geo-landmarks': 'el'}
-ST_LVL = {1: 'el', 2: 'ms', 3: 'hs', 'basic': 'ms', 'core': 'ms', 'elementary': 'el', 'middle school': 'ms', 'high school': 'hs'}
-stage = lambda d: d.get('st') or ST_OF.get(d['id']) or ST_LVL.get(d.get('lvl', 2), 'ms')
 CONTS = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania', 'Antarctica']
 rng = random.Random(7)
 
@@ -252,7 +238,7 @@ def timeline_decks():
     D = []
     cards = []
     for s in hist:
-        y = s['yr']
+        y = int(s['yr'] // 1)          # a moment of this year has a decimal, to keep its place in the order
         span = max(30, min(800, abs(2026 - y) // 3))
         wrong = set()
         while len(wrong) < 3:
@@ -326,8 +312,6 @@ def check(d, fn):
     errs = []
     if not isinstance(d, dict) or not d.get('id') or not d.get('n') or not isinstance(d.get('cards'), list):
         return [f'{fn}: needs id, n and cards']
-    if d.get('st') and d['st'] not in [x[0] for x in STAGES]:
-        errs.append(f"{fn}: unknown stage {d.get('st')!r}")
     if d.get('area') not in AREA_IDS:
         errs.append(f"{fn}: unknown area {d.get('area')!r}")
     qs = set()
@@ -365,7 +349,7 @@ def main():
         else:
             decks.append(d)
     cd, names = country_decks()
-    basics = learn_basics.all_basics()
+    basics = [d for d in learn_basics.all_basics() if d['id'] in ('math-times', 'math-arith', 'math-fractions')]   # Learn starts after reading, writing and counting
     for d in basics:
         d[GEN] = True
     gen = basics + cd + place_decks(names) + timeline_decks() + people_decks() + app_decks()
@@ -384,18 +368,8 @@ def main():
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
         print('Repeated deck ids:', dup); sys.exit(1)
-    order = {a: i for i, a in enumerate(AREA_IDS)}
-    so = {k: i for i, (k, _, _) in enumerate(STAGES)}
-    # the very first steps go in a set order (reading and counting in turn); after that, by subject, then name
-    FIRST = ['read-letters', 'math-counting', 'read-phonics', 'pre-world', 'read-sight', 'math-add10', 'read-rhymes', 'read-sentences']
-    allD.sort(key=lambda d: (so[stage(d)], FIRST.index(d['id']) if d['id'] in FIRST else 99, order[d['area']], d['n']))
-    idx = {
-        'stages': [{'id': k, 'n': n, 'd': d} for k, n, d in STAGES],
-        'areas': [{'id': a, 'n': n, 'd': d, 'g': g, 'cats': cats, 'decks': sum(1 for x in allD if x['area'] == a)} for a, n, d, g, cats in AREAS],
-        'decks': [{'id': d['id'], 'n': d['n'], 'area': d['area'], 'd': d.get('d', ''), 'g': d.get('g'), 'size': len(d['cards']), 'gen': bool(d.get(GEN)), 'st': stage(d), 'basic': stage(d) == 'pre'} for d in allD],
-    }
-    json.dump(idx, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f"{len(allD)} decks ({len(decks)} written by hand, {len(gen)} generated), {sum(len(d['cards']) for d in allD)} cards.")
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_course.py'))
 
 
 if __name__ == '__main__':

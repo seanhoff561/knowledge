@@ -1,0 +1,418 @@
+# The Learn course: every subject in order, what it builds on, and its summary.
+# tools/build_course.py turns this into data/learn/course.json.
+#   = deck id | name | level (1 basic, 2 intermediate, 3 advanced, 4 expert) | decks it builds on | optional most cards
+#   - heading | Grokipedia page | text
+# The cards and quiz questions of each subject are in data/learn/decks/<deck id>.json.
+
+= geo-continents-oceans | Continents and oceans | 1 |
+- One world, seven continents | Continent | Land covers about 29% of Earth. It is usually divided into seven continents, from largest to smallest: Asia, Africa, North America, South America, Antarctica, Europe and Australia (often grouped with the Pacific islands as Oceania).
+- Five oceans, one body of water | Ocean | Water covers the other 71%. The five oceans are really one connected ocean: the Pacific (the largest, bigger than all land put together), Atlantic, Indian, Southern and Arctic (the smallest).
+- Asia and Africa | Asia | Asia holds about 30% of the land and 60% of all people, including India and China. Africa is second in both, and is where humans first evolved.
+- Seas are the edges of oceans | Sea | A sea is a smaller part of an ocean, partly closed in by land. The Mediterranean lies between Europe, Africa and Asia; the Caribbean between North and South America.
+- Why the map looks like this | Plate_tectonics | Continents sit on plates that move a few centimeters a year. About 300 million years ago they were joined in one supercontinent, Pangaea, which is why South America and Africa look as if they fit together.
+
+= math-arith | Adding, subtracting and dividing | 1 | geo-continents-oceans
+- Place value | Positional_notation | In 347 the 3 means three hundreds, the 4 means four tens and the 7 means seven ones. Each place is worth ten times the one to its right. Everything else in arithmetic relies on this.
+- Adding and subtracting | Arithmetic | Add the ones, then the tens, carrying when you pass ten: 48 + 35 is 13 ones and 7 tens, so 83. Subtracting undoes adding, so check 83 − 35 = 48 by adding back.
+- Dividing is sharing | Division_(mathematics) | 24 ÷ 6 asks how many sixes fit into 24. It undoes multiplying: if 6 × 4 = 24, then 24 ÷ 6 = 4. You can never divide by zero.
+- Rounding | Rounding | To round to the nearest ten, look at the ones: 5 or more goes up, 4 or less goes down. 67 becomes 70 and 64 becomes 60. Use it to check whether an answer is sensible.
+
+= space-solar-system | The solar system | 1 | geo-continents-oceans
+- The Sun and eight planets | Solar_System | The Sun holds more than 99.8% of the solar system's mass. In order outward: Mercury, Venus, Earth and Mars are small and rocky; Jupiter and Saturn are gas giants; Uranus and Neptune are ice giants.
+- Day, year and seasons | Earth | Earth turns once a day and circles the Sun once a year. It leans by about 23.4 degrees, so each half of the planet tips toward the Sun for part of the year. That lean, and not distance from the Sun, makes the seasons.
+- The Moon | Moon | The Moon orbits Earth about every 27 days and always shows us the same face. Its pull is the main cause of the tides. Twelve people walked on it between 1969 and 1972.
+- The smaller things | Asteroid | Asteroids are rocks, mostly between Mars and Jupiter. Comets are icy and grow tails near the Sun. Pluto has been called a dwarf planet since 2006.
+- Going there | Space_exploration | Sputnik was the first satellite in 1957, Yuri Gagarin the first person in space in 1961, and Apollo 11 the first landing on the Moon in 1969. Voyager 1, launched in 1977, is the most distant thing people have made.
+
+= life-animals | Animals | 1 | geo-continents-oceans
+- What an animal is | Animal | Animals eat other living things for energy, and most can move. More than a million species have names, and most of them are insects.
+- With or without a backbone | Vertebrate | Vertebrates have a backbone: fish, amphibians, reptiles, birds and mammals. Everything else is an invertebrate, such as insects, spiders, snails, worms, jellyfish and octopuses.
+- Mammals | Mammal | Mammals have hair and feed their young with milk. Most give birth to live young, but the platypus and echidnas lay eggs. The blue whale is the largest animal known to have lived.
+- Birds and reptiles | Bird | Birds have feathers and lay hard-shelled eggs. They descend from dinosaurs. Reptiles such as snakes, lizards and turtles have scales and get their warmth from outside.
+- Insects | Insect | An insect has six legs and three body parts. Spiders have eight legs, so they are not insects. Bees and other insects pollinate many of the plants we eat.
+
+= geo-maps-skills | Reading maps | 1 | geo-continents-oceans
+- Latitude and longitude | Geographic_coordinate_system | Latitude says how far north or south of the equator a place is, from 0 to 90 degrees. Longitude says how far east or west of Greenwich, in London, from 0 to 180. Together they name any point on Earth.
+- The lines that matter | Equator | The equator is halfway between the poles. The tropics of Cancer and Capricorn, near 23.4 degrees north and south, mark how far the Sun can be directly overhead. The polar circles are near 66.6 degrees.
+- Scale and symbols | Scale_(map) | The scale says how distance on the map compares with the real world: at 1 to 50,000, one centimeter is half a kilometer. The key explains the symbols. Contour lines join places of equal height, and lines close together mean a steep slope.
+- Every flat map is wrong | Map_projection | A round world cannot be drawn flat without stretching. The common Mercator map keeps directions right but makes Greenland look as big as Africa, which is really 14 times larger.
+
+= math-times | Times tables | 1 | math-arith
+- Multiplying is repeated adding | Multiplication | 6 × 4 means six fours: 4 + 4 + 4 + 4 + 4 + 4 = 24. The order does not matter, so 6 × 4 = 4 × 6. That cuts the table nearly in half.
+- The easy ones | Multiplication_table | Times 10 adds a zero. Times 5 is half of times 10. Times 2 is doubling, times 4 is doubling twice, and times 8 is doubling three times. In the nines up to 9 × 10, the digits add up to 9.
+- The hard ones | Square_number | The ones people miss are 6 × 7 = 42, 6 × 8 = 48, 7 × 8 = 56 and 12 × 7 = 84. Learn the squares (6 × 6 = 36, 7 × 7 = 49, 8 × 8 = 64) and work from the nearest one.
+
+= life-plants-fungi | Plants and fungi | 1 | life-animals
+- How plants feed themselves | Photosynthesis | Leaves use sunlight to turn water and carbon dioxide into sugar, and give off oxygen. Nearly all food on Earth, and much of the oxygen we breathe, comes from this.
+- The parts of a plant | Plant | Roots take in water and minerals, the stem carries them up, leaves make food, and flowers make seeds. Fruit forms around the seeds and helps to spread them.
+- Pollination | Pollination | Pollen has to reach another flower for seeds to form. Wind carries it for grasses such as wheat and rice; bees, butterflies, birds and bats carry it for many others.
+- Fungi are not plants | Fungus | Mushrooms, molds and yeasts cannot make their own food. They break down dead things, which returns nutrients to the soil. Yeast makes bread rise, and a mold gave us penicillin. Some wild mushrooms are deadly.
+- Plants that feed the world | Staple_food | Rice, wheat and maize (corn) supply about half of the calories people eat. Potatoes, maize and tomatoes came from the Americas and reached the rest of the world only after 1492.
+
+= world-continents | Countries of the world | 1 | geo-maps-skills
+- About 195 countries | Sovereign_state | The United Nations has 193 member states and 2 observers, the Vatican and Palestine. A few other places, such as Taiwan and Kosovo, govern themselves but are not recognised by everyone.
+- Africa and Asia | Africa | Africa has the most countries of any continent, 54 in the United Nations. Asia has nearly 50, from tiny Singapore to China. Russia and Turkey lie in both Asia and Europe.
+- Europe and the Americas | Europe | Europe packs more than 40 countries into a small space. North America includes Canada, the United States, Mexico, Central America and the Caribbean. South America has 12 countries; Brazil covers about half of it.
+- Big and small | List_of_countries_and_dependencies_by_area | Russia is the largest country by area, followed by Canada, China and the United States. Vatican City is the smallest, at less than half a square kilometer.
+
+= geo-landmarks | Famous landmarks | 1 | geo-maps-skills
+- Ancient wonders | Great_Pyramid_of_Giza | The Great Pyramid in Egypt was built about 4,500 years ago and was the tallest structure people had made for more than 3,800 years. It is the only one of the Seven Wonders of the ancient world still standing.
+- Built to impress or protect | Great_Wall_of_China | The Great Wall of China is really many walls, built over about 2,000 years. The Colosseum in Rome held tens of thousands of people. The Taj Mahal in India is a tomb that an emperor built for his wife.
+- Modern symbols | Eiffel_Tower | The Eiffel Tower was put up for a fair in Paris in 1889 and was meant to last 20 years. The Statue of Liberty was a gift from France to the United States.
+- Made by nature | Grand_Canyon | The Colorado River cut the Grand Canyon over millions of years. Uluru in Australia, Victoria Falls in southern Africa and the Great Barrier Reef are also natural.
+
+= body-health | Health and food | 1 | life-animals
+- What food is made of | Nutrient | Carbohydrates give energy, protein builds and repairs the body, and fat stores energy and protects organs. You also need small amounts of vitamins and minerals, plus fiber and water.
+- Vitamins worth knowing | Vitamin | Vitamin C (citrus, peppers) prevents scurvy. Vitamin D, made in skin by sunlight, keeps bones strong. Too little iron causes anemia, which makes you tired.
+- Moving and sleeping | Exercise | Adults do well with at least 150 minutes of moderate activity a week and seven or more hours of sleep. Teenagers need about 8 to 10 hours. Both help the heart, mood and memory.
+- Staying well | Hygiene | Washing hands, clean water and vaccines have prevented more deaths than almost anything else. Antibiotics work on bacteria and do nothing against viruses such as colds and flu.
+- The big risks | Non-communicable_disease | Smoking, high blood pressure, inactivity, poor diet and heavy drinking cause much of the world's heart disease, stroke, cancer and diabetes. Most of that can be prevented.
+
+= math-arithmetic | How numbers work | 1 | math-times
+- Order of operations | Order_of_operations | Do brackets first, then powers, then multiplying and dividing, then adding and subtracting. So 2 + 3 × 4 is 14, not 20.
+- Prime numbers | Prime_number | A prime has exactly two factors, one and itself: 2, 3, 5, 7, 11, 13. Every other whole number above 1 is primes multiplied together, such as 12 = 2 × 2 × 3.
+- Below zero | Negative_number | Negative numbers count debts, cold and depth. Subtracting a negative adds: 5 − (−3) = 8. Two negatives multiplied make a positive.
+- Percentages | Percentage | Percent means out of a hundred. 20% of 50 is 0.20 × 50 = 10. A price that rises 50% and then falls 50% does not return to where it began: 100 becomes 150, then 75.
+- Powers and roots | Exponentiation | 5 squared is 5 × 5 = 25, and the square root of 25 is 5. Each power of ten adds a zero, so a million is 10 to the sixth power and a billion is 10 to the ninth.
+
+= math-fractions | Fractions, money and time | 1 | math-arithmetic
+- Parts of a whole | Fraction | In 3/4 the bottom says the whole is cut into 4 equal parts, and the top says you have 3. Multiply top and bottom by the same number and the value stays the same: 1/2 = 2/4 = 50/100.
+- Fractions, decimals and percents | Decimal | They are three ways to write one number: 1/2 = 0.5 = 50%, 1/4 = 0.25 = 25%, and 1/5 = 0.2 = 20%.
+- Time | Time | There are 60 seconds in a minute, 60 minutes in an hour and 24 hours in a day. Time is not decimal: 1.5 hours is an hour and 30 minutes.
+- Measuring | Metric_system | The metric system goes in tens: 100 centimeters make a meter, 1,000 meters a kilometer, and 1,000 grams a kilogram. An inch is 2.54 cm and a mile about 1.6 km.
+
+= world-flags | Flags of the world | 1 | world-continents
+- What flags say | National_flag | A flag packs a country's story into a few shapes. The 50 stars of the United States are its states and the 13 stripes its first colonies.
+- Flags in families | Nordic_cross_flag | Denmark, Sweden, Norway, Finland and Iceland share a sideways cross. Green, yellow and red are common across Africa, after Ethiopia. Red, black, white and green run through many Arab flags.
+- Look-alikes | Flag_of_Romania | Chad and Romania have almost the same flag. Indonesia and Monaco are both red over white, and Poland is white over red. Ireland and Ivory Coast are mirror images.
+- Odd ones out | Flag_of_Nepal | Nepal's is the only national flag that is not a rectangle. Switzerland and Vatican City have square ones. Paraguay's has a different picture on each side.
+
+= hist-prehistory-ancient | Prehistory and the ancient world | 2 | world-continents
+- First people | Homo_sapiens | Our species appeared in Africa about 300,000 years ago and spread across the world. For most of that time everyone lived by hunting and gathering.
+- Farming changes everything | Neolithic_Revolution | About 12,000 years ago people in the Fertile Crescent began to grow crops and keep animals. Farming was invented separately in China, the Americas and elsewhere. Stored food allowed towns, rulers and armies.
+- The first civilizations | Mesopotamia | Cities and writing began in Mesopotamia, between the Tigris and Euphrates, before 3000 BC. Others rose on the Nile in Egypt, the Indus in South Asia and the Yellow River in China.
+- Greece | Ancient_Greece | Athens tried an early form of democracy around 500 BC. Socrates, Plato and Aristotle shaped philosophy. Alexander the Great spread Greek culture as far as India before he died in 323 BC.
+- Rome | Roman_Empire | Rome grew from a city to rule everything around the Mediterranean. Augustus became the first emperor in 27 BC. The western half fell in AD 476; the eastern half lasted until 1453.
+- China and India | Han_dynasty | Qin Shi Huang united China in 221 BC, and the Han dynasty that followed opened the Silk Road. In India, Ashoka ruled most of the subcontinent and spread Buddhism.
+
+= body-anatomy | The human body | 2 | body-health
+- Bones | Human_skeleton | An adult has 206 bones; babies have more, and some join as they grow. The thigh bone is the longest and the stapes, in the ear, the smallest. Bones also make blood cells.
+- Muscles | Muscle | Muscles only pull, so they work in pairs: the biceps bends the arm and the triceps straightens it. The heart is a muscle that never rests.
+- Heart and lungs | Circulatory_system | The heart has four chambers and pumps blood through the lungs to pick up oxygen, then around the body. Arteries carry blood away from the heart and veins bring it back.
+- Food's journey | Human_digestive_system | Food goes from the mouth to the stomach, then the small intestine, where most nutrients are absorbed, then the large intestine, which takes back water. The liver and pancreas help.
+- Brain and nerves | Nervous_system | The brain, spinal cord and nerves sense, decide and move. The cerebrum handles thought, the cerebellum balance, and the brainstem breathing and heartbeat. The skin is the largest organ you can see.
+
+= earth-science | Planet Earth | 2 | space-solar-system, geo-maps-skills
+- Inside Earth | Internal_structure_of_Earth | Earth has a thin crust, a thick mantle of hot rock that slowly flows, a liquid outer core and a solid inner core, both mostly iron. The moving liquid iron makes the magnetic field.
+- Plates, quakes and volcanoes | Plate_tectonics | The crust is broken into moving plates. Most earthquakes and volcanoes happen where plates meet. Where two collide they can raise mountains, as the Himalayas are still rising.
+- Three kinds of rock | Rock_(geology) | Igneous rock forms from cooled magma, sedimentary from layers pressed together, and metamorphic when heat and pressure change other rocks. Most fossils are in sedimentary rock.
+- The air | Atmosphere_of_Earth | Air is about 78% nitrogen and 21% oxygen. Weather happens in the lowest layer, the troposphere. The ozone above it blocks harmful ultraviolet light.
+- The water cycle | Water_cycle | The Sun lifts water from the sea as vapor, it falls as rain or snow, and rivers take it back. About 97% of Earth's water is salty, and most fresh water is frozen.
+
+= world-capitals | Capitals of every country | 2 | world-continents
+- What a capital is | Capital_city | The capital is where the government sits. Often it is the biggest city, as with Paris, Tokyo and Cairo.
+- When it isn't the biggest city | Canberra | Many people guess Sydney, New York, Toronto or Istanbul. The capitals are Canberra, Washington, Ottawa and Ankara. Brazil built Brasília from nothing and moved there in 1960.
+- More than one | Pretoria | South Africa splits the job between Pretoria, Cape Town and Bloemfontein. Bolivia's constitution names Sucre, but the government works from La Paz.
+- A way to learn them | Capital_city | Learn them one region at a time and find each on the globe. A name tied to a place on the map sticks better than a name in a list.
+
+= geo-us-states | The United States | 2 | world-continents
+- Fifty states | U.S._state | The first 13 states were British colonies. Hawaii was the last to join, in 1959, a few months after Alaska. Washington, D.C. is a district and belongs to no state.
+- Big and small | Alaska | Alaska is the largest state by area and Rhode Island the smallest. California has the most people and Wyoming the fewest.
+- Capitals | List_of_capitals_in_the_United_States | State capitals are often not the biggest city: Albany, not New York City; Sacramento, not Los Angeles; Tallahassee, not Miami; Springfield, not Chicago.
+- Rivers and mountains | Mississippi_River | The Rocky Mountains run down the west and the older, lower Appalachians down the east. The Mississippi drains much of the land between them into the Gulf of Mexico.
+
+= hist-people | People who shaped history | 2 | hist-prehistory-ancient
+- Rulers | Alexander_the_Great | Alexander, Julius Caesar, Genghis Khan and Napoleon each changed the map in one lifetime. Genghis Khan's family built the largest empire ever joined in one piece of land.
+- Founders of religions | Jesus | Moses, the Buddha, Confucius, Jesus and Muhammad shaped how billions of people live, and most wrote nothing that survives in their own hand.
+- Scientists | Isaac_Newton | Galileo tested ideas with experiments and a telescope, Newton explained motion and gravity, Darwin explained evolution, Marie Curie studied radioactivity, and Einstein changed how we see space and time.
+- People who fought for freedom | Nelson_Mandela | Abraham Lincoln led the United States when slavery ended there. Gandhi used nonviolence against British rule in India, Martin Luther King Jr. against segregation, and Mandela ended up president of the country that had jailed him.
+
+= hist-dates | The dates that matter | 2 | hist-prehistory-ancient
+- How years are counted | Anno_Domini | Years count forward from the traditional birth of Jesus (AD or CE) and backward before it (BC or BCE). There is no year zero. The 1400s are the 15th century.
+- A few anchors | Middle_Ages | 476: the western Roman Empire falls. 1066: the Normans take England. 1215: Magna Carta. 1453: Constantinople falls. 1492: Columbus reaches the Americas.
+- The modern world | Berlin_Wall | 1776: American independence. 1789: the French Revolution. 1914 to 1918 and 1939 to 1945: the two world wars. 1969: the first people on the Moon. 1989: the Berlin Wall opens.
+- How to remember them | Chronology | Learn a few anchors well, then place new events before or after them. Knowing the order and the causes matters more than the exact year.
+
+= religions | World religions | 2 | hist-prehistory-ancient
+- The largest | Major_religious_groups | About 30% of people are Christian, a quarter Muslim and 15% Hindu. Buddhists are about 4 to 7%, depending on who is counted. Close to a quarter have no religion.
+- One God | Abrahamic_religions | Judaism, Christianity and Islam all trace back to Abraham. Their holy books are the Hebrew Bible, the Bible and the Quran. Jerusalem is holy to all three.
+- From India | Hinduism | Hinduism is among the oldest living religions. Buddhism began there about 2,500 years ago with Siddhartha Gautama, who taught how craving causes suffering and how to end it. Sikhism began around 1500 in Punjab.
+- Branches | Reformation | Christians divided into Catholic, Orthodox and Protestant. Muslims divided into Sunni, the large majority, and Shia, over who should lead after Muhammad.
+- Practices | Five_Pillars_of_Islam | Muslims pray five times a day and fast in the month of Ramadan. Jews rest on the Sabbath. Christians mark the resurrection at Easter. Many faiths share fasting, prayer, charity and pilgrimage.
+
+= tech-inventions | Great inventions | 2 | hist-prehistory-ancient
+- The oldest tools | Control_of_fire_by_early_humans | Stone tools, fire, the wheel, metalworking and writing came long before recorded history or right at its start. Each made the next easier.
+- Paper, print and powder | Printing_press | China invented paper, printing, gunpowder and the compass. Gutenberg's press, around 1440, made books cheap in Europe and spread the Reformation and science.
+- Steam | Steam_engine | James Watt's improved steam engine of the 1770s powered mines, mills, trains and ships, and began the shift from farms to factories.
+- Electricity | Electric_light | In the 1800s came the battery, the telegraph, the telephone and the light bulb. The Wright brothers flew in 1903.
+- The last hundred years | Transistor | Penicillin, nuclear power, the transistor (1947), the internet and the smartphone. Fertilizer made from air feeds close to half the people alive today.
+
+= language-world | Languages of the world | 2 | world-continents
+- About 7,000 languages | Language | Roughly 7,000 languages are spoken today, and many are dying out as their last speakers grow old. Just a couple of dozen are the first language of half the world's people.
+- The biggest | List_of_languages_by_number_of_native_speakers | Mandarin Chinese has the most native speakers, then Spanish. English has the most speakers overall, because so many learn it as a second language.
+- Families | Language_family | Languages that grew from one ancestor form a family. English, Spanish, Russian, Persian and Hindi are all Indo-European. Spanish, French, Italian, Portuguese and Romanian all come from Latin.
+- Ways to write | Writing_system | Alphabets use letters for sounds. Chinese characters stand for words or parts of words. Arabic and Hebrew are written from right to left.
+
+= language-english | English grammar | 2 | language-world
+- Parts of speech | Part_of_speech | Nouns name things, verbs say what happens, adjectives describe nouns, and adverbs describe verbs. Pronouns such as she and it stand in for nouns.
+- A sentence | Sentence_(linguistics) | A full sentence has a subject and a verb. Two full sentences need a period, a semicolon or a joining word between them. A comma alone is not enough.
+- Apostrophes | Apostrophe | They show a missing letter (it's = it is) or belonging (the dog's bowl). "Its", without one, means belonging to it.
+- Words people mix up | List_of_commonly_misused_English_words | Their, there and they're. Your and you're. Affect is usually the verb and effect the noun. Use fewer for things you count and less for things you don't.
+
+= geo-climate-biomes | Climate and biomes | 2 | earth-science
+- Weather and climate | Climate | Weather is what happens today. Climate is the average over decades. Distance from the equator, height and distance from the sea decide most of it.
+- Biomes | Biome | A biome is a large area with similar climate and life: tropical rainforest, savanna, desert, grassland, temperate forest, taiga and tundra. Rainforests cover a small part of the land but hold perhaps half of all species.
+- Wind and rain | Monsoon | Warm air rises at the equator and drops its rain there, then sinks dry around 30 degrees north and south, where the great deserts lie. Monsoons bring rain when land heats up faster than the sea.
+- Climate change | Climate_change | Burning coal, oil and gas has raised carbon dioxide by about half since before industry. Earth has warmed by more than 1 °C, which brings more extreme heat and rising seas.
+
+= geo-rivers-lakes | Rivers and lakes | 2 | earth-science
+- How rivers work | River | Rivers run downhill from a source to a mouth. Smaller ones that join are tributaries, and the land that drains into a river is its basin. A delta forms where it drops its mud at the sea.
+- The great ones | Nile | The Nile is usually called the longest river, with the Amazon close behind. The Amazon carries far more water than any other. The Yangtze is the longest in Asia.
+- Rivers made history | Yellow_River | Early civilizations grew on the Nile, Tigris, Euphrates, Indus and Yellow River, where floods made soil rich.
+- Lakes | Lake_Baikal | Lake Baikal in Russia is the deepest lake and holds about a fifth of the world's unfrozen fresh surface water, about as much as the North American Great Lakes together. The Caspian Sea, which is salty, is the largest body of water closed in by land.
+
+= geo-mountains-deserts | Mountains, volcanoes and deserts | 2 | earth-science
+- How mountains form | Mountain | Most rise where plates push together. The Himalayas hold all 14 peaks above 8,000 meters, and Everest is the highest at 8,849 meters above the sea.
+- The long ranges | Andes | The Andes are the longest range on land, down the west of South America. The Rockies, Alps, Atlas and Urals are other great ranges. The Urals divide Europe from Asia.
+- Volcanoes | Volcano | Most volcanoes sit on plate edges, above all around the Pacific's Ring of Fire. Others, like Hawaii, sit over hot spots. Vesuvius buried Pompeii in AD 79.
+- Deserts | Desert | A desert is dry, not always hot. Antarctica is the largest, and the Sahara the largest hot one. The Atacama in Chile is the driest outside the poles.
+
+= arts-music | Art, music and film | 2 | hist-prehistory-ancient
+- Painting | Renaissance_art | Renaissance artists such as Leonardo da Vinci and Michelangelo made scenes look real with perspective and anatomy. Monet's Impressionists painted light, and Picasso broke objects into shapes.
+- Buildings | Architecture | Greek columns, Roman arches and domes, Gothic cathedrals with pointed arches, and steel towers: each new material made a new kind of building possible.
+- Classical music | Classical_music | Bach is Baroque, Mozart and Haydn Classical, and Beethoven leads into the Romantic age. An orchestra has strings, woodwinds, brass and percussion.
+- Modern music and film | Jazz | Jazz grew from African American music in New Orleans and led to much of what followed, including rock and roll. Film began in the 1890s, and sound films took over after 1927.
+
+= world-cities | Great cities | 2 | world-capitals | 120
+- A city planet | Urbanization | Since about 2007 more people live in cities than in the countryside. In 1900 it was about one in seven.
+- The largest | Megacity | Tokyo, Delhi, Shanghai, Dhaka, São Paulo, Mexico City and Cairo each have more than 20 million people with their suburbs. Estimates differ with where you draw the edge.
+- Why cities are where they are | Port | Most great cities began on a river, a harbor or a crossing of trade routes. London has the Thames, Istanbul guards a strait, and Singapore sits on the sea lane between two oceans.
+
+= world-landmarks | Landmarks of the world | 2 | geo-landmarks, world-capitals | 120
+- World Heritage | World_Heritage_Site | UNESCO lists more than 1,200 places of value to everyone, from the Pyramids to the Galápagos Islands. Italy and China have the most.
+- Lost and found | Machu_Picchu | The Inca built Machu Picchu high in the Andes around 1450. Petra in Jordan was cut into rose-colored rock. Angkor Wat in Cambodia is the largest religious complex in the world.
+- Reading a landmark | Architecture | Ask who built it, when and why. A temple, a castle and a tower each say what mattered most to the people who paid for them.
+
+= math-algebra-geometry | Algebra and geometry | 2 | math-fractions
+- Letters for numbers | Algebra | A letter stands for a number you don't know yet. To solve 2x + 3 = 11, do the same to both sides: take away 3, halve, and x = 4.
+- Lines | Linear_equation | In y = mx + b, m is the slope, how steep the line is, and b is where it crosses the vertical axis.
+- Quadratics | Quadratic_equation | Equations with x squared draw a curve called a parabola, the path of a thrown ball. They can have two answers, one or none.
+- Triangles | Pythagorean_theorem | The angles of a triangle add up to 180 degrees. In a right triangle the squares of the short sides add up to the square of the longest: 3, 4 and 5 fit, because 9 + 16 = 25.
+- Circles | Pi | Pi, about 3.14159, is a circle's distance around divided by its width. Area is pi times the radius squared.
+
+= money-basics | Money basics | 2 | math-fractions
+- Spend less than you earn | Personal_finance | A budget is a plan for money before you spend it. Keep three to six months of essential costs somewhere easy to reach, for surprises.
+- Compound interest | Compound_interest | Interest earns interest. At 7% a year money doubles in about ten years. It works against you in the same way when you owe on a credit card.
+- Debt | Credit_card | Pay off the most expensive debt first. Paying a card in full each month costs nothing; carrying a balance can cost 20% a year or more.
+- Investing | Index_fund | A stock is a small piece of a company, and a bond is a loan. An index fund buys a little of everything at low cost. Prices swing, so it suits money you won't need for years.
+- Protecting it | Insurance | Insurance is for losses you could not afford, not small ones. Any offer of high returns without risk is either risky or a fraud.
+
+= world-currencies | Money of the world | 2 | world-capitals
+- Currencies | Currency | Most countries have their own. About 20 countries of the European Union share the euro, and some countries, such as Ecuador, use the US dollar.
+- Shared names | Dollar | Canada, Australia and others have their own dollars. Pesos are used in Mexico and much of Latin America, and dinars in several Arab countries and Serbia. Same name, different money.
+- Exchange rates | Exchange_rate | The price of one currency in another moves all day with trade, interest rates and trust. A weaker currency makes a country's exports cheaper and its imports dearer.
+
+= world-languages | Who speaks what | 2 | language-world
+- Empires left languages | Official_language | Spanish covers most of Latin America, Portuguese Brazil, and English and French much of Africa, because of who once ruled there.
+- Arabic and Swahili | Arabic | Arabic is official in more than 20 countries, from Morocco to Oman. Swahili links people with many first languages across East Africa.
+- Many at once | Multilingualism | Switzerland has four national languages, South Africa 12 official ones and India 22 named in its constitution. Most people in the world use more than one.
+
+= world-population | Where people live | 2 | world-capitals
+- Eight billion | World_population | The world passed 8 billion people in 2022. It took until about 1800 to reach the first billion.
+- The giants | List_of_countries_and_dependencies_by_population | India passed China in 2023 to become the largest, each with over 1.4 billion people. The United States is third, then Indonesia.
+- Growing and shrinking | Total_fertility_rate | A population holds steady at about 2.1 children per woman. Much of Africa is well above that, while Japan, South Korea and much of Europe are below it and getting older.
+
+= timeline-dates | Where history happened | 2 | hist-dates
+- Put events on the map | Human_history | An event is easier to remember when you know where it was and what else was going on. This subject uses the moments on this app's own timeline.
+- Centers move | Cradle_of_civilization | The busiest places shifted over time: Mesopotamia and Egypt, then Greece, Rome, Persia, India and China, the Islamic world, Western Europe, and later the United States and East Asia.
+- Same time, different worlds | Axial_Age | Confucius, the Buddha and the first Greek philosophers lived within about a century or so of each other, thousands of kilometers apart.
+
+= hist-medieval-early-modern | The Middle Ages to 1750 | 3 | hist-dates, hist-people
+- Middle Ages | Middle_Ages | After Rome fell in the west, Europe broke into small kingdoms tied together by land, loyalty and the Church. The period runs from about 500 to 1500.
+- The Islamic golden age | Islamic_Golden_Age | From the 700s, scholars in Baghdad, Cairo and Córdoba kept and extended Greek, Persian and Indian learning. The words algebra and algorithm come from there.
+- Mongols and plague | Black_Death | The Mongols joined Asia from China to Eastern Europe in the 1200s. The Black Death then traveled the same trade routes and killed perhaps a third or more of Europe from 1347.
+- Renaissance and Reformation | Renaissance | Italian cities revived ancient learning and art. In 1517 Martin Luther challenged the Church, and Europe split into Catholic and Protestant.
+- Worlds meet | Columbian_exchange | After 1492 crops, animals, people and diseases crossed the Atlantic. Most native Americans died, largely from disease, and more than 12 million Africans were shipped across as slaves.
+- Science | Scientific_Revolution | Copernicus put the Sun at the center, Galileo looked through a telescope, and Newton published his laws in 1687.
+
+= hist-revolutions | The age of revolutions | 3 | hist-medieval-early-modern
+- Ideas | Age_of_Enlightenment | Locke, Voltaire, Rousseau and others argued that power should rest on reason and consent, not on birth.
+- America and France | French_Revolution | The American colonies declared independence in 1776. The French overthrew their king from 1789, fell into the Terror, and ended up under Napoleon.
+- Haiti and Latin America | Haitian_Revolution | Enslaved people in Haiti won their freedom and their country in 1804. Simón Bolívar and others then freed much of South America from Spain.
+- Industry | Industrial_Revolution | It began in Britain with cotton, coal and steam. Output per person, flat for most of history, began to grow and has not stopped. The first factories were hard and dangerous.
+- Nations and empires | Imperialism | Italy and Germany each united by 1871. By 1914 European powers ruled most of Africa and much of Asia.
+
+= hist-us | History of the United States | 3 | hist-revolutions, geo-us-states
+- Founding | Constitution_of_the_United_States | Thirteen colonies broke from Britain in 1776. The Constitution of 1787 split power between three branches, and the Bill of Rights was added in 1791.
+- Expansion | Louisiana_Purchase | The Louisiana Purchase of 1803 doubled the country. Moving west pushed native peoples off their land, often by force.
+- Civil War | American_Civil_War | The North and South fought from 1861 to 1865, above all over slavery. The 13th Amendment ended slavery in 1865. More than 600,000 soldiers died.
+- A world power | New_Deal | The Great Depression began in 1929, and Franklin Roosevelt's New Deal expanded the government. After 1945 the country led one side of the Cold War.
+- Civil rights | Civil_rights_movement | Women won the vote across the country in 1920. The Civil Rights Act of 1964 and the Voting Rights Act of 1965 outlawed segregation and barriers to voting.
+
+= hist-20th-century | The 20th century | 3 | hist-revolutions
+- First World War | World_War_I | An assassination in 1914 set off a chain of alliances. Trench war killed millions, and four empires fell: the German, Austro-Hungarian, Russian and Ottoman.
+- Between the wars | Great_Depression | Communists took Russia in 1917. The Depression after 1929 helped bring Hitler to power in 1933.
+- Second World War | World_War_II | From 1939 to 1945 it killed perhaps 70 to 85 million people, most of them civilians. The Nazis murdered six million Jews in the Holocaust. Two atomic bombs came just before Japan gave up.
+- Cold War | Cold_War | The United States and the Soviet Union competed for over 40 years without fighting each other directly. They fought through others in Korea, Vietnam and Afghanistan. The Soviet Union ended in 1991.
+- The end of empires | Decolonization | India became independent in 1947, and most of Africa around 1960. Dozens of new countries joined the United Nations.
+
+= body-physiology | How the body works | 3 | body-anatomy
+- Keeping steady | Homeostasis | The body holds temperature, blood sugar, water and acidity within narrow limits. Sweating and shivering both serve this.
+- Blood | Blood | Red cells carry oxygen with hemoglobin, white cells fight infection, and platelets help it clot. Your blood type is A, B, AB or O.
+- Hormones | Hormone | Hormones are chemical messages in the blood. Insulin lowers blood sugar, and diabetes is when that fails. Adrenaline gets you ready to act.
+- Nerves | Neuron | Nerve cells send electrical signals along their length and pass them on with chemicals at gaps called synapses.
+- Immunity | Immune_system | White cells learn to recognise germs and remember them. A vaccine shows them a harmless piece first. Kidneys, meanwhile, filter the blood dozens of times a day.
+
+= life-cells-genetics | Cells and genetics | 3 | body-anatomy, life-plants-fungi
+- The cell | Cell_(biology) | All living things are made of cells. Bacteria have no nucleus. Plants and animals keep their DNA in one, and make energy in mitochondria.
+- DNA | DNA | DNA is a twisted ladder of four bases, A with T and C with G. Their order spells instructions for making proteins. Watson and Crick described it in 1953, using Rosalind Franklin's X-ray images.
+- From gene to protein | Gene | A gene is copied into RNA, and a ribosome reads the RNA three letters at a time to build a protein. People have about 20,000 genes that do this.
+- Inheritance | Mendelian_inheritance | You get 23 chromosomes from each parent. Mendel worked out from pea plants that some versions of a gene hide others.
+- Dividing | Mitosis | Mitosis makes two identical cells, for growth and repair. Meiosis makes eggs and sperm with half the chromosomes. Cancer is division out of control.
+
+= phys-mechanics | Motion, forces and energy | 3 | math-algebra-geometry
+- Newton's three laws | Isaac_Newton | Things keep doing what they are doing unless a force acts. Force equals mass times acceleration. Every push has an equal push back.
+- Gravity | Gravity | Near the ground everything falls at the same rate without air, gaining about 9.8 meters per second each second. The same force keeps the Moon in orbit.
+- Energy | Conservation_of_energy | Energy is never made or destroyed. It changes form: the height of a ball becomes speed, then heat and sound.
+- Work and power | Power_(physics) | Work is force times distance, in joules. Power is how fast it is done, in watts. Levers, ramps and pulleys trade force for distance.
+- Heat | Thermodynamics | Heat is the energy of moving particles and flows from hot to cold. Some is always lost, so no engine is perfect and no machine can run forever.
+
+= phys-waves-electricity | Waves, light and electricity | 3 | phys-mechanics
+- Waves | Wave | A wave carries energy without carrying matter. Frequency is how many pass each second. Sound needs something to travel through, and light does not.
+- Light | Electromagnetic_spectrum | Visible light is a thin slice of a range that runs from radio through microwaves, infrared and ultraviolet to X-rays and gamma rays. All travel at about 300,000 kilometers a second in empty space.
+- Electricity | Electric_current | Voltage is the push, current is the flow, and resistance holds it back: voltage equals current times resistance. Power is voltage times current.
+- Magnets and motors | Electromagnetic_induction | Electric current makes magnetism, and moving magnets make current. Faraday found this in 1831, and almost every power station and motor uses it.
+
+= chem-elements | The elements | 3 | math-algebra-geometry, earth-science
+- Atoms | Atom | An atom has protons and neutrons in the nucleus, and electrons around it. The number of protons decides which element it is.
+- The table | Periodic_table | Mendeleev arranged the elements in 1869 and left gaps for ones not yet found. Today there are 118. Elements in the same column behave alike.
+- Families | Noble_gas | Sodium and potassium react violently with water. Helium and neon hardly react at all. Chlorine and fluorine grab electrons. Most elements are metals.
+- What things are made of | Abundance_of_the_chemical_elements | Hydrogen and helium make up almost all the normal matter in the universe. Earth's crust is mostly oxygen and silicon, and the body mostly oxygen, carbon and hydrogen.
+
+= chem-reactions | Matter and reactions | 3 | chem-elements
+- States of matter | State_of_matter | Solid, liquid, gas and plasma. Heating makes particles move faster until they break free. Water is odd because its solid form floats.
+- Bonds | Chemical_bond | Atoms join by giving up electrons (ionic, like salt) or sharing them (covalent, like water). Properties come from the bond: sodium and chlorine are both dangerous, and salt is food.
+- Reactions | Chemical_reaction | Atoms are rearranged, never lost, so both sides of an equation must match. Burning joins a fuel with oxygen and gives off heat.
+- Acids and bases | PH | The pH scale runs from 0 (acid) through 7 (neutral) to 14 (base). Each step is ten times stronger. An acid and a base together make water and a salt.
+- Catalysts | Catalysis | A catalyst speeds up a reaction without being used up. Enzymes do this in the body.
+
+= life-microbes | Microbes and disease | 3 | life-cells-genetics
+- Bacteria | Bacteria | Bacteria are single cells without a nucleus. Most are harmless and many are useful: they help you digest food and make yogurt and cheese. Some cause tuberculosis and cholera.
+- Viruses | Virus | A virus is genes in a coat. It can only copy itself inside a living cell. Flu, HIV, measles and COVID-19 are viral.
+- Germ theory | Germ_theory_of_disease | Pasteur and Koch showed in the 1800s that germs cause disease. John Snow traced cholera to a London water pump in 1854.
+- Fighting back | Vaccination | Vaccines wiped out smallpox by 1980. Antibiotics began with penicillin in 1928, and overuse is breeding bacteria that resist them.
+- Parasites | Malaria | Malaria comes from a parasite carried by mosquitoes and still kills hundreds of thousands of people a year, mostly young children in Africa.
+
+= civics-government | Government and law | 3 | hist-revolutions
+- Kinds of government | Government | In a democracy people choose their leaders. In a monarchy a ruler inherits the job, though many today have little power. In a dictatorship one person or group rules without real limits.
+- Three branches | Separation_of_powers | Legislatures make laws, executives carry them out, and courts judge them. Splitting them keeps any one from taking over.
+- President or prime minister | Parliamentary_system | In the United States voters choose the president separately from Congress. In Britain, India and Japan the leader comes from parliament and can be removed by it.
+- Rights | Universal_Declaration_of_Human_Rights | A constitution sets the rules that other laws must obey. The United Nations agreed the Universal Declaration of Human Rights in 1948.
+- Between countries | United_Nations | The United Nations has 193 members. Five countries can veto its Security Council: the United States, Russia, China, Britain and France.
+
+= econ-basics | Economics | 3 | money-basics, world-currencies
+- Supply and demand | Supply_and_demand | Prices rise when people want more than there is and fall when there is too much. A price is also a signal of what to make.
+- Opportunity cost | Opportunity_cost | The real cost of a choice is the best thing you gave up for it. This includes time.
+- Trade | Comparative_advantage | Countries gain by making what they are relatively best at and trading for the rest, even if one is better at everything. Some workers still lose out.
+- Measuring an economy | Gross_domestic_product | GDP is the value of everything produced in a year. Inflation is the general rise in prices. A recession is a broad fall in activity.
+- What governments do | Monetary_policy | Central banks raise interest rates to slow inflation and cut them to help growth. Governments step in where markets fail, as with pollution, defense and monopolies.
+
+= math-stats-probability | Statistics and probability | 3 | math-algebra-geometry
+- Averages | Average | The mean adds up and divides, and the median is the middle value. When a few values are huge, as with income, the median tells you more.
+- Spread | Standard_deviation | Standard deviation says how far values usually are from the mean. In a bell curve about 68% lie within one and 95% within two.
+- Chance | Probability | Probability runs from 0 to 1. Multiply the chances of independent events: two heads in a row is 1/2 × 1/2 = 1/4. A fair coin has no memory.
+- Updating on evidence | Bayes'_theorem | Bayes' theorem says how much evidence should move you. If a disease is rare, most people who test positive on a good test may still not have it.
+- Reading a study | Correlation_does_not_imply_causation | Two things that move together need not cause each other. Random experiments are how we find causes. Small samples mislead.
+
+= think-logic-fallacies | Logic and fallacies | 3 | math-algebra-geometry
+- Arguments | Logic | An argument is reasons that lead to a conclusion. It is valid if the conclusion follows, and sound if the reasons are also true.
+- Deduction and induction | Inductive_reasoning | Deduction gives certainty from what you start with. Induction goes from examples to a likely rule, and can be wrong.
+- Common fallacies | List_of_fallacies | Attacking the person, twisting what they said (a straw man), offering only two choices, arguing in a circle, and assuming that what came after was caused by what came before.
+- The scientific method | Scientific_method | Ask, guess, test and revise. A scientific claim must be one that could be shown wrong. A control group and blinding keep us from fooling ourselves.
+
+= tech-computing | Computers, the internet and AI | 3 | tech-inventions, math-algebra-geometry
+- Ones and zeros | Binary_number | Computers store everything as bits, 0 or 1. Eight bits make a byte. A chip today holds billions of transistors acting as switches.
+- Parts | Computer | The processor does the work, memory (RAM) holds what is in use and forgets when the power goes, and storage keeps files.
+- Programs | Algorithm | An algorithm is a list of exact steps. Alan Turing worked out what machines can compute in 1936, before they existed.
+- The internet | Internet | It is a network of networks that breaks messages into packets. The World Wide Web, invented by Tim Berners-Lee in 1989, is pages that run on top of it.
+- AI | Machine_learning | Most AI today learns patterns from examples and is not given rules. Large language models learn to predict text, and can be fluent and wrong at once.
+
+= philosophy | Philosophy | 3 | religions, think-logic-fallacies
+- The Greeks | Socrates | Socrates asked questions until people saw what they didn't know. Plato, his student, wrote about ideal forms. Aristotle, Plato's student, studied almost everything.
+- What can we know? | Epistemology | Descartes doubted everything except that he was thinking. Hume and the empiricists said knowledge comes from experience. Kant tried to join the two.
+- What should we do? | Ethics | Utilitarians such as Mill judge acts by their results. Kant judged them by rules you could want everyone to follow. Aristotle asked what a good person would do.
+- East and west | Confucianism | Confucius taught duty and respect in relationships. Taoism taught going along with the way of things. Stoics taught to change what you can and accept what you can't.
+- Modern thinkers | Existentialism | Nietzsche asked what is left when belief in God fades. Sartre said we are free and have to make our own meaning.
+
+= literature | World literature | 3 | arts-music, language-english
+- The oldest stories | Epic_of_Gilgamesh | The Epic of Gilgamesh, from Mesopotamia, is among the oldest written stories. Homer's Iliad and Odyssey tell of the Trojan War and the long way home.
+- Shakespeare | William_Shakespeare | He wrote about 37 plays around 1600: tragedies such as Hamlet and Macbeth, comedies, and histories.
+- The novel | Novel | The Tale of Genji, by Murasaki Shikibu in Japan, is often called the first novel. Cervantes' Don Quixote began the modern European one. Austen, Dickens, Tolstoy and Dostoevsky followed.
+- The last century | Magical_realism | Orwell warned about total power in 1984. Gabriel García Márquez mixed magic with daily life. Chinua Achebe and Toni Morrison told stories that had been left out.
+
+= timeline-deep | Deep time | 3 | earth-science, life-animals
+- Very long ago | Geologic_time_scale | The universe is about 13.8 billion years old and Earth about 4.5 billion. If Earth's history were one day, modern humans would appear in about the last six seconds.
+- First life | History_of_life | Life began at least 3.5 billion years ago and was only single cells for most of the time since. Microbes filled the air with oxygen about 2.4 billion years ago.
+- Animals | Cambrian_explosion | Most main kinds of animal appear in the rocks over a short time about 540 million years ago. Plants and then animals moved onto land after that.
+- Extinctions | Extinction_event | There have been five great die-offs. The worst, 252 million years ago, killed most sea species. An asteroid ended the dinosaurs, except for birds, 66 million years ago.
+
+= geo-regions | Regions of the world | 3 | world-cities, geo-climate-biomes
+- Why regions | Region | Countries near each other often share climate, history, religion or trade, so news makes more sense by region.
+- The Middle East and North Africa | Middle_East | Mostly dry, mostly Muslim, mostly Arabic-speaking, though Iran and Turkey are not Arab. It holds about half of the world's known oil.
+- Sub-Saharan Africa | Sub-Saharan_Africa | It has the world's youngest and fastest-growing population, and more than a thousand languages.
+- Asia's parts | Southeast_Asia | East Asia includes China, Japan and Korea; South Asia includes India, Pakistan and Bangladesh; Southeast Asia runs from Myanmar to Indonesia.
+- Europe and Latin America | European_Union | The 27 countries of the European Union share a market and, in part, a currency. Latin America runs from Mexico to Chile and mostly speaks Spanish or Portuguese.
+
+= phys-modern | Atoms and modern physics | 4 | phys-waves-electricity, chem-elements
+- Relativity | Theory_of_relativity | Einstein showed in 1905 that nothing outruns light, that moving clocks run slow, and that mass is energy: E = mc². In 1915 he explained gravity as the bending of space and time.
+- Quantum physics | Quantum_mechanics | Very small things come in steps and act like both waves and particles. You cannot know exactly where something is and how it is moving at the same time.
+- The nucleus | Radioactive_decay | Some nuclei are unstable and break up. Half-life is how long half of them take. Carbon-14 decay dates old remains.
+- Splitting and joining | Nuclear_fission | Fission splits heavy atoms and runs power stations. Fusion joins light ones and powers the Sun. Both turn a little mass into a lot of energy.
+- The smallest pieces | Standard_Model | Protons and neutrons are made of quarks. The Standard Model lists the known particles, and the last one, the Higgs boson, was found in 2012.
+
+= space-universe | Stars, galaxies and the universe | 4 | space-solar-system, phys-modern
+- Stars | Star | A star shines by fusing hydrogen into helium. The Sun is halfway through about 10 billion years. Small stars end as white dwarfs, and big ones explode and leave neutron stars or black holes.
+- Galaxies | Milky_Way | The Sun is one of more than 100 billion stars in the Milky Way, about 100,000 light-years across. A light-year is how far light goes in a year.
+- The Big Bang | Big_Bang | Space has been expanding for about 13.8 billion years. Hubble found that distant galaxies are moving away, and the faint glow of the early universe still fills the sky.
+- What we don't know | Dark_matter | Ordinary matter is only about 5% of the universe. About 27% is dark matter and 68% dark energy, and no one knows what either is.
+- Black holes | Black_hole | Gravity there is so strong that light cannot leave. The first picture of one was released in 2019.
+
+= life-evolution-ecology | Evolution and ecology | 4 | life-cells-genetics, timeline-deep
+- Natural selection | Natural_selection | Living things vary, the differences are inherited, and some leave more young than others. Over time useful traits spread. Darwin and Wallace both worked this out, and Darwin's book came out in 1859.
+- The evidence | Evidence_of_common_descent | Fossils, shared body plans, where species live, and above all DNA agree. Humans and chimpanzees share about 98 to 99% of comparable DNA.
+- New species | Speciation | When two groups stop breeding together for long enough, they become different species. Often a sea or a mountain range separates them first.
+- Food webs | Food_web | Plants catch the Sun's energy, animals eat them, and others eat those. About a tenth of the energy passes up each step, so big hunters are rare.
+- People and nature | Biodiversity_loss | Species are dying out much faster than normal, mainly because of farming, hunting, pollution, invasive species and climate change.
+
+= think-biases | Biases and thinking in probabilities | 4 | math-stats-probability, think-logic-fallacies
+- Fast and slow thinking | Cognitive_bias | The mind uses shortcuts that usually work and sometimes mislead in predictable ways. Kahneman and Tversky mapped many of them.
+- The big ones | Confirmation_bias | We look for what agrees with us (confirmation), judge by what comes to mind easily (availability), and stick near the first number we hear (anchoring).
+- Money and loss | Loss_aversion | Losing often hurts more than winning the same amount feels good. We keep putting money into bad plans because of what we already spent, the sunk cost.
+- Being well calibrated | Calibrated_probability_assessment | If you say 70%, you should be right about 70% of the time. Give numbers, keep score and change your mind in small steps. The Predictions section here is for practicing this.
+- Base rates | Base_rate_fallacy | Before looking at the details of a case, ask how often such things happen at all. Start there, then adjust.
+
+= hist-recent | 1991 to today | 4 | hist-20th-century
+- After the Cold War | Dissolution_of_the_Soviet_Union | Fifteen countries came out of the Soviet Union in 1991. The European Union was founded in 1993, and apartheid ended in South Africa in 1994.
+- Terror and war | September_11_attacks | Al-Qaeda killed almost 3,000 people in the United States on September 11, 2001. Wars in Afghanistan and Iraq followed.
+- Crashes and uprisings | 2008_financial_crisis | Bad home loans brought down banks around the world in 2008. Protests across the Arab world from 2010 toppled several rulers and led to war in Syria.
+- China and the internet | Economy_of_China | China became the second-largest economy as hundreds of millions left extreme poverty. Smartphones put most of the world online.
+- The 2020s | COVID-19_pandemic | COVID-19 killed many millions from 2020. Russia launched a full invasion of Ukraine in 2022. Tools such as ChatGPT brought AI to the public late that year.
+
+= world-leaders | Who leads each country | 4 | hist-recent, civics-government
+- Two jobs | Head_of_state | The head of state stands for the country and the head of government runs it. In the United States the president is both. In Britain the king is one and the prime minister the other.
+- How to follow it | List_of_current_heads_of_state_and_government | Leaders change, so these cards are refreshed when the app is updated. Notice how each one got the job: elected, born to it, or by force.
+
+= people-faces | Famous faces | 4 | hist-recent | 100
+- Faces you will see in the news | Celebrity | These are the best-known living people on this app, chosen by how many languages write about them. Look at the face and say the name before you check.
+- Remembering names | Method_of_loci | Link the name to something you can picture on the face or in the job. An odd image sticks best.
+
+= people-who | Who is who | 4 | people-faces | 120
+- What they are known for | Public_figure | Presidents and founders make decisions that affect millions. Scientists, writers, athletes and artists change what people know and want. Public figures in the Data section has more on each.
+
+= app-beliefs | The beliefs in this app | 4 | think-biases | 120
+- Numbers, not yes or no | Bayesian_probability | Every belief in Predictions has a percentage: how likely it is to be true on the evidence. Guess before you look, then read the reasoning.
+- Check yourself | Brier_score | Give your own number under Yours. If you differ a lot from the app, find out which piece of evidence you disagree about.
+
+= app-actions | The actions in this app | 4 | think-biases, body-physiology | 120
+- What is likely to help | Evidence-based_practice | Every action has a percentage: how likely it is to make life better for a typical person who does it. It is an average, so your own case may differ.
+- From knowing to doing | Habit | Rate the actions you care about under Yours and they turn up in Personal, under Next steps. Start with one and make it small.

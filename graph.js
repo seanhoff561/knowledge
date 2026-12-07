@@ -29,7 +29,10 @@ function prep(j) {
   const imp = new Float32Array(m);
   for (let i = 0; i < m; i++) imp[i] = Math.min(N[E[2 * i]].d, N[E[2 * i + 1]].d) * (w[i] > 1 ? 2 : 1);
   EORD = Uint32Array.from({length: m}, (_, i) => i).sort((a, b) => imp[b] - imp[a]);
+  // the file counts years from 2026 (0 as an end means it is still going on); the app counts from this moment
+  const at = s => { const y = s + 2026; return s > -12000 && s < 1000 ? Math.min((y < 0 ? y + 1 : y) - A.NOW, s > 0 ? 1e9 : -0.004) : s; };
   N.forEach(n => {
+    if (n.s != null) { const one = n.e === n.s; n.s = at(n.s); if (one && n.s < 0) n.e = n.s; else if (n.e) n.e = at(n.e); }
     if (n.c === 0 && n.e === 0 && n.s != null && n.s < -130) n.e = n.s + 70;   // no recorded death: assume a typical lifespan
     n.r = 2.2 + 10 * Math.sqrt(n.d / maxd);
     n.ps = n.s == null ? null : A.posOf({T: n.s});
@@ -339,7 +342,7 @@ function drawAxes(X, Y) {
   ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
   let last = -1e9;
   for (const y of yrs) {
-    const Tt = y < -1.2e4 ? y : y - 2026;
+    const Tt = y < -1.2e4 ? y : (y < 0 ? y + 1 : y || 1) - A.NOW;
     if (Tt < T0 || Tt > T1) continue;
     const x = xs(Tt); if (x < a.l || x > W - a.r || x - last < 74) continue; last = x;
     ctx.beginPath(); ctx.moveTo(x, 24); ctx.lineTo(x, H); ctx.stroke();
@@ -356,7 +359,7 @@ function drawAxes(X, Y) {
 
 /* ---------------- panels ---------------- */
 function when(n) {
-  const yr = T => { const y = Math.round(2026 + T); return y <= 0 ? (1 - y).toLocaleString('en-US') + ' BC' : String(y); };
+  const yr = T => { const y = Math.floor(A.NOW + T + 1e-6); return y <= 0 ? (1 - y).toLocaleString('en-US') + ' BC' : String(y); };
   const one = T => T > -10000 ? yr(T) : A.short(-T) + ' years ago';
   if (n.s == null) return '';
   if (n.c === 0 && n.pe != null) return n.e === 0 ? `Born ${yr(n.s)}` : `${yr(n.s)} – ${yr(n.e)}`;
