@@ -158,7 +158,7 @@ window.Learn = (function () {
     const due = cardsDue().length, cur = route === 'area' ? 'area/' + arg : route === 'deck' || route === 'quiz' ? 'area/' + ((meta(arg) || {}).area || '') : route;
     const link = (h, l, c) => `<a href="#learn${h ? '/' + h : ''}" class="${cur === (h || 'home') ? 'on' : ''}">${l}${c ? `<span class="c">${c}</span>` : ''}</a>`;
     const nVis = a => IDX.decks.filter(d => d.area === a.id && visible(d)).length;
-    n.innerHTML = `<div class="grp">Learn</div>${link('', 'Start')}${link('route', 'Your route')}${window.Quest ? `<a href="#learn/3d" class="${route === '3d' ? 'on' : ''}">Globe and 3D</a>` : ''}${link('review', 'Your flashcards', due || '')}${link('make', 'Make your own')}${link('setup', 'Settings')}
+    n.innerHTML = `<div class="grp">Learn</div>${link('', 'Start')}${link('route', 'Your route')}${window.Quest ? `<a href="#learn/3d" class="${route === '3d' ? 'on' : ''}">Globe and 3D</a>` : ''}${link('review', 'Your flashcards', due || '')}${link('make', 'Make your own')}${window.Study ? link('study', 'How to study') : ''}${link('setup', 'Settings')}
       <div class="grp">Subjects</div>${IDX.areas.filter(nVis).map(a => link('area/' + a.id, esc(a.n), nVis(a))).join('')}`;
     if (innerWidth <= 860) { const on = n.querySelector('.on'); if (on) on.scrollIntoView({block: 'nearest', inline: 'center'}); }
   }
@@ -172,6 +172,7 @@ window.Learn = (function () {
     if (route === 'deck') return dDeck(arg);
     if (route === 'quiz') return dQuiz(arg);
     if (route === '3d') return Quest.render(main, arg);
+    if (route === 'study' && window.Study) return Study.render(main);
     dHome();
   }
   const on = (type, f) => { main['on' + type] = f; };
@@ -250,6 +251,7 @@ window.Learn = (function () {
         const tot = ds.length, got = ds.filter(d => isDone(d, P, Q, K)).length;
         return `<a class="larea" href="#learn/area/${a.id}"><b>${esc(a.n)}</b><small>${esc(a.d)}</small><span class="note">${ds.length} deck${ds.length === 1 ? '' : 's'} · ${ds.reduce((s, d) => s + d.size, 0).toLocaleString()} cards${got ? ` · ${got} done` : ''}</span>${got ? bar(got, tot) : ''}</a>`;
       }).join('')}</div>
+      ${window.Study ? `<h2>How to study</h2><p class="tx">A timer, classical and lofi radio, quiet places to go, and the habits that help: <a class="lk" href="#learn/study">open the study guide</a>.</p>` : ''}
       <h2>Beyond high school</h2>
       <p class="tx">For anything further, make your own cards from Grokipedia with an AI's help: <a class="lk" href="#learn/make">how to make your own</a>.</p>`;
     const res = () => {
