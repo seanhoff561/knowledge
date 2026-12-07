@@ -268,6 +268,9 @@ function build() {
   const root = document.getElementById('v-explore');
   root.innerHTML = `
   <canvas id="xc" aria-label="Globe and sky. Drag to spin, scroll or pinch to zoom."></canvas>
+  <div class="kg" id="kg" hidden></div>
+  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="globe" class="on" role="tab">Globe</a><a href="#topics" data-xm="graph" role="tab">Graph</a></div>
+  <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
   <aside class="xside" id="xside"></aside>
   <div class="xlife" id="xlife"></div>
@@ -293,6 +296,7 @@ function build() {
   resize();
   bindCanvas();
   bindBar();
+  bindPlace();
   root.querySelector('#xzoom').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { zlTarget = +b.dataset.z; interacted(); kick(); } });
   root.querySelector('#xprev').addEventListener('click', () => step(-1));
   root.querySelector('#xnext').addEventListener('click', () => step(1));
@@ -301,8 +305,9 @@ function build() {
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-stop]'); if (a) { e.preventDefault(); X.goStop(a.dataset.stop); }
     const p = e.target.closest('[data-pin]'); if (p) { e.preventDefault(); focusPin(+p.dataset.pin); }
+    const xm = e.target.closest('[data-xm]'); if (xm && xm.dataset.xm === 'globe' && cur) { e.preventDefault(); location.hash = cur.id; }
     const z = e.target.closest('[data-zoomto]'); if (z) { e.preventDefault(); zlTarget = +z.dataset.zoomto; kick(); }
-    if (!e.target.closest('#xpop') && !e.target.closest('canvas')) hidePop();
+    if (!e.target.closest('#xpop') && !e.target.closest('canvas') && !e.target.closest('#xplace')) hidePop();
   });
   document.addEventListener('keydown', e => {
     if (!visible || K.panelOpen()) return;
@@ -331,7 +336,7 @@ X.show = function (stopId) {
   if (stopId) X.goStop(stopId, true);
   resize(); kick();
 };
-X.hide = function () { visible = false; stopPlay(); hidePop(); };
+X.hide = function () { visible = false; stopPlay(); hidePop(); if (window.KGraph && xmode === 'graph') KGraph.hide(); };
 X.goStop = function (id, instant) {
   const s = SBYID[id];
   if (!s) { pendingStop = id; return; }
@@ -423,7 +428,8 @@ function update(force) {
   const h = document.getElementById('xhandle'); if (h) { h.style.left = pos * 100 + '%'; const hd = document.getElementById('xhd'); hd.textContent = dateLabel(t); hd.style.transform = `translateX(${pos < 0.08 ? -pos / 0.08 * 50 : pos > 0.92 ? -50 - (pos - 0.92) / 0.08 * 50 : -50}%)`; }
   $$('#xticks i.on').forEach(i => i.classList.remove('on'));
   const tk = document.querySelector(`#xticks i[data-tk="${CSS.escape(s.id)}"]`); if (tk) tk.classList.add('on');
-  if (s !== lastStop || force) { lastStop = s; renderInfo(); renderSide(); K.setStop && K.setStop(s.id); }
+  if (s !== lastStop || force) { lastStop = s; renderInfo(); renderSide(); if (xmode === 'globe') K.setStop && K.setStop(s.id); }
+  if (xmode === 'graph' && window.KGraph) KGraph.setTime(pos, t);
   renderStats(t);
   renderLife();
   const st = earthState(t);
@@ -569,10 +575,12 @@ function click(e) {
   const h = hitAt(e);
   if (!h) { hidePop(); return; }
   K.hideTip();
-  if (h.pin != null) showPop(h, e); else showPop(h, e);
+  if (h.place != null) { const p = UPINS.find(u => u.id === h.place) || placeSel; if (p) placeCard(p); return; }
+  showPop(h, e);
 }
 function showPop(h, e) {
   const pop = document.getElementById('xpop');
+  pop.classList.remove('pl');
   pop.innerHTML = `<button class="ib" aria-label="Close">×</button><div class="pn">${K.esc(h.n)}</div>${h.d ? `<p>${K.esc(h.d)}</p>` : ''}<a class="xgk" href="${K.gkUrl(h.g)}" target="_blank" rel="noopener">Read on Grokipedia ↗</a>${h.pin != null && zl > 3.3 ? `<button class="zin" data-pin="${h.pin}">Zoom in</button>` : ''}`;
   pop.hidden = false;
   const r = canvas.getBoundingClientRect();
@@ -580,7 +588,7 @@ function showPop(h, e) {
   pop.style.left = x + 'px'; pop.style.top = y + 'px';
   pop.querySelector('.ib').onclick = hidePop;
 }
-function hidePop() { const p = document.getElementById('xpop'); if (p) p.hidden = true; }
+function hidePop() { const p = document.getElementById('xpop'); if (p) { p.hidden = true; p.classList.remove('pl'); } }
 function focusPin(i) {
   const ll = pinLL(cur, i, curTime()) || null;
   hidePop();
@@ -588,8 +596,134 @@ function focusPin(i) {
   rotTarget = [-ll[0], -ll[1]]; zlTarget = Math.min(zlTarget, 3.35); if (zlTarget > 3.93) zlTarget = 3.35; interacted(); kick();
 }
 
+/* ---------------- globe or graph ---------------- */
+let xmode = 'globe';
+X.setMode = function (m, key) {
+  if (!built) build();
+  const changed = m !== xmode;
+  xmode = m;
+  const root = document.getElementById('v-explore'); root.dataset.xm = m;
+  $$('#xmode [data-xm]').forEach(a => a.classList.toggle('on', a.dataset.xm === m));
+  if (m === 'graph') {
+    hidePop(); stopPlay();
+    KGraph.mount(document.getElementById('kg'), graphApi());
+    KGraph.show(key || null);
+    if (STOPS.length) KGraph.setTime(pos, curTime());
+  } else {
+    if (window.KGraph) KGraph.hide();
+    if (changed) { resize(); kick(); }
+  }
+};
+X.mode = () => xmode;
+X.graphFind = (q, n) => window.KGraph ? KGraph.find(q, n) : [];
+X.loadGraph = () => { if (!window.KGraph) return null; if (!built) build(); KGraph.mount(document.getElementById('kg'), graphApi()); return KGraph.load(); };
+function graphApi() {
+  return {K, posOf, timeAt, dateLabel, short: x => num(x), stopDate, stops: () => STOPS,
+    setPos: p => { animatePos(p); },
+    goStop: id => { location.hash = id; },
+    setHash: h => K.setHash(h),
+    goGlobe: (ll, name) => { placeSel = {id: 'g:' + ll.join(), n: name, a: '', ll, g: null}; location.hash = cur ? cur.id : 'explore'; setTimeout(() => { flyTo(ll); }, 60); }};
+}
+function flyTo(ll) { rotTarget = [-ll[0], -Math.max(-60, Math.min(60, ll[1]))]; zlTarget = Math.min(zlTarget, 3.6); if (zlTarget < 2.9) zlTarget = 3.2; if (zlTarget > 3.93) zlTarget = 3.6; interacted(); kick(); }
+
+/* ---------------- find a place, and your own pins ---------------- */
+const PKEY = 'knowledge.pins.v1';
+let UPINS = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || []; } catch (e) { return []; } })();
+let placeSel = null;
+const PALEO = {};
+const savePins = () => { try { localStorage.setItem(PKEY, JSON.stringify(UPINS)); } catch (e) {} };
+/* where a place was at time t: today's position, or a plate reconstruction for older maps */
+function placeLL(p, t) {
+  const st = earthState(t);
+  if (!st.exists || st.schematic) return null;
+  if (st.slice === 0 || st.slice == null) return p.ll;
+  const k = p.ll.join() + '@' + st.slice;
+  if (!(k in PALEO)) {
+    PALEO[k] = 'loading';
+    fetch(`https://gws.gplates.org/reconstruct/reconstruct_points/?points=${p.ll[0]},${p.ll[1]}&time=${st.slice}&model=MERDITH2021`).then(r => r.json())
+      .then(j => { const c = j.coordinates && j.coordinates[0]; PALEO[k] = c && Math.abs(c[0]) <= 180 && Math.abs(c[1]) <= 90 ? c : null; kick(); paleoReady(p, k); })
+      .catch(() => { PALEO[k] = null; paleoReady(p, k); });
+    return null;
+  }
+  return PALEO[k] === 'loading' ? null : PALEO[k];
+}
+function paleoReady(p, k) {
+  if (!placeSel || placeSel.ll.join() !== p.ll.join()) return;
+  const pop = document.getElementById('xpop');
+  if (pop && !pop.hidden && pop.classList.contains('pl')) placeCard(placeSel);
+  if (PALEO[k]) flyTo(PALEO[k]);
+}
+function bindPlace() {
+  const q = document.getElementById('xpq'), box = document.getElementById('xpres');
+  let sel = 0, res = [], ctl = null;
+  const show = html => { box.innerHTML = html; box.hidden = !html; };
+  const mine = () => UPINS.length ? `<div class="h">Your pins</div>${UPINS.map(u => `<a href="#" data-up="${K.esc(u.id)}"><b>${K.esc(u.n)}</b><span>${K.esc(u.a || '')}</span></a>`).join('')}` : '<div class="none">Type a place and press Enter. Pins you add are kept in this browser.</div>';
+  q.addEventListener('focus', () => { if (!q.value.trim()) show(mine()); else if (res.length && q.dataset.done === q.value) box.hidden = false; });
+  q.addEventListener('input', () => { if (!q.value.trim()) show(mine()); else if (!res.length) show('<div class="none">Press Enter to search</div>'); });
+  q.addEventListener('keydown', e => {
+    const as = Array.from(box.querySelectorAll('a'));
+    if (e.key === 'Enter') { e.preventDefault(); if (res.length && as[sel] && q.dataset.done === q.value) as[sel].click(); else search(q.value.trim()); }
+    else if (e.key === 'ArrowDown' && as.length) { sel = Math.min(as.length - 1, sel + 1); as.forEach((a, i) => a.classList.toggle('on', i === sel)); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' && as.length) { sel = Math.max(0, sel - 1); as.forEach((a, i) => a.classList.toggle('on', i === sel)); e.preventDefault(); }
+    else if (e.key === 'Escape') { box.hidden = true; q.blur(); }
+  });
+  function search(v) {
+    if (!v) return;
+    if (ctl) ctl.abort(); ctl = new AbortController();
+    show('<div class="none">Searching…</div>'); res = [];
+    // OpenStreetMap's place search; one request per Enter, as its usage policy asks
+    fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&extratags=1&accept-language=en&q=' + encodeURIComponent(v), {signal: ctl.signal})
+      .then(r => r.json()).then(j => {
+        res = j.map(r => ({id: 'osm:' + r.osm_type + r.osm_id, n: r.name || r.display_name.split(',')[0], a: r.display_name, ll: [+(+r.lon).toFixed(4), +(+r.lat).toFixed(4)], kind: (r.addresstype || r.type || '').replace(/_/g, ' '), wd: r.extratags && r.extratags.wikidata, wp: r.extratags && r.extratags.wikipedia}));
+        sel = 0; q.dataset.done = v;
+        show(res.length ? res.map((r, i) => `<a href="#" data-pr="${i}" class="${i ? '' : 'on'}"><b>${K.esc(r.n)}</b><span>${K.esc(r.a)}</span></a>`).join('') + '<div class="cr">Search by OpenStreetMap</div>' : '<div class="none">No place found.</div>');
+      }).catch(e => { if (e.name !== 'AbortError') show('<div class="none">Place search is not reachable right now.</div>'); });
+  }
+  box.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+    const p = a.dataset.pr != null ? res[+a.dataset.pr] : UPINS.find(u => u.id === a.dataset.up);
+    if (!p) return;
+    box.hidden = true; q.value = ''; res = []; q.blur();
+    pickPlace(p);
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#xplace')) box.hidden = true; });
+}
+function pickPlace(p) {
+  placeSel = p;
+  placeCard(p);
+  const ll = placeLL(p, curTime());   // for older maps this may first ask the plate service, then fly when it answers
+  if (ll) flyTo(ll);
+  if (p.g === undefined) grokFor(p).then(g => { p.g = g; if (UPINS.some(u => u.id === p.id)) savePins(); if (placeSel === p) placeCard(p); });
+}
+/* the English Wikipedia title of a place (via Wikidata) is also its Grokipedia page title */
+function grokFor(p) {
+  const fromWp = () => p.wp && /^en:/.test(p.wp) ? p.wp.slice(3).replace(/ /g, '_') : null;
+  if (!p.wd) return Promise.resolve(fromWp());
+  return fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(p.wd)}&props=sitelinks&sitefilter=enwiki&format=json&origin=*`).then(r => r.json())
+    .then(j => { const e = j.entities && j.entities[p.wd], t = e && e.sitelinks && e.sitelinks.enwiki && e.sitelinks.enwiki.title; return t ? t.replace(/ /g, '_') : fromWp(); })
+    .catch(fromWp);
+}
+function placeCard(p) {
+  const pop = document.getElementById('xpop');
+  const saved = UPINS.some(u => u.id === p.id);
+  const st = earthState(curTime()), ll = placeLL(p, curTime());
+  const note = !st.exists ? 'Earth does not exist at this time.' : st.schematic ? 'Continents at this time are not known well enough to place it.' : st.slice && st.slice > 0 ? (ll ? `Shown where its rocks were ${st.slice} million years ago.` : PALEO[p.ll.join() + '@' + st.slice] === 'loading' ? 'Finding where it was at this time…' : `The plate model has no position for this spot ${st.slice} million years ago (its rocks may be younger), so it is not on this map.`) : '';
+  pop.innerHTML = `<button class="ib" aria-label="Close">×</button><div class="pn">${K.esc(p.n)}</div>${p.a ? `<p>${K.esc(p.a)}</p>` : ''}${note ? `<p class="pnote">${note}</p>` : ''}
+  <div class="plinks"><a class="glk" href="https://www.google.com/maps/search/?api=1&query=${p.ll[1]},${p.ll[0]}" target="_blank" rel="noopener">Google Maps ↗</a>${p.g ? `<a class="xgk" href="${K.gkUrl(p.g)}" target="_blank" rel="noopener">Grokipedia ↗</a>` : p.g === undefined && (p.wd || p.wp) ? '<span class="pm">Looking for its Grokipedia page…</span>' : '<span class="pm">No Grokipedia page found</span>'}</div>
+  <button class="zin" data-addpin>${saved ? 'Remove pin' : '+ Add pin'}</button>`;
+  pop.hidden = false;
+  pop.classList.add('pl');
+  pop.style.left = ''; pop.style.top = '';
+  pop.querySelector('.ib').onclick = () => { hidePop(); };
+  pop.querySelector('[data-addpin]').onclick = () => {
+    if (UPINS.some(u => u.id === p.id)) UPINS = UPINS.filter(u => u.id !== p.id);
+    else UPINS.push({id: p.id, n: p.n, a: p.a, ll: p.ll, g: p.g === undefined ? null : p.g, wd: p.wd});
+    savePins(); placeCard(p); kick();
+  };
+}
+
 /* ---------------- render loop ---------------- */
-function kick() { dirty = true; if (!raf && visible) raf = requestAnimationFrame(frame); }
+function kick() { dirty = true; if (!raf && visible && (xmode === 'globe' || posTarget != null)) raf = requestAnimationFrame(frame); }
 let lastFrame = 0;
 function frame(now) {
   raf = 0;
@@ -603,6 +737,7 @@ function frame(now) {
     if (f >= 1) { pos = posTarget; posTarget = null; targetStop = null; } else moving = true;
     update();
   }
+  if (xmode !== 'globe') { if (posTarget != null) raf = requestAnimationFrame(frame); else lastFrame = 0; return; }
   if (Math.abs(zlTarget - zl) > 1e-3) { zl += (zlTarget - zl) * k; moving = true; } else zl = zlTarget;
   if (rotTarget) {
     let dl = ((rotTarget[0] - rot[0] + 540) % 360) - 180, dp = rotTarget[1] - rot[1];
@@ -897,6 +1032,21 @@ function drawEarth(ex, ey, R, st, t) {
       label(x + 9, y + 4, p.n, hov ? 1 : 0.92, 'left', true);
       pinHits.push({x, y, n: p.n, d: p.d, g: p.g, pin: i, key});
     });
+  }
+  if (R > 40) drawPlaces(t);
+}
+function drawPlaces(t) {
+  const center = [-rot[0], -rot[1]];
+  const list = UPINS.slice(); if (placeSel && !UPINS.some(u => u.id === placeSel.id)) list.push(placeSel);
+  for (const p of list) {
+    const ll = placeLL(p, t); if (!ll) continue;
+    if (d3.geoDistance(ll, center) > Math.PI / 2 - 0.03) continue;
+    const [x, y] = proj(ll), key = 'u:' + p.id, hov = hoverPin === key, saved = UPINS.some(u => u.id === p.id);
+    ctx.fillStyle = 'rgba(140,200,255,.25)'; ctx.beginPath(); ctx.arc(x, y, hov ? 10 : 7.5, 0, 7); ctx.fill();
+    ctx.fillStyle = saved ? '#8cc8ff' : '#f5f5f5'; ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#0b0b0c'; ctx.lineWidth = 1; ctx.stroke();
+    label(x + 9, y + 4, p.n, hov ? 1 : 0.92, 'left', true);
+    pinHits.push({x, y, n: p.n, d: p.a, g: p.g, key, place: p.id});
   }
 }
 let GRAT = null;

@@ -357,7 +357,7 @@ a.gk:hover{border-bottom:1px solid #dcb866}
 .gres .k{font-size:10.5px;color:var(--mut2);text-transform:uppercase;letter-spacing:.08em}
 .gres .k b{font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums;font-weight:600}
 .gres .t{font-size:14px;color:var(--ink);line-height:1.4}
-.gres .s{grid-column:2;font-size:12px;color:var(--mut)}
+.gres .s{grid-column:2;font-size:12px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gres .h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);padding:8px 10px 2px}
 .gres .none{padding:12px;color:var(--mut);font-size:13.5px}
 
@@ -446,6 +446,70 @@ body[data-mode="x"] .sub{display:none!important}
 .xcred{position:absolute;right:16px;bottom:80px;width:min(560px,calc(100% - 32px));max-height:60%;overflow:auto;background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:16px 18px;z-index:6;font-size:13px;color:var(--ink2);line-height:1.6}
 .xcred h3{font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 8px}
 .xcred .ib{position:absolute;right:8px;top:8px}
+.xmode{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;padding:3px;border-radius:999px;background:rgba(18,18,18,.85);border:1px solid #2a2a2a;z-index:4;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.xmode a{padding:5px 16px;border-radius:999px;font-size:13.5px;color:var(--mut)}
+.xmode a:hover{color:var(--ink)}
+.xmode a.on{background:var(--ink);color:var(--bg);font-weight:500}
+.xhint{top:62px}
+.xplace{position:absolute;right:16px;top:16px;width:320px;z-index:6}
+#xpq{width:100%;background:rgba(18,18,18,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23a3a3a3' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 13px center;border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px 8px 34px;outline:none;font-size:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#xpq:focus{border-color:#4a4a4a}
+.xpres{margin-top:6px;background:#1a1a1a;border:1px solid var(--line2);border-radius:14px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55);max-height:50vh;overflow:auto}
+.xpres a{display:block;padding:7px 10px;border-radius:9px}
+.xpres a:hover,.xpres a.on{background:var(--bg4)}
+.xpres b{display:block;font-size:14px;font-weight:500;color:var(--ink)}
+.xpres span{display:block;font-size:12px;color:var(--mut);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xpres .h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);padding:6px 10px 2px}
+.xpres .none{padding:10px;color:var(--mut);font-size:13px;line-height:1.5}
+.xpres .cr{font-size:10.5px;color:var(--mut2);padding:4px 10px 2px;text-align:right}
+.xside{top:66px;max-height:calc(100% - 410px)}
+.xpop.pl{left:auto!important;right:16px;top:62px!important;width:320px}
+.pnote{color:var(--mut)!important;font-size:12px!important}
+.plinks{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:4px 0 2px}
+.glk{color:#9fd0ff;font-size:13.5px}
+.glk:hover{text-decoration:underline}
+.pm{font-size:12px;color:var(--mut2)}
+#v-explore[data-xm="graph"] #xc,#v-explore[data-xm="graph"] .xinfo,#v-explore[data-xm="graph"] .xside,#v-explore[data-xm="graph"] .xlife,#v-explore[data-xm="graph"] .xzoom,#v-explore[data-xm="graph"] .xhint,#v-explore[data-xm="graph"] .xnote,#v-explore[data-xm="graph"] .xplace,#v-explore[data-xm="graph"] .xpop{display:none}
+.kg{position:absolute;inset:0}
+.kg[hidden]{display:none}
+#gc{position:absolute;inset:0;touch-action:none;cursor:grab;display:block}
+#gc:active{cursor:grabbing}
+.gi,.gs2{position:absolute;top:16px;overflow-y:auto;border-radius:16px;padding:18px 20px 16px;scrollbar-width:thin;background:rgba(18,18,18,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2a2a2a}
+.gi{left:16px;width:370px;max-height:calc(100% - 112px)}
+.gs2{right:16px;width:264px;max-height:calc(100% - 250px);padding:14px 14px 12px}
+.gi h2{font-family:var(--serif);font-weight:500;font-size:27px;line-height:1.15;letter-spacing:-.6px;margin:6px 26px 10px 0}
+.gi h3,.gs2 h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);font-weight:600;margin:16px 0 6px}
+.gs2 h3{margin-top:0}
+.gi .gx{position:absolute;right:8px;top:8px}
+.gdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.gact{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 8px}
+.gsum{font-size:13.5px;line-height:1.65;color:var(--ink2);margin:6px 0 4px}
+.gsum b{color:var(--ink)}
+.ggrp{margin:10px 0 4px}
+.ggh{font-size:12px;color:var(--mut);margin-bottom:4px}
+.ggh span{color:var(--mut2);margin-left:4px}
+.ggrp a{display:inline-block;font-size:13px;color:var(--ink);background:#222;border-radius:999px;padding:3px 10px;margin:0 4px 5px 0}
+.ggrp a:hover{background:#2e2e2e;color:#fff}
+.ggrp a.fut{opacity:.55}
+.ggrp a small{color:var(--mut2);font-size:11px;margin-left:6px}
+.gmore{font-size:12px;color:var(--mut2)}
+.gst{display:block;font-size:13.5px;color:var(--ink);padding:4px 0}
+.gst span{color:var(--mut2);font-size:12px;margin-left:6px}
+.gst:hover{color:#fff}
+.gcats{display:flex;flex-direction:column;gap:1px}
+.gcats button{display:flex;align-items:center;gap:9px;background:none;border:0;border-radius:8px;padding:5px 8px;color:var(--ink2);font-size:13px;text-align:left}
+.gcats button i{width:10px;height:10px;border-radius:50%;flex:none}
+.gcats button:hover{background:#222}
+.gcats button.on{background:#2a2a2a;color:#fff;font-weight:500}
+.gopts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.gopts button{background:none;border:1px solid #333;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink2)}
+.gopts button:hover{border-color:#666}
+.gopts button.on{background:#f5f5f5;color:#121212;border-color:#f5f5f5;font-weight:500}
+.gnote{font-size:11.5px;color:var(--mut2);line-height:1.5;margin:12px 2px 0}
+.gz{position:absolute;right:16px;bottom:84px;display:flex;flex-direction:column;gap:4px}
+.gz button{width:34px;height:34px;border-radius:50%;border:1px solid #333;background:rgba(18,18,18,.85);color:var(--ink);font-size:17px;line-height:1}
+.gz button:hover{border-color:#666}
+.gload{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:var(--mut);font-size:14px}
 @media (max-width:1180px){.xlife{display:none}.xlifei{display:block}.xside{width:290px}.xinfo{width:340px}}
 @media (max-width:860px){
   .xside{display:none}
@@ -461,6 +525,24 @@ body[data-mode="x"] .sub{display:none!important}
   .xctl button{width:30px;height:30px}
   .xsrc{display:none}
   .xb span{display:none}
+  .xmode{top:10px}
+  .xmode a{padding:4px 13px}
+  .xplace{left:8px;right:auto;top:10px;width:36px}
+  #xpq{padding:8px 0 8px 32px;background-position:11px center}
+  #xpq::placeholder{color:transparent}
+  .xplace:focus-within{width:calc(100% - 16px);z-index:8}
+  .xplace:focus-within #xpq{padding-right:14px;background-color:#1c1c1c}
+  .xplace:focus-within #xpq::placeholder{color:var(--mut)}
+  .xpop.pl{left:8px!important;right:8px;width:auto;top:54px!important}
+  .gi{left:8px;right:8px;width:auto;top:auto;bottom:74px;max-height:40%;padding:14px 16px}
+  .gi h2{font-size:22px}
+  .gs2{left:8px;right:8px;width:auto;top:54px;max-height:none;padding:6px;border-radius:999px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .gs2::-webkit-scrollbar{display:none}
+  .gs2 h3,.gs2 .gnote{display:none}
+  .gcats,.gopts{flex-direction:row;flex-wrap:nowrap;display:inline-flex;gap:4px;margin:0}
+  .gs2{white-space:nowrap}
+  .gcats button,.gopts button{white-space:nowrap;flex:none}
+  .gz{display:none}
 }
 @media (max-width:860px){
   .ix{grid-template-columns:minmax(0,1fr)}
@@ -585,6 +667,7 @@ body[data-mode="x"] .sub{display:none!important}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="explore.js"></script>
+<script src="graph.js"></script>
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -781,6 +864,7 @@ function init(data) {
   buildUsed();
   Explore.init({B, esc, fmt, pc, gk, gkUrl, showTip, hideTip, catName: b => CAT[b.c].n, panelOpen: () => !!openId,
     onStops: stops => { stops.forEach(st => (st.b || []).forEach(id => addUsed(id, `Timeline · ${stopDateShort(st)} · ${st.n}`, st.id, null))); STOPS = stops; },
+    setHash: h => { curHash = h; if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); },
     setStop: id => { stopHash = id; if (view === 'explore' && !openId && location.hash.slice(1) !== id) { curHash = id; history.replaceState(null, '', '#' + id); } }});
   buildSearch();
   buildIntros();
@@ -817,35 +901,55 @@ function stopDateShort(st) {
 /* ---------- global search ---------- */
 function buildSearch() {
   const q = $('#gq'), box = $('#gres');
-  let sel = 0, hits = [];
+  let sel = 0, gkTimer = 0, gkCtl = null;
   const norm = t => String(t || '').toLowerCase();
+  const unent = t => t.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&');
+  const allLink = raw => `<a href="https://grokipedia.com/search?q=${encodeURIComponent(raw)}" target="_blank" rel="noopener"><span class="k" style="color:#dcb866">All</span><span class="t">See every result for “${esc(raw)}” on Grokipedia ↗</span></a>`;
   function run() {
-    const v = norm(q.value).trim();
+    const raw = q.value.trim(), v = norm(raw);
+    clearTimeout(gkTimer); if (gkCtl) gkCtl.abort();
     if (!v) { box.hidden = true; return; }
     const words = v.split(/\s+/);
     const score = (title, more) => { const t = norm(title), m = norm(more); let sc = 0; for (const w of words) { if (t.includes(w)) sc += t.startsWith(w) || t.includes(' ' + w) ? 3 : 2; else if (m.includes(w)) sc += 1; else return 0; } return sc; };
     const res = [];
     for (const st of STOPS) { const sc = score(st.n, st.d + ' ' + (st.pins || []).map(p => p.n).join(' ')); if (sc) res.push({sc: sc + 0.5, kind: 'time', st}); }
     for (const id in B) { const b = B[id]; const sc = score(b.t, plain(b.s)); if (sc) res.push({sc, kind: b.part, id}); }
-    for (const e of D.gloss || []) { const sc = score(e.g.replace(/_/g, ' '), e.m.join(' ')); if (sc >= words.length * 2) res.push({sc: sc - 0.5, kind: 'g', e}); }
     res.sort((a, b) => b.sc - a.sc);
-    hits = res.slice(0, 14); sel = 0;
-    box.innerHTML = hits.length ? hits.map((h, i) => {
-      if (h.kind === 'time') return `<a href="#${h.st.id}" data-i="${i}"><span class="k">Time</span><span class="t">${esc(h.st.n)}</span><span class="s">${esc(stopDateShort(h.st))}</span></a>`;
-      if (h.kind === 'g') return `<a href="${gkUrl(h.e.g)}" target="_blank" rel="noopener" data-i="${i}"><span class="k" style="color:#dcb866">Topic</span><span class="t">${esc(h.e.g.replace(/_/g, ' '))}</span><span class="s">Grokipedia ↗</span></a>`;
+    const hits = res.slice(0, 9), graph = Explore.graphFind(raw, 5);
+    sel = 0;
+    let html = hits.map(h => {
+      if (h.kind === 'time') return `<a href="#${h.st.id}"><span class="k">Time</span><span class="t">${esc(h.st.n)}</span><span class="s">${esc(stopDateShort(h.st))}</span></a>`;
       const b = B[h.id];
-      return `<a href="#${h.id}" data-i="${i}"><span class="k"><b style="color:${pc(b.p)}">${fmt(b.p)}</b></span><span class="t">${esc(b.t)}</span><span class="s">${b.part === 'a' ? 'Action' : 'Belief'} · ${esc(CAT[b.c].n)}</span></a>`;
-    }).join('') : '<div class="none">Nothing found.</div>';
-    mark(); box.hidden = false;
+      return `<a href="#${h.id}"><span class="k"><b style="color:${pc(b.p)}">${fmt(b.p)}</b></span><span class="t">${esc(b.t)}</span><span class="s">${b.part === 'a' ? 'Action' : 'Belief'} · ${esc(CAT[b.c].n)}</span></a>`;
+    }).join('');
+    if (graph.length) html += '<div class="h">In the graph</div>' + graph.map(g => `<a href="#topic/${encodeURIComponent(g.k)}"><span class="k" style="color:${g.col}">Graph</span><span class="t">${esc(g.t)}</span><span class="s">${esc(g.c)} · ${g.d} connections</span></a>`).join('');
+    html += '<div id="gkres"><div class="h">On Grokipedia</div><div class="none">Searching…</div></div>';
+    box.innerHTML = html; mark(); box.hidden = false;
+    // page titles from Wikipedia's search, which Grokipedia's pages share
+    gkTimer = setTimeout(() => {
+      gkCtl = new AbortController();
+      fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=8&srprop=snippet&format=json&origin=*&srsearch=' + encodeURIComponent(raw), {signal: gkCtl.signal})
+        .then(r => r.json()).then(j => {
+          const el = $('#gkres'); if (!el || q.value.trim() !== raw) return;
+          const list = (j.query && j.query.search) || [];
+          el.innerHTML = '<div class="h">On Grokipedia</div>' + list.map(r => `<a href="${gkUrl(r.title.replace(/ /g, '_'))}" target="_blank" rel="noopener"><span class="k" style="color:#dcb866">Page</span><span class="t">${esc(r.title)} ↗</span><span class="s">${esc(unent(r.snippet))}…</span></a>`).join('') + allLink(raw);
+          mark();
+        }).catch(e => { if (e.name === 'AbortError') return; const el = $('#gkres'); if (el) { el.innerHTML = '<div class="h">On Grokipedia</div>' + allLink(raw); mark(); } });
+    }, 280);
   }
   const mark = () => $$('a', box).forEach((a, i) => a.classList.toggle('on', i === sel));
   q.addEventListener('input', run);
-  q.addEventListener('focus', () => { if (q.value.trim()) run(); });
+  q.addEventListener('focus', () => {
+    const p = Explore.loadGraph();
+    if (p) p.then(() => { if (q.value.trim() && document.activeElement === q) run(); }).catch(() => {});
+    if (q.value.trim()) run();
+  });
   q.addEventListener('keydown', e => {
     if (box.hidden) return;
-    if (e.key === 'ArrowDown') { sel = Math.min(hits.length - 1, sel + 1); mark(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); mark(); e.preventDefault(); }
-    else if (e.key === 'Enter') { const a = $$('a', box)[sel]; if (a) { a.click(); } e.preventDefault(); }
+    const as = $$('a', box);
+    if (e.key === 'ArrowDown') { sel = Math.min(as.length - 1, sel + 1); mark(); e.preventDefault(); as[sel] && as[sel].scrollIntoView({block: 'nearest'}); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); mark(); e.preventDefault(); as[sel] && as[sel].scrollIntoView({block: 'nearest'}); }
+    else if (e.key === 'Enter') { const a = as[sel]; if (a) a.click(); e.preventDefault(); }
     else if (e.key === 'Escape') { box.hidden = true; q.blur(); }
   });
   box.addEventListener('click', e => { if (e.target.closest('a')) { box.hidden = true; q.value = ''; q.blur(); } });
@@ -865,16 +969,22 @@ let mode = null, view = null, secId = null, curHash = 'explore', stopHash = null
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   let m = mode, v = view, s = secId;
-  let goStop = null;
+  let goStop = null, gTopic = null;
   if (ROUTES[h]) { [m, v] = ROUTES[h]; s = v === 'sec' ? h : null; openId = null; curHash = h; }
   else if (B[h]) { openId = h; if (!v) { m = B[h].part; v = 'index'; curHash = hashOf(m, v); } }
+  else if (h === 'topics' || /^topic\//.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; gTopic = h.slice(6); }
   else if (/^t-/.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; goStop = h; }
   else { m = 'x'; v = 'explore'; s = null; openId = null; curHash = 'explore'; }
   hideTip();
   const changed = m !== mode || v !== view || s !== secId;
   if (changed) { mode = m; view = v; secId = s; showView(); }
   else if (!openId && view !== 'explore') refreshView();
-  if (view === 'explore') { if (goStop && goStop !== stopHash) Explore.goStop(goStop, !changed ? false : true); Explore.show(); } else Explore.hide();
+  if (view === 'explore') {
+    if (gTopic != null) Explore.setMode('graph', gTopic || null);
+    else if (!openId) Explore.setMode('globe');
+    if (goStop && goStop !== stopHash) Explore.goStop(goStop, !changed ? false : true);
+    Explore.show();
+  } else Explore.hide();
   renderPanel();
   if (pendingScroll && !openId) doScroll();
 }
