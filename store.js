@@ -143,7 +143,9 @@
       config: cfg,
       start: () => client().catch(() => null),
       signIn, signOut, sync,
-      user: () => user, status: () => status, lastSync: () => lastSync
+      user: () => user, status: () => status, lastSync: () => lastSync,
+      // a saved sign-in on this device (read synchronously, before the sign-in library loads)
+      hasSession() { try { for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (/^sb-.+-auth-token$/.test(k) && raw(k)) return true; } } catch (e) {} return false; }
     }
   };
   if (cfg().url) client().catch(() => {});

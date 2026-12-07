@@ -78,7 +78,7 @@ window.People = (function () {
     const nh = u.hidden.length;
     el.innerHTML = `<div class="pg">
       <h1>People</h1>
-      <p class="lede">The most influential people alive today, and anyone you add. Keep their numbers, accounts and your notes in one place.</p>
+      <p class="note" style="margin:0 0 4px">The most influential living people, and your own contacts.</p>
       <div class="tb">
         <input class="in grow" id="pq" type="search" placeholder="Search names, roles, countries, your notes" value="${esc(st.q)}" autocomplete="off">
         <select class="sel" id="psort" aria-label="Sort by">
@@ -90,7 +90,7 @@ window.People = (function () {
       <div class="chips" id="pchips">${chip('all', 'Everyone')}${chip('yours', 'Yours')}${chip('fav', 'Starred')}${GORDER.map(g => chip(g, gname(g))).join('')}</div>
       <p class="note" style="margin:12px 0 8px">${list.length} ${st.showHidden ? 'hidden' : 'shown'}${nh ? ` · <a class="lk" href="#" id="phid">${st.showHidden ? 'Back to the list' : `Show the ${nh} you removed`}</a>` : ''}</p>
       <div class="pplist">${list.map(row).join('') || '<div class="empty">No one matches.</div>'}</div>
-      <p class="note" style="margin-top:18px">${esc(meta.credit || '')} Starting list built ${esc(meta.built || '')}; influence is ranked by how many Wikipedias cover each person and how connected they are in the knowledge graph.</p>
+      <p class="note" style="margin-top:18px">${esc(meta.credit || '')} Ranked by the number of Wikipedia language editions covering each person and their connections in the knowledge graph. Built ${esc(meta.built || '')}.</p>
     </div>`;
     const q = el.querySelector('#pq');
     q.addEventListener('input', () => { st.q = q.value; const pos = q.selectionStart; renderList(); const q2 = el.querySelector('#pq'); q2.focus(); q2.setSelectionRange(pos, pos); });

@@ -305,7 +305,7 @@ function build() {
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-stop]'); if (a) { e.preventDefault(); X.goStop(a.dataset.stop); }
     const p = e.target.closest('[data-pin]'); if (p) { e.preventDefault(); focusPin(+p.dataset.pin); }
-    const xm = e.target.closest('[data-xm]'); if (xm && xm.dataset.xm === 'globe' && cur) { e.preventDefault(); location.hash = cur.id; }
+    const xm = e.target.closest('a[data-xm]'); if (xm && xm.dataset.xm === 'globe' && cur) { e.preventDefault(); location.hash = cur.id; }
     const z = e.target.closest('[data-zoomto]'); if (z) { e.preventDefault(); zlTarget = +z.dataset.zoomto; kick(); }
     if (!e.target.closest('#xpop') && !e.target.closest('canvas') && !e.target.closest('#xplace')) hidePop();
   });

@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="sections.css?v=2">
+<link rel="stylesheet" href="sections.css?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +27,7 @@
   --top:52px;
   color-scheme:dark;
 }
-body[data-mode="a"]{--top:93px}
+body[data-mode="a"],body[data-mode="b"],body[data-mode="e"]{--top:93px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -49,7 +49,11 @@ button{cursor:pointer}
 .navr a:hover{color:var(--ink)}
 .navr a.on{color:var(--ink);background:var(--bg3)}
 .sub{display:none;align-items:center;height:40px;padding:0 14px;border-top:1px solid var(--line)}
-body[data-mode="a"] .sub{display:flex}
+body[data-mode="a"] .sub,body[data-mode="b"] .sub,body[data-mode="e"] .sub{display:flex}
+.ba{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:2px;flex:none;margin-right:6px}
+.ba a{padding:2px 11px!important;font-size:13px!important}
+.ba a.on{background:var(--ink)!important;color:var(--bg)!important;font-weight:500}
+.sub .dv{width:1px;height:18px;background:var(--line2);margin:0 6px;flex:none}
 .sub .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin:0 8px 0 6px;flex:none}
 .sub .mo{display:none}
 .view{display:none}
@@ -374,7 +378,7 @@ a.gk:hover{border-bottom:1px solid #dcb866}
 
 /* explorer */
 body[data-mode="x"]{--top:52px;overflow:hidden}
-body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[data-mode="m"] .sub{display:none!important}
+body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[data-mode="m"] .sub,body[data-mode="k"] .sub{display:none!important}
 #v-explore.on{position:fixed;top:var(--top);left:0;right:0;bottom:0;overflow:hidden;background:#0b0b0c}
 #xc{position:absolute;inset:0;touch-action:none;cursor:grab;display:block}
 #xc:active{cursor:grabbing}
@@ -563,8 +567,8 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
   .ixm{padding:16px 16px 80px}
 }
 @media (max-width:760px){
-  :root,body[data-mode="a"],body[data-mode="b"]{--top:93px}
-  body[data-mode="x"],body[data-mode="n"],body[data-mode="p"],body[data-mode="m"]{--top:52px}
+  :root,body[data-mode="a"],body[data-mode="b"],body[data-mode="e"]{--top:93px}
+  body[data-mode="x"],body[data-mode="n"],body[data-mode="p"],body[data-mode="m"],body[data-mode="k"]{--top:52px}
   .seg{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
   .seg::-webkit-scrollbar{display:none}
   .seg a{white-space:nowrap}
@@ -599,7 +603,7 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
   .yo{padding:24px 16px 80px}
   .place{padding:18px 16px 6px}
 }
-@media (min-width:761px){ .sub .dv{display:none} }
+
 @media (max-width:520px){
   .top{position:relative}
   .seg a{padding:3px 9px;font-size:13px}
@@ -616,7 +620,7 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 <div class="hdr">
   <header class="top">
     <a class="brand" href="#explore">knowledge</a>
-    <div class="seg" id="seg"><a href="#explore" data-m="x">Explore</a><a href="#intro" data-m="b">Beliefs</a><a href="#acting" data-m="a">Acting</a><a href="#news" data-m="n"><span class="lg">Current events</span><span class="sm">News</span></a><a href="#people" data-m="p">People</a><a href="#personal" data-m="m">Personal</a></div>
+    <div class="seg" id="seg"><a href="#personal" data-m="m">Personal</a><a href="#news" data-m="n"><span class="lg">Current events</span><span class="sm">News</span></a><a href="#intro" data-m="b">Predictions</a><a href="#markets" data-m="k">Markets</a><a href="#people" data-m="p">People</a><a href="#explore" data-m="x">Explore</a></div>
     <nav class="navr" id="nav"></nav>
     <div class="gs" id="gs"><input id="gq" type="search" placeholder="Search everything" autocomplete="off" aria-label="Search beliefs, actions, moments in time and topics"><div class="gres" id="gres" hidden></div></div>
   </header>
@@ -679,6 +683,8 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
   <section id="v-news" class="view"></section>
   <section id="v-people" class="view"></section>
   <section id="v-personal" class="view"></section>
+  <section id="v-markets" class="view"></section>
+  <section id="v-bets" class="view"></section>
 </main>
 
 <aside id="panel" aria-label="Article"></aside>
@@ -686,12 +692,13 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="config.js?v=1"></script>
-<script src="store.js?v=2"></script>
-<script src="explore.js?v=6"></script>
+<script src="store.js?v=3"></script>
+<script src="explore.js?v=7"></script>
 <script src="graph.js?v=3"></script>
-<script src="people.js?v=2"></script>
-<script src="news.js?v=2"></script>
-<script src="personal.js?v=2"></script>
+<script src="people.js?v=3"></script>
+<script src="news.js?v=3"></script>
+<script src="personal.js?v=6"></script>
+<script src="markets.js?v=1"></script>
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -899,8 +906,11 @@ function init(data) {
   buildSearch();
   buildIntros();
   buildFilters();
+  // signed in: open on Personal
+  if (!location.hash && window.KStore && KStore.account.hasSession()) history.replaceState(null, '', '#personal');
   window.addEventListener('hashchange', route);
   route();
+  if (window.Personal) Personal.welcome();
 }
 function addUsed(id, label, hash, scroll) { if (!B[id]) return; (USED[id] = USED[id] || []).push({label, hash, scroll}); }
 function buildUsed() {
@@ -997,8 +1007,8 @@ const ROUTES = {
   metacognition: ['a', 'sec'], behavior: ['a', 'sec'], organization: ['a', 'sec'], schedule: ['a', 'sec'], places: ['a', 'sec']
 };
 const hashOf = (m, v) => m === 'x' ? 'explore' : m === 'b' ? v : (v === 'intro' ? 'acting' : 'acting-' + v);
-const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec', 'news', 'people', 'personal'];
-const SECT = {news: ['n', 'news'], people: ['p', 'people'], personal: ['m', 'personal']};
+const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec', 'news', 'people', 'personal', 'markets', 'bets'];
+const SECT = {news: ['n', 'news'], people: ['p', 'people'], personal: ['m', 'personal'], markets: ['k', 'markets'], bets: ['e', 'bets']};
 let subPath = '';
 let mode = null, view = null, secId = null, curHash = 'explore', stopHash = null, openId = null, pendingFocus = null, pendingScroll = null;
 function route() {
@@ -1033,14 +1043,15 @@ function doScroll() {
 }
 function renderNav() {
   document.body.dataset.mode = mode;
-  $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode));
+  $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode || (a.dataset.m === 'b' && (mode === 'a' || mode === 'e'))));
   const on1 = $('.seg a.on'); if (on1 && innerWidth <= 760) on1.scrollIntoView({block: 'nearest', inline: 'center'});
   const items = mode !== 'a' && mode !== 'b' ? [] : [['intro', 'Introduction'], ['index', 'Index'], ['graph', 'Graph'], ['line', 'Line'], ['yours', 'Yours']]
     .map(([v, l]) => [hashOf(mode, v), l, v]);
-  const navHtml = cls => items.map(([h, l, v]) => `<a href="#${h}" class="${cls}${view === v ? ' on' : ''}">${l}</a>`).join('');
-  $('#nav').innerHTML = navHtml('');
+  $('#nav').innerHTML = '';
+  const same = view === 'sec' || view === 'bets' ? 'intro' : view;
+  const ba = mode === 'a' || mode === 'b' || mode === 'e' ? `<span class="ba"><a href="#${hashOf('b', same)}" class="${mode === 'b' ? 'on' : ''}">Beliefs</a><a href="#${hashOf('a', same)}" class="${mode === 'a' ? 'on' : ''}">Acting</a><a href="#bets" class="${mode === 'e' ? 'on' : ''}">Betting markets</a></span>` : '';
   const secs = mode === 'a' ? (D.sections || []).map(s => `<a href="#${s.id}" class="${secId === s.id ? 'on' : ''}">${esc(s.n.split(',')[0])}</a>`).join('') : '';
-  $('#sub').innerHTML = navHtml('mo') + (secs ? `<span class="dv mo"></span><span class="lbl">Sections</span>${secs}` : '');
+  $('#sub').innerHTML = ba + items.map(([h, l, v]) => `<a href="#${h}" class="${view === v ? 'on' : ''}">${l}</a>`).join('') + (secs ? `<span class="dv"></span>${secs}` : '');
   const on = $('#sub a.on'); if (on && on.scrollIntoView && innerWidth <= 760) on.scrollIntoView({block: 'nearest', inline: 'center'});
 }
 function showView() {
@@ -1053,6 +1064,8 @@ function refreshView(force) {
   if (view === 'news') News.render($('#v-news'), subPath, force);
   if (view === 'people') People.render($('#v-people'), subPath, force);
   if (view === 'personal') Personal.render($('#v-personal'), subPath, force);
+  if (view === 'markets') Markets.render($('#v-markets'), subPath, force);
+  if (view === 'bets') Bets.render($('#v-bets'), subPath, force);
   if (view === 'intro') { $('#v-intro').innerHTML = INTRO[mode]; initPct(); }
   if (view === 'index') { syncFilters(); renderList(); }
   if (view === 'graph') { showGraph(); if (pendingFocus && G[mode]) { G[mode].focus(pendingFocus); pendingFocus = null; } }

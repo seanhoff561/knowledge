@@ -18,7 +18,7 @@ window.Personal = (function () {
   function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 
   const TABS = [
-    ['Every day', [['today', 'Today'], ['calendar', 'Calendar'], ['alarms', 'Alarms'], ['lists', 'Lists'], ['inbox', 'Inbox & notes']]],
+    ['Every day', [['today', 'Today'], ['recs', 'Recommended'], ['calendar', 'Calendar'], ['alarms', 'Alarms'], ['lists', 'Lists'], ['inbox', 'Inbox & notes']]],
     ['Learn and grow', [['cards', 'Flashcards'], ['track', 'Tracking'], ['mind', 'Beliefs & actions']]],
     ['Guides', [['money', 'Money'], ['ai', 'AI models'], ['auto', 'Automations'], ['security', 'Passwords & security']]],
     ['You', [['account', 'Account & app']]]
@@ -52,6 +52,7 @@ window.Personal = (function () {
     const K = A();
     return {
       today: eventsOn(today()).length || '',
+      recs: recs().filter(r => r.id).length || '',
       lists: (todo ? todo.items.filter(i => !i.done).length : 0) + (shop ? shop.items.filter(i => !i.done).length : 0) || '',
       inbox: S('inbox', []).length || '',
       cards: cardsDue().length || '',
@@ -80,7 +81,7 @@ window.Personal = (function () {
   }
   function draw() {
     main.onclick = main.oninput = main.onchange = main.onkeydown = null;
-    ({today: dToday, calendar: dCal, alarms: dAlarms, lists: dLists, inbox: dInbox, cards: dCards, track: dTrack, mind: dMind, money: dMoney, ai: dAI, auto: dAuto, security: dSec, account: dAccount}[tab])();
+    ({today: dToday, recs: dRecs, calendar: dCal, alarms: dAlarms, lists: dLists, inbox: dInbox, cards: dCards, track: dTrack, mind: dMind, money: dMoney, ai: dAI, auto: dAuto, security: dSec, account: dAccount}[tab])();
     renderNav();
   }
   const on = (type, f) => { main['on' + type] = f; };   // one handler per event type for the tab on screen
@@ -96,9 +97,10 @@ window.Personal = (function () {
     const habits = S('track', []).filter(t => t.kind === 'habit');
     const due = cardsDue().length, K = A(), bad = K.inconsistencies ? K.inconsistencies() : [], rb = K.rated ? K.rated('b').length : 0, ra = K.rated ? K.rated('a').length : 0;
     const latest = window.News && News.months()[0], bd = birthdaysSoon(14), inbox = S('inbox', []);
-    main.innerHTML = `<h1>${greet}</h1><p class="lede">${DOW[now.getDay()]}day, ${now.getDate()} ${MON[now.getMonth()]} ${now.getFullYear()}. Everything for today in one place; capture anything in the box and sort it later.</p>
-      <div class="qa"><input class="in" id="cap" placeholder="Capture a thought, task or thing to buy, then press Enter" autocomplete="off"><select class="sel" id="capto" aria-label="Where it goes"><option value="inbox">Inbox</option><option value="todo">To-do</option><option value="shop">Shopping</option></select></div>
+    main.innerHTML = `<h1>${greet}</h1><p class="lede">${DOW[now.getDay()]}day, ${now.getDate()} ${MON[now.getMonth()]} ${now.getFullYear()}.</p>
+      <div class="qa"><input class="in" id="cap" placeholder="Capture…" autocomplete="off"><select class="sel" id="capto" aria-label="Where it goes"><option value="inbox">Inbox</option><option value="todo">To-do</option><option value="shop">Shopping</option></select></div>
       <div class="dash">
+        <div class="card"><h3>Recommended <a href="#personal/recs">All</a></h3>${recs().slice(0, 5).map(r => recRow(r, true)).join('') || '<div class="empty">Nothing pending.</div>'}</div>
         <div class="card"><h3>Coming up <a href="#personal/calendar">Calendar</a></h3>
           ${al.map(a => `<div class="li"><span class="t">⏰ ${t12(a.time)} <small>${esc(a.label || 'Alarm')}</small></span></div>`).join('')}
           ${up.slice(0, 8).map(([d, e]) => `<div class="li"><span class="t">${esc(e.t)}<small>${d === today() ? 'Today' : nice(d)} · ${t12(e.time)}</small></span></div>`).join('') || (al.length ? '' : '<div class="empty">Nothing in the next week.</div>')}
@@ -108,12 +110,12 @@ window.Personal = (function () {
           ${shop ? `<p class="note" style="margin:8px 0 0">${(n => n === 1 ? '1 thing' : n + ' things')(shop.items.filter(i => !i.done).length)} on the shopping list.</p>` : ''}
         </div>
         ${habits.length ? `<div class="card"><h3>Habits today <a href="#personal/track">Tracking</a></h3>${habits.map(t => `<label class="li"><input type="checkbox" data-act="habit" data-id="${t.id}"${(t.log || {})[today()] ? ' checked' : ''}><span class="t">${esc(t.n)}<small>${streak(t)} day streak</small></span></label>`).join('')}</div>` : ''}
-        <div class="card"><h3>Flashcards <a href="#personal/cards">Open</a></h3><div class="big-n">${due}</div><p class="note">${due ? 'cards to review today' : 'Nothing due. Well done.'}</p>${due ? '<a class="btn" href="#personal/cards" style="margin-top:8px">Review now</a>' : ''}</div>
+        <div class="card"><h3>Flashcards <a href="#personal/cards">Open</a></h3><div class="big-n">${due}</div><p class="note">${due ? 'cards to review today' : 'Nothing due.'}</p>${due ? '<a class="btn" href="#personal/cards" style="margin-top:8px">Review now</a>' : ''}</div>
         <div class="card"><h3>Beliefs and actions <a href="#personal/mind">Details</a></h3>
           <p style="margin:0 0 6px;font-size:14px">${rb} belief and ${ra} action estimates saved.</p>
           ${bad.length ? `<p style="margin:0;color:var(--warm);font-size:14px">${bad.length} of your numbers contradict each other.</p><a class="ic" href="#personal/mind" style="margin-top:8px">See them</a>` : `<p class="note">${rb + ra ? 'No contradictions between your numbers.' : 'Give your own numbers in Beliefs → Yours and Acting → Yours, and they are checked against each other here.'}</p>`}
         </div>
-        ${inbox.length ? `<div class="card"><h3>Inbox <a href="#personal/inbox">Sort it</a></h3><div class="big-n">${inbox.length}</div><p class="note">things captured and not yet sorted.</p></div>` : ''}
+        ${inbox.length ? `<div class="card"><h3>Inbox <a href="#personal/inbox">Sort it</a></h3><div class="big-n">${inbox.length}</div><p class="note">to sort</p></div>` : ''}
         ${latest ? `<div class="card"><h3>Current events <a href="#news">All months</a></h3><a href="#news/${latest.month}" style="display:block;font-size:14.5px;line-height:1.5">${esc(latest.headline)}</a><p class="note" style="margin:6px 0 0">${News.mlabel(latest.month)} · importance ${latest.importance}</p></div>` : ''}
         ${bd.length ? `<div class="card"><h3>Birthdays <a href="#people">People</a></h3>${bd.map(([p, n]) => `<a class="li" href="#people/${encodeURIComponent(p.id)}"><span class="t">${esc(p.n)}<small>${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'}</small></span></a>`).join('')}</div>` : ''}
       </div>`;
@@ -136,9 +138,10 @@ window.Personal = (function () {
     const [y, m] = calMonth.split('-').map(Number), first = new Date(y, m - 1, 1), start = new Date(first); start.setDate(1 - first.getDay());
     const cells = []; for (let i = 0; i < 42; i++) { const d = new Date(start); d.setDate(start.getDate() + i); cells.push(ds(d)); }
     const evs = eventsOn(calSel);
-    main.innerHTML = `<h1>Calendar</h1><p class="lede">Your events, with reminders. Reminders pop up while this app is open; to get them on your phone or computer even when it is closed, add the events to your phone's calendar with <b>Add to my calendar</b>.</p>
+    main.innerHTML = `<h1>Calendar</h1>
       <div class="tb" style="margin-top:0"><button class="ic" data-act="mprev">←</button><b style="font-size:17px;min-width:150px;text-align:center">${MON[m - 1]} ${y}</b><button class="ic" data-act="mnext">→</button><button class="ic" data-act="mtoday">Today</button>
         <span style="flex:1"></span><button class="ic" data-act="icsall">Add all to my calendar (.ics)</button>${notifBtn()}</div>
+      <p class="note" style="margin:-4px 0 8px">Reminders appear while the app is open. For alerts on a locked phone, add events to your phone's calendar.</p>
       <div class="cal">${DOW.map(d => `<div class="dh">${d}</div>`).join('')}${cells.map(d => { const e = eventsOn(d); return `<div class="d${d.slice(0, 7) !== calMonth ? ' o' : ''}${d === today() ? ' today' : ''}${d === calSel ? ' sel' : ''}" data-act="day" data-d="${d}">${+d.slice(8)}${e.slice(0, 3).map(x => `<i>${esc(x.t)}</i>`).join('')}${e.length > 3 ? `<i>+${e.length - 3}</i>` : ''}</div>`; }).join('')}</div>
       <h2>${calSel === today() ? 'Today' : nice(calSel)}</h2>
       ${evs.map(e => `<div class="li"><span class="t"><b>${esc(e.t)}</b><small>${t12(e.time)}${e.dur && e.time ? ' · ' + e.dur + ' min' : ''}${e.rep ? ' · repeats ' + e.rep : ''}${e.alert != null && e.alert !== '' ? ' · reminder ' + (+e.alert ? e.alert + ' min before' : 'at the time') : ''}${e.notes ? ' · ' + esc(e.notes) : ''}</small></span><button class="ic" data-act="ics1" data-id="${e.id}">Add to my calendar</button><button class="x-btn" data-act="edel" data-id="${e.id}" aria-label="Delete">×</button></div>`).join('') || '<div class="empty">Nothing on this day.</div>'}
@@ -205,7 +208,7 @@ window.Personal = (function () {
   /* ---------- Alarms ---------- */
   function dAlarms() {
     const AL = S('alarms', []).sort((a, b) => a.time.localeCompare(b.time));
-    main.innerHTML = `<h1>Alarms</h1><p class="lede">Alarms ring here while the app is open (keep the tab or installed app open, with sound on). Web pages cannot wake a locked phone, so for alarms you must not miss, use <b>Add to my phone</b>: it puts each alarm into your phone's calendar with an alert, or set it in your phone's Clock app.</p>
+    main.innerHTML = `<h1>Alarms</h1><p class="note" style="margin:0 0 12px">Alarms ring while the app is open with sound on. For alarms that must wake a locked phone, use <b>Add all to my phone</b> or your Clock app.</p>
       <div class="tb" style="margin-top:0">${notifBtn()}<button class="ic" data-act="test">Test the sound</button>${AL.length ? '<button class="ic" data-act="aics">Add all to my phone (.ics)</button>' : ''}</div>
       ${AL.map(a => `<div class="li"><input type="checkbox" data-act="aon" data-id="${a.id}"${a.on ? ' checked' : ''} aria-label="On"><span class="t"><b style="font-size:20px;font-weight:500">${t12(a.time)}</b><small>${esc(a.label || 'Alarm')} · ${a.days.length === 7 ? 'Every day' : a.days.length ? a.days.map(d => DOW[d]).join(' ') : 'Once'}</small></span><button class="x-btn" data-act="adel" data-id="${a.id}" aria-label="Delete">×</button></div>`).join('') || '<div class="empty">No alarms yet.</div>'}
       <h2>New alarm</h2>
@@ -289,9 +292,9 @@ window.Personal = (function () {
   function dLists() {
     const L = lists(); if (!listSel || !L.find(l => l.id === listSel)) listSel = L[0].id;
     const l = L.find(x => x.id === listSel), open = l.items.filter(i => !i.done), done = l.items.filter(i => i.done);
-    main.innerHTML = `<h1>Lists</h1><p class="lede">Shopping, to-dos, packing, anything. Tick things off; they drop to the bottom.</p>
+    main.innerHTML = `<h1>Lists</h1>
       <div class="tb" style="margin-top:0"><div class="chips">${L.map(x => `<button class="chip${x.id === listSel ? ' on' : ''}" data-act="lsel" data-id="${x.id}">${esc(x.n)}<span class="c">${x.items.filter(i => !i.done).length}</span></button>`).join('')}<button class="chip" data-act="lnew">+ New list</button></div></div>
-      <div class="qa"><input class="in" id="li" placeholder="Add to ${esc(l.n)}, then press Enter" autocomplete="off"><button class="btn" data-act="ladd">Add</button></div>
+      <div class="qa"><input class="in" id="li" placeholder="Add to ${esc(l.n)}…" autocomplete="off"><button class="btn" data-act="ladd">Add</button></div>
       ${open.map(i => item(i)).join('') || '<div class="empty">Nothing here yet.</div>'}
       ${done.length ? `<h2>Done · ${done.length}</h2>${done.map(i => item(i)).join('')}` : ''}
       <div class="btns">${done.length ? '<button class="ic" data-act="lclear">Clear done</button>' : ''}<button class="ic" data-act="lcopy">Copy the list</button><button class="ic" data-act="lren">Rename</button>${L.length > 1 ? '<button class="ic" data-act="ldel">Delete this list</button>' : ''}</div>`;
@@ -320,8 +323,8 @@ window.Personal = (function () {
     const ql = noteQ.toLowerCase();
     const notes = N.filter(n => !ql || (n.title + ' ' + n.body).toLowerCase().includes(ql)).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.at - a.at);
     const cur = N.find(n => n.id === noteSel);
-    main.innerHTML = `<h1>Inbox & notes</h1><p class="lede">Capture first, sort later. Everything you jot down lands in the inbox; move each item to a list, a note or the calendar, or delete it.</p>
-      <div class="qa"><input class="in" id="ii" placeholder="Capture anything, then press Enter" autocomplete="off"></div>
+    main.innerHTML = `<h1>Inbox & notes</h1>
+      <div class="qa"><input class="in" id="ii" placeholder="Capture…" autocomplete="off"></div>
       <h2>Inbox · ${I.length}</h2>
       ${I.map(x => `<div class="li"><span class="t">${esc(x.t)}<small>${new Date(x.at).toLocaleString()}</small></span><button class="ic" data-act="to" data-to="todo" data-id="${x.id}">To-do</button><button class="ic" data-act="to" data-to="shop" data-id="${x.id}">Shopping</button><button class="ic" data-act="to" data-to="note" data-id="${x.id}">Note</button><button class="ic" data-act="to" data-to="cal" data-id="${x.id}">Calendar</button><button class="x-btn" data-act="idel" data-id="${x.id}" aria-label="Delete">×</button></div>`).join('') || '<div class="empty">Inbox empty.</div>'}
       <h2>Notes · ${N.length}</h2>
@@ -382,7 +385,7 @@ window.Personal = (function () {
     if (review) {
       const c = C.cards.find(x => x.id === review.id);
       if (!c) { review = null; return dCards(); }
-      main.innerHTML = `<h1>Review</h1><p class="lede">${due.length} left today. Answer in your head, then check.</p>
+      main.innerHTML = `<h1>Review</h1><p class="note" style="margin:0 0 12px">${due.length} left today</p>
         <div class="fc"><div class="q">${esc(c.f)}</div>${review.show ? `<div class="a">${esc(c.b).replace(/\n/g, '<br>')}</div>` : ''}</div>
         <div class="btns" style="justify-content:center">${review.show
           ? `<div class="grade"><button class="btn g" data-g="1">Again<small>soon</small></button><button class="btn g" data-g="3">Hard<small>${nextIv(c, 3)}</small></button><button class="btn" data-g="4">Good<small>${nextIv(c, 4)}</small></button><button class="btn g" data-g="5">Easy<small>${nextIv(c, 5)}</small></button></div>`
@@ -396,9 +399,9 @@ window.Personal = (function () {
       return;
     }
     const counts = {}; C.cards.forEach(c => { counts[c.deck] = counts[c.deck] || [0, 0]; counts[c.deck][0]++; if (c.due <= now) counts[c.deck][1]++; });
-    main.innerHTML = `<h1>Flashcards</h1><p class="lede">Remember what you learn. Cards come back just before you would forget them (spaced repetition, the SM-2 method), so a few minutes a day is enough.</p>
+    main.innerHTML = `<h1>Flashcards</h1><p class="note" style="margin:0 0 12px">Spaced repetition (SM-2): each card returns just before you would forget it.</p>
       <div class="tb" style="margin-top:0"><div class="chips"><button class="chip${deckSel === 'all' ? ' on' : ''}" data-act="deck" data-id="all">All decks<span class="c">${C.cards.length}</span></button>${C.decks.map(d => `<button class="chip${deckSel === d.id ? ' on' : ''}" data-act="deck" data-id="${d.id}">${esc(d.n)}<span class="c">${(counts[d.id] || [0])[0]}</span></button>`).join('')}</div></div>
-      <div class="card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div><div class="big-n">${due.length}</div><span class="note">due now</span></div>${due.length ? '<button class="btn" data-act="start">Start review</button>' : '<span class="note">Nothing due. Add cards below, or come back tomorrow.</span>'}</div>
+      <div class="card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div><div class="big-n">${due.length}</div><span class="note">due now</span></div>${due.length ? '<button class="btn" data-act="start">Start review</button>' : '<span class="note">Nothing due.</span>'}</div>
       <h2>Add a card</h2>
       <div class="card"><div class="pform">
         <div><label>Front (question)</label><textarea class="ta" id="cf" rows="3"></textarea></div>
@@ -408,7 +411,7 @@ window.Personal = (function () {
       <h2>Add many at once</h2>
       <div class="card"><textarea class="ta" id="cbulk" rows="5" placeholder="One card per line: question :: answer  (a tab between them also works, so you can paste from a spreadsheet)"></textarea><div class="btns"><button class="ic" data-act="bulk">Add these cards</button></div></div>
       <h2>Learn from this site</h2>
-      <div class="card"><p class="note" style="margin:0 0 8px">Make cards that ask how likely each belief or action is, with the site's number and reasoning on the back. Good for calibrating your sense of the evidence.</p>
+      <div class="card"><p class="note" style="margin:0 0 8px">Cards that ask how likely a belief or action is; the site's number and reasoning on the back.</p>
         <div class="btns" style="margin-top:0"><button class="ic" data-act="fromb" data-p="b">20 beliefs</button><button class="ic" data-act="fromb" data-p="a">20 actions</button></div></div>
       ${C.cards.filter(inDeck).length ? `<h2>Cards · ${C.cards.filter(inDeck).length}</h2>${C.cards.filter(inDeck).slice(0, 200).map(c => `<div class="li"><span class="t">${esc(c.f)}<small>${esc(c.b.slice(0, 120))} · next ${c.due <= now ? 'now' : new Date(c.due).toLocaleDateString()}</small></span><button class="x-btn" data-act="cdel" data-id="${c.id}" aria-label="Delete">×</button></div>`).join('')}${deckSel !== 'all' ? '<div class="btns"><button class="ic" data-act="ddel">Delete this deck</button></div>' : ''}` : ''}`;
     on('click', e => {
@@ -459,7 +462,7 @@ window.Personal = (function () {
   }
   function dTrack() {
     const T = S('track', []);
-    main.innerHTML = `<h1>Tracking</h1><p class="lede">Habits you tick off each day, and numbers you log (weight, sleep, spending, mood, minutes of exercise). The last 30 days are drawn beside each.</p>
+    main.innerHTML = `<h1>Tracking</h1>
       ${T.map(t => `<div class="trk"><div><b style="font-weight:500">${esc(t.n)}</b><div class="note">${t.kind === 'habit' ? streak(t) + ' day streak · ' + Object.keys(t.log || {}).length + ' days in all' : 'Last: ' + (lastVal(t) ?? '—') + ' ' + esc(t.unit || '') + (t.goal !== '' && t.goal != null ? ' · goal ' + esc(t.goal) : '')} <button class="x-btn" data-act="tdel" data-id="${t.id}" aria-label="Delete">×</button></div></div>
         <div>${t.kind === 'habit' ? `<label class="li" style="border:0;padding:0"><input type="checkbox" data-act="th" data-id="${t.id}"${(t.log || {})[today()] ? ' checked' : ''}><span class="t">Done today</span></label>` : `<input class="in" type="number" step="any" data-act="tv" data-id="${t.id}" value="${(t.log || {})[today()] ?? ''}" placeholder="Today" style="width:110px">`}</div>
         ${spark(t)}</div>`).join('') || '<div class="empty">Nothing tracked yet.</div>'}
@@ -470,7 +473,7 @@ window.Personal = (function () {
         <div><label>Unit (for numbers)</label><input class="in" id="tu" placeholder="hours, kg, $…"></div>
         <div><label>Goal (optional)</label><input class="in" id="tg" type="number" step="any"></div>
       </div><div class="btns"><button class="btn" data-act="tadd">Add</button>${T.length ? '<button class="ic" data-act="tcsv">Download everything (.csv)</button>' : ''}</div>
-      <p class="note">Ideas with good evidence behind them: sleep hours, minutes of exercise, steps, servings of vegetables, money spent, and one line on how the day went.</p></div>`;
+</div>`;
     on('click', e => {
       const b = e.target.closest('[data-act]'); if (!b) return;
       if (b.dataset.act === 'tadd') { const n = main.querySelector('#tn').value.trim(); if (!n) return; const T2 = S('track', []); T2.push({id: uid(), n, kind: main.querySelector('#tk').value, unit: main.querySelector('#tu').value.trim(), goal: main.querySelector('#tg').value, log: {}}); W('track', T2); draw(); }
@@ -495,17 +498,17 @@ window.Personal = (function () {
     const allC = K.CONS.b.concat(K.CONS.a, K.CONS.ab), checked = tot(allC);
     const row = ([t, a, b]) => `<div class="updrow"><span><a class="bl" href="#${a}">${K.esc(K.B[a].t)}</a> <span class="mut">${K.relText(t)}</span> <a class="bl" href="#${b}">${K.esc(K.B[b].t)}</a></span><span class="chg">you: <b style="color:${K.pc(K.myP(a))}">${K.fmt(K.myP(a))}</b> · <b style="color:${K.pc(K.myP(b))}">${K.fmt(K.myP(b))}</b></span><span class="w">${t === 'imp' ? 'The first should not be more likely than the second.' : t === 'ex' ? 'They cannot both be true, so together they should add up to at most 100%.' : 'Exactly one is true, so they should add up to 100%.'}</span></div>`;
     const dis = rb.concat(ra).map(id => [id, Math.abs(Math.log(Math.max(.001, K.myP(id) / 100) / Math.max(.001, 1 - K.myP(id) / 100)) - Math.log(Math.max(.001, K.B[id].p / 100) / Math.max(.001, 1 - K.B[id].p / 100)))]).sort((a, b) => b[1] - a[1]).slice(0, 12).filter(x => x[1] > 0.7);
-    main.innerHTML = `<h1>Beliefs & actions</h1><p class="lede">Your own numbers for the site's beliefs and actions are saved with the rest of your data. Here they are checked against each other, including between a belief and the actions that depend on it.</p>
+    main.innerHTML = `<h1>Beliefs & actions</h1><p class="note" style="margin:0 0 12px">Your estimates from Predictions → Yours (beliefs and actions), checked against each other.</p>
       <div class="stats" style="margin-top:0"><div class="stat"><b>${rb.length}</b><span>belief estimates</span></div><div class="stat"><b>${ra.length}</b><span>action estimates</span></div><div class="stat${checked && !bad.length ? ' ok' : ''}"><b>${checked ? checked - bad.length + ' / ' + checked : '—'}</b><span>logical links satisfied</span></div></div>
       <div class="btns"><a class="btn" href="#yours">Give belief numbers</a><a class="btn g" href="#acting-yours">Give action numbers</a></div>
-      ${bad.length ? `<h2>Where your numbers contradict each other · ${bad.length}</h2><p class="note">These are not disagreements with the site. Whatever the truth is, these pairs of numbers cannot both be right.</p>${bad.map(row).join('')}` : `<div class="okbox" style="margin-top:22px">${checked ? 'None of your numbers contradict each other.' : 'Once you give numbers for linked beliefs or actions, any contradictions between them show up here.'}</div>`}
+      ${bad.length ? `<h2>Where your numbers contradict each other · ${bad.length}</h2><p class="note">Pairs of your own numbers that cannot both be right, whatever the truth is.</p>${bad.map(row).join('')}` : `<div class="okbox" style="margin-top:22px">${checked ? 'None of your numbers contradict each other.' : 'Once you give numbers for linked beliefs or actions, any contradictions between them show up here.'}</div>`}
       ${dis.length ? `<h2>Where you differ most from the site</h2>${dis.map(([id]) => `<div class="updrow"><a class="bl" href="#${id}">${K.esc(K.B[id].t)}</a><span class="chg">you <b style="color:${K.pc(K.myP(id))}">${K.fmt(K.myP(id))}</b> · site <b style="color:${K.pc(K.B[id].p)}">${K.fmt(K.B[id].p)}</b></span></div>`).join('')}` : ''}`;
   }
 
   /* ---------- Money ---------- */
   function dMoney() {
     const K = A(), hasOrder = K.D && K.D.schedule && K.D.schedule.money;
-    main.innerHTML = `<h1>Money</h1><p class="lede">Where to keep and grow money, from the evidence on what works for most people. This is general information, not personal financial advice: it does not know your income, debts, taxes, country or goals. For big decisions, a fee-only fiduciary adviser (paid by you, not by commissions) is worth the cost.</p>
+    main.innerHTML = `<h1>Money</h1><p class="note" style="margin:0 0 12px">General, evidence-based information, not personal financial advice. For large decisions, consider a fee-only fiduciary adviser.</p>
       <h2>A sensible order for spare money</h2>
       <div class="card ckl">${[
         ['Know where it goes', 'Track a month of spending (Tracking tab, or your bank app). Spend less than you earn, automatically.'],
@@ -553,9 +556,8 @@ window.Personal = (function () {
   /* ---------- AI models ---------- */
   function dAI() {
     const M = window.News && News.latestAI();
-    main.innerHTML = `<h1>AI models</h1><p class="lede">The best model for each kind of job, updated every month from new releases, public benchmarks and hands-on reviews.</p>
-      ${M ? `<p class="note">As of <a class="lk" href="#news/${M.month}">${News.mlabel(M.month)}</a>.</p><div style="overflow-x:auto"><table class="aitab"><tr><th>Use</th><th>Best pick</th><th>Runner-up</th></tr>${M.ai.map(a => `<tr><td>${esc(a.use)}</td><td><b>${esc(a.pick)}</b><div class="note">${esc(a.why)}</div></td><td>${esc(a.alt || '')}</td></tr>`).join('')}</table></div>` : '<div class="empty">The list appears with the first monthly update.</div>'}
-      <h2>Using them well</h2><div class="card ckl">${['Ask for sources and check the important ones; every model still makes confident mistakes.', 'For private matters (health, money, legal), check the service\'s data settings, or use a model that runs on your own computer.', 'Give context: who you are, what you already know, what the answer is for, and the format you want.', 'For decisions, ask it to argue the other side and to say how sure it is.'].map(t => `<div class="li"><span class="t">${t}</span></div>`).join('')}</div>`;
+    main.innerHTML = `<h1>AI models</h1>
+      ${M ? `<p class="note">As of <a class="lk" href="#news/${M.month}">${News.mlabel(M.month)}</a>.</p><div style="overflow-x:auto"><table class="aitab"><tr><th>Use</th><th>Best pick</th><th>Runner-up</th></tr>${M.ai.map(a => `<tr><td>${esc(a.use)}</td><td><b>${esc(a.pick)}</b><div class="note">${esc(a.why)}</div></td><td>${esc(a.alt || '')}</td></tr>`).join('')}</table></div>` : '<div class="empty">The list appears with the first monthly update.</div>'}`;
     if (!M && window.News) News.load().then(() => { if (tab === 'ai' && News.latestAI()) dAI(); });
   }
 
@@ -600,7 +602,7 @@ window.Personal = (function () {
   function dAuto() {
     const C = S('checks', {}); let n = 0, d = 0;
     AUTO.forEach(([, xs]) => xs.forEach(([t]) => { n++; if (C['auto:' + t]) d++; }));
-    main.innerHTML = `<h1>Automations</h1><p class="lede">Every routine worth automating, so it happens without willpower. Tick each one off once it is set up. ${d} of ${n} done.</p>
+    main.innerHTML = `<h1>Automations</h1><p class="note" style="margin:0 0 8px">${d} of ${n} set up</p>
       <div class="bar" style="margin:0 0 16px;max-width:420px"><i style="width:${n ? d / n * 100 : 0}%;background:var(--green)"></i></div>
       ${AUTO.map(([g, xs]) => `<h2>${g}</h2><div class="card ckl">${xs.map(([t, h]) => `<label class="li${C['auto:' + t] ? ' done' : ''}"><input type="checkbox" data-k="auto:${esc(t)}"${C['auto:' + t] ? ' checked' : ''}><span class="t"><b>${esc(t)}</b><span class="how">${esc(h)}</span></span></label>`).join('')}</div>`).join('')}`;
     on('change', e => { const k = e.target.dataset.k; if (!k) return; const C2 = S('checks', {}); if (e.target.checked) C2[k] = Date.now(); else delete C2[k]; W('checks', C2); draw(); });
@@ -621,7 +623,7 @@ window.Personal = (function () {
   ];
   function dSec() {
     const C = S('checks', {});
-    main.innerHTML = `<h1>Passwords & security</h1><p class="lede">This app deliberately does not store passwords. A password manager needs audited, end-to-end encryption and years of security testing; anything less would put your accounts at risk. Use a proven one, and the steps below protect almost everyone from almost every attack.</p>
+    main.innerHTML = `<h1>Passwords & security</h1><p class="note" style="margin:0 0 12px">Passwords are not stored in this app. Use an audited password manager.</p>
       <div class="links"><a class="ic gold" href="https://bitwarden.com/download/" target="_blank" rel="noopener">Get Bitwarden (free) ↗</a><a class="ic" href="https://1password.com/downloads/" target="_blank" rel="noopener">1Password ↗</a><a class="ic" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned ↗</a></div>
       <div class="card ckl" style="margin-top:12px">${SEC.map(([t, h]) => `<label class="li${C['sec:' + t] ? ' done' : ''}"><input type="checkbox" data-k="sec:${esc(t)}"${C['sec:' + t] ? ' checked' : ''}><span class="t"><b>${esc(t)}</b><span class="how">${esc(h)}</span></span></label>`).join('')}</div>`;
     on('change', e => { const k = e.target.dataset.k; if (!k) return; const C2 = S('checks', {}); if (e.target.checked) C2[k] = Date.now(); else delete C2[k]; W('checks', C2); draw(); });
@@ -632,24 +634,24 @@ window.Personal = (function () {
   function dAccount() {
     const P = S('profile', {}), ac = KStore.account, user = ac.user(), conf = ac.configured(), st = ac.status(), ls = ac.lastSync();
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-    main.innerHTML = `<h1>Account & app</h1><p class="lede">Your information is saved on this device as you type. Sign in to keep it in sync across your phone and computers, or download a backup file.</p>
+    main.innerHTML = `<h1>Account & app</h1>
       <h2>About you</h2>
       <div class="card"><div class="pform" id="prof">${PF.map(([k, l, t, ac2]) => `<div class="${k === 'address' || k === 'medical' ? 'full' : ''}"><label>${l}</label><input class="in" data-p="${k}" type="${t}" autocomplete="${ac2}" value="${esc(P[k] || (k === 'tz' ? Intl.DateTimeFormat().resolvedOptions().timeZone : ''))}"></div>`).join('')}
         <div class="full"><label>Goals and what matters to you</label><textarea class="ta" data-p="about" rows="4">${esc(P.about || '')}</textarea></div></div>
-        <p class="note" id="pst" style="margin:8px 0 0">Saved on this device${user ? ' and synced to your account' : ''}. Never share card numbers, ID numbers or passwords here.</p></div>
+        <p class="note" id="pst" style="margin:8px 0 0">Saved on this device${user ? ' and synced to your account' : ''}. Do not store card numbers, ID numbers or passwords.</p></div>
       <h2>Sign in and sync</h2>
       <div class="card">
         ${user ? `<div class="okbox" style="margin-top:0">Signed in as <b>${esc(user.email)}</b>. ${st === 'syncing' ? 'Syncing…' : st === 'error' ? 'The last sync failed; it will retry.' : ls ? 'Last synced ' + new Date(ls).toLocaleString() + '.' : ''}</div><div class="btns"><button class="btn" data-act="sync">Sync now</button><button class="btn g" data-act="out">Sign out</button></div>`
-        : conf ? `<p style="margin:0 0 10px">Enter your email and we will send you a sign-in link. No password needed; the first time makes your account.</p><div class="qa" style="margin:0"><input class="in" id="em" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(P.email || '')}"><button class="btn" data-act="in">Send sign-in link</button></div><p class="note" id="inmsg"></p>`
-        : `<p style="margin:0 0 8px">Accounts are not switched on for this copy of the site yet. It takes about five minutes and is free: create a Supabase project, run the setup script, and paste its address and public key below (the steps are in the README). Until then, everything is saved on this device and you can move it with a backup file.</p>
+        : conf ? `<p class="note" style="margin:0 0 10px">A sign-in link is emailed to you; no password. The first sign-in creates the account.</p><div class="qa" style="margin:0"><input class="in" id="em" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(P.email || '')}"><button class="btn" data-act="in">Send sign-in link</button></div><p class="note" id="inmsg"></p>`
+        : `<p class="note" style="margin:0 0 8px">Accounts are not set up for this copy of the site. Create a free Supabase project, run the setup script and paste its URL and public key here (steps in the README). Until then, data stays on this device; move it with a backup file.</p>
            <div class="pform"><div><label>Supabase project URL</label><input class="in" id="sbu" placeholder="https://xxxx.supabase.co"></div><div><label>Anon public key</label><input class="in" id="sbk" placeholder="eyJ…"></div></div><div class="btns"><button class="ic" data-act="cfg">Save and switch on accounts</button><a class="ic" href="https://github.com/seanhoff561/knowledge#accounts-and-sync" target="_blank" rel="noopener">Setup steps ↗</a></div>`}
       </div>
       <h2>Backup</h2>
-      <div class="card"><p style="margin:0 0 8px;font-size:14.5px">One file with everything: profile, people, lists, notes, calendar, alarms, flashcards, tracking and your belief and action numbers.</p>
+      <div class="card"><p class="note" style="margin:0 0 8px">Everything in one file: profile, people, lists, notes, calendar, alarms, flashcards, tracking and your estimates.</p>
         <div class="btns" style="margin-top:0"><button class="btn" data-act="exp">Download a backup</button><label class="btn g" style="cursor:pointer">Restore from a file<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
-        <p class="note" style="margin-top:8px">Restoring merges: for each item, the newer copy wins, so nothing you changed recently is lost.</p></div>
+        <p class="note" style="margin-top:8px">Restoring keeps the newer copy of each item.</p></div>
       <h2>Get the app</h2>
-      <div class="card">${standalone ? '<div class="okbox" style="margin-top:0">You are using the installed app.</div>' : `<p style="margin:0 0 10px;font-size:14.5px">Free on Android, iPhone and iPad, Windows and Mac. It installs straight from this page (no app store), opens in its own window, works offline and updates itself.</p>${installEvt ? '<div class="btns" style="margin:0 0 12px"><button class="btn" data-act="install">Install now</button></div>' : ''}`}
+      <div class="card">${standalone ? '<div class="okbox" style="margin-top:0">You are using the installed app.</div>' : `<p class="note" style="margin:0 0 10px">Free on Android, iPhone, Windows and Mac. Installs from this page, works offline, updates itself.</p>${installEvt ? '<div class="btns" style="margin:0 0 12px"><button class="btn" data-act="install">Install now</button></div>' : ''}`}
         <div class="inst">
           <div class="card"><h4>Android</h4><ol><li>Open this page in Chrome.</li><li>Tap ⋮ (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol></div>
           <div class="card"><h4>iPhone and iPad</h4><ol><li>Open this page in Safari${ios ? '' : ' on the device'}.</li><li>Tap the Share button.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
@@ -658,9 +660,9 @@ window.Personal = (function () {
         </div>
         <p class="note" style="margin-top:10px">Address: <a class="lk" href="https://seanhoff561.github.io/knowledge/">seanhoff561.github.io/knowledge</a></p></div>
       <h2>Reminders</h2>
-      <div class="card"><div class="btns" style="margin-top:0">${notifBtn()}</div><p class="note" style="margin-top:8px">Pop-ups work while the app or tab is open. For reminders that must reach you anyway, use "Add to my calendar" in the Calendar and Alarms tabs.</p></div>
+      <div class="card"><div class="btns" style="margin-top:0">${notifBtn()}</div><p class="note" style="margin-top:8px">Pop-ups work while the app is open. For alerts on a locked phone, use the .ics export in Calendar and Alarms.</p></div>
       <h2>Start over</h2>
-      <div class="card"><p class="note" style="margin:0 0 8px">Removes everything this app saved on this device. Your account copy, if you have one, stays until you sign in again.</p><button class="ic" data-act="wipe">Clear this device</button></div>`;
+      <div class="card"><p class="note" style="margin:0 0 8px">Removes everything saved on this device. An account copy stays.</p><button class="ic" data-act="wipe">Clear this device</button></div>`;
     let deb = 0;
     on('input', e => { const k = e.target.dataset.p; if (!k) return; clearTimeout(deb); deb = setTimeout(() => { const P2 = S('profile', {}); main.querySelectorAll('[data-p]').forEach(i => { P2[i.dataset.p] = i.value.trim(); }); W('profile', P2); const s = main.querySelector('#pst'); if (s) s.textContent = 'Saved.'; }, 400); });
     on('change', e => {
@@ -682,5 +684,74 @@ window.Personal = (function () {
   }
   if (window.KStore) KStore.onChange(w => { if (w === 'status' && tab === 'account' && main && el && el.contains(main) && document.getElementById('v-personal').classList.contains('on')) dAccount(); });
 
-  return {render};
+  /* ---------- Recommended ---------- */
+  function recs() {
+    const R = Object.assign({done: {}, no: {}}, S('recs', {})), C = S('checks', {}), K = A(), out = [];
+    const off = id => R.done[id] || R.no[id];
+    const due = cardsDue().length; if (due) out.push({k: 'Today', t: `Review ${due} flashcard${due === 1 ? '' : 's'}`, href: '#personal/cards'});
+    const ib = S('inbox', []).length; if (ib) out.push({k: 'Today', t: `Sort ${ib} inbox item${ib === 1 ? '' : 's'}`, href: '#personal/inbox'});
+    const bad = K.inconsistencies ? K.inconsistencies().length : 0; if (bad) out.push({k: 'Your numbers', t: `Resolve ${bad} contradiction${bad === 1 ? '' : 's'} in your estimates`, href: '#personal/mind'});
+    SEC.filter(([t]) => !C['sec:' + t] && !off('sec:' + t)).slice(0, 2).forEach(([t, h]) => out.push({id: 'sec:' + t, check: 1, k: 'Security', t, d: h, href: '#personal/security'}));
+    AUTO.flatMap(([g, xs]) => xs.map(([t, h]) => [g, t, h])).filter(([, t]) => !C['auto:' + t] && !off('auto:' + t)).slice(0, 2).forEach(([g, t, h]) => out.push({id: 'auto:' + t, check: 1, k: 'Automate · ' + g, t, d: h, href: '#personal/auto'}));
+    if (window.News) { const m = News.months()[0]; if (m && !off('news:' + m.month)) out.push({id: 'news:' + m.month, k: 'Read', t: News.mlabel(m.month) + ': ' + m.headline, href: '#news/' + m.month}); }
+    if (K.ORD) {
+      const seen = new Set();
+      // habits from the site's schedule first (daily, weekly, monthly, yearly, automation), then any action
+      const Sd = (K.D && K.D.schedule) || {}, sched = new Set();
+      (Sd.daily || []).forEach(r => (r[3] || []).forEach(id => sched.add(id)));
+      ['weekly', 'monthly', 'yearly', 'automate'].forEach(k => (Sd[k] || []).forEach(r => (r[2] || []).forEach(id => sched.add(id))));
+      K.ORD.a.filter(id => K.B[id]).sort((a, b) => (sched.has(b) - sched.has(a)) || K.B[b].p - K.B[a].p).forEach(id => {
+        const b = K.B[id]; if (off('a:' + id) || seen.has(b.c) || seen.size >= 8) return;
+        seen.add(b.c); out.push({id: 'a:' + id, k: K.CAT[b.c].n + ' · ' + K.fmt(b.p) + ' likely to help', t: b.t, href: '#' + id});
+      });
+      if (K.rated('b').length < 20 && !off('rate-b')) out.push({id: 'rate-b', k: 'Calibrate', t: 'Give your own numbers for 10 beliefs', href: '#yours'});
+    }
+    return out;
+  }
+  const recRow = (r, short) => `<div class="li"><span class="t"><a href="${r.href}">${esc(r.t)}</a><small>${esc(r.k)}${r.d && !short ? ' · ' + esc(r.d) : ''}</small></span>${r.id ? `<button class="ic" data-rec="done" data-id="${esc(r.id)}">${r.check ? 'Done' : r.id.startsWith('a:') ? 'Doing it' : 'Done'}</button><button class="x-btn" data-rec="no" data-id="${esc(r.id)}" title="Not for me" aria-label="Dismiss">×</button>` : ''}</div>`;
+  function markRec(id, how) {
+    if (how === 'done' && (id.startsWith('sec:') || id.startsWith('auto:'))) { const C = S('checks', {}); C[id] = Date.now(); W('checks', C); return; }
+    const R = Object.assign({done: {}, no: {}}, S('recs', {})); R[how][id] = Date.now(); W('recs', R);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-rec]'); if (!b || !main || !main.contains(b)) return;
+    markRec(b.dataset.id, b.dataset.rec); draw();
+  });
+  function dRecs() {
+    const all = recs(), R = Object.assign({done: {}, no: {}}, S('recs', {})), K = A();
+    const doing = Object.keys(R.done).filter(id => id.startsWith('a:') && K.B && K.B[id.slice(2)]);
+    main.innerHTML = `<h1>Recommended</h1>
+      ${all.map(r => recRow(r)).join('') || '<div class="empty">Nothing pending.</div>'}
+      ${doing.length ? `<h2>Doing · ${doing.length}</h2>${doing.map(id => `<div class="li"><span class="t"><a href="#${id.slice(2)}">${esc(K.B[id.slice(2)].t)}</a></span><button class="x-btn" data-undo="${esc(id)}" aria-label="Remove">×</button></div>`).join('')}` : ''}
+      ${Object.keys(R.no).length ? `<div class="btns"><button class="ic" data-act="reset">Show the ${Object.keys(R.no).length} dismissed again</button></div>` : ''}`;
+    on('click', e => {
+      const u = e.target.closest('[data-undo]'); if (u) { const R2 = Object.assign({done: {}, no: {}}, S('recs', {})); delete R2.done[u.dataset.undo]; W('recs', R2); draw(); }
+      if (act(e, 'reset')) { const R2 = Object.assign({done: {}, no: {}}, S('recs', {})); R2.no = {}; W('recs', R2); draw(); }
+    });
+  }
+
+  /* ---------- first visit ---------- */
+  function welcome() {
+    if (!window.KStore || KStore.get('welcomed', 0)) return;
+    const K = A(), nb = K.ORD ? K.ORD.b.length : '', na = K.ORD ? K.ORD.a.length : '';
+    const d = document.createElement('div'); d.className = 'alarm-pop wel';
+    d.innerHTML = `<div class="card" role="dialog" aria-label="Welcome">
+      <h2 style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 4px">knowledge</h2>
+      <p class="note" style="margin:0 0 14px;font-size:13.5px">What is known, how likely it is, and what to do about it, with your own day organised alongside.</p>
+      <dl class="wdl">
+        <dt>Personal</dt><dd>Today, calendar, alarms, lists, notes, flashcards, tracking, and what to buy and use.</dd>
+        <dt>Current events</dt><dd>Each month's main stories, judged for truth; charities; AI models.</dd>
+        <dt>Predictions</dt><dd>${nb} beliefs and ${na} actions, each with a probability, evidence and logical links; plus the largest betting markets.</dd>
+        <dt>Markets</dt><dd>Stocks, bonds, currencies, commodities and crypto, with daily to yearly changes.</dd>
+        <dt>People</dt><dd>Influential people and your own contacts.</dd>
+        <dt>Explore</dt><dd>The globe and timeline from the Big Bang to the far future; click a country for its key facts. Graph: 4,500 linked topics.</dd>
+      </dl>
+      <p style="font-size:13.5px;line-height:1.6;margin:14px 0 0;color:var(--ink2)"><b>Daily:</b> Personal → Today. <b>Weekly:</b> give your own numbers in Predictions → Yours. <b>Monthly:</b> read Current events.</p>
+      <p class="note" style="margin:8px 0 0">Saved on this device. Sign in under Personal → Account to sync; install it as an app from the same page.</p>
+      <div class="btns"><a class="btn" href="#personal" data-w="1">Open Personal</a><button class="btn g" data-w="1">Explore</button></div></div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-w]')) { KStore.set('welcomed', Date.now()); d.remove(); } });
+  }
+
+  return {render, welcome};
 })();
