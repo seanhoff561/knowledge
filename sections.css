@@ -303,6 +303,13 @@ table.mt{display:table;width:100%;border-collapse:collapse;font-size:14px;font-v
 .ccard img{display:block;width:100%;border-radius:8px;margin:0 0 8px;max-height:180px;object-fit:cover}
 .ctip{position:absolute;z-index:5;pointer-events:none;background:#1c1c1c;border:1px solid #333;border-radius:8px;padding:6px 10px;max-width:220px}
 .ctip .tt{font-size:13px;color:var(--ink);font-weight:500}.ctip .tm{font-size:12px;color:var(--mut)}
+.ctip.rich{width:270px;max-width:270px;padding:0 0 9px;overflow:hidden}
+.ctip.rich img{display:block;width:100%;height:130px;object-fit:cover;margin-bottom:8px;background:#111}
+.ctip.rich .tt,.ctip.rich .tm,.ctip.rich p,.ctip.rich .tg{padding:0 11px}
+.ctip.rich .tt{padding-top:8px}.ctip.rich img+.tt{padding-top:0}
+.ctip.rich p{margin:6px 0 0;font-size:12px;line-height:1.45;color:#cfcfcf}
+.ctip.rich .tg{margin-top:7px;font-size:11.5px;color:var(--gold,#c9a14a)}
+.ccard .csm{font-size:12.5px;line-height:1.45;color:#cfcfcf}.ccard .csm:empty{display:none}
 @media (max-width:760px){
   .clens{left:8px;top:54px;max-width:calc(100% - 16px)}
   .clens{flex-wrap:nowrap}

@@ -24,7 +24,14 @@ window.Current = (function () {
     loading = Promise.all([j('data/countries.json'), j('data/geo/countries.json'), j('data/lenses.json')]).then(([c, g, l]) => {
       C = c || {c: {}, meta: {}}; LENS = l;
       GEO = g ? g.features : [];
-      GEO.forEach(f => { f.b = d3.geoBounds(f); f.c = d3.geoCentroid(f); f.area = d3.geoArea(f); });
+      GEO.forEach(f => { f.b = d3.geoBounds(f); f.c = d3.geoCentroid(f); f.area = d3.geoArea(f);
+        // zoom to the main landmass (mainland France, not French Guiana too): the largest part, plus any part at least a fifth its size
+        const g = f.geometry;
+        if (g && g.type === 'MultiPolygon' && g.coordinates.length > 1) {
+          const parts = g.coordinates.map(c => ({type: 'Polygon', coordinates: c})).map(p => [p, d3.geoArea(p)]).sort((a, b) => b[1] - a[1]);
+          const main = {type: 'MultiPolygon', coordinates: parts.filter(p => p[1] >= parts[0][1] / 5).map(p => p[0].coordinates)};
+          f.fb = d3.geoBounds(main); f.fc = d3.geoCentroid(main);
+        } });
       GEO.sort((a, b) => b.area - a.area);
       dirty = true; kick(); renderPanel(); renderLenses();
     });
@@ -241,6 +248,13 @@ window.Current = (function () {
     ctx.font = '500 11.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
     const taken = [];
     const free = (x, y, w) => { for (const t of taken) if (Math.abs(t[0] - x) < (t[2] + w) / 2 + 4 && Math.abs(t[1] - y) < 14) return false; taken.push([x, y, w]); return true; };
+    // a label to the right of its marker, or to the left when that side is taken
+    const label = (x, y, t, off, col) => {
+      const w = ctx.measureText(t).width;
+      const lx = free(x + off + w / 2, y, w) ? x + off : free(x - off - w / 2, y, w) ? x - off - w : null;
+      if (lx == null) return;
+      ctx.textAlign = 'left'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(t, lx, y); ctx.fillStyle = col; ctx.fillText(t, lx, y);
+    };
     for (const iso of isos) {
       const P = PLACES.c[iso]; if (!P) continue;
       const own = iso === sel;
@@ -250,19 +264,18 @@ window.Current = (function () {
         const [x, y] = proj(ll);
         ctx.beginPath(); ctx.arc(x, y, c[5] ? 3.6 : 2.6, 0, 7); ctx.fillStyle = c[5] ? '#fff' : '#e8e8e8'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.stroke();
         marks.push({x, y, r: 6, kind: 'city', d: c, iso});
-        const w = ctx.measureText(c[0]).width;
-        if ((own || c[5] || i < 2) && free(x + 6 + w / 2, y, w)) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(c[0], x + 6, y); ctx.fillStyle = '#f2f2f2'; ctx.fillText(c[0], x + 6, y); }
+        if (own || c[5] || i < 2) label(x, y, c[0], 6, '#f2f2f2');
       });
       if (own) (P.sites || []).forEach(s => {
         const ll = [s[1], s[2]]; if (!visibleLL(ll)) return;
         const [x, y] = proj(ll);
         ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#c9a14a'; ctx.fillRect(-3.2, -3.2, 6.4, 6.4); ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.strokeRect(-3.2, -3.2, 6.4, 6.4); ctx.restore();
         marks.push({x, y, r: 7, kind: 'site', d: s, iso});
-        if (k > 3.2) { const w = ctx.measureText(s[0]).width; if (free(x + 7 + w / 2, y, w)) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(s[0], x + 7, y); ctx.fillStyle = '#e8d3a0'; ctx.fillText(s[0], x + 7, y); } }
+        label(x, y, s[0], 7, '#e8d3a0');
       });
       if (own && P.peak) {
         const pk = P.peak, ll = [pk[1], pk[2]];
-        if (visibleLL(ll)) { const [x, y] = proj(ll); ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 4.5, y + 3); ctx.lineTo(x - 4.5, y + 3); ctx.closePath(); ctx.fillStyle = '#d8dde6'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.stroke(); marks.push({x, y, r: 7, kind: 'peak', d: pk, iso}); }
+        if (visibleLL(ll)) { const [x, y] = proj(ll); ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 4.5, y + 3); ctx.lineTo(x - 4.5, y + 3); ctx.closePath(); ctx.fillStyle = '#d8dde6'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.stroke(); marks.push({x, y, r: 7, kind: 'peak', d: pk, iso}); label(x, y + 1, pk[0], 7, '#d8dde6'); }
       }
     }
   }
@@ -290,8 +303,8 @@ window.Current = (function () {
     kick();
   }
   function fitCountry(f) {
-    const [[x0, y0], [x1, y1]] = f.b;
-    const c = f.c;
+    const [[x0, y0], [x1, y1]] = f.fb || f.b;
+    const c = f.fc || f.c;
     let span = Math.max(d3.geoDistance([x0, y0], [x1, y1]), d3.geoDistance([x0, y1], [x1, y0]));
     if (x1 < x0) span = Math.max(span, 1.2);    // crosses the antimeridian
     span = Math.max(span, 0.035);
@@ -336,16 +349,50 @@ window.Current = (function () {
     if (id !== hov) { hov = id; kick(); }
     if (e.pointerType !== 'mouse') return;
     if (h && h.mark && h.mark.kind === 'pin') { tip(e, `<div class="tt">${esc(h.mark.d.n)}</div><div class="tm">Pin</div>`); return; }
-    if (h && h.mark) { const m = h.mark; tip(e, `<div class="tt">${esc(m.d[0])}</div><div class="tm">${m.kind === 'city' ? (m.d[3] ? fmtPop(m.d[3]) + ' people' : 'City') + (m.d[5] ? ' · capital' : '') : m.kind === 'peak' ? 'Highest point · ' + Math.round(m.d[3]).toLocaleString() + ' m' : esc(m.d[6] || '')}</div>`); return; }
+    if (h && h.mark) { markTip(e, h.mark); return; }
     if (h && h.iso && C && C.c[h.iso]) { const c = C.c[h.iso], L = curLens(); const v = L.v ? L.v[h.iso] : null;
       tip(e, `<div class="tt">${esc(c.n)}</div>${L.v ? `<div class="tm">${esc(L.n)}: ${L.id === 'blocs' ? esc(blocsOf(h.iso).map(b => b.n).join(', ') || 'none') : fmtV(L, v)}</div>` : ''}`); }
     else hideTip();
   }
-  const tip = (e, html) => { const t = document.getElementById('ctip'); if (!t) return; t.innerHTML = html; t.hidden = false; const r = root.getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, W - 230) + 'px'; t.style.top = (e.clientY - r.top + 12) + 'px'; };
-  const hideTip = () => { const t = document.getElementById('ctip'); if (t) t.hidden = true; };
+  let tipFor = null;
+  const tip = (e, html, rich) => {
+    const t = document.getElementById('ctip'); if (!t) return;
+    tipFor = rich || null; t.classList.toggle('rich', !!rich); t.innerHTML = html; t.hidden = false;
+    const r = root.getBoundingClientRect(), w = t.offsetWidth, hh = t.offsetHeight;
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    t.style.left = Math.max(8, x + 14 + w > W - 8 ? x - w - 14 : x + 14) + 'px';
+    t.style.top = Math.max(8, y + 12 + hh > r.height - 8 ? y - hh - 12 : y + 12) + 'px';
+  };
+  const hideTip = () => { tipFor = null; const t = document.getElementById('ctip'); if (t) t.hidden = true; };
+  /* a place on the map: what it is, a picture and the start of its article; a click opens it on Grokipedia */
+  const markKind = m => { const d = m.d;
+    return m.kind === 'city' ? (d[5] ? 'Capital · ' : 'City · ') + (d[3] ? fmtPop(d[3]) + ' people' : '')
+      : m.kind === 'peak' ? 'Highest point · ' + Math.round(d[3]).toLocaleString() + ' m'
+      : ({heritage: 'World Heritage Site', building: 'Landmark', mountain: 'Mountain', park: 'Park or reserve', nature: 'Natural wonder', other: 'Historic site'}[d[3]] || 'Landmark') + (d[6] ? ' · ' + d[6] : ''); };
+  const markTitle = m => m.d[4] || m.d[0];
+  const SUM = {};
+  function summary(t) {
+    if (!SUM[t]) SUM[t] = fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_')))
+      .then(r => r.ok ? r.json() : null).then(j => j && j.extract && j.type !== 'disambiguation' ? {x: j.extract, img: j.thumbnail && j.thumbnail.source} : {}).catch(() => ({}));
+    return SUM[t];
+  }
+  const clip = (x, n) => x.length > n ? x.slice(0, n - 3).replace(/\s+\S*$/, '') + '…' : x;
+  function markTip(e, m) {
+    const t = markTitle(m), key = m.kind + ':' + t;
+    const own = m.kind === 'site' && m.d[5] ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(m.d[5])}?width=300` : '';
+    const paint = s => `${own || (s && s.img) ? `<img src="${esc(own || s.img)}" alt="">` : ''}<div class="tt">${esc(m.d[0])}</div><div class="tm">${esc(markKind(m))}</div>${s && s.x ? `<p>${esc(clip(s.x, 220))}</p>` : ''}<div class="tg">Click to read on Grokipedia ↗</div>`;
+    const done = SUM[t] && SUM[t].v;
+    tip(e, paint(done), key);
+    if (!done) summary(t).then(s => { SUM[t].v = s; if (tipFor === key) tip(e, paint(s), key); });
+  }
   function click(e) {
     const h = hit(e);
-    if (h && h.mark) { if (h.mark.kind === 'pin') pinCard(h.mark.d); else markCard(h.mark); return; }
+    if (h && h.mark) {
+      if (h.mark.kind === 'pin') pinCard(h.mark.d);
+      else if (e.pointerType === 'mouse') { hideTip(); window.open(gk(markTitle(h.mark)), '_blank', 'noopener'); }
+      else markCard(h.mark);
+      return;
+    }
     closeCard();
     if (h && h.iso) select(h.iso, true);
     else if (sel) { sel = null; renderPanel(); renderLegend(); kick(); }
@@ -361,11 +408,12 @@ window.Current = (function () {
     const c = document.getElementById('ccard'); if (!c) return;
     const d = m.d;
     const img = m.kind === 'site' && d[5] ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(d[5])}?width=480" alt="" loading="lazy">` : '';
-    const title = m.kind === 'city' ? d[4] : m.kind === 'site' ? d[4] : d[4];
+    const title = markTitle(m);
     c.innerHTML = `<button class="ib" data-cc="x" aria-label="Close">×</button>${img}<div class="pn">${esc(d[0])}</div>
-      <p>${m.kind === 'city' ? `${d[5] ? 'Capital · ' : ''}${d[3] ? fmtPop(d[3]) + ' people' : ''}` : m.kind === 'peak' ? `Highest point of ${esc((C.c[m.iso] || {}).n || '')} · ${Math.round(d[3]).toLocaleString()} m` : esc(d[6] || '')}</p>
-      <div class="plinks">${title ? `<a class="xgk" href="${gk(title)}" target="_blank" rel="noopener">Grokipedia ↗</a>` : ''}<a class="glk" href="https://www.google.com/maps/search/?api=1&query=${d[2]},${d[1]}" target="_blank" rel="noopener">Google Maps ↗</a><button class="ic" data-cfly="${d[1]},${d[2]}">Zoom in</button></div>`;
+      <p>${esc(markKind(m))}</p><p class="csm"></p>
+      <div class="plinks"><a class="xgk" href="${gk(title)}" target="_blank" rel="noopener">Grokipedia ↗</a><a class="glk" href="https://www.google.com/maps/search/?api=1&query=${d[2]},${d[1]}" target="_blank" rel="noopener">Google Maps ↗</a><button class="ic" data-cfly="${d[1]},${d[2]}">Zoom in</button></div>`;
     c.hidden = false;
+    summary(title).then(sm => { const p = c.querySelector('.csm'); if (p && sm.x) p.textContent = clip(sm.x, 260); });
   }
   const closeCard = () => { const c = document.getElementById('ccard'); if (c) c.hidden = true; };
   const fmtPop = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' billion' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + ' million' : n >= 1e3 ? Math.round(n / 1e3) + ' thousand' : String(Math.round(n));
