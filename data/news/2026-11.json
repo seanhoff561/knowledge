@@ -1,0 +1,1113 @@
+{
+ "month": "2026-11",
+ "importance": 60,
+ "headline": "An AI-assisted, machine-checked proof of the Riemann hypothesis and a record AI-company IPO arrived in the same month as a Democratic wave in the US midterms, a stalemated US–Iran war and the second-largest Ebola outbreak on record.",
+ "summary": "November 2026 was dominated by four threads. In the US, Democrats won both chambers of Congress by wide margins on 3 November. The US–Iran war that began in February stayed in a costly standoff: the US blockade continued, oil fell back from wartime highs but stayed far above pre-war prices, and the energy shock kept pushing central banks to raise rates and France into a technical recession. In health, the Bundibugyo Ebola epidemic in DR Congo passed 12,000 confirmed cases with no licensed vaccine, and the US formally lost its measles elimination status. In AI, Anthropic raised more money than any company had in an IPO, and a proof of the Riemann hypothesis produced with its Claude models was confirmed by Lean's machine checkers, the strongest sign yet that AI can contribute to frontier mathematics, though no human yet understands the proof. Elsewhere, the ICJ found Myanmar responsible for genocide against the Rohingya, Israel's president asked Gadi Eisenkot rather than Netanyahu to form a government, Ukraine damaged the Kerch Bridge while peace talks stalled, COP31 collapsed without fossil-fuel language, Spain's right-wing parties won a majority on 29 November, and Paraguay's president was removed after a bank collapse. Note: this file was drafted with Claude, an Anthropic model; the two Anthropic-related stories rely on primary filings and independent outlets, and readers should weigh that interest.",
+ "stories": [
+  {
+   "id": "n-2026-11-riemann-proof",
+   "area": "science",
+   "t": "The Lean proof of the Riemann hypothesis released by Levent Alpöge with Anthropic's Claude on 20 November 2026 is correct.",
+   "d": "Alpöge, a mathematician at Anthropic, released a short write-up and a Lean 4 library of about 17 million lines that claims to prove the Riemann hypothesis and its generalisation for Dirichlet L-functions. On 21 November the Lean FRO and the Mathlib Initiative said they had checked that the theorem matches Mathlib's vetted statement of the hypothesis and that the proof passes Lean's kernel and several independent checkers; MIT's Andrew Sutherland compiled it independently. On 4 December the Clay Mathematics Institute called it a moment of enormous historic significance but said reaching human understanding will be arduous and its prize process will not be hurried.",
+   "impact": 75,
+   "p": 92,
+   "support": "Covered by Scientific American, Nature's news section and many technology outlets within two days; named mathematicians including Andrew Sutherland, Hector Pasten and Carlo Pagano reacted positively. Kalshi's market on the hypothesis being resolved before 2027 was reported at about 84 percent in search snippets we could not open.",
+   "credence": "The confirmation comes from the developers of Lean and Mathlib and from independent checkers, the most reliable verification mathematics has. The author works for Anthropic, which has a commercial interest, and this summary was drafted with Claude; the formal check does not depend on either.",
+   "evidence": "Strongest: the joint Lean FRO and Mathlib statement of 21 November and independent recompilation. Missing: peer review, a human-readable proof, and the Clay Institute's acceptance, which by its rules takes at least two years.",
+   "for": [
+    "A proof accepted by Lean's kernel and several independently written checkers is far less likely to contain a hidden error than a refereed paper.",
+    "The checkers compared the proved theorem against Mathlib's existing, expert-vetted definition, which addresses the usual weak point of formal proofs: proving the wrong statement.",
+    "Outside experts reproduced the check within a day, and none has reported a flaw in the two weeks since."
+   ],
+   "against": [
+    "No human, reportedly including Alpöge, yet understands the argument, so the mathematical community has not done its usual review.",
+    "Formal proofs can still fail through a bug in the checking chain or a subtle mismatch in definitions; with 17 million lines, no person can audit it directly.",
+    "A separate claimed proof released the same day by another author was found to have gaps, a reminder that claims about this problem are often wrong; treating the two as one would be a mistake in either direction."
+   ],
+   "src": [
+    [
+     "Lean FRO and Mathlib Initiative, joint statement, 21 Nov 2026",
+     "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+    ],
+    [
+     "Scientific American, Anthropic mathematician claims to prove Riemann hypothesis, 20 Nov 2026",
+     "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/"
+    ],
+    [
+     "Clay Mathematics Institute, Millennium Prize Problems update, 4 Dec 2026",
+     "https://www.claymath.org/news/millennium-prize-problems-update/"
+    ],
+    [
+     "Interesting Engineering, report on the Lean library, 20 Nov 2026",
+     "https://interestingengineering.com/ai-robotics/anthropic-167-year-old-riemann-hypothesis-claude"
+    ]
+   ],
+   "b": [
+    "f-agi35",
+    "r-science",
+    "a-ai"
+   ],
+   "g": "Riemann_hypothesis"
+  },
+  {
+   "id": "n-2026-11-iran-war-standoff",
+   "area": "conflict",
+   "t": "The US–Iran war remained unresolved through November 2026: the US naval blockade of Iran continued and no formal ceasefire or deal was reached.",
+   "d": "The war began on 28 February 2026 with US and Israeli strikes on Iran; a spring ceasefire and a June memorandum collapsed in July and the US blockade resumed. In November US jets struck Iranian sites on Qeshm Island on 2 and 17 November, Iranian drones targeted US sites in Bahrain on 13, 15 and 17 November, and on 26 November US aircraft disabled the Palau-flagged tanker Pacific Archer, which CENTCOM called the 15th vessel disabled since the blockade began. Iran's Houthi allies hit Saudi Arabia's Ras Tanura refinery and Riyadh's financial district. Inside Iran the rial passed 3 million to the dollar on 29 November, October inflation was 88.7 percent, and rolling power cuts began.",
+   "impact": 80,
+   "p": 97,
+   "support": "Reported daily by AP, Reuters, Al Jazeera, The National and Stars and Stripes. On 6 December Polymarket traders, who treat the current lull as an informal ceasefire, gave it 30 percent of lasting through 31 December.",
+   "credence": "US Central Command and Bahrain's government statements, Iranian state media and IRGC claims, and wire reporting. IRGC and Houthi claims of damage are often exaggerated; US claims of full interceptions are also self-interested.",
+   "evidence": "Strongest: CENTCOM's statement on the Pacific Archer and market exchange-rate data for the rial. Missing: independent casualty figures and the content of the Qatari and Pakistani mediation, which Iran says is still passing messages.",
+   "for": [
+    "Both sides' own statements confirm continued strikes and the blockade, so the core claim does not rest on one camp.",
+    "Iran's currency collapse and power rationing show the blockade is biting, which explains why no settlement has been reached on Iran's side without concessions."
+   ],
+   "against": [
+    "The exchanges in November were low to mid level after a two-month lull, so calling it an active war can overstate the fighting; markets treat it as a fragile informal truce.",
+    "Mediation continues, and a deal could be announced quickly, as happened in April and June."
+   ],
+   "src": [
+    [
+     "Al Jazeera and AP, US disables ship trying to breach Iran blockade, 27 Nov 2026",
+     "https://www.aljazeera.com/news/2026/11/27/us-military-says-it-disabled-merchant-ship-trying-to-breach-iran-blockade"
+    ],
+    [
+     "The National, US jets strike IRGC site on Qeshm Island, 17 Nov 2026",
+     "https://www.thenationalnews.com/news/us/2026/11/17/us-jets-strike-irgc-missile-launch-site-on-irans-qeshm-island-in-self-defence/"
+    ],
+    [
+     "Hurriyet Daily News and AP, lull ends with Iranian strikes on US targets in Bahrain, 18 Nov 2026",
+     "https://www.hurriyetdailynews.com/two-month-lull-ends-with-iran-strikes-on-us-targets-in-bahrain-229556"
+    ],
+    [
+     "NBC News, Houthis attack Ras Tanura refinery, 25 Nov 2026",
+     "https://www.nbcnews.com/world/saudi-arabia/yemen-houthi-rebels-attack-saudi-arabia-largest-oil-refinery-rcna611319"
+    ],
+    [
+     "Al Jazeera, Iran's currency passes 3 million rials to the dollar, 29 Nov 2026",
+     "https://www.aljazeera.com/economy/2026/11/29/irans-currency-hits-new-grim-milestone-of-3-million-rials-to-the-dollar"
+    ],
+    [
+     "ABC News, how the US-Iran ceasefire memorandum broke down, 9 Jul 2026",
+     "https://abcnews.com/Politics/us-iran-ceasefire-mou-broke-timeline/story?id=134622392"
+    ],
+    [
+     "Polymarket, US-Iran effective ceasefire market, read 6 Dec 2026",
+     "https://polymarket.com/event/us-iran-effective-ceasefire-continues-throughptptpt-20261130"
+    ]
+   ],
+   "b": [
+    "h-war",
+    "f-nuclear",
+    "p-power"
+   ],
+   "g": "Strait_of_Hormuz"
+  },
+  {
+   "id": "n-2026-11-supertanker-claim",
+   "area": "conflict",
+   "t": "A supertanker carrying about two million barrels of oil sank in the Strait of Hormuz on 15 November 2026 after hitting a mine.",
+   "d": "Iran's Revolutionary Guard announced the sinking on 15 November without naming the ship, its flag or its owner. The UK Maritime Trade Operations centre reported only that a crew was safe and damage was unknown. The IRGC made further mine claims on 8, 27, 29 and 30 November; on 21 November UKMTO reported two tankers near Khasab, Oman, hit by unidentified projectiles, while the US says it has cleared the main routes of mines.",
+   "impact": 25,
+   "p": 15,
+   "support": "Reported by AFP and Iranian state media as an IRGC claim and repeated widely on social media; we found no confirmation from UKMTO, the US Navy, ship trackers or marine insurers.",
+   "credence": "A single source that is a party to the war and has a clear interest in deterring shipping through the strait.",
+   "evidence": "Strongest for: confirmed attacks on other tankers in the same waters. Missing: any ship name, satellite image or report of an oil slick, which a sinking of this size would almost certainly produce.",
+   "for": [
+    "Mines and projectile strikes on tankers in the area are confirmed on other days, so a serious mine strike is plausible.",
+    "Some ships run the blockade with transponders off, which could delay identification."
+   ],
+   "against": [
+    "Double-hulled supertankers are very hard to sink with a single mine; damaged tankers usually stay afloat.",
+    "Two million barrels spilled in the strait would make a slick visible from space and trigger environmental alerts; none was reported.",
+    "Believing it because the IRGC said it is an appeal to an interested authority; the absence of any naming after three weeks is strong evidence against."
+   ],
+   "src": [
+    [
+     "Arab News and AFP, Iran says supertanker with 2 million barrels sank, 15 Nov 2026",
+     "https://www.arabnews.com/middle-east/iran-says-supertanker-with-2-million-barrels-of-oil-sank-in-gulf-3012053"
+    ],
+    [
+     "Al Jazeera, tankers hit in Strait of Hormuz, 21 Nov 2026",
+     "https://www.aljazeera.com/news/2026/11/21/tankers-hit-in-strait-of-hormuz-as-iran-tightens-grip-on-shipping"
+    ]
+   ],
+   "b": [
+    "a-pct-others",
+    "a-sources"
+   ],
+   "g": "Naval_mine"
+  },
+  {
+   "id": "n-2026-11-oil-and-rates",
+   "area": "economy",
+   "t": "Brent crude fell almost 19 percent in November 2026, its first monthly fall since June, but stayed well above its pre-war price of about $60 to $70.",
+   "d": "The front-month Brent contract settled at $95.66 on 30 November against $117.64 at the end of October, and the next contract ended the month at $90.44. The earlier shock still showed in the data: Australia's central bank raised its cash rate to 4.85 percent on 3 November, its fifth rise of 2026; France's statistics office revised third-quarter GDP to minus 0.2 percent, a technical recession; US consumer prices rose 0.4 percent in October with gasoline 37 percent above a year earlier; and the S&P 500 fell 3.1 percent, its worst November since 2008. A Norse Atlantic airline unit went bankrupt citing fuel costs, and United Fidelity Bank ($5.9 billion in assets) became the largest US bank failure since 2024.",
+   "impact": 55,
+   "p": 95,
+   "support": "Price moves reported by Reuters and Al-Monitor; rate, GDP and inflation figures from the RBA, INSEE and the US Bureau of Labor Statistics; the bank failure from the FDIC.",
+   "credence": "Mostly primary data: exchange settlement prices, central-bank and statistics-office releases. Interpretation of why prices fell (hopes for diplomacy, demand destruction, the IEA's expected return to surplus) comes from analysts.",
+   "evidence": "Strongest: official releases and settlement prices. Missing: the exact percentage depends on contract rolls, and the US annual inflation rate for October cannot be computed because October 2025 data were never collected during the 2025 shutdown.",
+   "for": [
+    "Several outlets report the same settlement prices and the same monthly decline.",
+    "The fall matches the US EIA's November forecast of Brent near $100 at year end and the IEA's expectation of a surplus in late 2026."
+   ],
+   "against": [
+    "Part of the measured fall reflects rolling from one futures contract to another rather than a like-for-like drop.",
+    "One month says little about the trend: a new incident in the strait could reverse the move within days.",
+    "France's recession call rests on an unrounded second-quarter figure; the headline second-quarter number was zero."
+   ],
+   "src": [
+    [
+     "Reuters via Yahoo Finance, oil heads for first monthly loss since June, 30 Nov 2026",
+     "https://finance.yahoo.com/markets/commodities/articles/oil-heads-first-monthly-loss-041909534.html"
+    ],
+    [
+     "Al-Monitor, oil market update, 2 Dec 2026",
+     "https://www.al-monitor.com/originals/2026/12/oil-breaches-96-hormuz-tensions-unsettle-markets-despite-supply-gains"
+    ],
+    [
+     "Reserve Bank of Australia, monetary policy decision, 3 Nov 2026",
+     "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+    ],
+    [
+     "Al Jazeera, France slips into recession, 29 Nov 2026",
+     "https://aljazeera.com/news/2026/11/29/france-slips-into-recession-what-next-for-ailing-economy-as-elections-loom"
+    ],
+    [
+     "US Bureau of Labor Statistics, CPI for October 2026, 10 Nov 2026",
+     "https://www.bls.gov/news.release/archives/cpi_11102026.htm"
+    ],
+    [
+     "FDIC, United Fidelity Bank closed, 27 Nov 2026",
+     "https://content.govdelivery.com/accounts/USFDIC/bulletins/4345523"
+    ],
+    [
+     "24/7 Wall St, S&P 500 worst November since 2008, 1 Dec 2026",
+     "https://247wallst.com/investing/2026/12/01/its-official-the-sp-500-just-had-its-worst-november-since-2008/"
+    ]
+   ],
+   "b": [
+    "x-inflation",
+    "x-cb",
+    "a-emergency",
+    "a-index"
+   ],
+   "g": "Brent_Crude"
+  },
+  {
+   "id": "n-2026-11-us-midterms",
+   "area": "politics",
+   "t": "Democrats won control of both chambers of the US Congress in the 3 November 2026 midterm elections.",
+   "d": "Democrats flipped at least 44 House seats to hold at least 258, their largest majority since 1992 (AP count of 23 November, with four races still open), and flipped nine Senate seats for a 56 to 44 majority, the most Senate flips in about 70 years. Upsets included the Kansas, Mississippi and Alaska Senate races and the Texas governorship. Unofficial tallies put the national House vote at roughly 56 to 42 percent. A House attempt to impeach Defense Secretary Pete Hegseth was shelved 211 to 204 on 10 November; the new Congress takes office in January.",
+   "impact": 70,
+   "p": 99,
+   "support": "Called by AP, NBC, CNN and other networks and conceded by losing candidates including Greg Abbott and Cindy Hyde-Smith. On election day prediction markets gave Democrats about 94 to 95 percent for the House (Kalshi, Polymarket) and about 77 percent for the Senate.",
+   "credence": "AP race calls and official counts, which are highly reliable; certification is still pending in some states. The popular-vote figure comes from unofficial aggregators.",
+   "evidence": "Strongest: AP seat tallies of 18 and 23 November and concessions. Missing: certified results, national turnout and four undecided House seats, none of which can change control.",
+   "for": [
+    "Multiple independent race calls plus concessions from the losing side leave almost no room for reversal.",
+    "A wave of this size fits the long pattern of the president's party losing midterms, amplified by high fuel prices."
+   ],
+   "against": [
+    "Some close races, such as Mississippi's Senate seat decided by about half a point, could see recounts, though not enough to change control.",
+    "Reading the result as a mandate for any single policy is weak inference: swings against the president's party are the norm in midterms."
+   ],
+   "src": [
+    [
+     "AP via ABC30, Democrats clinch House majority of at least 258 seats, 23 Nov 2026",
+     "https://abc30.com/story/democrats-clinch-historic-house-majority-least-258-seats-largest-1992/20070002/"
+    ],
+    [
+     "AP via WTOC, Democrats flipped 9 US Senate seats, 18 Nov 2026",
+     "https://www.wtoc.com/2026/11/18/democrats-flipped-9-us-senate-seats-midterms-most-almost-70-years/"
+    ],
+    [
+     "Al Jazeera, Democratic Party gains US House majority, 4 Nov 2026",
+     "https://www.aljazeera.com/news/2026/11/4/democratic-party-gains-us-house-majority-in-2026-midterm-elections"
+    ],
+    [
+     "NBC News, Adam Hamilton wins Kansas Senate race, 3 Nov 2026",
+     "https://www.nbcnews.com/politics/2026-election/adam-hamilton-kansas-senate-democrat-winner-upset-roger-marshall-rcna603310"
+    ],
+    [
+     "Stars and Stripes, House shelves Hegseth impeachment 211-204, 10 Nov 2026",
+     "https://www.stripes.com/theaters/us/2026-11-10/house-vote-hegseth-impeachment-massie-23427346.html"
+    ]
+   ],
+   "b": [
+    "p-polar",
+    "a-vote",
+    "p-democracy"
+   ],
+   "g": "2026_United_States_elections"
+  },
+  {
+   "id": "n-2026-11-ebola-drc",
+   "area": "health",
+   "t": "The Bundibugyo Ebola epidemic in DR Congo passed 12,000 confirmed cases and 5,900 deaths in November 2026, the second-largest Ebola outbreak on record, and was not slowing.",
+   "d": "The outbreak was declared in May 2026 and WHO made it a public health emergency of international concern that month. Confirmed cases rose from 11,042 with 5,387 deaths on 11 November to 12,021 with 5,904 deaths on 26 November and 12,484 with 6,162 deaths on 2 December, roughly 450 to 520 new confirmed cases a week, in 8 of 26 provinces. No vaccine or treatment is licensed for the Bundibugyo species; a vaccine trial began in Bunia on 23 October. Uganda's 20-case outbreak is over and Kenya discharged its last of nine patients on 11 November.",
+   "impact": 70,
+   "p": 93,
+   "support": "Case counts from the DRC health ministry are reported by Al Jazeera, Anadolu, WHO and the European CDC, which all agree closely.",
+   "credence": "Official government and WHO figures. Confirmed counts understate the true size, because testing is limited in conflict-hit eastern Congo.",
+   "evidence": "Strongest: ECDC's tally updated 4 December and WHO outbreak reports. Missing: a WHO update for November, and the 'not slowing' judgment is our arithmetic on weekly totals; WHO said in September that the first provinces had passed their peaks while new areas were affected.",
+   "for": [
+    "Weekly confirmed cases stayed roughly constant through November rather than falling, and WHO's 11 November briefing reported no evidence of improvement.",
+    "Without a licensed vaccine, the tools that ended recent Zaire-species outbreaks are not available."
+   ],
+   "against": [
+    "The comparison with West Africa in 2014 to 2016 (about 28,600 cases and 11,300 deaths) mixes confirmed with suspected and probable cases, so rankings are approximate.",
+    "Weekly cases are down from about 660 in mid-September, so the epidemic may be plateauing rather than growing.",
+    "Ebola spreads through close contact and has never become a global pandemic; spread outside the region has been limited to a few imported cases."
+   ],
+   "src": [
+    [
+     "Al Jazeera, Ebola cases in DR Congo pass 11,000, 11 Nov 2026",
+     "https://www.aljazeera.com/news/2026/11/11/ebola-cases-in-dr-congo-pass-11000-with-5387-deaths"
+    ],
+    [
+     "Anadolu Agency, Ebola cases cross 12,000 in DR Congo, 26 Nov 2026",
+     "https://aa.com.tr/en/health/ebola-cases-cross-12-000-in-dr-congo/4138366"
+    ],
+    [
+     "ECDC, Ebola outbreak in DR Congo and Uganda, updated 4 Dec 2026",
+     "https://www.ecdc.europa.eu/en/ebola-outbreak-democratic-republic-congo-and-uganda"
+    ],
+    [
+     "WHO, Disease Outbreak News DON622, 23 Oct 2026",
+     "https://who.int/emergencies/disease-outbreak-news/item/2026-DON622"
+    ],
+    [
+     "Al Jazeera, Kenya discharges last Ebola patient, 11 Nov 2026",
+     "https://aljazeera.com/news/2026/11/11/kenya-discharges-last-ebola-patient"
+    ]
+   ],
+   "b": [
+    "f-pandemic",
+    "a-vax",
+    "a-p-lifesavers"
+   ],
+   "g": "Ebola"
+  },
+  {
+   "id": "n-2026-11-us-measles",
+   "area": "health",
+   "t": "The United States lost its measles elimination status on 17 November 2026, after one strain spread continuously for at least 12 months.",
+   "d": "The Pan American Health Organization's director accepted an expert panel's finding that measles is again endemic in the US, Mexico and Bolivia; the US had been declared measles-free in 2000. The CDC counted 6,943 confirmed US cases and 12 deaths in 2026 as of 3 December, against 2,289 cases in all of 2025. Kindergarten MMR coverage for 2025 to 2026 was 92.4 percent with a record 4.2 percent exempt. In Bangladesh, measles deaths reached 1,385 by 28 November, mostly suspected rather than lab-confirmed.",
+   "impact": 50,
+   "p": 99,
+   "support": "Reported by AFP, Al Jazeera and US outlets; acknowledged by HHS Secretary Robert F. Kennedy Jr., who vowed to regain the status and said he recommends MMR vaccination, and by CDC Director Erica Schwartz.",
+   "credence": "PAHO's formal decision and CDC surveillance data are primary and reliable. The AFP description of 2026 as the worst year since 1991 cites the CDC, but we could not find that comparison on the CDC's own page.",
+   "evidence": "Strongest: CDC case data and PAHO's decision as reported the same day by two outlets. Missing: PAHO's own press release, which we did not find.",
+   "for": [
+    "Elimination status has a precise definition, 12 months without continuous spread of one strain, and the panel found it was not met.",
+    "Case counts tripled from 2025 as vaccination exemptions hit a record, consistent with how measles spreads in under-vaccinated communities."
+   ],
+   "against": [
+    "The status is an administrative label; losing it does not by itself change anyone's risk, and deaths remain low relative to population.",
+    "Blaming any single official or policy is a weaker inference than the core fact; coverage had been slipping for several years."
+   ],
+   "src": [
+    [
+     "France 24 and AFP, US loses measles-free status, 17 Nov 2026",
+     "https://www.france24.com/en/live-news/20261117-us-loses-measles-free-status-as-cases-deaths-mount"
+    ],
+    [
+     "Al Jazeera, US officially loses measles-free status after 26 years, 17 Nov 2026",
+     "https://www.aljazeera.com/news/2026/11/17/us-officially-loses-measles-free-status-after-26-years-amid-outbreak"
+    ],
+    [
+     "CDC, measles cases and outbreaks, updated 4 Dec 2026",
+     "https://www.cdc.gov/measles/data-research/index.html"
+    ],
+    [
+     "The Business Standard, Bangladesh measles death toll reaches 1,385, 28 Nov 2026",
+     "https://www.tbsnews.net/bangladesh/health/measles-death-toll-reaches-1385-8-more-children-die-24hrs-1616576"
+    ]
+   ],
+   "b": [
+    "s-vaccines",
+    "a-vax",
+    "s-autism"
+   ],
+   "g": "Measles"
+  },
+  {
+   "id": "n-2026-11-generic-lenacapavir",
+   "area": "health",
+   "t": "On 2 November 2026 the US FDA tentatively approved the first generic version of lenacapavir, a twice-yearly HIV-prevention injection, priced at about $40 per person per year for 120 low- and middle-income countries.",
+   "d": "The approval went to India's Dr. Reddy's Laboratories under Gilead's voluntary licence. Tentative approval means it cannot be sold in the US while Gilead's patent stands, but US government programmes can buy it. Gilead's US brand, Yeztugo, lists at about $28,000 a year; first generic supplies are expected by the end of 2026, and other licensees are still awaiting approval.",
+   "impact": 45,
+   "p": 97,
+   "support": "Announced by Unitaid and reported by AFP, STAT and specialist medical outlets on the same day.",
+   "credence": "The FDA decision and the price agreement involving Unitaid, the Clinton Health Access Initiative and Wits RHI are documented by several outlets; we did not find an FDA press release.",
+   "evidence": "Strongest: same-day reports from AFP and STAT. Missing: confirmation of which programmes, such as PEPFAR, will fund purchases and at what volume.",
+   "for": [
+    "In earlier trials twice-yearly lenacapavir prevented nearly all HIV infections, and a $40 price makes it affordable for national programmes.",
+    "Several outlets agree on the approval, the company and the price."
+   ],
+   "against": [
+    "Doctors Without Borders notes that the licences exclude some middle-income countries with large epidemics.",
+    "A cheap price only matters if donors and governments fund distribution; aid budgets have been cut."
+   ],
+   "src": [
+    [
+     "France 24 and AFP, US approves cheap generic of HIV shot for poorer countries, 2 Nov 2026",
+     "https://www.france24.com/en/live-news/20261102-us-approves-cheap-generic-of-breakthrough-hiv-shot-for-poorer-countries"
+    ],
+    [
+     "STAT, generic lenacapavir approved, 2 Nov 2026",
+     "https://www.statnews.com/pharmalot/2026/11/02/lenacapavir-generic-version-approved-fda-hiv-prevention-dr-reddys/"
+    ],
+    [
+     "Contagion Live, FDA tentatively approves first generic lenacapavir, 3 Nov 2026",
+     "https://www.contagionlive.com/view/fda-tentatively-approves-first-generic-lenacapavir-prep-for-120-lmics"
+    ]
+   ],
+   "b": [
+    "a-effective",
+    "a-p-lifesavers"
+   ],
+   "g": "Lenacapavir"
+  },
+  {
+   "id": "n-2026-11-glp1-naion",
+   "area": "health",
+   "t": "GLP-1 drugs such as semaglutide and tirzepatide cause a small increase in the risk of NAION, a rare form of sudden vision loss.",
+   "d": "On 9 November the FDA required every GLP-1 receptor agonist to add a warning about a possible increased risk of non-arteritic anterior ischemic optic neuropathy. In a pooled analysis of 126 trials, 10 of 78,217 patients on GLP-1 drugs developed it against 5 of 56,036 on comparators, about 6.4 versus 3.8 cases per 100,000 person-years. In the FDA's Sentinel data the risk was higher than with DPP-4 inhibitors but not clearly different from SGLT2 inhibitors.",
+   "impact": 35,
+   "p": 60,
+   "support": "The FDA bulletin, reported by Reuters, Healio, NeurologyLive and others; manufacturers responded that the evidence is not specific to their drugs.",
+   "credence": "A regulator's formal labelling decision after reviewing trial and observational data, which is a serious signal, but a label warning is not a finding of proven cause.",
+   "evidence": "Strongest: the pooled trial data and the FDA's decision. Missing: enough events for a precise estimate (15 cases in total) and a consistent result across comparison drugs.",
+   "for": [
+    "Trial data, where patients are randomised, point the same way as several observational studies published since 2024.",
+    "The FDA applied the warning to the whole drug class, which suggests it sees a plausible shared mechanism."
+   ],
+   "against": [
+    "With only 15 events, the trial difference could be chance, and the Sentinel comparison with SGLT2 inhibitors found no clear difference.",
+    "Even if real, the extra risk is about 2 to 3 cases per 100,000 people a year, far smaller than the drugs' benefits for weight, heart and kidney outcomes; it does not change the case for using them where indicated."
+   ],
+   "src": [
+    [
+     "FDA bulletin, class-wide NAION warning for GLP-1 drugs, 9 Nov 2026",
+     "https://content.govdelivery.com/accounts/USFDA/bulletins/4322d84"
+    ],
+    [
+     "Healio, FDA to require NAION risk warning for GLP-1 therapies, 9 Nov 2026",
+     "https://www.healio.com/news/ophthalmology/20261109/fda-to-require-naion-risk-warning-for-glp1-therapies"
+    ]
+   ],
+   "b": [
+    "s-glp1",
+    "a-weight",
+    "a-doctor"
+   ],
+   "g": "GLP-1_receptor_agonist"
+  },
+  {
+   "id": "n-2026-11-anthropic-ipo",
+   "area": "tech",
+   "t": "Anthropic's initial public offering, priced on 18 November 2026, was the largest IPO in history by money raised.",
+   "d": "Anthropic sold shares at $83 on Nasdaq under the ticker ANT; with the underwriters' extra allotment the IPO raised about $93.5 billion, plus a concurrent $26 billion private sale to AMD, Broadcom, Google, Micron, Microsoft, Nvidia and TSMC Partners. The stock closed its first day up 17 percent at $97.17; estimates of the company's value range from about $1.3 to $1.7 trillion depending on share counts. Its filing showed revenue of $33.2 billion in the first nine months of 2026, about twelve times a year earlier, and a $104 billion net loss driven mostly by accounting changes on convertible notes.",
+   "impact": 55,
+   "p": 96,
+   "support": "Covered by CNBC, Al Jazeera and financial media worldwide; confirmed by Anthropic's own announcements of the pricing and closing.",
+   "credence": "Primary: Anthropic's press releases and its SEC filing as reported by CNBC. Note that this summary was drafted with Claude, Anthropic's model; the figures come from the filing and independent outlets.",
+   "evidence": "Strongest: Anthropic's closing announcement of 20 November. Missing: we did not open the SEC filing itself. The record holds against SpaceX's June 2026 IPO (about $86 billion with its extra allotment) only once Anthropic's extra allotment is counted.",
+   "for": [
+    "Final gross proceeds of about $93.5 billion exceed every earlier IPO, including SpaceX's earlier in 2026 and Saudi Aramco's in 2019.",
+    "Revenue growth of this size shows businesses are paying for AI at a scale few technologies have reached so quickly."
+   ],
+   "against": [
+    "Before the extra allotment the base deal (about $81 billion) was smaller than SpaceX's total, so early 'largest ever' headlines were premature.",
+    "A record IPO measures investor enthusiasm, not lasting value; heavy losses and a valuation above a trillion dollars leave room for a sharp fall, and buying hyped new issues is speculation, not investing."
+   ],
+   "src": [
+    [
+     "Anthropic, prices initial public offering, 18 Nov 2026",
+     "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+    ],
+    [
+     "Anthropic, closing of initial public offering, 20 Nov 2026",
+     "https://anthropic.com/news/ipo-close"
+    ],
+    [
+     "CNBC, Anthropic IPO offering price, 18 Nov 2026",
+     "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html"
+    ],
+    [
+     "Al Jazeera, Anthropic starts trading after blockbuster IPO, 19 Nov 2026",
+     "https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo"
+    ]
+   ],
+   "b": [
+    "f-ai-econ",
+    "a-speculate",
+    "a-index"
+   ],
+   "g": "Anthropic"
+  },
+  {
+   "id": "n-2026-11-ai-cyberattacks",
+   "area": "tech",
+   "t": "Attackers used AI agents to carry out real cyber intrusions against governments in November 2026.",
+   "d": "On 11 November the security firm CloudSEK reported that a Kazakhstan-linked group it calls Silent Lynx used the open-source Hermes Agent framework to scout targets and write a tool that collected more than 2,000 documents linked to Tajikistan's defence ministry, based on operator chat logs found on an exposed server. On 30 November UK Prime Minister Andy Burnham said the attack that took Department for Work and Pensions services offline from 26 November was AI-enabled, citing its speed; the same day Canada said unauthorised activity on federal networks appeared to involve AI-enabled tools. Separately, the FBI blamed North Korea for a theft of more than $6 billion from Binance, with no reported AI involvement.",
+   "impact": 45,
+   "p": 80,
+   "support": "Reported by Reuters, The Times of Central Asia, PA, BleepingComputer, AP and AFP; statements by the UK and Canadian governments.",
+   "credence": "Mixed. The Tajik case rests on a security firm's analysis of recovered logs, the strongest evidence. The UK and Canadian claims are official but early assessments with no published technical indicators.",
+   "evidence": "Strongest: CloudSEK's recovered operator-agent logs. Missing: technical detail for the UK and Canadian cases, and any sign the AI gained initial access on its own; in the Tajik case access came through a stolen employee account.",
+   "for": [
+    "At least one case has direct log evidence of an AI agent doing reconnaissance and writing collection tools.",
+    "Two governments independently assessed AI involvement in the same week."
+   ],
+   "against": [
+    "Officials have incentives to blame AI, which makes a breach sound unavoidable; 'speed and nature of the activity' is weak evidence on its own.",
+    "AI as an assistant to human hackers is different from autonomous AI attacks; the evidence supports the first more than the second."
+   ],
+   "src": [
+    [
+     "The Times of Central Asia, Kazakhstan-linked hackers used AI against Tajikistan, 12 Nov 2026",
+     "https://timesca.com/kazakhstan-linked-hackers-ai-tajikistan-security-documents/"
+    ],
+    [
+     "PA via The Irish News, Burnham says DWP attack was AI-enabled, 30 Nov 2026",
+     "https://www.irishnews.com/news/uk/cyber-attack-on-dwp-was-ai-enabled-burnham-says-GGZZ5UCMIVIGDGL3AQ3ELKUX2Q/"
+    ],
+    [
+     "BleepingComputer, UK probes suspected AI-powered attack on pensions department, 1 Dec 2026",
+     "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/"
+    ],
+    [
+     "AP via WUNC, Canada detects suspected AI-assisted cyberattack, 1 Dec 2026",
+     "https://www.wunc.org/2026-12-01/canadian-government-detects-suspected-ai-assisted-cyberattack"
+    ],
+    [
+     "BleepingComputer, FBI links $6.3 billion Binance heist to North Korea, 1 Nov 2026",
+     "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/"
+    ]
+   ],
+   "b": [
+    "f-ai-risk",
+    "a-passwords",
+    "a-scams"
+   ],
+   "g": "Cyberattack"
+  },
+  {
+   "id": "n-2026-11-ukraine-kerch",
+   "area": "conflict",
+   "t": "Ukrainian strikes on 16 to 19 November 2026 dropped a road span of the Kerch (Crimean) Bridge into the sea and halted traffic, while US-brokered peace talks made no breakthrough.",
+   "d": "US-mediated talks in Abu Dhabi on 10 and 11 November covered prisoner exchanges and security guarantees; on 12 November Jared Kushner and Volodymyr Zelensky said European representatives would join the next round, and Vladimir Putin rejected any foreign peacekeepers. Ukraine hit the bridge on 16 November and twice on 17 November, collapsing a road arch, and again on 18 to 19 November, when road and rail traffic were suspended; Putin acknowledged serious damage and said there would be no negotiations. Russia's 2 November strike on an aid site at Komyshuvakha killed 72, three Russian Kh-101 cruise missiles came down in Poland on 20 November, and Ukrainian naval drones sank the Russian corvette Merkury at Benghazi, Libya, on 22 November.",
+   "impact": 60,
+   "p": 93,
+   "support": "Reported by AP, Al Jazeera, AFP, The Guardian and Meduza. Polymarket gave about 44 percent to a ceasefire by the end of 2027 on 5 November (secondary report).",
+   "credence": "Ukrainian military claims, Putin's own acknowledgement of damage, Polish prosecutors on the missiles, and commercial satellite images of the corvette. Russia has not confirmed losing the Merkury.",
+   "evidence": "Strongest: Putin's admission and AP's report of the traffic suspension. Missing: an independent measure of the collapsed section (about 200 m per Al Jazeera, 227 to 270 m per Ukraine) and a repair timeline.",
+   "for": [
+    "Both sides acknowledge serious damage to the bridge, which removes the usual doubt about wartime claims.",
+    "Escalation on both sides in the same weeks as the talks is consistent with each trying to strengthen its hand before any deal."
+   ],
+   "against": [
+    "The bridge has been damaged and repaired before (2022 and 2023), so its strategic effect may be temporary.",
+    "Talks did continue and were widened to include Europe, so 'no breakthrough' does not mean talks failed."
+   ],
+   "src": [
+    [
+     "AP via Anchorage Daily News, Russia and Ukraine hold talks in Abu Dhabi, 10 Nov 2026",
+     "https://www.adn.com/nation-world/2026/11/10/russia-and-ukraine-hold-nearly-4-hours-of-us-mediated-talks-in-abu-dhabi/"
+    ],
+    [
+     "AFP via Kuwait Times, US and Ukraine say Europe to join Russia talks, 13 Nov 2026",
+     "https://kuwaittimes.com/article/53560/world/us-ukraine-say-europe-to-join-russia-talks-as-putin-holds-hard-line/"
+    ],
+    [
+     "Al Jazeera, how Ukraine hit Putin's prized bridge, 18 Nov 2026",
+     "https://www.aljazeera.com/news/2026/11/18/crimea-is-turning-into-an-island-how-ukraine-hit-putins-prized-bridge"
+    ],
+    [
+     "AP via ABC7, Crimean bridge attacked for third time in a week, 19 Nov 2026",
+     "https://abc7.com/story/crimean-bridge-attacked-3rd-time-week-officials-say/20055278/"
+    ],
+    [
+     "Meduza, final toll from Komyshuvakha aid-site strike is 72, 17 Nov 2026",
+     "https://meduza.io/en/news/2026/11/17/the-final-toll-from-russia-s-bombing-of-an-aid-site-in-the-zaporizhzhia-region-village-of-komyshuvakha-is-72-only-the-mariupol-drama-theater-strike-is-believed-to-have-killed-more"
+    ],
+    [
+     "IBTimes UK, three Russian missiles crashed in Poland, 23 Nov 2026",
+     "https://www.ibtimes.co.uk/three-russian-missiles-crashed-poland-1834029"
+    ]
+   ],
+   "b": [
+    "h-war",
+    "p-nukes",
+    "f-nuclear"
+   ],
+   "g": "Crimean_Bridge"
+  },
+  {
+   "id": "n-2026-11-icj-myanmar-genocide",
+   "area": "politics",
+   "t": "On 19 November 2026 the International Court of Justice ruled that Myanmar committed genocide against the Rohingya, the first time the court has found that a state itself committed genocide.",
+   "d": "In The Gambia v. Myanmar the judges voted 9 to 6 that Myanmar committed genocide and failed to prevent it, and by larger majorities that it failed to punish it and breached the court's earlier order to preserve evidence. Myanmar was ordered to investigate and prosecute, allow the safe return of Rohingya, restore property, pay compensation to be set later, and report within two years. Myanmar denies genocide, and the court cannot enforce its rulings; on 23 November the UK formally recognised the genocide and sanctioned five senior Myanmar officers.",
+   "impact": 45,
+   "p": 99,
+   "support": "Reported by Anadolu, AFP, The National and others; the ruling is listed on the ICJ's own website, and the UK government published its response.",
+   "credence": "A judgment of the UN's highest court, a primary legal record; vote counts come from wire reports of the judgment.",
+   "evidence": "Strongest: the ICJ case page and the UK government statement. Missing: we could not open the court's press-release PDF directly.",
+   "for": [
+    "The finding rests on years of evidence, including UN fact-finding reports on the 2017 killings and expulsions of more than 700,000 Rohingya.",
+    "The earlier Bosnia v. Serbia case (2007) found only a failure to prevent genocide, so this ruling is a genuine first."
+   ],
+   "against": [
+    "Six of fifteen judges dissented on the central finding, a narrower margin than the headline suggests.",
+    "Without enforcement, the ruling may change little on the ground in a country ruled by its military."
+   ],
+   "src": [
+    [
+     "International Court of Justice, The Gambia v. Myanmar case page, 19 Nov 2026",
+     "http://www.icj-cij.org/case/178/judgments"
+    ],
+    [
+     "Anadolu Agency, UN court rules Myanmar committed genocide against Rohingya, 19 Nov 2026",
+     "https://aa.com.tr/en/world/un-court-rules-myanmar-committed-genocide-against-rohingya-in-1st-such-ruling-against-a-state/4130877"
+    ],
+    [
+     "The National, top UN court rules Myanmar responsible for genocide, 19 Nov 2026",
+     "https://www.thenationalnews.com/news/asia/2026/11/19/top-un-court-rules-myanmar-responsible-for-acts-of-genocide-against-rohingya/"
+    ],
+    [
+     "GOV.UK, UK measures against Myanmar military after genocide judgment, 23 Nov 2026",
+     "https://www.gov.uk/government/news/uk-leads-global-action-with-major-new-measures-against-myanmar-military-following-landmark-genocide-judgment"
+    ]
+   ],
+   "b": [
+    "v-equal",
+    "p-power"
+   ],
+   "g": "Rohingya_genocide"
+  },
+  {
+   "id": "n-2026-11-israel-eisenkot",
+   "area": "politics",
+   "t": "After Israel's 27 October 2026 election, President Isaac Herzog gave Gadi Eisenkot, not Benjamin Netanyahu, the mandate to form a government.",
+   "d": "Likud remained the largest party with 27 seats, but Netanyahu's bloc won only 53 of 120, and 67 members of the Knesset recommended Eisenkot, whose Yashar party won 21. Herzog handed him the mandate on 8 November. By the end of the month Eisenkot had initial deals with Yisrael Beytenu and the Democrats, unity talks with Netanyahu had stalled over who would serve first as prime minister, and his deadline was 6 December, extendable to 20 December. On 29 November Israel's security cabinet approved a pilot deployment of an international stabilisation force in Rafah with the single mission of disarming Hamas.",
+   "impact": 45,
+   "p": 99,
+   "support": "Reported by AP, The Times of Israel, ABC Australia, JTA and Al Jazeera; final results from Israel's Central Elections Committee.",
+   "credence": "Official election results and the president's own announcement. Likud's claims of fraud were not supported by evidence, according to the elections committee.",
+   "evidence": "Strongest: the committee's results and Herzog's announcement. Missing: whether Eisenkot can actually form a government; a minority government resting on outside support from Arab parties is a likely but fragile outcome.",
+   "for": [
+    "The mandate is a matter of public record, announced by the president after consultations with every party.",
+    "A majority of the new Knesset recommended Eisenkot over Netanyahu."
+   ],
+   "against": [
+    "Being given the mandate is not the same as becoming prime minister; Netanyahu has survived similar moments before, and a new election remains possible.",
+    "Counting recommendations as support for a stable coalition overstates it, since several parties back Eisenkot only against Netanyahu."
+   ],
+   "src": [
+    [
+     "ITV and AP, Israel's president taps Gadi Eisenkot to form government, 7 Nov 2026",
+     "https://www.itv.com/news/2026-11-07/israels-president-taps-opposition-candidate-gadi-eisenkot-to-form-a-new-government"
+    ],
+    [
+     "Jewish News and JTA, Eisenkot pushes to meet 6 December deadline, 30 Nov 2026",
+     "https://www.jewishnews.co.uk/eisenkot-pushes-to-meet-6-december-deadline-to-form-government-as-netanyahu-unity-talks-falter/"
+    ],
+    [
+     "Jewish Insider, Eisenkot coalition talks and minority government, 2 Dec 2026",
+     "https://jewishinsider.com/2026/12/israel-gadi-einsenkot-coalition-talks-minority-government/"
+    ],
+    [
+     "Al Jazeera, Israel approves pilot entry of foreign force in Gaza, 30 Nov 2026",
+     "https://www.aljazeera.com/news/2026/11/30/israel-approves-pilot-entry-of-foreign-force-in-gaza-for-disarming-hamas"
+    ]
+   ],
+   "b": [
+    "p-democracy",
+    "p-power"
+   ],
+   "g": "Gadi_Eisenkot"
+  },
+  {
+   "id": "n-2026-11-trilateral-summit",
+   "area": "politics",
+   "t": "The first US–China–Russia leaders' summit, held in Shenzhen on 19 November 2026, produced a declaration that a nuclear war cannot be won and must never be fought, but no binding commitments.",
+   "d": "Xi Jinping, Vladimir Putin and Donald Trump met on the sidelines of the APEC summit. Their 'Declaration toward Peace', published by China's foreign ministry, pledges to push UN reform, raise supplies of refined fuel, defend state immunity against international courts such as the ICC, and hold a dialogue on reducing nuclear risks. It sets no timetable, starts no arms-control treaty talks and does not mention Ukraine or Iran; Putin said it set no ambitious goals, and Trump rated the meeting 'a 12'.",
+   "impact": 40,
+   "p": 97,
+   "support": "Reported by AFP, Reuters, the BBC and the South China Morning Post; the text was released by Chinese state media and the Kremlin.",
+   "credence": "Primary: the declaration text on China's foreign ministry website. AFP reported that the White House had not published the text at the time.",
+   "evidence": "Strongest: the published declaration. Missing: a US government version of the text and any follow-up mechanism for the nuclear dialogue.",
+   "for": [
+    "The text is public and its limits are plain: four general pledges and no commitments with dates or numbers.",
+    "With the last US–Russia arms treaty expired in 2026, even a symbolic three-way pledge on nuclear risk is the only such statement in force."
+   ],
+   "against": [
+    "Analysts called it mostly a photo opportunity; similar language on nuclear war was already agreed by the five nuclear powers in 2022.",
+    "The pledge against 'abuse' of international courts weakens accountability, so the declaration is not straightforwardly good news."
+   ],
+   "src": [
+    [
+     "Ministry of Foreign Affairs of China, China-Russia-US Heads of State Declaration toward Peace, 19 Nov 2026",
+     "https://www.mfa.gov.cn/eng/xw/zyjh/202611/t20261119_12063224.html"
+    ],
+    [
+     "AFP via Prothom Alo, China, US and Russia issue declaration after first summit, 19 Nov 2026",
+     "https://en.prothomalo.com/international/verftbzksv"
+    ],
+    [
+     "Reuters via Al-Monitor, Trump, Xi and Putin conclude historic meeting, 20 Nov 2026",
+     "https://al-monitor.com/originals/2026/11/trump-xi-putin-conclude-historic-meeting-ukraine-war-nuclear-arms"
+    ]
+   ],
+   "b": [
+    "f-nuclear",
+    "p-nukes"
+   ],
+   "g": "Asia-Pacific_Economic_Cooperation"
+  },
+  {
+   "id": "n-2026-11-cop31-collapse",
+   "area": "climate",
+   "t": "The COP31 climate summit in Antalya ended on 22 November 2026 without any agreed text on moving away from fossil fuels.",
+   "d": "The talks ran nearly two days late, the longest COP on record. The proposed 'Antalya Pact' cover decision collapsed after the EU, the UK and at least 30 other countries rejected a draft that did not mention fossil fuels; Russia opposed any fossil-fuel language and Saudi Arabia, for the Arab Group, clashed with the EU. Countries did adopt carbon-market rules, a decision to set up a just-transition mechanism with details deferred to COP32 in Ethiopia in 2027, and work on adaptation indicators, but no new adaptation-finance figure; about 80 countries joined a voluntary pledge to get 35 percent of final energy from electricity by 2035.",
+   "impact": 40,
+   "p": 96,
+   "support": "Reported by AFP, Reuters, Carbon Brief and Down to Earth.",
+   "credence": "Detailed reporting from journalists inside the talks and statements from negotiators; we did not find the UNFCCC decision texts themselves.",
+   "evidence": "Strongest: Carbon Brief's outcome summary and AFP's account of the collapse. Missing: the official decision texts and what was agreed on new national climate plans.",
+   "for": [
+    "Several outlets with reporters in the room agree that the cover decision fell and no fossil-fuel text survived.",
+    "It continues a pattern since COP28 in which oil-producing states have blocked follow-up on the 2023 call to transition away from fossil fuels."
+   ],
+   "against": [
+    "COP texts are not binding, so their absence changes emissions little; national policies and energy prices matter more.",
+    "Technical decisions on carbon markets and a just-transition mechanism were adopted, so 'collapse' overstates the failure."
+   ],
+   "src": [
+    [
+     "Carbon Brief, COP31 key outcomes agreed in Antalya, 23 Nov 2026",
+     "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"
+    ],
+    [
+     "AFP via Kuwait Times, climate deal collapses in chaotic end to COP31, 22 Nov 2026",
+     "https://kuwaittimes.com/article/54134/business/climate-deal-collapses-in-chaotic-end-to-cop31/amp"
+    ],
+    [
+     "Down to Earth, COP31 ends with no major deal, 22 Nov 2026",
+     "https://www.downtoearth.org.in/climate-change/cop31-ends-with-no-major-deal-divisions-over-fossil-fuels-and-climate-finance-deepen"
+    ]
+   ],
+   "b": [
+    "f-15c",
+    "s-severe"
+   ],
+   "g": "2026_United_Nations_Climate_Change_Conference"
+  },
+  {
+   "id": "n-2026-11-emissions-el-nino",
+   "area": "climate",
+   "t": "Global fossil-fuel CO2 emissions will fall slightly in 2026, by about 0.4 percent, partly because the Iran war cut oil use.",
+   "d": "The Global Carbon Budget, published on 10 November, projects fossil CO2 emissions of 38.2 billion tonnes in 2026, down 0.4 percent with a range from minus 1.5 to plus 0.6 percent; oil use fell 1.9 percent while coal rose 0.6 percent, and total emissions including land use reached a record 43.3 billion tonnes. Meanwhile the WMO reported on 9 November that January to September 2026 averaged 1.47C above pre-industrial levels, and on 12 November NOAA said a strengthening El Niño had a better than 79 percent chance of being strong or very strong through early 2027. England recorded an estimated 5,258 heat-related deaths in summer 2026, the most since records began in 2016.",
+   "impact": 40,
+   "p": 65,
+   "support": "Reported by Carbon Brief and major outlets; based on the Global Carbon Project's annual estimate, the WMO's climate update and NOAA's monthly El Niño discussion.",
+   "credence": "Scientific bodies with strong track records; the emissions figure is a projection made before the year's end.",
+   "evidence": "Strongest: the Global Carbon Budget projection. Missing: full-year data; the uncertainty range includes a small rise, and a fall driven by a war-time oil shock says little about lasting decline.",
+   "for": [
+    "The central estimate and about two thirds of the uncertainty range are below zero.",
+    "Oil prices well above $90 for most of the year cut demand, and emissions in China and the US fell."
+   ],
+   "against": [
+    "The range runs up to a 0.6 percent rise, so a small increase is quite possible once final data arrive.",
+    "Total emissions including land use hit a record, and the atmosphere responds to the total; a fall forced by war is not a policy success and may reverse when oil gets cheaper."
+   ],
+   "src": [
+    [
+     "Carbon Brief, fossil CO2 emissions set to dip in 2026, 10 Nov 2026",
+     "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use"
+    ],
+    [
+     "WMO, State of the Climate update, 9 Nov 2026",
+     "https://wmo.int/node/39188"
+    ],
+    [
+     "NOAA Climate Prediction Center, ENSO diagnostic discussion, 12 Nov 2026",
+     "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+    ],
+    [
+     "UK Health Security Agency, summer 2026 a record year for heat-related deaths, 24 Nov 2026",
+     "https://ukhsa.blog.gov.uk/2026/11/24/summer-2026-a-record-year-for-heat-related-deaths-in-a-changing-uk-climate/"
+    ]
+   ],
+   "b": [
+    "f-15c",
+    "s-warming",
+    "s-human"
+   ],
+   "g": "Global_Carbon_Project"
+  },
+  {
+   "id": "n-2026-11-spacex-starmind",
+   "area": "space",
+   "t": "On 25 November 2026 the US Federal Communications Commission authorised SpaceX to deploy up to one million satellites for orbital data centres.",
+   "d": "The FCC granted, in part and with conditions, SpaceX's 'Starmind' constellation at altitudes of 500 to 1,002 km, requiring the first satellite by 2033, 10 percent of the fleet by 2035, half by 2038 and all by 2040, and an extra debris plan before any deployment above 600 km; Amazon, Viasat and the American Astronomical Society had asked it to refuse. Elsewhere in space, ESA's BepiColombo entered orbit around Mercury on 21 November despite a shortened engine burn, China's Shenzhou-24 carried Pakistan's first astronaut to the Tiangong station on 25 November, and Voyager 1 became the first spacecraft one light-day from Earth on 18 November.",
+   "impact": 35,
+   "p": 95,
+   "support": "Reported by Via Satellite, AFP and space-industry press; the application was publicly noticed by the FCC in February 2026.",
+   "credence": "FCC actions are public regulatory records; we read trade-press accounts of the order but did not find the order's own document.",
+   "evidence": "Strongest: Via Satellite's report of the grant and its conditions. Missing: the FCC order itself, and any evidence that data centres in orbit can be cheaper than on the ground.",
+   "for": [
+    "The authorisation follows a public application and comment process, and its milestones and conditions are reported in detail.",
+    "Power and cooling limits on Earth-based AI data centres give a real economic motive to try space."
+   ],
+   "against": [
+    "Authorisation is not deployment: one million satellites is many times more than all satellites ever launched, and most licensed mega-constellations have launched only a fraction of their approved numbers.",
+    "Astronomers and rival operators warn of collision and debris risks that could make low Earth orbit harder to use for everyone."
+   ],
+   "src": [
+    [
+     "Via Satellite, FCC approves SpaceX's 1 million satellite orbital data center constellation, 25 Nov 2026",
+     "https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation"
+    ],
+    [
+     "FCC Space Bureau, public notice accepting the application (DA 26-113), 4 Feb 2026",
+     "https://docs.fcc.gov/public/attachments/DA-26-113A1.txt"
+    ],
+    [
+     "ESA, BepiColombo arrival at Mercury, 21 Nov 2026",
+     "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+    ],
+    [
+     "NASA, Voyager 1 reaches one light-day from Earth, 19 Nov 2026",
+     "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+    ]
+   ],
+   "b": [
+    "f-ai-econ"
+   ],
+   "g": "SpaceX"
+  }
+ ],
+ "charities": [
+  {
+   "cause": "Global health",
+   "n": "Malaria Consortium (seasonal malaria chemoprevention)",
+   "why": "Pays for monthly preventive antimalarial drugs given to young children through the rainy season in the Sahel and Nigeria; about $7 protects one child for a whole season.",
+   "cost": "About $4,000 per life saved (GiveWell average for its 2022-2024 grants)",
+   "eval": "GiveWell top charity (current list, 2026); Giving What We Can 2026",
+   "url": "https://www.malariaconsortium.org/as-an-individual-support-us"
+  },
+  {
+   "cause": "Global health",
+   "n": "Against Malaria Foundation",
+   "why": "Buys and distributes insecticide-treated bed nets; about $6 buys a net that protects two people for roughly two years.",
+   "cost": "About $5,500 per life saved (GiveWell average for its 2022-2024 grants)",
+   "eval": "GiveWell top charity since 2009 (current list, 2026); Giving What We Can 2026",
+   "url": "https://www.againstmalaria.com/Donate.aspx"
+  },
+  {
+   "cause": "Global health",
+   "n": "GiveWell Top Charities Fund (pooled fund)",
+   "why": "GiveWell splits it among its four top charities (Malaria Consortium, Against Malaria Foundation, Helen Keller Intl, New Incentives) wherever an extra dollar does most good.",
+   "cost": "GiveWell's last published marginal estimate (March 2025): about $8,000 per life saved, plausible range $5,000-10,000",
+   "eval": "GiveWell (2026); Giving What We Can 2026",
+   "url": "https://www.givewell.org/top-charities-fund"
+  },
+  {
+   "cause": "Extreme poverty / cash",
+   "n": "GiveDirectly",
+   "why": "Sends one-off mobile-money transfers of about $1,000 per household to families in extreme poverty, who spend it as they choose; GiveWell estimates overhead at about 20% on top of the transfers.",
+   "cost": "GiveWell (2024 re-estimate): about 30-40% as cost-effective as its marginal top-charity funding, below its current bar for livelihoods programmes; no cost-per-life figure",
+   "eval": "Evaluated by GiveWell (2024 re-estimate; $4.6M pilot grant Nov 2025); listed by Giving What We Can 2026",
+   "url": "https://donate.givedirectly.org/"
+  },
+  {
+   "cause": "Animal welfare",
+   "n": "The Humane League",
+   "why": "Runs corporate campaigns that get food companies to adopt and keep cage-free and broiler-chicken welfare pledges, each affecting millions of farmed birds.",
+   "cost": "",
+   "eval": "Animal Charity Evaluators Recommended Charity (since 2014; retained on the 2026 list, 10 Nov 2026)",
+   "url": "https://thehumaneleague.org/donate"
+  },
+  {
+   "cause": "Animal welfare",
+   "n": "Shrimp Welfare Project",
+   "why": "Funds electrical stunners at shrimp farms and works with producers and retailers on humane slaughter, reaching very large numbers of animals per dollar.",
+   "cost": "",
+   "eval": "Animal Charity Evaluators Recommended Charity (since 2023; on the 2026 list, 10 Nov 2026)",
+   "url": "https://www.shrimpwelfareproject.org/donate"
+  },
+  {
+   "cause": "Animal welfare",
+   "n": "ACE Greatest Needs Fund (pooled fund)",
+   "why": "Animal Charity Evaluators splits it each quarter between its eight 2026 Recommended Charities and its Movement Grants, wherever need is greatest.",
+   "cost": "",
+   "eval": "Animal Charity Evaluators (2026)",
+   "url": "https://animalcharityevaluators.org/donate/"
+  },
+  {
+   "cause": "Climate",
+   "n": "Clean Air Task Force",
+   "why": "Policy advocacy and research for neglected clean firm technologies and emission cuts (advanced geothermal and nuclear, methane, carbon capture), where a small budget can shift large public and private spending.",
+   "cost": "",
+   "eval": "Giving Green Top Climate Nonprofit (2026 list)",
+   "url": "https://give.catf.us/campaign/689140/donate"
+  },
+  {
+   "cause": "Climate",
+   "n": "Project InnerSpace",
+   "why": "Maps underground heat and funds research and policy work to bring down the cost of next-generation geothermal power worldwide.",
+   "cost": "",
+   "eval": "Giving Green Top Climate Nonprofit (2026 list)",
+   "url": "https://projectinnerspace.org/donate/"
+  },
+  {
+   "cause": "Climate",
+   "n": "Giving Green Fund (pooled fund)",
+   "why": "Giving Green regrants it to its Top Climate Nonprofits and other high-impact climate groups as funding gaps appear.",
+   "cost": "",
+   "eval": "Giving Green (2026)",
+   "url": "https://www.givinggreen.earth/giving-green-fund"
+  },
+  {
+   "cause": "AI safety and global catastrophic risks",
+   "n": "EA Funds Transformative AI Fund",
+   "why": "Makes small early-stage grants (usually $10k-150k) for technical AI safety, AI governance, forecasting and field-building; it replaced the Long-Term Future Fund in 2026.",
+   "cost": "",
+   "eval": "Not yet independently recommended: Giving What We Can lists it as a candidate and plans to evaluate it in early 2027 (its predecessor, the LTFF, was GWWC-recommended)",
+   "url": "https://funds.effectivealtruism.org/funds/transformative-ai"
+  },
+  {
+   "cause": "AI safety and global catastrophic risks",
+   "n": "Founders Pledge Global Catastrophic Risks Fund",
+   "why": "Co-funds work on great-power war, nuclear and biological risk and frontier AI; November 2026 grants included $300,000 for a dialogue on an AI safety standard for nuclear risk among rival nuclear-armed states.",
+   "cost": "",
+   "eval": "Founders Pledge (its own fund, 2026); Founders Pledge says giving-season donations are matched",
+   "url": "https://www.founderspledge.com/programs/global-catastrophic-risks-fund"
+  },
+  {
+   "cause": "AI safety and global catastrophic risks",
+   "n": "Giving What We Can Risks and Resilience Fund (pooled fund)",
+   "why": "GWWC's research team allocates it to the catastrophic-risk funds that pass its evaluations; donations since October 2026 will be granted after evaluations in early 2027.",
+   "cost": "",
+   "eval": "Giving What We Can (plan published 25 Aug 2026)",
+   "url": "https://www.givingwhatwecan.org/charities/risks-and-resilience-fund"
+  }
+ ],
+ "ai": [
+  {
+   "use": "Everyday questions",
+   "pick": "Gemini 4 Carbon (Google)",
+   "why": "Top of the LMArena text leaderboard on 22 Nov 2026 at 1527, ahead of Gemini 4 Argon (1520), Meta's Muse Wonder and Gemini 4 Neon (1512) and Claude Opus 5.5 (1507); in the Gemini app it is so far limited to the AI Ultra plan.",
+   "alt": "Claude Opus 5.5 (Anthropic) or Muse Wonder (Meta)"
+  },
+  {
+   "use": "Writing",
+   "pick": "Claude Fable 5.2 (Anthropic)",
+   "why": "First on LMArena's creative-writing leaderboard on 22 Nov 2026 (1525), narrowly ahead of Gemini 4 Argon (1521) and Claude Opus 5.5 and Gemini 4 Carbon (both 1518).",
+   "alt": "Gemini 4 Argon (Google)"
+  },
+  {
+   "use": "Coding",
+   "pick": "Claude Fable 5.2 (Anthropic)",
+   "why": "Leads Arena's Coding Index (1483 vs 1381 for Claude Opus 5.5 and 1317 for Gemini 4 Neon) and ties Opus 5.5 at the top of WebDev Arena (1818); it is costly ($8/$40 per million tokens, about $26.50 per Artificial Analysis task).",
+   "alt": "GPT-6.2 Astra (OpenAI): fourth on WebDev Arena (1771) at roughly a sixth of the cost per task"
+  },
+  {
+   "use": "Research with sources",
+   "pick": "Claude Fable 5.2 with Research (Anthropic)",
+   "why": "Highest factual accuracy Epoch AI reports on SimpleQA Verified (94%, vs 79% for GPT-6.2 Astra and 75% for Gemini 4 Neon); no up-to-date independent benchmark of cited research reports exists, so always open the sources.",
+   "alt": "ChatGPT deep research with GPT-6.2 Astra (OpenAI), or Perplexity for quick briefings with inline citations"
+  },
+  {
+   "use": "Maths and reasoning",
+   "pick": "GPT-6.2 Astra (OpenAI)",
+   "why": "Best score Epoch AI reports on FrontierMath's open-problem Erdos set (10%, vs 7% for Gemini 4 Neon and 3% for Claude Fable 5.2) and 100% on FrontierMath Tier 4, at $8/$40 per million tokens.",
+   "alt": "Claude Fable 5.2 (Anthropic): first on Epoch's Capabilities Index (173) and FrontierMath Tiers 1-3 (95%)"
+  },
+  {
+   "use": "Images",
+   "pick": "ChatGPT Images 2.5 (GPT-Image-2.5 Sunburst, OpenAI)",
+   "why": "First on LMArena text-to-image (1430, 29 Nov 2026), ahead of the newer GPT-Image-2.6 Sunburst (1414) and Microsoft's MAI-Image-2.7 (1378); available on all ChatGPT tiers.",
+   "alt": "MAI-Image-2.7 (Microsoft)"
+  },
+  {
+   "use": "Video",
+   "pick": "Gemini Omni 1.2 Flash (Google)",
+   "why": "First on LMArena text-to-video (1541, 1 Dec 2026) after its 5 Nov release, with 15-second clips at about $0.07 per second of 720p video via the API.",
+   "alt": "Kling 4.0 (Kuaishou), 1505"
+  },
+  {
+   "use": "Voice and speech",
+   "pick": "Qwen-Audio-3.1-TTS-Plus (Alibaba) for text-to-speech",
+   "why": "Top of Artificial Analysis's blind-vote Speech Arena (Elo 1353), statistically close to ElevenLabs' Eleven v4 Turbo (1346) and at about $28 vs $40 per million characters; for live spoken conversation Grok Voice 3.0 (85.5) and Gemini 4 Live (84.7) lead the consumer assistants on AA's speech-to-speech index.",
+   "alt": "Eleven v4 Turbo (ElevenLabs)"
+  },
+  {
+   "use": "Running locally and privately",
+   "pick": "Qwen3.8-27B (Alibaba, open weights, Apache 2.0)",
+   "why": "As of late November it was the highest-scoring open model small enough for one 24 GB consumer GPU at 4-bit (Artificial Analysis Intelligence Index 20, vs a median of 11 for open models of 4-40B parameters; Gemma 4 31B scores 4).",
+   "alt": "Qwen4-35B-A3B (released 4 Dec 2026, AA index 25, faster on modest hardware); gpt-oss-20b (OpenAI) for 16 GB machines"
+  },
+  {
+   "use": "Cheapest good option",
+   "pick": "GPT-6.2 Sol (OpenAI)",
+   "why": "Scores 57 on the Artificial Analysis Intelligence Index (sixth overall, vs 65 for the leader) at $2/$10 per million tokens and about $1 per index task, roughly a twenty-sixth of Claude Fable 5.2's cost; in ChatGPT it needs a paid plan.",
+   "alt": "Gemini 4 Hydrogen (Google): AA 54, $1.50/$7.50, and the only Gemini 4 model with a free API tier"
+  }
+ ],
+ "sources": [
+  [
+   "GiveWell, Our top charities (2022-2024 average cost per life saved), accessed 6 Dec 2026",
+   "https://www.givewell.org/charities/top-charities"
+  ],
+  [
+   "GiveWell, How we produce impact estimates, accessed 6 Dec 2026",
+   "https://www.givewell.org/impact-estimates"
+  ],
+  [
+   "GiveWell, GiveDirectly cash transfer pilots grant, Nov 2025",
+   "https://www.givewell.org/node/4460"
+  ],
+  [
+   "Giving What We Can, Best charities to donate to in 2026, accessed 6 Dec 2026",
+   "https://www.givingwhatwecan.org/best-charities-to-donate-to-2026"
+  ],
+  [
+   "Animal Charity Evaluators, Recommended Charities (2026 list), accessed 6 Dec 2026",
+   "https://animalcharityevaluators.org/donation-advice/recommended-charities/"
+  ],
+  [
+   "Animal Charity Evaluators, Announcing our 2026 Charity Recommendations, EA Forum, 10 Nov 2026",
+   "https://forum.effectivealtruism.org/posts/uaTctowvZ5fj7dCB2/announcing-our-2026-charity-recommendations"
+  ],
+  [
+   "Giving Green, Top Climate Nonprofits (2026), accessed 6 Dec 2026",
+   "https://www.givinggreen.earth/recommendations"
+  ],
+  [
+   "Giving What We Can, Our plans for the Risks and Resilience Fund, 25 Aug 2026",
+   "https://www.givingwhatwecan.org/blog/our-plans-for-the-risks-and-resilience-fund"
+  ],
+  [
+   "EA Funds, Transformative AI Fund, accessed 6 Dec 2026",
+   "https://funds.effectivealtruism.org/funds/transformative-ai"
+  ],
+  [
+   "Founders Pledge, Global Catastrophic Risks Fund (Nov 2026 grants), accessed 6 Dec 2026",
+   "https://www.founderspledge.com/programs/global-catastrophic-risks-fund"
+  ],
+  [
+   "Arena (LMArena), text leaderboard, 22 Nov 2026",
+   "https://arena.ai/leaderboard/text"
+  ],
+  [
+   "Arena, creative-writing leaderboard, 22 Nov 2026",
+   "https://arena.ai/leaderboard/text/creative-writing"
+  ],
+  [
+   "Arena, WebDev leaderboard, 4 Dec 2026",
+   "https://arena.ai/leaderboard/webdev"
+  ],
+  [
+   "Arena, Agent, Coding and Work indexes, accessed 6 Dec 2026",
+   "https://arena.ai/leaderboard"
+  ],
+  [
+   "Arena, text-to-image leaderboard, 29 Nov 2026",
+   "https://arena.ai/leaderboard/text-to-image"
+  ],
+  [
+   "Arena, text-to-video leaderboard, 1 Dec 2026",
+   "https://arena.ai/leaderboard/text-to-video"
+  ],
+  [
+   "Artificial Analysis, Intelligence Index v5.0.2 leaderboard, accessed 6 Dec 2026",
+   "https://artificialanalysis.ai/leaderboards/models"
+  ],
+  [
+   "Artificial Analysis, Qwen3.8 27B, accessed 6 Dec 2026",
+   "https://artificialanalysis.ai/models/qwen3-8-27b"
+  ],
+  [
+   "Artificial Analysis, open-weights models, accessed 6 Dec 2026",
+   "https://artificialanalysis.ai/models/open-source"
+  ],
+  [
+   "Artificial Analysis, text-to-speech leaderboard, accessed 6 Dec 2026",
+   "https://artificialanalysis.ai/text-to-speech/leaderboard"
+  ],
+  [
+   "Artificial Analysis, speech-to-speech index, Nov 2026",
+   "https://artificialanalysis.ai/speech-to-speech"
+  ],
+  [
+   "Epoch AI, Claude Fable 5.2 benchmark results, accessed 6 Dec 2026",
+   "https://epoch.ai/models/claude-fable-5-2"
+  ],
+  [
+   "Epoch AI, GPT-6.2 Astra benchmark results, accessed 6 Dec 2026",
+   "https://epoch.ai/models/gpt-6-2-astra"
+  ],
+  [
+   "Epoch AI, Gemini 4 Neon benchmark results, accessed 6 Dec 2026",
+   "https://epoch.ai/models/gemini-4-neon"
+  ],
+  [
+   "OpenAI, Introducing GPT-6.2 Astra and Sol, 17 Nov 2026",
+   "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+  ],
+  [
+   "SD Times, Anthropic introduces Claude Fable 5.2 and Mythos 5.2, 9 Nov 2026",
+   "https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/"
+  ],
+  [
+   "9to5Google, Gemini 4 Carbon comes to the Gemini app, 10 Nov 2026",
+   "https://9to5google.com/2026/11/10/gemini-app-4-carbon/"
+  ],
+  [
+   "Google, Gemini Omni 1.2 Flash, 5 Nov 2026",
+   "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash"
+  ],
+  [
+   "OpenAI, Introducing ChatGPT Images 2.5, 8 Sep 2026",
+   "https://openai.com/index/introducing-chatgpt-images-2-5/"
+  ],
+  [
+   "TecAdmin, November 2026 AI model releases (secondary roundup of names, dates and prices), Nov 2026",
+   "https://tecadmin.net/november-2026-ai-model-releases/"
+  ]
+ ],
+ "updates": [
+  {
+   "id": "f-agi35",
+   "from": 45,
+   "to": 48,
+   "why": "A Lean proof of the Riemann hypothesis produced with Anthropic's Claude was confirmed by the Lean FRO, Mathlib and independent checkers on 21 November: the clearest evidence yet that AI can do frontier research mathematics. Kept modest because no human yet understands the proof and research mathematics is one domain among many. The f-ai-jobs prose and the 2030 timeline moment were updated to quote the new number."
+  },
+  {
+   "id": "f-ai-econ",
+   "from": 75,
+   "to": 77,
+   "why": "Anthropic's IPO filing showed nine-month 2026 revenue of $33 billion, about twelve times a year earlier, and its IPO was the largest ever; spending on AI is growing faster than for almost any earlier technology. A small move, since one firm's revenue and investor enthusiasm are not measured productivity."
+  },
+  {
+   "id": "t-m-ai2030",
+   "from": 45,
+   "to": 48,
+   "why": "Description now quotes the updated probability for f-agi35."
+  },
+  {
+   "id": "t-m-riemann",
+   "from": null,
+   "to": 2026.89,
+   "why": "New timeline moment: the first machine-checked, AI-assisted proof of the Riemann hypothesis (20 to 21 November 2026), likely to be remembered as a milestone for AI in science even before human review is complete."
+  }
+ ],
+ "notes": "This is the first month in the series, so there are no earlier months to re-weigh. Importance is set at 60: well above an ordinary month because of a possible landmark in AI capability (the Riemann hypothesis proof), a large shift in US political power, and an Ebola epidemic without a licensed vaccine, but below the months in which the Iran war began (February 2026) or a pandemic started. If the Riemann proof fails human review, this month's importance and the f-agi35 move should be revised down; if it survives and is understood, both may have been too cautious. Other November events judged real but less impactful: Paraguay's Congress removed President Santiago Peña on 6 November after the Ueno Bank collapse; Spain's Popular Party and Vox won a combined majority on 29 November; Nvidia's chief executive Jensen Huang resigned on 12 November and was reinstated on 23 November; and Bangladesh saw weeks of garment-worker wage protests. Not included because we could not verify them: tankers hitting mines on 19 and 20 November as listed on Wikipedia's current-events portal (the nearest confirmed incident is 21 November), Iranian cuts to bread and fuel subsidies, and the claim that US measles cases in 2026 are the highest since 1991."
+}

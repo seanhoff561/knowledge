@@ -1,0 +1,150 @@
+/* KStore: everything you save in the app, in one place.
+   - Saved on this device first (localStorage), so it works offline and without an account.
+   - Export and import a single file, to move between devices or keep a backup.
+   - Optional account: sign in by email link through Supabase (see README), and your data
+     syncs to every device you sign in on. Each piece keeps the time it last changed, and the
+     newer copy wins when two devices disagree. */
+(function () {
+  const PRE = ['knowledge.', 'beliefs.'];
+  const LOCAL_ONLY = new Set(['knowledge.meta', 'knowledge.cfg', 'knowledge.sync']);   // never synced
+  const ls = window.localStorage;
+  const raw = k => { try { return ls.getItem(k); } catch (e) { return null; } };
+  const put = (k, v) => { try { v == null ? ls.removeItem(k) : ls.setItem(k, v); return true; } catch (e) { return false; } };
+  const readJ = (k, d) => { const v = raw(k); if (v == null) return d; try { return JSON.parse(v); } catch (e) { return d; } };
+  let meta = readJ('knowledge.meta', {});
+  const listeners = [];
+
+  function keys() {
+    const out = [];
+    try { for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (PRE.some(p => k.startsWith(p)) && !LOCAL_ONLY.has(k)) out.push(k); } } catch (e) {}
+    return out;
+  }
+  function touch(full) {
+    meta[full] = Date.now();
+    put('knowledge.meta', JSON.stringify(meta));
+    schedulePush();
+  }
+  function get(k, d) { return readJ('knowledge.' + k, d); }
+  function set(k, v) { put('knowledge.' + k, JSON.stringify(v)); touch('knowledge.' + k); }
+  function del(k) { put('knowledge.' + k, null); touch('knowledge.' + k); }
+  function snapshot() {
+    const data = {};
+    keys().forEach(k => { data[k] = raw(k); });
+    const m = {};
+    Object.keys(data).forEach(k => { m[k] = meta[k] || 1; });   // 1: saved before timestamps, older than any real change
+    Object.keys(meta).forEach(k => { if (!LOCAL_ONLY.has(k) && !(k in m)) m[k] = meta[k]; });   // deletions
+    return {app: 'knowledge', v: 1, at: Date.now(), data, meta: m};
+  }
+  /* bring in a snapshot. merge: keep whichever copy of each piece changed last.
+     Without merge (an import you chose), the file's copy wins. Returns how many pieces changed. */
+  function restore(s, merge) {
+    if (!s || s.app !== 'knowledge' || !s.data) throw new Error('This is not a knowledge backup file.');
+    let n = 0;
+    const all = new Set(Object.keys(s.data).concat(Object.keys(s.meta || {})));
+    all.forEach(k => {
+      if (!PRE.some(p => k.startsWith(p)) || LOCAL_ONLY.has(k)) return;
+      const theirs = (s.meta || {})[k] || 0, ours = meta[k] || (raw(k) != null ? 1 : 0);
+      if (merge && ours >= theirs) return;
+      const v = s.data[k] == null ? null : s.data[k];
+      if (raw(k) !== v) { put(k, v); n++; }
+      meta[k] = Math.max(theirs, merge ? 0 : Date.now());
+    });
+    put('knowledge.meta', JSON.stringify(meta));
+    if (n) listeners.forEach(f => { try { f(); } catch (e) {} });
+    return n;
+  }
+  function exportFile() {
+    const blob = new Blob([JSON.stringify(snapshot(), null, 1)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'knowledge-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  function importFile(file, merge) {
+    return file.text().then(t => { const n = restore(JSON.parse(t), merge); schedulePush(); return n; });
+  }
+  function download(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], {type: type || 'text/plain'}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  /* ---------- account (Supabase) ---------- */
+  const cfg = () => {
+    const c = window.KNOWLEDGE_CONFIG || {}, mine = readJ('knowledge.cfg', {});
+    return {url: (mine.url || c.supabaseUrl || '').trim(), key: (mine.key || c.supabaseKey || '').trim()};
+  };
+  let sb = null, user = null, status = 'local', pushTimer = null, lastSync = readJ('knowledge.sync', {}).at || null, loading = null;
+  const setStatus = s => { status = s; listeners.forEach(f => { try { f('status'); } catch (e) {} }); };
+  function client() {
+    const c = cfg();
+    if (!c.url || !c.key) return Promise.resolve(null);
+    if (sb) return Promise.resolve(sb);
+    if (!loading) loading = new Promise((res, rej) => {
+      if (window.supabase) return res();
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+      s.onload = res; s.onerror = () => rej(new Error('Could not load the sign-in library.'));
+      document.head.appendChild(s);
+    }).then(() => {
+      sb = window.supabase.createClient(c.url, c.key, {auth: {persistSession: true, detectSessionInUrl: true, flowType: 'implicit'}});
+      sb.auth.onAuthStateChange((ev, session) => {
+        const was = user && user.id;
+        user = session ? session.user : null;
+        if (user && user.id !== was) sync();
+        if (!user) setStatus('local');
+      });
+      return sb.auth.getSession().then(({data}) => { user = data.session ? data.session.user : null; if (user) sync(); return sb; });
+    }).catch(e => { loading = null; setStatus('error'); throw e; });
+    return loading;
+  }
+  function signIn(email) {
+    return client().then(c => {
+      if (!c) throw new Error('Sign-in is not set up yet. Add your Supabase address and key below.');
+      return c.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + location.pathname + '#personal/account'}});
+    }).then(r => { if (r.error) throw r.error; });
+  }
+  function signOut() { return sb ? sb.auth.signOut().then(() => { user = null; setStatus('local'); }) : Promise.resolve(); }
+  function pull() {
+    return sb.from('userdata').select('data').eq('user_id', user.id).maybeSingle().then(({data, error}) => {
+      if (error) throw error;
+      return data && data.data ? restore(data.data, true) : 0;
+    });
+  }
+  function push() {
+    if (!sb || !user) return Promise.resolve();
+    setStatus('syncing');
+    return sb.from('userdata').upsert({user_id: user.id, data: snapshot(), updated_at: new Date().toISOString()}).then(({error}) => {
+      if (error) { setStatus('error'); throw error; }
+      lastSync = Date.now(); put('knowledge.sync', JSON.stringify({at: lastSync})); setStatus('synced');
+    });
+  }
+  function sync() {
+    if (!sb || !user) return Promise.resolve();
+    setStatus('syncing');
+    return pull().then(push).catch(e => { console.warn('sync', e); setStatus('error'); });
+  }
+  function schedulePush() {
+    if (!sb || !user) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => push().catch(() => {}), 2500);
+  }
+  window.addEventListener('online', () => sync());
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
+
+  window.KStore = {
+    get, set, del, touch, keys, snapshot, restore, exportFile, importFile, download,
+    onChange(f) { listeners.push(f); },
+    account: {
+      configured: () => { const c = cfg(); return !!(c.url && c.key); },
+      setConfig(url, key) { put('knowledge.cfg', JSON.stringify({url, key})); sb = null; loading = null; return client(); },
+      config: cfg,
+      start: () => client().catch(() => null),
+      signIn, signOut, sync,
+      user: () => user, status: () => status, lastSync: () => lastSync
+    }
+  };
+  if (cfg().url) client().catch(() => {});
+})();

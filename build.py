@@ -10,6 +10,8 @@ Sources:
                        {"g": page title, "m": [words that link to it], "i": 1 to ignore case}
   data/timeline-*.json moments for the time explorer; merged into data/time.json,
                        with each deep-time pin's ancient position from data/geo/pins.json
+  data/news/YYYY-MM.json one month of Current events (see prompts/monthly-update.md);
+                       checked here and listed in data/news/index.json
 
 Run from anywhere:  python build.py
 
@@ -187,6 +189,8 @@ def main():
                 continue
             p["pp"] = {str(x): paleo[key].get(str(x)) for x in want if paleo[key].get(str(x))}
 
+    news_index = check_news(problems, set(byid) | {st["id"] for st in stops})
+
     if problems:
         print(f"{len(problems)} problem(s); beliefs.json was NOT updated:")
         for p in problems:
@@ -207,11 +211,69 @@ def main():
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DATA, "time.json"), "w", encoding="utf-8") as f:
         json.dump({"stops": stops, "slices": slices}, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(DATA, "news", "index.json"), "w", encoding="utf-8") as f:
+        json.dump(news_index, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"Wrote data/news/index.json: {len(news_index)} month(s) of current events.")
     if missing_paleo:
         print(f"Note: {missing_paleo} deep-time pin(s) have no plate positions yet; run python tools/paleo_pins.py, then build again.")
     print(f"Wrote data/time.json: {len(stops)} moments on the timeline.")
     nb, na = len(sk["items"]), len(ac["items"])
     print(f"Wrote data/beliefs.json: {nb} beliefs, {na} actions, {checks} logical checks, all satisfied, {len(gloss)} Grokipedia links.")
+
+
+AREAS = {"politics", "conflict", "economy", "science", "tech", "health", "climate", "space", "society"}
+
+
+def check_news(problems, known):
+    """Check every month of Current events and return the list of months, newest first."""
+    os.makedirs(os.path.join(DATA, "news"), exist_ok=True)
+    index = []
+    for path in sorted(glob.glob(os.path.join(DATA, "news", "[0-9][0-9][0-9][0-9]-[0-9][0-9].json"))):
+        name = os.path.basename(path)[:-5]
+        try:
+            with open(path, encoding="utf-8") as f:
+                m = json.load(f)
+        except ValueError as e:
+            problems.append(f"news/{name}.json is not valid JSON: {e}")
+            continue
+        where = f"news/{name}"
+        if m.get("month") != name:
+            problems.append(f"{where}: 'month' should be {name!r}")
+        imp = m.get("importance")
+        if not isinstance(imp, (int, float)) or not 0 <= imp <= 100:
+            problems.append(f"{where}: 'importance' must be a number from 0 to 100")
+        if not m.get("headline"):
+            problems.append(f"{where}: missing 'headline'")
+        seen = set()
+        for st in m.get("stories", []):
+            sid = st.get("id", "?")
+            if sid in seen:
+                problems.append(f"{where}: story id {sid} is used twice")
+            seen.add(sid)
+            for k in ("t", "area", "p", "impact"):
+                if k not in st:
+                    problems.append(f"{where}/{sid}: missing '{k}'")
+            if st.get("area") not in AREAS:
+                problems.append(f"{where}/{sid}: area {st.get('area')!r} is not one of {sorted(AREAS)}")
+            for k in ("p", "impact"):
+                v = st.get(k)
+                if v is not None and (not isinstance(v, (int, float)) or not 0 <= v <= 100):
+                    problems.append(f"{where}/{sid}: '{k}' must be from 0 to 100")
+            for b in st.get("b", []):
+                if b not in known:
+                    problems.append(f"{where}/{sid}: links to unknown belief, action or moment {b!r}")
+            for src in st.get("src", []):
+                if not (isinstance(src, list) and len(src) == 2 and str(src[1]).startswith("http")):
+                    problems.append(f"{where}/{sid}: each source must be [label, url]")
+        for u in m.get("updates", []):
+            if u.get("id") not in known:
+                problems.append(f"{where}: update for unknown id {u.get('id')!r}")
+        for c in m.get("charities", []):
+            if not str(c.get("url", "")).startswith("http"):
+                problems.append(f"{where}: charity {c.get('n')!r} needs a donation url")
+        index.append({"month": name, "importance": imp, "headline": m.get("headline", ""), "n": len(m.get("stories", []))})
+    index.sort(key=lambda x: x["month"], reverse=True)
+    return index
 
 
 if __name__ == "__main__":

@@ -318,7 +318,7 @@ function build() {
     else if (e.key === '+' || e.key === '=') { zlTarget = Math.max(ZMIN, zlTarget - 0.5); kick(); }
     else if (e.key === '-') { zlTarget = Math.min(ZMAX, zlTarget + 0.5); kick(); }
   });
-  if (STOPS.length) buildBar();
+  if (STOPS.length) { buildBar(); lastStop = null; update(true); }   // the timeline loaded first: draw its panels now
   fetch('data/life.json').then(r => r.json()).then(j => { LIFE = j; renderLife(); }).catch(() => {});
 }
 function resize() {
@@ -468,6 +468,7 @@ function pinLL(s, i, t) {
 }
 function renderInfo() {
   const s = cur, el = document.getElementById('xinfo');
+  if (!el || !s) { lastStop = null; return; }   // the globe is not built yet (the app opened on another page): draw it once it is
   const seen = new Set();
   const pins = (s.pins || []).map((p, i) => `<li><a href="#" data-pin="${i}" title="Show on the globe"><b class="kd k-${K.esc(p.k)}"></b>${K.esc(p.n)}</a><a class="go" href="${K.gkUrl(p.g)}" target="_blank" rel="noopener" title="${K.esc(p.n)} on Grokipedia">↗</a><div class="pd">${K.esc(p.d || '')}</div></li>`).join('');
   el.innerHTML = `<div class="xdt">${K.esc(stopDate(s))}</div>
@@ -482,6 +483,7 @@ function renderInfo() {
 }
 function renderSide() {
   const s = cur, el = document.getElementById('xside');
+  if (!el || !s) return;
   el.innerHTML = `${sideList(s)}
   <div class="xnav"><span>${s.i + 1} of ${STOPS.length}</span>${s.i > 0 ? `<a href="#" data-stop="${STOPS[s.i - 1].id}">‹ ${K.esc(clipT(STOPS[s.i - 1].n, 30))}</a>` : ''}${s.i < STOPS.length - 1 ? `<a href="#" data-stop="${STOPS[s.i + 1].id}">${K.esc(clipT(STOPS[s.i + 1].n, 30))} ›</a>` : ''}</div>`;
 }
@@ -514,7 +516,7 @@ function renderLife() {
   const el = document.getElementById('xlife'); if (!el || !LIFE.length) return;
   const t = curTime(), T = t.T, ma = -T / 1e6;
   let list = [];
-  if (!t.pre && T <= 1e4 && T > -3.6e9) list = LIFE.filter(o => ma <= o.from && ma >= o.to);
+  if (!t.pre && T < -12000 && T > -3.6e9) list = LIFE.filter(o => ma <= o.from && ma >= o.to);
   list.sort((a, b) => (a.from - a.to) - (b.from - b.to));
   list = list.slice(0, 6);
   const key = list.map(o => o.k).join();
@@ -1007,10 +1009,14 @@ function drawEarth(ex, ey, R, st, t) {
     if (st.borders && BORDERS && R > 90) { ctx.beginPath(); path(BORDERS); ctx.strokeStyle = 'rgba(245,245,245,.16)'; ctx.lineWidth = 0.5; ctx.stroke(); }
     if (st.lava) drawLava(T);
     // ice
-    ctx.fillStyle = 'rgba(236,240,244,.9)';
-    for (const [pole, deg] of st.ice) { ctx.beginPath(); path(d3.geoCircle().center([0, pole]).radius(deg)()); ctx.fill(); }
-    if (st.lgm) { ctx.beginPath(); path(LGM); ctx.fill(); }
-    if (st.snow) { ctx.fillStyle = 'rgba(232,236,240,.82)'; ctx.beginPath(); path({type: 'Sphere'}); ctx.fill(); }
+    // ice: a few translucent layers so caps fade out at the edge instead of ending in a hard white disc
+    for (const [pole, deg] of st.ice) {
+      for (const [f, a] of [[1, 0.10], [0.85, 0.12], [0.7, 0.14], [0.55, 0.16]]) {
+        ctx.fillStyle = `rgba(190,200,212,${a})`; ctx.beginPath(); path(d3.geoCircle().center([0, pole]).radius(deg * f)()); ctx.fill();
+      }
+    }
+    if (st.lgm) { ctx.fillStyle = 'rgba(190,200,212,.34)'; ctx.beginPath(); path(LGM); ctx.fill(); }
+    if (st.snow) { ctx.fillStyle = 'rgba(200,208,218,.55)'; ctx.beginPath(); path({type: 'Sphere'}); ctx.fill(); }
     // shading: light from the upper left
     const sh = ctx.createRadialGradient(ex - R * 0.45, ey - R * 0.45, R * 0.1, ex, ey, R * 1.05);
     sh.addColorStop(0, 'rgba(255,255,255,.07)'); sh.addColorStop(0.6, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.45)');

@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>knowledge</title>
 <meta name="description" content="Everything from before the Big Bang to the far future, with an honest probability on the beliefs that matter.">
+<meta name="theme-color" content="#121212">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="knowledge">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="sections.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
@@ -32,6 +41,8 @@ button{cursor:pointer}
 .seg a{padding:3px 12px;border-radius:999px;font-size:13.5px;color:var(--mut)}
 .seg a:hover{color:var(--ink)}
 .seg a.on{background:var(--ink);color:var(--bg);font-weight:500}
+.seg a{white-space:nowrap}
+.seg .sm{display:none}
 .navr{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .navr::-webkit-scrollbar{display:none}
 .navr a{padding:5px 11px;border-radius:999px;color:var(--mut);font-size:14px;white-space:nowrap}
@@ -363,7 +374,7 @@ a.gk:hover{border-bottom:1px solid #dcb866}
 
 /* explorer */
 body[data-mode="x"]{--top:52px;overflow:hidden}
-body[data-mode="x"] .sub{display:none!important}
+body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[data-mode="m"] .sub{display:none!important}
 #v-explore.on{position:fixed;top:var(--top);left:0;right:0;bottom:0;overflow:hidden;background:#0b0b0c}
 #xc{position:absolute;inset:0;touch-action:none;cursor:grab;display:block}
 #xc:active{cursor:grabbing}
@@ -553,7 +564,12 @@ body[data-mode="x"] .sub{display:none!important}
 }
 @media (max-width:760px){
   :root,body[data-mode="a"],body[data-mode="b"]{--top:93px}
-  body[data-mode="x"]{--top:52px}
+  body[data-mode="x"],body[data-mode="n"],body[data-mode="p"],body[data-mode="m"]{--top:52px}
+  .seg{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg a{white-space:nowrap}
+  .seg .lg{display:none}
+  .seg .sm{display:inline}
   .gs{flex:1 1 auto}
   .brand{font-size:22px}
   .top{padding:0 12px;gap:10px}
@@ -600,7 +616,7 @@ body[data-mode="x"] .sub{display:none!important}
 <div class="hdr">
   <header class="top">
     <a class="brand" href="#explore">knowledge</a>
-    <div class="seg"><a href="#explore" data-m="x">Explore</a><a href="#intro" data-m="b">Beliefs</a><a href="#acting" data-m="a">Acting</a></div>
+    <div class="seg" id="seg"><a href="#explore" data-m="x">Explore</a><a href="#intro" data-m="b">Beliefs</a><a href="#acting" data-m="a">Acting</a><a href="#news" data-m="n"><span class="lg">Current events</span><span class="sm">News</span></a><a href="#people" data-m="p">People</a><a href="#personal" data-m="m">Personal</a></div>
     <nav class="navr" id="nav"></nav>
     <div class="gs" id="gs"><input id="gq" type="search" placeholder="Search everything" autocomplete="off" aria-label="Search beliefs, actions, moments in time and topics"><div class="gres" id="gres" hidden></div></div>
   </header>
@@ -660,14 +676,22 @@ body[data-mode="x"] .sub{display:none!important}
 
   <section id="v-yours" class="view"><div class="yo" id="yo"></div></section>
   <section id="v-sec" class="view"><div class="sec" id="secb"></div></section>
+  <section id="v-news" class="view"></section>
+  <section id="v-people" class="view"></section>
+  <section id="v-personal" class="view"></section>
 </main>
 
 <aside id="panel" aria-label="Article"></aside>
 <div id="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="explore.js"></script>
-<script src="graph.js"></script>
+<script src="config.js?v=1"></script>
+<script src="store.js?v=2"></script>
+<script src="explore.js?v=6"></script>
+<script src="graph.js?v=3"></script>
+<script src="people.js?v=2"></script>
+<script src="news.js?v=2"></script>
+<script src="personal.js?v=2"></script>
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -675,11 +699,11 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
   get(k, d) { try { const v = localStorage.getItem('beliefs.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('beliefs.' + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem('beliefs.' + k, JSON.stringify(v)); } catch (e) {} if (window.KStore) KStore.touch('beliefs.' + k); }
 };
 
 let D, B = {}, CAT = {}, SEC = {}, OUT = {}, INC = {}, NB = {}, DEG = {}, USED = {}, NLINKS = {b: 0, a: 0, ab: 0};
-const ORD = {b: [], a: []}, CATS = {b: [], a: []}, CONS = {b: [], a: []};
+const ORD = {b: [], a: []}, CATS = {b: [], a: []}, CONS = {b: [], a: [], ab: []};
 let mine = store.get('mine', {});
 const saveMine = () => store.set('mine', mine);
 
@@ -858,7 +882,7 @@ function init(data) {
     NB[it.id].add(o); NB[o].add(it.id);
     const k = it.part === B[o].part ? it.part : 'ab';
     NLINKS[k]++;
-    if ((t === 'imp' || t === 'ex' || t === 'not') && k !== 'ab') CONS[k].push([t, it.id, o]);
+    if (t === 'imp' || t === 'ex' || t === 'not') CONS[k].push([t, it.id, o]);
   }
   for (const id in B) DEG[id] = NB[id].size;
   buildUsed();
@@ -866,6 +890,12 @@ function init(data) {
     onStops: stops => { stops.forEach(st => (st.b || []).forEach(id => addUsed(id, `Timeline · ${stopDateShort(st)} · ${st.n}`, st.id, null))); STOPS = stops; },
     setHash: h => { curHash = h; if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); },
     setStop: id => { stopHash = id; if (view === 'explore' && !openId && location.hash.slice(1) !== id) { curHash = id; history.replaceState(null, '', '#' + id); } }});
+  window.KAPP = {B, CAT, D, ORD, CONS, CATS, esc, fmt, pc, gk, gkUrl, plain, check, docP, myP, catLabel,
+    inconsistencies(part) { return (part ? CONS[part] : CONS.b.concat(CONS.a, CONS.ab)).filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false); },
+    rated(part) { return (part ? ORD[part] : ORD.b.concat(ORD.a)).filter(id => myP(id) != null); },
+    stops: () => STOPS,
+    relText: t => ({imp: 'implies', ex: 'excludes', not: 'is the opposite of'})[t] || t};
+  if (window.KStore) KStore.onChange(what => { if (what === 'status') return; mine = store.get('mine', {}); if (view !== 'explore' && !openId) refreshView(true); });
   buildSearch();
   buildIntros();
   buildFilters();
@@ -915,13 +945,15 @@ function buildSearch() {
     for (const st of STOPS) { const sc = score(st.n, st.d + ' ' + (st.pins || []).map(p => p.n).join(' ')); if (sc) res.push({sc: sc + 0.5, kind: 'time', st}); }
     for (const id in B) { const b = B[id]; const sc = score(b.t, plain(b.s)); if (sc) res.push({sc, kind: b.part, id}); }
     res.sort((a, b) => b.sc - a.sc);
-    const hits = res.slice(0, 9), graph = Explore.graphFind(raw, 5);
+    const hits = res.slice(0, 9), graph = Explore.graphFind(raw, 5), ppl = window.People ? People.find(raw, 4) : [], nws = window.News ? News.find(raw, 4) : [];
     sel = 0;
     let html = hits.map(h => {
       if (h.kind === 'time') return `<a href="#${h.st.id}"><span class="k">Time</span><span class="t">${esc(h.st.n)}</span><span class="s">${esc(stopDateShort(h.st))}</span></a>`;
       const b = B[h.id];
       return `<a href="#${h.id}"><span class="k"><b style="color:${pc(b.p)}">${fmt(b.p)}</b></span><span class="t">${esc(b.t)}</span><span class="s">${b.part === 'a' ? 'Action' : 'Belief'} · ${esc(CAT[b.c].n)}</span></a>`;
     }).join('');
+    if (ppl.length) html += '<div class="h">People</div>' + ppl.map(p => `<a href="#people/${encodeURIComponent(p.id)}"><span class="k" style="color:#e8b04a">Person</span><span class="t">${esc(p.n)}</span><span class="s">${esc(p.d || '')}</span></a>`).join('');
+    if (nws.length) html += '<div class="h">Current events</div>' + nws.map(n => `<a href="#news/${n.month}/${encodeURIComponent(n.id)}"><span class="k"><b style="color:${pc(n.p)}">${fmt(n.p)}</b></span><span class="t">${esc(n.t)}</span><span class="s">${esc(n.label)}</span></a>`).join('');
     if (graph.length) html += '<div class="h">In the graph</div>' + graph.map(g => `<a href="#topic/${encodeURIComponent(g.k)}"><span class="k" style="color:${g.col}">Graph</span><span class="t">${esc(g.t)}</span><span class="s">${esc(g.c)} · ${g.d} connections</span></a>`).join('');
     html += '<div id="gkres"><div class="h">On Grokipedia</div><div class="none">Searching…</div></div>';
     box.innerHTML = html; mark(); box.hidden = false;
@@ -940,6 +972,7 @@ function buildSearch() {
   const mark = () => $$('a', box).forEach((a, i) => a.classList.toggle('on', i === sel));
   q.addEventListener('input', run);
   q.addEventListener('focus', () => {
+    if (window.People) People.load(); if (window.News) News.load();
     const p = Explore.loadGraph();
     if (p) p.then(() => { if (q.value.trim() && document.activeElement === q) run(); }).catch(() => {});
     if (q.value.trim()) run();
@@ -964,7 +997,9 @@ const ROUTES = {
   metacognition: ['a', 'sec'], behavior: ['a', 'sec'], organization: ['a', 'sec'], schedule: ['a', 'sec'], places: ['a', 'sec']
 };
 const hashOf = (m, v) => m === 'x' ? 'explore' : m === 'b' ? v : (v === 'intro' ? 'acting' : 'acting-' + v);
-const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec'];
+const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec', 'news', 'people', 'personal'];
+const SECT = {news: ['n', 'news'], people: ['p', 'people'], personal: ['m', 'personal']};
+let subPath = '';
 let mode = null, view = null, secId = null, curHash = 'explore', stopHash = null, openId = null, pendingFocus = null, pendingScroll = null;
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -972,6 +1007,7 @@ function route() {
   let goStop = null, gTopic = null;
   if (ROUTES[h]) { [m, v] = ROUTES[h]; s = v === 'sec' ? h : null; openId = null; curHash = h; }
   else if (B[h]) { openId = h; if (!v) { m = B[h].part; v = 'index'; curHash = hashOf(m, v); } }
+  else if (SECT[h.split('/')[0]]) { const i = h.indexOf('/'); [m, v] = SECT[h.split('/')[0]]; s = null; openId = null; curHash = h; subPath = i < 0 ? '' : h.slice(i + 1); }
   else if (h === 'topics' || /^topic\//.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; gTopic = h.slice(6); }
   else if (/^t-/.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; goStop = h; }
   else { m = 'x'; v = 'explore'; s = null; openId = null; curHash = 'explore'; }
@@ -998,7 +1034,8 @@ function doScroll() {
 function renderNav() {
   document.body.dataset.mode = mode;
   $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode));
-  const items = mode === 'x' ? [] : [['intro', 'Introduction'], ['index', 'Index'], ['graph', 'Graph'], ['line', 'Line'], ['yours', 'Yours']]
+  const on1 = $('.seg a.on'); if (on1 && innerWidth <= 760) on1.scrollIntoView({block: 'nearest', inline: 'center'});
+  const items = mode !== 'a' && mode !== 'b' ? [] : [['intro', 'Introduction'], ['index', 'Index'], ['graph', 'Graph'], ['line', 'Line'], ['yours', 'Yours']]
     .map(([v, l]) => [hashOf(mode, v), l, v]);
   const navHtml = cls => items.map(([h, l, v]) => `<a href="#${h}" class="${cls}${view === v ? ' on' : ''}">${l}</a>`).join('');
   $('#nav').innerHTML = navHtml('');
@@ -1012,7 +1049,10 @@ function showView() {
   if (!openId) window.scrollTo(0, 0);
   if (view !== 'explore') refreshView();
 }
-function refreshView() {
+function refreshView(force) {
+  if (view === 'news') News.render($('#v-news'), subPath, force);
+  if (view === 'people') People.render($('#v-people'), subPath, force);
+  if (view === 'personal') Personal.render($('#v-personal'), subPath, force);
   if (view === 'intro') { $('#v-intro').innerHTML = INTRO[mode]; initPct(); }
   if (view === 'index') { syncFilters(); renderList(); }
   if (view === 'graph') { showGraph(); if (pendingFocus && G[mode]) { G[mode].focus(pendingFocus); pendingFocus = null; } }
@@ -1104,7 +1144,7 @@ ${linkDefs}
   const aGrades = {E: 0, S: 0, C: 0, U: 0}; ORD.a.forEach(id => aGrades[B[id].g]++);
   const core = ['a-pct', 'a-sleep', 'a-move', 'a-kind', 'a-money-order'];
   INTRO.a = `<div class="intro">
-<h1>acting</h1>
+<h1>Acting</h1>
 <p class="lede">What to actually do, every day, if the beliefs are roughly right. Each action has a number, and each number rests on evidence you can inspect.</p>
 <p>Beliefs only matter if they change what we do. This part takes the evidence from <a href="#intro">Beliefs</a> and turns it into ${na} concrete actions: how to think, how to treat people, how to deal with organizations and governments, what to eat, how to move and sleep for a long life, how to handle money and time, how to use technology, and how to balance your own good against everyone else's. Together they work as a set of laws for daily life, each with a stated degree of confidence instead of a command.</p>
 <h2>What the numbers mean</h2>
@@ -1563,6 +1603,10 @@ function renderYours() {
   const yc = $('#yclr'); if (yc) yc.addEventListener('click', () => { if (confirm(`Clear all of your ${many} estimates? This cannot be undone.`)) { O.forEach(id => delete mine[id]); saveMine(); R.id = null; R.rev = false; renderYours(); } });
 }
 }
+</script>
+<script>
+// the installable app: works offline once opened (skipped where the page cannot register a worker)
+try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 </script>
 </body>
 </html>

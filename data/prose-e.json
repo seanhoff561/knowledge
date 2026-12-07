@@ -303,7 +303,8 @@
   "for": [
    "METR (Kwa et al. 2025): the length of software tasks frontier AI agents complete at 50% reliability doubled roughly every seven months since 2019.",
    "Epoch AI estimates compute used to train frontier models has grown about four to five times per year.",
-   "Systems from Google DeepMind and OpenAI reached gold-medal level at the 2025 International Mathematical Olympiad, a task long seen as expert-level."
+   "Systems from Google DeepMind and OpenAI reached gold-medal level at the 2025 International Mathematical Olympiad, a task long seen as expert-level.",
+   "In November 2026 a mathematician working with Anthropic's Claude released a machine-checked Lean proof of the Riemann hypothesis; the Lean FRO and Mathlib Initiative said on 21 November that both the statement and the proof check out, though no human-readable account exists yet."
   ],
   "against": [
    "In a 2025 METR randomized trial, experienced open-source developers took 19% longer on tasks when allowed to use AI tools, suggesting benchmarks overstate real-world ability.",
@@ -314,7 +315,8 @@
    "Grace et al. 2024, Thousands of AI Authors on the Future of AI",
    "Kwa et al. 2025, METR, Measuring AI Ability to Complete Long Tasks",
    "Becker et al. 2025, METR developer productivity study",
-   "Epoch AI, trends in training compute"
+   "Epoch AI, trends in training compute",
+   "Lean FRO and Mathlib Initiative, joint statement on the Riemann hypothesis proof, 21 Nov 2026"
   ]
  },
  {
@@ -342,7 +344,8 @@
   "for": [
    "AI is a general-purpose technology that can be applied to research itself, potentially speeding progress in every other field.",
    "Eloundou et al. (2024): about 80% of US workers could have at least 10% of their tasks affected, and about 19% at least half.",
-   "Brynjolfsson, Li and Raymond found a generative AI assistant raised customer-support agents' productivity by about 14% on average."
+   "Brynjolfsson, Li and Raymond found a generative AI assistant raised customer-support agents' productivity by about 14% on average.",
+   "Anthropic's November 2026 IPO filings showed revenue of about $33 billion in the first nine months of 2026, up roughly twelvefold on a year earlier, a pace of adoption with few precedents."
   ],
   "against": [
    "Acemoglu (2024) estimates AI will add well under 1% to total factor productivity over ten years, a modest effect.",
@@ -352,12 +355,13 @@
   "src": [
    "Eloundou et al. 2024, Science",
    "Brynjolfsson, Li & Raymond 2025, Quarterly Journal of Economics",
-   "Acemoglu 2024, The Simple Macroeconomics of AI (NBER working paper)"
+   "Acemoglu 2024, The Simple Macroeconomics of AI (NBER working paper)",
+   "CNBC, Anthropic prices IPO (S-1 figures), 18 Nov 2026"
   ]
  },
  {
   "id": "f-ai-jobs",
-  "s": "This forecast says AI will push rich-country unemployment durably higher by 2035, not merely reshuffle jobs. History argues against it: past automation waves destroyed many jobs but created others, without lasting mass unemployment ([[x-automation]]). AI differs because it targets cognitive tasks broadly, and if it reaches expert level by 2035 ([[f-agi35]], 45%), displacement could outpace new work. Early signals exist: Brynjolfsson, Chandar and Chen (2025) found employment of workers aged 22 to 25 in the most AI-exposed jobs fell about 13% relative to less-exposed peers. Overall unemployment remains low, and aging workforces tighten labor markets, so a coin flip is fair.",
+  "s": "This forecast says AI will push rich-country unemployment durably higher by 2035, not merely reshuffle jobs. History argues against it: past automation waves destroyed many jobs but created others, without lasting mass unemployment ([[x-automation]]). AI differs because it targets cognitive tasks broadly, and if it reaches expert level by 2035 ([[f-agi35]], 48%), displacement could outpace new work. Early signals exist: Brynjolfsson, Chandar and Chen (2025) found employment of workers aged 22 to 25 in the most AI-exposed jobs fell about 13% relative to less-exposed peers. Overall unemployment remains low, and aging workforces tighten labor markets, so a coin flip is fair.",
   "for": [
    "Brynjolfsson, Chandar and Chen (2025): early-career workers in AI-exposed occupations saw a relative employment decline of about 13% after 2022.",
    "Unlike past machines, AI can perform a wide range of cognitive tasks, leaving fewer areas where displaced workers have an advantage.",
