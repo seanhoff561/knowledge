@@ -1,7 +1,8 @@
 /* The map layers of Explore → Current: the side list that sorts every filter and overlay by category, and the overlays
-   themselves (latitude and longitude, day and night, trade routes, flights, places). Filters color the whole map, so one shows at a
+   themselves (latitude and longitude, day and night, trade routes, flights, places, and live earthquakes, storms and volcanoes). Filters color the whole map, so one shows at a
    time; overlays are drawn on top, any number at once. The filters' own numbers and colors live in current.js.
-   Data: data/over/ (tools/build_land.py, build_trade.py, build_more.py); trade and flights load when first switched on. */
+   Data: data/over/ (tools/build_land.py, build_trade.py, build_more.py); trade and flights load when first switched on.
+   Live: earthquakes from the US Geological Survey, storms and volcanoes from NASA EONET, asked for again every ten minutes. */
 window.Layers = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
@@ -10,13 +11,17 @@ window.Layers = (function () {
   /* ---------- what there is, by category: overlays first, then filters ---------- */
   const OVER = {
     grid: {n: 'Latitude and longitude', d: 'The equator, the tropics and the polar circles'},
+    quakes: {n: 'Earthquakes this week', d: 'Magnitude 4.5 and up, updated all day'},
+    storms: {n: 'Storms now', d: 'Hurricanes, typhoons and cyclones, and the way they came'},
+    volc: {n: 'Active volcanoes', d: 'Erupting or restless in the past year'},
     night: {n: 'Day and night now', d: 'Where it is dark at this moment'},
     places: {n: 'Cities and landmarks', d: 'Zoom in or pick a country to see them'},
     trade: {n: 'Trade routes', d: 'Who sells what to whom, and the way it travels'},
     fly: {n: 'Flights between countries', d: 'Direct passenger routes in 2014'}
   };
   const CATS = [
-    ['Map', ['grid', 'night', 'places'], ['natural', 'height']],
+    ['Map', ['grid', 'places'], ['natural', 'height']],
+    ['Live now', ['quakes', 'storms', 'volc', 'night'], []],
     ['Climate and nature', [], ['zones', 'climate', 'tropical', 'temp', 'rain', 'shift', 'forest', 'parks', 'water', 'air']],
     ['Farming and food', [], ['cropmap', 'crops', 'arable', 'yield', 'irrig', 'farmjobs', 'foodnet', 'wheatp', 'ricep', 'calories', 'hunger', 'meat']],
     ['Trade and industry', ['trade'], ['sells', 'makes', 'madeshare', 'uscn', 'onegood', 'open']],
@@ -28,7 +33,7 @@ window.Layers = (function () {
     ['Government and rights', [], ['regime', 'dem', 'fh', 'fh_score', 'rights', 'press', 'cpi', 'womenp', 'gii', 'lean']],
     ['Power and conflict', [], ['blocs', 'conflict', 'homicide', 'military', 'soldiers', 'warheads', 'refin', 'refout', 'un_us', 'un_cn']]
   ];
-  let S = {on: ['places'], good: 'crude', open: null, cats: ['Map', 'Climate and nature', 'Farming and food', 'Trade and industry', 'Travel']};
+  let S = {on: ['places'], good: 'crude', open: null, cats: ['Map', 'Live now']};
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
   S.on = S.on.filter(x => OVER[x]);
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -86,14 +91,34 @@ window.Layers = (function () {
     });
     root.addEventListener('change', e => { if (e.target.id === 'lygood') { pick(e.target.value); const s = root.querySelector('#lygood'); if (s) s.focus(); } });
     let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; render(); } });
-    setInterval(() => { if (on('night') && A.shown()) { A.changed(); } }, 60e3);
+    setInterval(() => { if (!A.shown()) return; if (on('night')) A.changed(); Object.keys(LIVE).filter(on).forEach(live); }, 60e3);
     render(); S.on.forEach(need);
   }
   const pick = g => { S.good = g; save(); A.changed(); };
 
   /* ---------- data that loads when it is wanted ---------- */
   let SEA = null, TR = null, FL = null; const busy = {}, failed = {};
+  /* live feeds: each becomes a list of {ll, n: name, t: text, at: time, url, ...} */
+  const EO = c => `https://eonet.gsfc.nasa.gov/api/v3/events?category=${c}&status=open`, DAY = 864e5;
+  const ago = t => { const h = (Date.now() - t) / 36e5; return h < 1.5 ? 'in the last hour' : h < 24 ? Math.round(h) + ' hours ago' : h < 36 ? 'a day ago' : h < 24 * 60 ? Math.round(h / 24) + ' days ago' : 'in ' + new Date(t).toLocaleDateString([], {month: 'long', year: 'numeric'}); };
+  const safe = u => /^https:\/\//.test(u || '') ? u : '', src = e => safe((e.sources && e.sources[0] || {}).url);
+  const points = e => (e.geometry || []).filter(g => g.type === 'Point').map(g => ({ll: g.coordinates, at: +new Date(g.date), kt: g.magnitudeUnit === 'kts' ? g.magnitudeValue : null})).sort((a, b) => a.at - b.at);
+  const force = kt => kt >= 137 ? 'Category 5' : kt >= 113 ? 'Category 4' : kt >= 96 ? 'Category 3' : kt >= 83 ? 'Category 2' : kt >= 64 ? 'Category 1' : kt >= 34 ? 'Tropical storm strength' : 'Weak';
+  const LIVE = {
+    quakes: {u: 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson', read: d => d.features.filter(f => f.geometry && f.properties.mag != null).map(f => { const p = f.properties, g = f.geometry.coordinates;
+      return {ll: [g[0], g[1]], m: p.mag, at: p.time, place: p.place || 'At sea', n: `Magnitude ${p.mag.toFixed(1)}`, t: `${p.place || 'At sea'}, ${ago(p.time)}. ${Math.max(0, Math.round(g[2]))} km deep${p.tsunami ? '. Checked for a tsunami' : ''}`, url: safe(p.url)}; }).sort((a, b) => a.m - b.m)},
+    storms: {u: EO('severeStorms'), read: d => d.events.map(e => { const P = points(e), z = P[P.length - 1]; if (!z || Date.now() - z.at > 2 * DAY) return null;
+      return {ll: z.ll, at: z.at, kt: z.kt, n: e.title, t: `${z.kt ? `${force(z.kt)}: winds of ${Math.round(z.kt * 1.151)} mph (${Math.round(z.kt * 1.852)} km/h)` : 'Wind speed not given'}, ${ago(z.at)}`, way: P.map(p => p.ll), url: src(e)}; }).filter(Boolean).sort((a, b) => a.kt - b.kt)},
+    volc: {u: EO('volcanoes'), read: d => d.events.map(e => { const P = points(e), z = P[P.length - 1]; if (!z || Date.now() - z.at > 365 * DAY) return null;
+      return {ll: z.ll, at: z.at, n: e.title.replace(/ Volcano(?=,|$)/, ''), t: `Activity reported ${ago(z.at)}`, url: src(e)}; }).filter(Boolean).sort((a, b) => a.at - b.at)}
+  };
+  function live(id) {
+    const f = LIVE[id]; if (busy[id] || (f.got && Date.now() - f.got < 6e5)) return;
+    failed[id] = false; busy[id] = true;
+    fetch(f.u).then(r => { if (!r.ok) throw new Error(f.u + ' ' + r.status); return r.json(); }).then(d => { f.l = f.read(d); f.got = Date.now(); }).catch(e => { console.warn(e); failed[id] = true; }).then(() => { busy[id] = false; A.changed(); });
+  }
   function need(id) {
+    if (LIVE[id]) { live(id); return; }
     const get = id === 'trade' ? () => Promise.all([j('data/over/sea.json'), j('data/over/trade.json')]).then(([s, t]) => { SEA = prep(s); TR = t; })
       : id === 'fly' ? () => j('data/over/flights.json').then(f => { FL = f; }) : null;
     if (!get || busy[id] || (id === 'trade' ? TR : FL)) return;
@@ -203,12 +228,28 @@ window.Layers = (function () {
         ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#fff'; ctx.fillRect(-3.5, -3.5, 7, 7); ctx.strokeStyle = '#111'; ctx.lineWidth = 1; ctx.strokeRect(-3.5, -3.5, 7, 7); ctx.restore();
         marks.push({x, y, r: 9, n, t: `About ${pc}% of the world’s trade in ${low(T.g.n)} goes this way, if ships take the shortest route`}); });
     }
+    drawLive(ctx, v);
     labels(ctx, v);
+  }
+  const QR = m => 2 + Math.pow(Math.max(0, m - 4), 1.5) * 2.6;
+  function drawLive(ctx, v) {
+    const put = (e, r, col) => { const [x, y] = v.proj(e.ll); marks.push({x, y, r: Math.max(9, r + 3), n: e.n, t: e.t, url: e.url, more: true}); return [x, y]; };
+    if (on('volc') && LIVE.volc.l) LIVE.volc.l.forEach(e => { if (!v.see(e.ll)) return; const [x, y] = put(e, 7); ctx.beginPath(); ctx.moveTo(x, y - 7); ctx.lineTo(x + 7, y + 5); ctx.lineTo(x - 7, y + 5); ctx.closePath(); ctx.fillStyle = '#ff6a4d'; ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 1.2; ctx.stroke(); });
+    if (on('quakes') && LIVE.quakes.l) LIVE.quakes.l.forEach(e => { if (!v.see(e.ll)) return; const r = QR(e.m), [x, y] = put(e, r), now = Date.now() - e.at < DAY; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = now ? 'rgba(255,208,74,.75)' : 'rgba(255,208,74,.16)'; ctx.fill(); ctx.strokeStyle = now ? '#111' : 'rgba(255,208,74,.85)'; ctx.lineWidth = 1.2; ctx.stroke(); });
+    if (on('storms') && LIVE.storms.l) LIVE.storms.l.forEach(e => {
+      ctx.beginPath(); v.path({type: 'LineString', coordinates: e.way}); ctx.strokeStyle = 'rgba(140,220,255,.85)'; ctx.lineWidth = 2; ctx.stroke();
+      if (!v.see(e.ll)) return; const [x, y] = put(e, 12);
+      ctx.save(); ctx.translate(x, y); if (e.ll[1] < 0) ctx.scale(-1, 1);       // storms turn the other way south of the equator
+      ctx.strokeStyle = '#111'; for (const w of [5.5, 2.6]) { ctx.lineWidth = w; [0, Math.PI].forEach(a => { ctx.beginPath(); ctx.arc(Math.cos(a) * 4, Math.sin(a) * 4, 8, a + Math.PI, a + Math.PI * 1.75); ctx.stroke(); }); ctx.beginPath(); ctx.arc(0, 0, 4, 0, 7); ctx.stroke(); ctx.strokeStyle = '#8cdcff'; }
+      ctx.restore();
+    });
   }
   function labels(ctx, v) {
     const {proj} = v, taken = []; ctx.font = '500 11px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
     const say = (t, x, y, c, al) => { const w = ctx.measureText(t).width, l = al === 'center' ? x - w / 2 : x; if (l < 4 || l + w > v.W - 4 || taken.some(q => l < q[2] + 5 && l + w > q[0] - 5 && Math.abs(y - q[1]) < 14)) return; taken.push([l, y, l + w]); ctx.textAlign = 'left'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(t, l, y); ctx.fillStyle = c; ctx.fillText(t, l, y); };
     if (on('trade') && TR && !A.sel()) { const T = tradeView(); Object.entries(T.g.p).sort((a, b) => b[1] - a[1]).forEach(([i, pc]) => { if (pc < 3) return; const [n, ll] = TR.pass[i]; if (v.see(ll)) { const [x, y] = proj(ll); say(`${n} ${pc}%`, x + 9, y, '#fff'); } }); }
+    if (on('storms') && LIVE.storms.l) LIVE.storms.l.forEach(e => { if (v.see(e.ll)) { const [x, y] = proj(e.ll); say(e.n, x + 16, y, '#d9f3ff'); } });
+    if (on('quakes') && LIVE.quakes.l) LIVE.quakes.l.slice().reverse().forEach(e => { if (e.m >= 6 && v.see(e.ll)) { const [x, y] = proj(e.ll); say(e.m.toFixed(1), x + QR(e.m) + 4, y, '#ffe9a8'); } });
     if (on('grid')) {
       const lon = -v.rot[0], lat = -v.rot[1], s = v.k > 14 ? 1 : v.k > 6 ? 5 : v.k > 2.4 ? 10 : 30, span = Math.min(80, 62 / v.k), nl = x => ((x + 540) % 360) - 180;
       LINES.forEach(l => { const ll = [nl(lon - Math.min(38, span * .62)), l[0]]; if (v.see(ll)) { const [x, y] = proj(ll); say(`${l[1]} ${latT(Math.round(l[0] * 10) / 10)}`, x, y - 8, l[2]); } });
@@ -223,6 +264,7 @@ window.Layers = (function () {
 
   /* ---------- the key for each overlay in use ---------- */
   const card = (id, t, body) => `<section class="lyc"><div class="lyt"><b>${t}</b><button class="ib" data-off="${id}" aria-label="Turn off: ${esc(OVER[id].n)}" title="Turn off">×</button></div>${body}</section>`;
+  const told = (id, f) => LIVE[id].l ? f(LIVE[id].l) : wait(id), by = (n, u) => `<span class="note">Tap one for details. Source: <a href="${u}" target="_blank" rel="noopener">${n}</a></span>`;
   const wait = id => card(id, esc(OVER[id].n), failed[id] ? '<span class="note">This data could not load. Check the connection, then switch it off and on.</span>' : '<span class="note">Loading…</span>');
   const list = (L, f) => L.map(f).join(', ');
   function legend() {
@@ -247,6 +289,10 @@ window.Layers = (function () {
         h += card('fly', `Flights${sel ? ' from ' + esc(nm(sel)) : ''}, 2014`, sm ? `<details class="note"><summary>Routes and source</summary>${txt}<p>${src}</p></details>` : `${txt}<details class="note"><summary>About this data</summary>${src}</details>`);
       }
     }
+    const fold = (s, t) => sm ? `<details class="note"><summary>${s}</summary>${t}</details>` : t;     // phones: one line until tapped
+    if (on('quakes')) h += told('quakes', L => { const b = L[L.length - 1]; return card('quakes', 'Earthquakes this week', fold(`${L.length}${b ? `, the strongest ${b.m.toFixed(1)}` : ''}`, `${b ? `<p>${L.length} of magnitude 4.5 or more. The strongest was <b>${b.m.toFixed(1)}</b>: ${esc(b.place)}, ${ago(b.at)}.</p>` : '<p>None of magnitude 4.5 or more.</p>'}<div class="lgc"><span><i style="background:#ffd04a;border-radius:50%"></i>Last 24 hours</span><span><i style="box-shadow:inset 0 0 0 1.5px #ffd04a;border-radius:50%"></i>Earlier</span><span>Bigger is stronger</span></div>${by('US Geological Survey', 'https://earthquake.usgs.gov/earthquakes/map/')}`)); });
+    if (on('storms')) h += told('storms', L => card('storms', 'Storms now', fold(L.length ? L.length + (L.length === 1 ? ' storm' : ' storms') : 'None', `${L.length ? L.slice().reverse().map(e => `<p><b>${esc(e.n)}</b> ${esc(e.t)}</p>`).join('') : '<p>No tropical storms right now.</p>'}${L.length ? '<span class="note">The line is the way each one came.</span>' : ''}${by('NASA EONET', 'https://eonet.gsfc.nasa.gov/')}`)));
+    if (on('volc')) h += told('volc', L => card('volc', 'Active volcanoes', fold(L.length + ' this year', `<p>${L.length} with eruptions or unrest reported in the past year.</p>${by('NASA EONET', 'https://eonet.gsfc.nasa.gov/')}`)));
     if (on('night')) { const d = new Date(), u = sunAt(+d); h += card('night', 'Day and night', `<p>At ${d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})} your time the Sun is overhead at ${latT(Math.round(u[1] * 10) / 10)}, ${lonT(Math.round(u[0]))}.</p>${sm ? '' : '<span class="note">The Sun is always overhead somewhere between the tropics. That is why they are warm.</span>'}`); }
     if (on('grid') && !sm) h += card('grid', 'Latitude and longitude', '<div class="lgc"><span><i style="background:#ffaa50"></i>The tropics, 23.4° N to 23.4° S</span><span><i style="background:#96d2ff"></i>Polar circles, 66.6°</span></div><span class="note">Point at the map to read a position.</span>');
     return h;

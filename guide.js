@@ -18,7 +18,7 @@ window.Guide = (function () {
   // id, name, subjects in Learn, text for you, text for a child ({N} is the child's name)
   const LEARN = [
     ['world', 'Countries and the world', ['geography', 'today'],
-      'In <a href="#explore">Explore → Current</a>, click a country, then switch the lenses (wealth, democracy, life expectancy) to compare it with others. Then quiz yourself on what stuck.',
+      'In <a href="#explore">Explore → Current</a>, click a country to see its facts and the countries most like it, then press <b>Compare</b> to put them side by side. Then quiz yourself on what stuck.',
       'Spin the globe in <a href="#explore">Explore → Current</a> together and let {N} pick a country. Its landmarks have photos.'],
     ['history', 'History', ['history'],
       '<a href="#universe">Explore → Universe</a> runs from before the Big Bang to the far future. Step through it for the big picture, then use the decks to fix the order in memory.',

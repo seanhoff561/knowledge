@@ -163,7 +163,7 @@ def country_decks():
                           x='; '.join(f"{x['n']} about {fmt_pop(x['pop'])}" for x in sorted([r] + others, key=lambda x: -x['pop'])) + '.'))
     for i, r in enumerate(big[:30]):
         wrong = [fmt_pop(r['pop'] * f) for f in (0.25, 3.5, 0.55)]
-        cards.append(card(f"About how many people live in {r['n']}?", fmt_pop(r['pop']), wrong, x=f"Figure from {r.get('popY', 'recent years')} (Wikidata)."))
+        cards.append(card(f"About how many people live in {r['n']}?", fmt_pop(r['pop']), wrong, x=f"Figure from {r.get('popY', 'recent years')} (UN World Population Prospects)."))
     D.append(deck('world-population', 'The biggest countries by population', 'today', 2, 'Which countries have the most people, and roughly how many.', cards, 'List_of_countries_and_dependencies_by_population'))
 
     cards = []

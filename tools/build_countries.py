@@ -28,6 +28,7 @@ GOV = {"USA": ["federal presidential republic"], "CHN": ["one-party socialist re
        "MEX": ["federal presidential republic"], "BRA": ["federal presidential republic"], "IDN": ["presidential republic"],
        "COL": ["presidential republic"], "KEN": ["presidential republic"], "TZA": ["presidential republic"], "RUS": ["federal semi-presidential republic"],
        "CAN": ["federal parliamentary constitutional monarchy"], "AUS": ["federal parliamentary constitutional monarchy"], "KOR": ["presidential republic"]}
+AREA = {"BIH": 51197}        # Wikidata gave 10 km² in December 2026
 LANG = {"USA": ["English"]}   # English was made the official language by executive order in March 2025; Wikidata lists only state-level ones
 
 
@@ -271,6 +272,8 @@ def main():
             rec["lead"] = h
             rec.pop("hos", None)
             rec.pop("hog", None)
+        if iso3 in AREA:
+            rec["area"] = AREA[iso3]
         if iso3 in GOV:
             rec["gov"] = GOV[iso3]
         elif rec["gov"]:

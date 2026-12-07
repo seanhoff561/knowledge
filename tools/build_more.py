@@ -81,6 +81,12 @@ def temperature():
     return {k: ("%d–%d" % (THIS - 5, THIS - 1), round(sum(v) / len(v), 1)) for k, v in s.items() if len(v) == 60}
 
 
+def population():
+    """{iso3: {year: people}}: the UN counts behind Our World in Data's CO2 tables, as total CO2 divided by CO2 per person."""
+    t, p = B.owid("annual-co2-emissions-per-country"), B.owid("co-emissions-per-capita")
+    return {k: {y: t[k][y] / v for y, v in d.items() if v > 0 and t.get(k, {}).get(y)} for k, d in p.items()}
+
+
 def main():
     L = []
     def add(x, u):
@@ -101,7 +107,14 @@ def main():
     c, q = C["c"], C["meta"]["qolSources"]
     get = lambda f, y: {k: (str(v.get(y) or y), v[f]) for k, v in c.items() if v.get(f)}
     wd = ("Wikidata", "https://www.wikidata.org")
-    add(B.num_lens("pop", "Population", "", "big", get("pop", "popY"), *wd, "", log=True, better="hi"), "")
+    # Wikidata's counts are from many different years, so they only fill the gaps; the UN ones go back into countries.json too
+    for k, (y, v) in B.latest(population(), THIS - 3).items():
+        c[k]["pop"], c[k]["popY"] = round(v, -3 if v > 1e6 else -2), str(y)
+        c[k]["pop"] = int(c[k]["pop"])
+    json.dump(C, open(os.path.join(B.DATA, "countries.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    pops = {k: (v["popY"], v["pop"]) for k, v in c.items() if v.get("pop") and v.get("popY")}
+    add(B.num_lens("pop", "Population", "", "big", pops, "UN World Population Prospects 2024 via Our World in Data", B.OWID_PAGE % "population",
+                   "Everyone living in the country at the middle of the year", log=True, better="hi"), "")
     add(B.num_lens("area", "Size", "km²", "big", {k: ("now", v["area"]) for k, v in c.items() if v.get("area")}, *wd, "Land and inland water", log=True, better="hi"), " km²")
     add(B.num_lens("gni", "Income per person", "$", "money", get("gni", "2025"), "UNDP Human Development Report 2026", "https://hdr.undp.org", "National income, adjusted for what money buys there", log=True, better="hi"), "")
     add(B.num_lens("hdi", "Human development", "", "idx", get("hdi", "hdiY"), "UNDP Human Development Report 2026", "https://hdr.undp.org", "0 to 1, from length of life, schooling and income", better="hi"), "")
