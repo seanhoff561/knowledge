@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 CACHE = os.path.join(HERE, "cache")
-UA = {"User-Agent": "knowledge-app (open-source educational graph; github.com/seanhoff561/knowledge)"}
+UA = {"User-Agent": "knowledge-app (open-source educational graph; github.com/seanryanhoffman/knowledge)"}
 
 CATS = [  # id, name, colour
     ("people", "People", "#e8b04a"),

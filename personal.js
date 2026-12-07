@@ -558,7 +558,7 @@ window.Personal = (function () {
         ${user ? `<div class="okbox" style="margin-top:0">Signed in as <b>${esc(user.email)}</b>. ${st === 'syncing' ? 'Syncing…' : st === 'error' ? 'The last sync failed; it will retry.' : ls ? 'Last synced ' + new Date(ls).toLocaleString() + '.' : ''}</div><div class="btns"><button class="btn" data-act="sync">Sync now</button><button class="btn g" data-act="out">Sign out</button></div>`
         : conf ? `<p class="note" style="margin:0 0 10px">A sign-in link is emailed to you; no password. The first sign-in creates the account.</p><div class="qa" style="margin:0"><input class="in" id="em" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(P.email || '')}"><button class="btn" data-act="in">Send sign-in link</button></div><p class="note" id="inmsg"></p>`
         : `<p class="note" style="margin:0 0 8px">Accounts are not set up for this copy of the site. Create a free Supabase project, run the setup script and paste its URL and public key here (steps in the README). Until then, data stays on this device; move it with a backup file.</p>
-           <div class="pform"><div><label>Supabase project URL</label><input class="in" id="sbu" placeholder="https://xxxx.supabase.co"></div><div><label>Anon public key</label><input class="in" id="sbk" placeholder="eyJ…"></div></div><div class="btns"><button class="ic" data-act="cfg">Save and switch on accounts</button><a class="ic" href="https://github.com/seanhoff561/knowledge#accounts-and-sync" target="_blank" rel="noopener">Setup steps ↗</a></div>`}
+           <div class="pform"><div><label>Supabase project URL</label><input class="in" id="sbu" placeholder="https://xxxx.supabase.co"></div><div><label>Anon public key</label><input class="in" id="sbk" placeholder="eyJ…"></div></div><div class="btns"><button class="ic" data-act="cfg">Save and switch on accounts</button><a class="ic" href="https://github.com/seanryanhoffman/knowledge#accounts-and-sync" target="_blank" rel="noopener">Setup steps ↗</a></div>`}
       </div>
       <h2>Backup</h2>
       <div class="card"><p class="note" style="margin:0 0 8px">Everything in one file: profile, people, lists, notes, calendar, alarms, flashcards, tracking and your estimates.</p>
@@ -572,7 +572,7 @@ window.Personal = (function () {
           <div class="card"><h4>Windows</h4><ol><li>Open this page in Edge or Chrome.</li><li>Click the install icon at the right of the address bar (or ⋯ → Apps → Install).</li><li>It appears in the Start menu.</li></ol></div>
           <div class="card"><h4>Mac</h4><ol><li>Safari: File → <b>Add to Dock</b>.</li><li>Or Chrome: the install icon in the address bar.</li><li>It appears in Launchpad and the Dock.</li></ol></div>
         </div>
-        <p class="note" style="margin-top:10px">Address: <a class="lk" href="https://seanhoff561.github.io/knowledge/">seanhoff561.github.io/knowledge</a></p></div>
+        <p class="note" style="margin-top:10px">Address: <a class="lk" href="https://seanryanhoffman.github.io/knowledge/">seanryanhoffman.github.io/knowledge</a></p></div>
       <h2>Reminders</h2>
       <div class="card"><div class="btns" style="margin-top:0">${notifBtn()}</div><p class="note" style="margin-top:8px">Pop-ups work while the app is open. For alerts on a locked phone, use the .ics export in Calendar and Alarms.</p></div>
       <h2>Start over</h2>
@@ -790,7 +790,7 @@ window.Personal = (function () {
         <div class="btns"><button class="ic" data-act="tell">Share the app</button></div></div>`;
     on('click', e => {
       if (act(e, 'cpv')) navigator.clipboard.writeText('@' + c.venmo).then(() => toast('Copied'));
-      if (act(e, 'tell')) { const u = 'https://seanhoff561.github.io/knowledge/'; if (navigator.share) navigator.share({title: 'knowledge', url: u}).catch(() => {}); else navigator.clipboard.writeText(u).then(() => toast('Link copied')); }
+      if (act(e, 'tell')) { const u = 'https://seanryanhoffman.github.io/knowledge/'; if (navigator.share) navigator.share({title: 'knowledge', url: u}).catch(() => {}); else navigator.clipboard.writeText(u).then(() => toast('Link copied')); }
     });
   }
 

@@ -3,7 +3,7 @@
    markets.json and predictions.json to the repository's `data` branch. The copy in data/live is the
    fallback; whichever is newer is used. Crypto prices are also fetched live from CoinGecko. */
 window.KLive = (function () {
-  const REMOTE = 'https://raw.githubusercontent.com/seanhoff561/knowledge/data/';
+  const REMOTE = 'https://raw.githubusercontent.com/seanryanhoffman/knowledge/data/';
   const cache = {};
   const get = url => fetch(url, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
   function load(name, maxAge) {

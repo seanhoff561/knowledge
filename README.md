@@ -2,7 +2,7 @@
 
 A free, minimal everything app: the world now, all of time, what is likely true, what to do about it, and your own day, in one place. Made by Sean Ryan Hoffman.
 
-**Live site:** https://seanhoff561.github.io/knowledge/ (computers open on Explore, phones on Personal)
+**Live site:** https://seanryanhoffman.github.io/knowledge/ (computers open on Explore, phones on Personal)
 
 - **Explore**
   - **Current** (the home page): a 3D Earth from NASA imagery and elevation data. Lenses: terrain, wealth, population, democracy and regime type, war and violence, life expectancy, inequality, corruption, press freedom, military spending, emissions, age, fertility, alliances and UN voting. Click any country for its leaders, government, figures, rankings, cities, landmarks with photos, news and related betting markets. The side panel has this month's events, markets and the biggest open questions.
@@ -27,7 +27,7 @@ Sign-in is by email link (no password), through a free [Supabase](https://supaba
 
 1. Create a free account and a new project at supabase.com.
 2. In the project, open **SQL Editor → New query**, paste [`tools/supabase.sql`](tools/supabase.sql) and click **Run**. It makes one table where each person can read and write only their own row.
-3. In **Authentication → URL Configuration**, set the Site URL to `https://seanhoff561.github.io/knowledge/` and add it to the Redirect URLs.
+3. In **Authentication → URL Configuration**, set the Site URL to `https://seanryanhoffman.github.io/knowledge/` and add it to the Redirect URLs.
 4. In **Project Settings → API**, copy the Project URL and the `anon` `public` key into [`config.js`](config.js), then commit and push. (Or paste them into Personal → Account & app on one device only.)
 
 The anon key is meant to be public; row-level security keeps each person's data private to them. Data is stored unencrypted in your Supabase project, so do not keep card numbers, ID numbers or passwords in the app. When two devices change the same thing, the newer change wins.
