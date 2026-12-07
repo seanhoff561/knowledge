@@ -26,6 +26,8 @@ import urllib.request
 import zipfile
 from collections import Counter
 
+import ethnicity
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 CACHE = os.path.join(HERE, "cache", "lenses")
@@ -505,6 +507,9 @@ def main():
             "Voeten, UNGA voting data (%s), %d" % (name, yr), "https://doi.org/10.7910/DVN/LEJUQZ",
             "Share of UN General Assembly roll-call votes in agreement with %s (abstain vs yes/no counts as half)" % who,
             mul=100)
+
+    # 17 Ethnicity
+    add(ethnicity.lens)
 
     out = {"built": datetime.date.today().isoformat(), "lenses": lenses, "blocs": blocs}
     path = os.path.join(DATA, "lenses.json")

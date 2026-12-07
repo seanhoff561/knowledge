@@ -41,7 +41,7 @@ window.Current = (function () {
 
   /* ---------- lenses ---------- */
   const BASE = [{id: 'natural', n: 'Natural'}, {id: 'height', n: 'Height'}];
-  const ORDER = ['gdppc', 'gdp', 'blocs', 'conflict', 'homicide', 'density', 'dem', 'regime', 'fh', 'fh_score', 'lean', 'cpi', 'press', 'life', 'gini', 'military', 'co2', 'age', 'fertility', 'un_us', 'un_cn'];
+  const ORDER = ['gdppc', 'gdp', 'blocs', 'conflict', 'homicide', 'density', 'ethnic', 'dem', 'regime', 'fh', 'fh_score', 'lean', 'cpi', 'press', 'life', 'gini', 'military', 'co2', 'age', 'fertility', 'un_us', 'un_cn'];
   const RENAME = {lean: 'Leader left–right (2020)', un_us: 'UN votes with the US', un_cn: 'UN votes with China'};
   function lensList() {
     const L = ((LENS && LENS.lenses) || []).map(x => RENAME[x.id] && !x.renamed ? Object.assign(x, {n: RENAME[x.id], renamed: 1}) : x);
@@ -76,6 +76,34 @@ window.Current = (function () {
     return Object.entries(LENS.blocs).filter(([, b]) => (b.m || []).includes(iso)).map(([kk, b]) => ({k: kk, n: b.n, c: b.c}))
       .sort((a, b) => (PRI.indexOf(a.k) + 99) % 99 - (PRI.indexOf(b.k) + 99) % 99);
   }
+  /* ethnicity: L.g has each country's share per group: a percentage, or 'all' (nearly all), 'most' or 'some' when no figure exists */
+  let ethGroup = '';   // '' colors by largest group; otherwise the share of this group
+  const ETH_N = {all: 97, most: 75, some: 5}, ASIAN = ['easia', 'sasia', 'casia', 'asian'], E0 = '#26282c';
+  const ethCat = kk => kk === 'asian' ? {k: 'asian', n: 'Asian', c: '#b565b5'} : curEth().cats.find(x => x.k === kk);
+  const curEth = () => LENS.lenses.find(x => x.id === 'ethnic');
+  const ethNum = v => ETH_N[v] || +v || 0;
+  const ethTxt = v => v === 'all' ? 'nearly all' : v === 'most' ? 'most, no exact figure' : v === 'some' ? 'some, no exact figure' : v < 10 ? v + '%' : Math.round(v) + '%';
+  function ethShare(iso, grp) {   // null: the source cannot say
+    const g = curEth().g[iso]; if (!g) return null;
+    if (grp === 'asian') return Math.min(100, d3.sum(ASIAN, x => ethNum(g[x])));
+    if (g[grp] == null && ((g.wm != null && (grp === 'white' || grp === 'mixed')) || (g.asian != null && ASIAN.includes(grp)))) return null;
+    return ethNum(g[grp]);
+  }
+  const ethShade = (c, p) => d3.interpolateRgb(E0, c)(Math.pow(Math.max(0, Math.min(100, p)) / 100, .65));   // the curve keeps small minorities visible
+  function ethFill(iso) {
+    const L = curEth(), v = L.v[iso]; if (v == null) return null;
+    if (!ethGroup) return d3.interpolateRgb(E0, ethCat(v).c)(.3 + .7 * Math.min(100, ethNum(L.g[iso][v])) / 100);
+    const p = ethShare(iso, ethGroup); return p == null ? null : ethShade(ethCat(ethGroup).c, p);
+  }
+  const ethRows = iso => Object.entries(curEth().g[iso] || {}).map(([kk, v]) => ({c: ethCat(kk), v}));
+  const ethRow = r => `<span class="eth"><i style="background:${r.c.c}"></i>${esc(r.c.n)} <b>${ethTxt(r.v)}</b></span>`;
+  function ethHTML(iso) {
+    const L = LENS && LENS.lenses && LENS.lenses.find(x => x.id === 'ethnic'); if (!L || !L.g[iso]) return '';
+    const R = ethRows(iso), num = R.every(r => typeof r.v === 'number'), left = num ? 100 - d3.sum(R, r => r.v) : 0;
+    return `<h4><a href="#" data-lens="ethnic">Ethnicity</a></h4>${num ? `<div class="ethbar">${R.map(r => `<i style="flex:${r.v};background:${r.c.c}" title="${esc(r.c.n)} ${ethTxt(r.v)}"></i>`).join('')}${left > 0 ? `<i style="flex:${left}" title="Other or not stated"></i>` : ''}</div>` : ''}
+      <div class="eths">${R.map(ethRow).join('')}${left >= 1 ? `<span class="eth"><i></i>Other or not stated <b>${Math.round(left)}%</b></span>` : ''}</div>
+      <p class="note">${[L.y[iso] ? 'Figures from ' + L.y[iso] : '', L.b[iso] ? L.basis[L.b[iso]] : ''].filter(Boolean).map(esc).join('. ')}</p>`;
+  }
   function fillOf(iso) {
     const L = curLens();
     if (L.id === 'natural' || L.id === 'height') return null;
@@ -87,6 +115,7 @@ window.Current = (function () {
       }
       const b = blocsOf(iso).filter(x => x.k !== 'g20' && x.k !== 'g7'); return b.length ? b[0].c : null;
     }
+    if (L.id === 'ethnic') return ethFill(iso);
     const v = L.v && L.v[iso];
     if (v == null) return null;
     if (L.scale === 'cat') { const c = (L.cats || []).find(x => x.k === (Array.isArray(v) ? v[0] : v)); return c ? c.c : null; }
@@ -362,7 +391,7 @@ window.Current = (function () {
     if (h && h.mark && h.mark.kind === 'pin') { tip(e, `<div class="tt">${esc(h.mark.d.n)}</div><div class="tm">Pin</div>`); return; }
     if (h && h.mark) { markTip(e, h.mark); return; }
     if (h && h.iso && C && C.c[h.iso]) { const c = C.c[h.iso], L = curLens(); const v = L.v ? L.v[h.iso] : null;
-      tip(e, `<div class="tt">${esc(c.n)}</div>${L.v ? `<div class="tm">${esc(L.n)}: ${L.id === 'blocs' ? esc(blocsOf(h.iso).map(b => b.n).join(', ') || 'none') : fmtV(L, v)}</div>` : ''}`); }
+      tip(e, `<div class="tt">${esc(c.n)}</div>${L.id === 'ethnic' ? `<div class="tm eths">${ethRows(h.iso).map(ethRow).join('') || 'No figures by group'}</div>` : L.v ? `<div class="tm">${esc(L.n)}: ${L.id === 'blocs' ? esc(blocsOf(h.iso).map(b => b.n).join(', ') || 'none') : fmtV(L, v)}</div>` : ''}`); }
     else hideTip();
   }
   let tipFor = null;
@@ -461,7 +490,7 @@ window.Current = (function () {
     const lead = (c.lead || []).map(([r, w]) => `${esc(r)}: <a class="lk" href="${gk(w)}" target="_blank" rel="noopener">${esc(w)}</a>`).join('<br>') ||
       [c.hos && c.hos.length ? 'Head of state: ' + c.hos.map(esc).join(', ') : '', c.hog && c.hog.length ? 'Government: ' + c.hog.map(esc).join(', ') : ''].filter(Boolean).join('<br>');
     const meta = C.meta || {};
-    const lensRows = lensList().filter(x => x.v && x.v[iso] != null && x.id !== 'blocs').map(x => {
+    const lensRows = lensList().filter(x => x.v && x.v[iso] != null && x.id !== 'blocs' && x.id !== 'ethnic').map(x => {
       const vals = Object.values(x.v).filter(v => typeof v === 'number').sort((a, b) => x.better === 'lo' ? a - b : b - a);
       const rk = typeof x.v[iso] === 'number' && x.better ? vals.indexOf(x.v[iso]) + 1 : 0;
       return `<dt${x.id === lens ? ' class="on"' : ''}><a href="#" data-lens="${x.id}">${esc(x.n)}</a></dt><dd>${fmtV(x, x.v[iso])}${rk ? ` <small>#${rk} of ${vals.length}</small>` : ''}${x.y && x.y[iso] ? ` <small>${esc(x.y[iso])}</small>` : x.year ? ` <small>${esc(x.year)}</small>` : ''}</dd>`;
@@ -486,6 +515,7 @@ window.Current = (function () {
         ${row('Currency', (c.cur || []).map(esc).join(', '))}
         ${row('Alliances', blocs.map(b => `<span class="bloc" style="border-color:${b.c}">${esc(b.n)}</span>`).join(' '))}
       </dl>
+      ${ethHTML(iso)}
       <h4>Quality of life</h4>
       <dl class="cdl">
         ${row('Human Development Index', c.hdi ? c.hdi.toFixed(3) + (c.hdiR ? ` <small>#${c.hdiR} of ${meta.hdiN || 193}</small>` : '') + yr(c.hdiY) : '')}
@@ -517,6 +547,16 @@ window.Current = (function () {
     if (L.id === 'blocs' && LENS && LENS.blocs) {
       if (sel && C && C.c[sel]) { el.innerHTML = `<div class="lg"><span>1 shared bloc</span><i style="background:linear-gradient(90deg,#4a3d22,#f0c869)"></i><span>4+</span></div><span class="note">Ties to ${esc(C.c[sel].n)}: alliances and blocs in common</span>`; return; }
       el.innerHTML = `<div class="lgc">${Object.entries(LENS.blocs).filter(([kk]) => kk !== 'g20' && kk !== 'g7').map(([, b]) => `<span><i style="background:${b.c}"></i>${esc(b.n)}</span>`).join('')}</div><span class="note">Military alliances first. Tap a country to see its ties.</span>`; return; }
+    if (L.id === 'ethnic') {
+      const opts = [['', 'Largest group'], ['white'], ['black'], ['asian', 'Asian (all)'], ['easia'], ['sasia'], ['casia'], ['mena'], ['indig'], ['pacific'], ['mixed']];
+      const c = ethGroup && ethCat(ethGroup), small = innerWidth <= 760;   // on phones the key folds away, so it does not hide the globe
+      const key = `<div class="lgc">${L.cats.map(x => `<span><i style="background:${x.c}"></i>${esc(x.n)}</span>`).join('')}</div>`;
+      const scale = c && `<div class="lg"><span>0%</span><i style="background:linear-gradient(90deg,${[0, 10, 25, 50, 75, 100].map(p => `${ethShade(c.c, p)} ${p}%`).join(',')})"></i><span>100%</span></div>`;
+      el.innerHTML = `<select class="sel" id="cethg" aria-label="Ethnic group to show">${opts.map(([kk, n]) => `<option value="${kk}"${kk === ethGroup ? ' selected' : ''}>${esc(n || ethCat(kk).n)}</option>`).join('')}</select>
+        ${c ? scale : small ? '' : key}
+        <details class="note"><summary>${c ? 'Uncolored: not counted separately' : small ? 'Color key and notes' : 'Stronger color: larger share'}</summary>${!c && small ? key + 'Stronger color: larger share. ' : ''}Many countries do not record race, so some figures are by nationality or people, and dates vary. ${esc(L.note)}. Source: <a href="${esc(L.url)}" target="_blank" rel="noopener">${esc(L.src)}</a>.</details>`;
+      return;
+    }
     if (L.scale === 'cat') { el.innerHTML = `<div class="lgc">${(L.cats || []).map(c => `<span><i style="background:${c.c}"></i>${esc(c.n)}</span>`).join('')}</div><span class="note">${esc(L.src || '')}</span>`; return; }
     const st = [0, .25, .5, .75, 1].map(t => { const f = scaleOf(L); const vals = Object.values(L.v || {}).filter(v => typeof v === 'number'); const lo = L.lo ?? d3.min(vals), hi = L.hi ?? d3.max(vals); return f ? f(L.log ? Math.pow(10, Math.log10(Math.max(lo, 1e-9)) + t * (Math.log10(hi) - Math.log10(Math.max(lo, 1e-9)))) : lo + t * (hi - lo)) : '#888'; });
     el.innerHTML = `<div class="lg"><span>${fmtV(L, L.lo ?? d3.min(Object.values(L.v)))}</span><i style="background:linear-gradient(90deg,${st.join(',')})"></i><span>${fmtV(L, L.hi ?? d3.max(Object.values(L.v)))}</span></div>
@@ -561,6 +601,7 @@ window.Current = (function () {
     });
     root.addEventListener('change', e => {
       if (e.target.id === 'clsel') setLens(e.target.value);
+      if (e.target.id === 'cethg') { ethGroup = e.target.value; renderLegend(); dirty = true; kick(); document.getElementById('cethg').focus(); }
       if (e.target.id === 'cfind') findCountry(e.target.value);
     });
     root.addEventListener('keydown', e => { if (e.target.id === 'cfind' && e.key === 'Enter') findCountry(e.target.value); });
