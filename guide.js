@@ -193,7 +193,7 @@ window.Guide = (function () {
       <p class="lede">${kid ? `How to use this app with ${N}` : 'How to get the most from this app'}, based on your goals: ${L.map(x => low(x[1])).concat(F.map(x => low(kid ? x[2] : x[1]))).join('; ')}. You do not need the rest of it yet.</p>`);
 
     out.push(`<h2>Start today</h2><ol>
-      <li>${first ? `Take one quiz${kid ? ' together' : ''}: ${deckLink(first)}. It shows what ${kid ? N + ' already knows' : 'you already know'}, and you can add the missed questions to ${kid ? 'the' : 'your'} flashcards.` : 'Open <a href="#learn">Learn</a> and take one quiz.'}</li>
+      <li>${first ? `Take one quiz${kid ? ' together' : ''}: ${deckLink(first)}. It shows what ${kid ? N + ' already knows' : 'you already know'}, and the questions come back on their own before ${kid ? N + ' forgets' : 'you forget'} them.` : 'Open <a href="#learn">Learn</a> and take one quiz.'}</li>
       <li>${F.some(x => x[kid ? 6 : 5]) ? `Add one habit in <a href="#personal/track">Tracking</a>: “${esc(F.map(x => x[kid ? 6 : 5]).find(Boolean))}”. One is easier to keep than five.` : 'Put one fixed time for this in <a href="#personal/calendar">Calendar</a>.'}</li>
       <li>${c ? `<a href="#explore" data-iso="${esc(g.iso)}">Open ${cn} on the globe</a> to see its leaders, figures, cities, landmarks and news.` : 'Open <a href="#explore">the globe</a> and click a country you know well.'}</li></ol>`);
 
@@ -229,10 +229,10 @@ window.Guide = (function () {
     }
 
     out.push(`<h2>A rhythm that works</h2><ul>${kid ? `
-      <li><b>Most days, ten minutes:</b> one quiz or the <a href="#learn/review">flashcards</a> that are due${start === 'pre' || start === 'el' ? ', sitting together' : ''}. Stop while it is still fun.</li>
+      <li><b>Most days, ten minutes:</b> the <a href="#learn/due">quiz questions</a> and <a href="#learn/review">flashcards</a> that are due, then one new quiz${start === 'pre' || start === 'el' ? ', sitting together' : ''}. Stop while it is still fun.</li>
       <li><b>Once a week:</b> explore a country or a moment in time together, and look at the habit in <a href="#personal/track">Tracking</a>.</li>
       <li><b>Leave for later:</b> Predictions, betting markets and Markets are made for adults.</li>` : `
-      <li><b>Every day, ten minutes:</b> open <a href="#personal/today">Today</a>, then do the <a href="#learn/review">flashcards</a> that are due.</li>
+      <li><b>Every day, ten minutes:</b> open <a href="#personal/today">Today</a>, then do the <a href="#learn/due">quiz questions</a> and <a href="#learn/review">flashcards</a> that are due.</li>
       <li><b>Every week, half an hour:</b> empty the <a href="#personal/inbox">Inbox</a>, plan the week in <a href="#personal/calendar">Calendar</a>, and take one suggestion from <a href="#personal/recs">Next steps</a>.</li>
       <li><b>Every month:</b> read <a href="#news">Current events</a>, and change any of your numbers the news should change.</li>`}</ul>`);
     return out.join('');

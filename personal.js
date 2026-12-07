@@ -43,6 +43,7 @@ window.Personal = (function () {
   };
   const eventsOn = d => S('events', []).filter(e => occurs(e, d)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
   function cardsDue() { return window.Learn ? Learn.cardsDue() : []; }
+  function quizDue() { return window.Learn ? Learn.quizDue() : 0; }
   function birthdaysSoon(days) {
     if (!window.People) return [];
     try { return People.all().filter(p => !p.hidden && (!p.base || p.fav || p.birthday) && (p.birthday || (p.fav && p.born))).map(p => [p, People.daysToBirthday(p.birthday || p.born)]).filter(x => x[1] <= days).sort((a, b) => a[1] - b[1]); } catch (e) { return []; }
@@ -95,7 +96,7 @@ window.Personal = (function () {
     const al = S('alarms', []).filter(a => a.on && (!a.days.length || a.days.includes(now.getDay()))).sort((a, b) => a.time.localeCompare(b.time));
     const L = lists(), todo = L.find(l => l.id === 'todo') || L[0], shop = L.find(l => l.id === 'shop');
     const habits = S('track', []).filter(t => t.kind === 'habit');
-    const due = cardsDue().length, K = A(), bad = K.inconsistencies ? K.inconsistencies() : [], rb = K.rated ? K.rated('b').length : 0, ra = K.rated ? K.rated('a').length : 0;
+    const due = cardsDue().length, qd = quizDue(), K = A(), bad = K.inconsistencies ? K.inconsistencies() : [], rb = K.rated ? K.rated('b').length : 0, ra = K.rated ? K.rated('a').length : 0;
     const latest = window.News && News.months()[0], bd = birthdaysSoon(14), inbox = S('inbox', []);
     main.innerHTML = `<h1>${greet}</h1><p class="lede">${DOW[now.getDay()]}day, ${now.getDate()} ${MON[now.getMonth()]} ${now.getFullYear()}.</p>
       <div class="qa"><input class="in" id="cap" placeholder="Capture…" autocomplete="off"><select class="sel" id="capto" aria-label="Where it goes"><option value="inbox">Inbox</option><option value="todo">To-do</option><option value="shop">Shopping</option></select></div>
@@ -110,7 +111,7 @@ window.Personal = (function () {
           ${shop ? `<p class="note" style="margin:8px 0 0">${(n => n === 1 ? '1 thing' : n + ' things')(shop.items.filter(i => !i.done).length)} on the shopping list.</p>` : ''}
         </div>
         ${habits.length ? `<div class="card"><h3>Habits today <a href="#personal/track">Tracking</a></h3>${habits.map(t => `<label class="li"><input type="checkbox" data-act="habit" data-id="${t.id}"${(t.log || {})[today()] ? ' checked' : ''}><span class="t">${esc(t.n)}<small>${streak(t)} day streak</small></span></label>`).join('')}</div>` : ''}
-        <div class="card"><h3>Flashcards <a href="#learn">Learn</a></h3><div class="big-n">${due}</div><p class="note">${due ? 'cards to review today' : 'Nothing due. Add a deck in Learn.'}</p>${due ? '<a class="btn" href="#learn/review" style="margin-top:8px">Review now</a>' : ''}</div>
+        <div class="card"><h3>Due in Learn <a href="#learn">Learn</a></h3>${[[qd, 'quiz question', 'due'], [due, 'flashcard', 'review']].filter(x => x[0]).map(([n, w, h]) => `<div class="li lnext"><span class="t"><a href="#learn/${h}"><b>${n}</b> ${w}${n === 1 ? '' : 's'}</a></span><a class="btn" href="#learn/${h}">Review</a></div>`).join('') || '<div class="empty">Nothing due. Quizzes you take and cards you add come back here.</div>'}</div>
         <div class="card"><h3>Beliefs and actions <a href="#personal/mind">Details</a></h3>
           <p style="margin:0 0 6px;font-size:14px">${rb} belief and ${ra} action estimates saved.</p>
           ${bad.length ? `<p style="margin:0;color:var(--warm);font-size:14px">${bad.length} of your numbers contradict each other.</p><a class="ic" href="#personal/mind" style="margin-top:8px">See them</a>` : `<p class="note">${rb + ra ? 'No contradictions between your numbers.' : 'Give your own numbers in Beliefs → Yours and Acting → Yours, and they are checked against each other here.'}</p>`}
@@ -614,6 +615,7 @@ window.Personal = (function () {
   function recs() {
     const R = Object.assign({done: {}, no: {}}, S('recs', {})), C = S('checks', {}), K = A(), out = [];
     const off = id => R.done[id] || R.no[id];
+    const qd = quizDue(); if (qd) out.push({k: 'Today', t: `Answer ${qd} quiz question${qd === 1 ? '' : 's'} due again`, href: '#learn/due'});
     const due = cardsDue().length; if (due) out.push({k: 'Today', t: `Review ${due} flashcard${due === 1 ? '' : 's'}`, href: '#learn/review'});
     const ib = S('inbox', []).length; if (ib) out.push({k: 'Today', t: `Sort ${ib} inbox item${ib === 1 ? '' : 's'}`, href: '#personal/inbox'});
     const bad = K.inconsistencies ? K.inconsistencies().length : 0; if (bad) out.push({k: 'Your numbers', t: `Resolve ${bad} contradiction${bad === 1 ? '' : 's'} in your estimates`, href: '#personal/mind'});
@@ -670,7 +672,7 @@ window.Personal = (function () {
     ['messages', 'Messages', 'Real messages that need me: who, what, and a suggested reply. Count the spam and promotions you archived, but do not list them.'],
     ['money', 'Money', "Yesterday's spending against my budget; anything unusual (duplicates, new subscriptions, large or foreign charges)."],
     ['today', 'Today', 'My calendar, deadlines and alarms for today, and the weather if it changes my plans.'],
-    ['progress', 'Progress', 'Habits done and missed, next steps finished, flashcards due, and what to do next.'],
+    ['progress', 'Progress', 'Habits done and missed, next steps finished, quizzes and flashcards due, and what to do next.'],
     ['approvals', 'Waiting for my OK', 'Each action you have prepared but not done: what, to whom and the cost.'],
     ['suggest', 'One suggestion', 'The single most useful thing I could do today.']];
   function dailyText() {

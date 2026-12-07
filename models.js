@@ -214,7 +214,7 @@ window.Models = (function () {
         const steps = [{t: 'type', label: 'Body system', ask: ask ? 'Which body system does the answer belong to?' : `Which body system ${be} ${say} part of?`, list: names, ans: s.n, test: v => Quest.same(v, ok, names), then: V => { V.show(p.s); V.frame(); }}];
         if (p.s !== 'skin') steps.push({t: 'tap', label: 'Part', ask: ask ? 'Now tap it. Turn the body if you need to.' : `Now tap ${say}. Turn the body if you need to.`, ans: p.n, ready: h => !!h.id, test: h => ids.includes(h.id) || `That is ${art(h.n)}.`,
           show: (V, h, good) => { const m = {}; if (h && !good) m[h.id] = BAD; ids.forEach(i => { m[i] = GOOD; }); V.paint(m); V.label((h && !good ? [{id: h.id, n: h.n, c: '#e07a5f'}] : []).concat({id: ids[0], n: p.n, c: '#7cc99a'})); if (!good) V.reveal(ids); }});
-        return {q: ask ? c.q : p.n, short: p.n, c: ask ? c : null, card: {f: `Which body system ${be} ${say} part of, and what ${many(p.n) ? 'do they' : 'does it'} do?`, b: s.n + '\n\n' + p.d}, g: c && c.g, steps,
+        return {k: id, q: ask ? c.q : p.n, short: p.n, c: ask ? c : null, card: {f: `Which body system ${be} ${say} part of, and what ${many(p.n) ? 'do they' : 'does it'} do?`, b: s.n + '\n\n' + p.d}, g: c && c.g, steps,
           after: () => `<p><b>${esc(p.n)}</b>. ${esc(p.d)}</p><div class="q3c"><h4>${esc(s.n)}</h4><p>${esc(s.d)}</p></div>`};
       };
       return ps.map(p => make(p, [p.id], p.id)).concat(Object.entries(GROUP).map(([id, g]) => make(g, g.ids, id)));

@@ -3,7 +3,7 @@
    On 3D models (models.js): type the system or stage, then tap the part.
    Places come from the same data as Explore; events from the timeline (data/time.json);
    US states from data/geo/states.json (tools/build_states.py). Scores are kept through KStore,
-   and also count for the matching deck in Learn. */
+   and also count for the matching deck in Learn. Every question gets a due date from Learn's scheduler. */
 window.Quest = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const gk = t => 'https://grokipedia.com/page/' + encodeURIComponent(String(t).replace(/ /g, '_'));
@@ -388,10 +388,10 @@ ${x.s.n}: ${at}`}, steps: [
   function render(main, id) {
     drop();
     const m = get(id); if (!m) return home(main);
-    const b = best()[id], lv = KStore.get('quiz3dLevel', 'big');
+    const b = best()[id], lv = KStore.get('quiz3dLevel', 'big'), due = dueOf(id);
     main.innerHTML = `<div class="crumb"><a href="#learn">Learn</a> / <a href="#learn/3d">On the globe and in 3D</a></div><h1>${esc(m.n)}</h1><p class="lede">${esc(m.d)}${b ? ` Your best is ${b.best}%.` : ''}</p>
       ${m.levels ? `<div class="chips" style="margin:0 0 14px"><button class="chip${lv === 'big' ? ' on' : ''}" data-lv="big">The best known</button><button class="chip${lv !== 'big' ? ' on' : ''}" data-lv="all">All of them</button></div>` : ''}
-      <div class="btns" style="margin-top:0"><button class="btn" data-n="10">Start: 10 questions</button><button class="ic" data-n="25">25 questions</button>${m.deck || m.rel ? `<a class="ic" href="#learn/deck/${m.deck || m.rel}">${m.deck ? 'Its cards' : 'Cards on the subject'}</a>` : ''}</div>${m.explore ? '<div id="q3ex"></div>' : ''}`;
+      <div class="btns" style="margin-top:0"><button class="btn" data-n="10">Start: 10 questions</button><button class="ic" data-n="25">25 questions</button>${due ? `<a class="ic gold" href="#learn/due/3d/${m.id}">Review the ${due} due</a>` : ''}${m.deck || m.rel ? `<a class="ic" href="#learn/deck/${m.deck || m.rel}">${m.deck ? 'Its cards' : 'Cards on the subject'}</a>` : ''}</div>${m.explore ? '<div id="q3ex"></div>' : ''}`;
     main.onclick = e => {
       const l = e.target.closest('[data-lv]'); if (l) { KStore.set('quiz3dLevel', l.dataset.lv); return render(main, id); }
       const n = e.target.closest('[data-n]'); if (n) start(main, m, +n.dataset.n);
@@ -404,23 +404,41 @@ ${x.s.n}: ${at}`}, steps: [
       ${[['On the globe', LIST], ['In 3D', window.Models ? Models.list : []]].filter(x => x[1].length).map(([h, L]) => `<h2>${h}</h2><div class="ldecks">${L.map(m => row(m, B)).join('')}</div>`).join('')}`;
     main.onclick = null;
   }
-  const row = (m, B) => { const b = B[m.id], ok = b && b.best >= 80; return `<a class="ldeck${ok ? ' done' : ''}" href="#learn/3d/${m.id}"><div><b>${ok ? '✓ ' : ''}${esc(m.n)}</b><small>${esc(m.d)}</small></div><div class="lmeta">${b ? `<span>Best ${b.best}%</span>` : ''}</div></a>`; };
+  const dueOf = id => (Learn.q.due()['q:' + id] || {}).due || 0;
+  const row = (m, B) => { const b = B[m.id], ok = b && b.best >= 80, due = dueOf(m.id); return `<a class="ldeck${ok ? ' done' : ''}" href="#learn/3d/${m.id}"><div><b>${ok ? '✓ ' : ''}${esc(m.n)}</b><small>${esc(m.d)}</small></div><div class="lmeta">${b || due ? `<span>${due ? `<b class="ldue">${due} due</b>` : ''}${b ? `${due ? ' · ' : ''}Best ${b.best}%` : ''}</span>` : ''}</div></a>`; };
 
-  function start(main, m, n) {
+  const keyOf = x => x.k || x.q;      // what a question is remembered by
+  const build = (m, lv) => Promise.resolve((m.make || MAKE[m.id])(lv)).then(L => { L.forEach(x => { x.m = m; }); return L; });
+  function begin(main, m, n, load) {
     drop(); main.innerHTML = '<p class="note">Loading…</p>'; main.onclick = null;
     const me = Z = {m, n, main, i: 0, s: 0, got: 0, of: 0, right: 0, missed: [], scene: null, kind: null};
-    Promise.resolve((m.make || MAKE[m.id])(KStore.get('quiz3dLevel', 'big'))).then(items => {
+    load().then(items => {
       if (Z !== me || !main.isConnected) return;
-      const last = items.filter(x => x.last);
-      me.items = shuffle(items.filter(x => !x.last)).slice(0, Math.max(1, n - last.length)).concat(last);
+      if (!items.length) throw new Error('no questions');
+      me.items = items; me.asked = items.length;
       main.innerHTML = `<div class="crumb" id="q3cr"></div><div class="q3"><div class="q3q" id="q3q"></div><div class="q3s" id="q3s"></div></div>`;
       main.onclick = click; question();
     }).catch(e => { console.error(e); if (Z === me) main.innerHTML = `<h1>${esc(m.n)}</h1><p class="lede">This could not load. Check your connection and try again.</p>`; });
   }
+  const start = (main, m, n) => begin(main, m, n, () => build(m, KStore.get('quiz3dLevel', 'big')).then(items => {
+    const last = items.filter(x => x.last), rec = Learn.q.rec('q:' + m.id);
+    return Learn.q.pick(items.filter(x => !x.last), Math.max(1, n - last.length), x => rec(keyOf(x))).concat(last);
+  }));
+  /* the questions that are due, from one quiz or from all of them: whole quizzes at a time, so the scene changes as little as possible */
+  function due(main, id) {
+    const D = Learn.q.due(), ms = all().filter(m => (D['q:' + m.id] || {}).due && (!id || m.id === id)).sort((a, b) => D['q:' + a.id].next - D['q:' + b.id].next);
+    if (!ms.length) { location.replace('#learn/due'); return; }
+    const take = []; let n = 0; ms.forEach(m => { if (n < Learn.q.ROUND) { take.push(m); n += D['q:' + m.id].due; } });
+    begin(main, {id: 'due', n: 'Quizzes due', due: true, one: id}, 0, () => Promise.all(take.map(m => build(m, 'all').then(L => shuffle(Learn.q.find('q:' + m.id, L, keyOf).map(f => f.x)), e => { console.error(e); return []; }))).then(L => {
+      const items = L.flat().slice(0, Learn.q.ROUND), sc = x => x.scene || x.m.scene || 'globe', order = [...new Set(items.map(sc))];
+      return items.sort((a, b) => order.indexOf(sc(a)) - order.indexOf(sc(b)));
+    }));
+  }
   const it = () => Z.items[Z.i], step = () => it().steps[Z.s];
   function question() {
-    const x = it(), want = x.scene || Z.m.scene || 'globe', me = Z, host = Z.main.querySelector('#q3s');
-    Object.assign(Z, {s: 0, miss: false, tries: 0, msg: '', done: false});
+    const x = it(), want = x.scene || x.m.scene || 'globe', me = Z, host = Z.main.querySelector('#q3s');
+    x.steps.forEach(s => { s.res = null; });
+    Object.assign(Z, {again: Z.i >= Z.asked, back: '', s: 0, miss: false, tries: 0, msg: '', done: false});
     const ready = () => { if (Z !== me) return; Z.scene.clear(); if (x.pre) x.pre(Z.scene); setup(); panel(); };
     if (Z.kind === want && Z.scene) return ready();
     if (Z.scene) Z.scene.free();
@@ -431,12 +449,12 @@ ${x.s.n}: ${at}`}, steps: [
   function setup() { const s = step(); if (s.setup) s.setup(Z.scene); Z.scene.kick(); }
   function panel() {
     const x = it(), S = x.steps, s = S[Z.s], main = Z.main;
-    main.querySelector('#q3cr').innerHTML = `<a href="#learn/3d/${Z.m.id}" data-quit="1">${esc(Z.m.n)}</a> · question ${Z.i + 1} of ${Z.items.length} · ${Z.right} right`;
+    main.querySelector('#q3cr').innerHTML = Z.m.due ? `<a href="#learn/due">${esc(Z.m.n)}</a> · ${Z.items.length - Z.i} left${Z.again ? ' · once more' : ''}` : `<a href="#learn/3d/${Z.m.id}" data-quit="1">${esc(Z.m.n)}</a> · question ${Z.i + 1} of ${Z.items.length} · ${Z.right} right`;
     const el = main.querySelector('#q3q');
-    el.innerHTML = `${x.iso2 ? `<img class="q3f" src="https://flagcdn.com/w80/${x.iso2.toLowerCase()}.png" alt="">` : ''}${x.img ? `<img class="q3i" src="${esc(x.img)}" alt="">` : ''}
+    el.innerHTML = `${Z.m.due ? `<div class="qfrom">${esc(x.m.n)}</div>` : ''}${x.iso2 ? `<img class="q3f" src="https://flagcdn.com/w80/${x.iso2.toLowerCase()}.png" alt="">` : ''}${x.img ? `<img class="q3i" src="${esc(x.img)}" alt="">` : ''}
       <div class="q3t${String(x.q).length > 46 ? ' long' : ''}">${esc(x.q)}</div>${x.sub ? `<p class="note" style="margin:0 0 8px">${esc(x.sub)}</p>` : ''}
       ${S.length > 1 ? `<ol class="q3st">${S.map((y, i) => `<li class="${y.res == null ? (i === Z.s && !Z.done ? 'on' : '') : y.res ? 'ok' : 'bad'}">${y.res == null ? esc(y.label) : esc(y.ans)}</li>`).join('')}</ol>` : ''}
-      ${Z.done ? `<div class="btns q3n"><button class="btn" data-a="next">${Z.i + 1 < Z.items.length ? 'Next' : 'See my score'}</button></div><div class="qx" aria-live="polite">${Z.msg}${x.after ? x.after() : ''}${x.g || (x.c && x.c.g) ? `<div class="lx"><a href="${gk(x.g || x.c.g)}" target="_blank" rel="noopener">Grokipedia ↗</a></div>` : ''}</div>`
+      ${Z.done ? `<div class="btns q3n"><button class="btn" data-a="next">${Z.i + 1 < Z.items.length ? 'Next' : Z.m.due ? 'Finish' : 'See my score'}</button></div><div class="qx" aria-live="polite">${Z.msg}${Z.back ? `<div class="note qnext">Back ${Z.back}</div>` : ''}${x.after ? x.after() : ''}${x.g || (x.c && x.c.g) ? `<div class="lx"><a href="${gk(x.g || x.c.g)}" target="_blank" rel="noopener">Grokipedia ↗</a></div>` : ''}</div>`
         : `<div class="q3a" aria-live="polite">${Z.msg ? `<p class="q3m">${Z.msg}</p>` : ''}<p>${esc(s.ask)}</p></div>
           ${s.t === 'type' ? `<form class="q3w"><input class="in" id="q3in" autocomplete="off" spellcheck="false" list="q3dl" aria-label="${esc(s.ask)}" placeholder="${esc(s.label)}"><datalist id="q3dl">${s.list.map(o => `<option value="${esc(o)}">`).join('')}</datalist><button class="btn">Go</button></form>` : ''}
           <div class="btns" style="margin-top:10px"><button class="ic" data-a="tell">Show me</button></div>`}`;
@@ -445,10 +463,14 @@ ${x.s.n}: ${at}`}, steps: [
     if (focus) focus.focus({preventScroll: true});
   }
   function settle(ok, hit, val) {
-    const s = step(); s.res = ok; Z.of++; if (ok) Z.got++; else Z.miss = true; Z.tries = 0;
+    const s = step(); s.res = ok; if (!Z.again) { Z.of++; if (ok) Z.got++; } if (!ok) Z.miss = true; Z.tries = 0;
     if (s.t === 'type') { if (s.then) s.then(Z.scene, val); } else if (s.show) s.show(Z.scene, hit, ok);
     if (Z.s + 1 < it().steps.length) { Z.s++; setup(); }
-    else { Z.done = true; if (Z.miss) Z.missed.push(it()); else Z.right++; }
+    else {
+      Z.done = true;
+      if (!Z.again) { if (Z.miss) Z.missed.push(it()); else Z.right++; Z.back = Learn.q.mark('q:' + it().m.id, keyOf(it()), !Z.miss); }
+      if (Z.m.due && Z.miss) Z.items.push(it());      // asked again until you get it
+    }
     Z.scene.kick(); panel();
   }
   function typed(v) {
@@ -468,6 +490,7 @@ ${x.s.n}: ${at}`}, steps: [
   function click(e) {
     const go = e.target.closest('[data-go]'); if (go) { location.hash = 'explore'; setTimeout(() => Current.select(go.dataset.go), 300); return; }
     if (e.target.closest('[data-quit]')) { e.preventDefault(); return render(Z.main, Z.m.id); }
+    if (Z.m.due && !Z.m.one && e.target.closest('[data-act="more3"]')) { e.preventDefault(); return due(Z.main, ''); }
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'tell' && Z.scene) { Z.msg = `<b class="bad">It is ${esc(step().ans)}.</b> `; settle(false); }
@@ -478,13 +501,18 @@ ${x.s.n}: ${at}`}, steps: [
   function finish() {
     const pct = Math.round(Z.got / Math.max(1, Z.of) * 100), m = Z.m;
     if (Z.scene) Z.scene.free(); Z.scene = null; Z.kind = null;
+    const lost = Z.missed.length ? `<h2>Missed</h2>${Z.missed.map(x => `<div class="li"><span class="t">${esc(x.short || x.q)}<small>${esc(x.steps.map(s => s.ans).join(' → '))}</small></span></div>`).join('')}` : '';
+    window.scrollTo(0, 0);
+    if (m.due) {
+      Z.main.innerHTML = `<div class="crumb"><a href="#learn/due">Quizzes due</a></div><h1>${Z.right} of ${Z.asked} remembered</h1><p class="lede">${Z.missed.length ? `The ${Z.missed.length === 1 ? 'one' : Z.missed.length} you missed ${Z.missed.length === 1 ? 'comes' : 'come'} back tomorrow. ` : ''}${Z.right ? `The ${Z.missed.length ? 'others' : 'questions'} will wait longer than last time.` : ''}</p>
+        <div class="btns">${Learn.q.next()}<a class="ic" href="#learn/due">Quizzes due</a></div>${lost}`;
+      return;
+    }
     const save = (key, id) => { const A = KStore.get(key, {}), o = A[id]; A[id] = {best: Math.max(pct, o ? o.best : 0), last: pct, runs: (o ? o.runs : 0) + 1, at: Date.now()}; KStore.set(key, A); return o; };
     const old = save('quiz3d', m.id); if (m.deck) save('quiz', m.deck);
     const cards = Z.missed.filter(x => x.c || x.card).length;
-    Z.main.innerHTML = `<div class="crumb"><a href="#learn">Learn</a> / <a href="#learn/3d">On the globe and in 3D</a></div><h1>${Z.right} of ${Z.items.length}</h1><p class="lede">${pct}% of the steps right${old && pct > old.best ? ', your best yet' : old ? `. Your best is ${Math.max(pct, old.best)}%` : ''}.</p>
-      <div class="btns">${cards ? `<button class="btn" data-a="add">Add the ${cards} I missed to my flashcards</button>` : ''}<button class="ic" data-a="again">Another round</button><a class="ic" href="#learn/3d/${m.id}" data-quit="1">Back</a></div>
-      ${Z.missed.length ? `<h2>Missed</h2>${Z.missed.map(x => `<div class="li"><span class="t">${esc(x.short || x.q)}<small>${esc(x.steps.map(s => s.ans).join(' → '))}</small></span></div>`).join('')}` : ''}`;
-    window.scrollTo(0, 0);
+    Z.main.innerHTML = `<div class="crumb"><a href="#learn">Learn</a> / <a href="#learn/3d">On the globe and in 3D</a></div><h1>${Z.right} of ${Z.items.length}</h1><p class="lede">${pct}% of the steps right${old && pct > old.best ? ', your best yet' : old ? `. Your best is ${Math.max(pct, old.best)}%` : ''}. These questions <a class="lk" href="#learn/due">come back</a> before you forget them${Z.missed.length ? ', starting tomorrow with the ones you missed' : ''}.</p>
+      <div class="btns"><button class="btn" data-a="again">Another round</button><a class="ic" href="#learn/3d/${m.id}" data-quit="1">Back</a>${cards ? `<button class="ic" data-a="add">Make flashcards of the ${cards === 1 ? 'one' : cards} I missed</button>` : ''}</div>${lost}`;
   }
-  return {list: all, get, forDeck, render, row, best, geo, same, when, oceanAt, origin, stop: drop, make: MAKE, isoNear, state: () => Z, PER, ROCK};
+  return {list: all, get, forDeck, render, due, build, keyOf, row, best, geo, same, when, oceanAt, origin, stop: drop, make: MAKE, isoNear, state: () => Z, PER, ROCK};
 })();

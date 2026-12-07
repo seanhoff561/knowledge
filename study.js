@@ -139,7 +139,7 @@ window.Study = (function () {
 
       <h2>What to do in the block</h2>
       <ul class="stl">
-        <li><b>Test yourself.</b> Close the book and write down what you remember, then check. ${a('a-learn', 'Testing and spacing')} beat rereading and highlighting. Your <a class="lk" href="#learn/review">flashcards</a> handle the spacing for you.</li>
+        <li><b>Test yourself.</b> Close the book and write down what you remember, then check. ${a('a-learn', 'Testing and spacing')} beat rereading and highlighting. The <a class="lk" href="#learn/due">quizzes</a> and <a class="lk" href="#learn/review">flashcards</a> here handle the spacing for you.</li>
         <li><b>Explain it simply.</b> Say it out loud as if to a child. Where you get stuck is what to study next.</li>
         <li><b>Mix similar kinds of problems</b> once you know the basics, so you practice choosing the method as well as using it.</li>
         <li><b>Tie it to something real.</b> Find it on the <a class="lk" href="#learn/3d">globe or a 3D model</a>, see what else was happening <a class="lk" href="#universe">at the time</a>, or follow its links in the <a class="lk" href="#topics">graph</a>.</li>
