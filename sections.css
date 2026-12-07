@@ -602,3 +602,16 @@ details.info[open]>summary{margin-bottom:10px}
 #stcorner a{color:var(--ink);text-decoration:none;display:flex;gap:9px}#stcorner b{font-variant-numeric:tabular-nums;font-weight:500}#stcorner span{color:var(--mut)}
 #stcorner button{border:0;background:transparent;color:var(--mut);width:28px;height:28px;cursor:pointer}
 @media(max-width:860px){.stgrid,.stradio{grid-template-columns:1fr}#stcorner{bottom:calc(74px + env(safe-area-inset-bottom))}}
+/* 3D models */
+.m3ls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.m3ls span{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;color:#fff;background:rgba(10,11,14,.78);border-radius:999px;padding:2px 10px}
+.m3 .q3q>div+div{margin-top:12px}.m3 .q3q p{font-size:15px;line-height:1.55;color:var(--ink2)}.m3 .q3q p.note{font-size:13px;color:var(--mut)}
+.m3p b{font-family:var(--serif);font-size:22px;font-weight:500}.m3p p{margin:4px 0 0}
+.m3 .chip{padding:5px 12px;font-size:13px}
+.m3st{list-style:none;margin:0;padding:0;counter-reset:s}
+.m3st li{counter-increment:s;border-bottom:1px solid var(--line)}
+.m3st button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink2);padding:9px 0 9px 28px;position:relative;font:inherit;font-size:14.5px;cursor:pointer}
+.m3st button::before{content:counter(s);position:absolute;left:4px;color:var(--mut)}
+.m3st button:hover,.m3st button.on{color:var(--ink)}.m3st b{font-weight:500}
+.m3st span{display:block;margin-top:4px;line-height:1.5;color:var(--ink2)}
+.q3 .q3st li.ok,.q3 .q3st li.bad{font-size:12.5px;padding:2px 10px;margin:0;background:none;line-height:inherit}
