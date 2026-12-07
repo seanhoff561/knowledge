@@ -7,6 +7,7 @@
 const G = window.KGraph = {};
 let A = null, root = null, cv, ctx, W = 0, H = 0, DPR = 1;
 let N = [], E = null, EORD = null, CATS = [], maxd = 1, BYK = {}, STOPREF = {};
+let BYD = [], VIS = null;             // topics from least to most connected; which are on screen
 let tr = null, zoomB = null, qt = null, mounted = false, shown = false, raf = 0, loading = null;
 let pos = 0.8, T = 0, sel = null, hov = null, hiCats = new Set(), eraOn = true, arrange = 'cluster', morph = null;
 let pending = null, lastPanelKey = '';
@@ -36,6 +37,14 @@ function prep(j) {
     n.nb.sort((a, b) => N[b].d - N[a].d);
   });
   N.forEach(n => { n.x = n.cx; n.y = n.cy; });
+  // each topic's closest links, for when you zoom in: pages that link both ways, near it in the layout, and not linked to everything
+  const both = new Set(); for (let i = 0; i < m; i++) if (w[i] > 1) both.add(E[2 * i] * 8192 + E[2 * i + 1]);
+  N.forEach(n => {
+    const sc = j => { const b = N[j]; return (both.has(n.i * 8192 + j) || both.has(j * 8192 + n.i) ? 2 : 1) / Math.sqrt(b.d + 20) / (1 + Math.hypot(b.cx - n.cx, b.cy - n.cy) / 60); };
+    n.near = n.nb.map(j => [sc(j), j]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
+    n.set = new Set(n.nb);
+  });
+  BYD = N.slice().sort((a, b) => a.d - b.d);
   (A.stops() || []).forEach(s => {
     const add = g => { if (!g) return; const k = g.replace(/ /g, '_'); (STOPREF[k] = STOPREF[k] || []).includes(s) || STOPREF[k].push(s); };
     add(s.g); (s.pins || []).forEach(p => add(p.g));
@@ -224,7 +233,7 @@ function alphaOf(n) {
   if (arrange === 'time' && n.s == null) return 0;
   if (hiCats.size && !hiCats.has(n.c)) a *= 0.22;
   const f = sel || hov;
-  if (f && a > 0) { if (n === f || f.nb.includes(n.i)) a = Math.max(a, 0.95); else a *= 0.3; }
+  if (f && a > 0) { if (n === f || f.set.has(n.i)) a = Math.max(a, 0.95); else a *= 0.3; }
   return a;
 }
 function draw() {
@@ -238,36 +247,36 @@ function draw() {
   if (arrange === 'time') drawAxes(X, Y);
   // connections
   const focus = sel || hov;
-  const budget = Math.min(EORD.length, Math.round(2500 * Math.pow(k * 2.2, 1.4)));
+  // only links between two topics on screen, and never more than about 1,500, so it stays readable and quick at any zoom
+  const LINKS = 1500;
+  VIS = VIS || new Uint8Array(N.length);
+  for (const n of N) { const x = X(n.x), y = Y(n.y); VIS[n.i] = al[n.i] >= 0.12 && x > -20 && y > -20 && x < W + 20 && y < H + 20 ? 1 : 0; }
   ctx.lineWidth = 0.6;
+  let drawn = 0;
+  const strong = (max, ok, put) => { for (let q = 0, c = 0; q < EORD.length && c < max; q++) { const i = EORD[q], a = E[2 * i], b = E[2 * i + 1]; if (VIS[a] && VIS[b] && ok(N[a], N[b])) { put(N[a], N[b]); c++; drawn++; } } };
+  const close = (per, ok, put) => { for (let q = BYD.length - 1; q >= 0 && drawn < LINKS; q--) { const n = BYD[q]; if (!VIS[n.i]) continue; let c = 0; for (const j of n.near) { if (c >= per || drawn >= LINKS) break; if (VIS[j] && ok(n, N[j])) { put(n, N[j]); c++; drawn++; } } } };
+  // seen from far away, the strongest links overall; closer in, each topic's own closest few
+  const far = Math.round(1400 * Math.max(0, Math.min(1, 1.6 - k))), per = Math.max(0, Math.min(5, Math.floor((k - 0.5) * 4)));
   if (hiCats.size) {
-    for (let q = 0, drawn = 0; q < EORD.length && drawn < budget * 2; q++) {
-      const i = EORD[q], a = N[E[2 * i]], b = N[E[2 * i + 1]];
-      if (!hiCats.has(a.c) || !hiCats.has(b.c) || al[a.i] < 0.3 || al[b.i] < 0.3) continue;
-      const x1 = X(a.x), y1 = Y(a.y), x2 = X(b.x), y2 = Y(b.y);
-      if ((x1 < 0 && x2 < 0) || (x1 > W && x2 > W) || (y1 < 0 && y2 < 0) || (y1 > H && y2 > H)) continue;
-      ctx.strokeStyle = a.c === b.c ? CATS[a.c].col : '#d8d8d8'; ctx.globalAlpha = a.c === b.c ? 0.16 : 0.3;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); drawn++;
-    }
+    const P = {}, put = (a, b) => { const c = a.c === b.c ? a.c : 'x', p = P[c] = P[c] || new Path2D(); p.moveTo(X(a.x), Y(a.y)); p.lineTo(X(b.x), Y(b.y)); }, ok = (a, b) => hiCats.has(a.c) && hiCats.has(b.c) && al[a.i] >= 0.3 && al[b.i] >= 0.3;
+    strong(Math.max(far, 250), ok, put); close(Math.max(per, 2), ok, put);
+    for (const c in P) { ctx.strokeStyle = c === 'x' ? '#d8d8d8' : CATS[c].col; ctx.globalAlpha = c === 'x' ? 0.3 : 0.2; ctx.stroke(P[c]); }
   } else if (arrange === 'cluster') {
-    ctx.strokeStyle = '#c8c8c8'; ctx.globalAlpha = focus ? 0.025 : 0.06; ctx.beginPath();
-    for (let q = 0, drawn = 0; q < EORD.length && drawn < budget; q++) {
-      const i = EORD[q], a = N[E[2 * i]], b = N[E[2 * i + 1]];
-      if (Math.min(al[a.i], al[b.i]) < 0.12) continue;
-      const x1 = X(a.x), y1 = Y(a.y), x2 = X(b.x), y2 = Y(b.y);
-      if ((x1 < 0 && x2 < 0) || (x1 > W && x2 > W) || (y1 < 0 && y2 < 0) || (y1 > H && y2 > H)) continue;
-      ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); drawn++;
-    }
-    ctx.stroke();
+    ctx.strokeStyle = '#c8c8c8'; ctx.beginPath();
+    const put = (a, b) => { ctx.moveTo(X(a.x), Y(a.y)); ctx.lineTo(X(b.x), Y(b.y)); }, ok = () => true;
+    if (far) strong(far, ok, put);
+    if (per) close(per, ok, put);
+    ctx.globalAlpha = (focus ? 0.35 : 1) * Math.min(0.22, 0.06 + 0.08 * Math.max(0, k - 0.6)); ctx.stroke();
   }
   if (focus) {
-    ctx.lineWidth = 1; ctx.strokeStyle = CATS[focus.c].col; ctx.globalAlpha = 0.55; ctx.beginPath();
-    for (const j of focus.nb) { const b = N[j]; if (al[j] < 0.05) continue; ctx.moveTo(X(focus.x), Y(focus.y)); ctx.lineTo(X(b.x), Y(b.y)); }
+    ctx.lineWidth = 1; ctx.strokeStyle = CATS[focus.c].col; ctx.globalAlpha = 0.5; ctx.beginPath();
+    const L = [...new Set(focus.near.concat(focus.nb.filter(j => VIS[j]).slice(0, 80), focus.nb.slice(0, 20)))];
+    for (const j of L) { const b = N[j]; if (al[j] < 0.05) continue; ctx.moveTo(X(focus.x), Y(focus.y)); ctx.lineTo(X(b.x), Y(b.y)); }
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
   // points, small first so big ones sit on top
-  const order = N.filter(n => al[n.i] > 0.01).sort((a, b) => a.d - b.d);
+  const order = BYD.filter(n => { if (al[n.i] <= 0.01) return false; const x = X(n.x), y = Y(n.y); return x > -40 && y > -40 && x < W + 40 && y < H + 40; });
   for (const n of order) {
     const x = X(n.x), y = Y(n.y), r = radius(n);
     if (x < -r || y < -r || x > W + r || y > H + r) continue;
@@ -293,7 +302,7 @@ function labels(order, al, X, Y) {
     const big = n === focus || n.d > maxd * 0.25;
     const fs = n === focus ? 15 : big ? 13 : 11.5;
     ctx.font = `${n === focus || big ? 600 : 500} ${fs}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-    const w = ctx.measureText(n.t).width, bx = x - w / 2, by = y + r + 3;
+    const w = n['w' + fs] || (n['w' + fs] = ctx.measureText(n.t).width), bx = x - w / 2, by = y + r + 3;
     const box = [bx - 2, by - 1, bx + w + 2, by + fs + 2];
     if (n !== focus && placed.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
     placed.push(box); count++;
