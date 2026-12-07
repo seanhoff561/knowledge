@@ -46,7 +46,7 @@ STAGES = [('pre', 'Starting out', 'Learning to read and count. Ages about 4 to 7
           ('ms', 'Middle school', 'Grades 6 to 8. Ages about 11 to 14.'),
           ('hs', 'High school', 'Grades 9 to 12. Ages about 14 to 18.'),
           ('app', 'Beyond school', 'The world today and this app’s own beliefs and actions.')]
-ST_OF = {'world-flags': 'el', 'world-continents': 'el', 'world-landmarks': 'el', 'world-capitals': 'ms', 'world-languages': 'ms', 'world-currencies': 'ms',
+ST_OF = {'world-flags': 'el', 'world-continents': 'el', 'world-landmarks': 'ms', 'world-capitals': 'ms', 'world-languages': 'ms', 'world-currencies': 'ms',
          'world-population': 'ms', 'world-cities': 'ms', 'timeline-dates': 'ms', 'timeline-deep': 'hs', 'world-leaders': 'app', 'people-faces': 'app',
          'people-who': 'app', 'app-beliefs': 'app', 'app-actions': 'app',
          # hand-written decks a primary-school child can start with
@@ -185,21 +185,49 @@ def fmt_pop(p):
 
 # ---------- cities and landmarks ----------
 def place_decks(countries):
-    P = load('places.json')
+    """Which country is this city or landmark in? From data/places.json: per country, the large cities after the
+    capital (the capitals have their own deck) and its most famous landmarks (3, or 6 for countries of 10 million+),
+    leaving out any that span several countries (a lake or a range on a border)."""
+    P = (load('places.json') or {}).get('c', {})
+    C = (load('countries.json') or {}).get('c', {})
     if not P:
         return []
-    items = P.get('places', P) if isinstance(P, dict) else P
-    if isinstance(items, dict):
-        items = list(items.values())
-    cities = [p for p in items if isinstance(p, dict) and p.get('n') and p.get('c') and p.get('k', 'city') == 'city']
-    marks = [p for p in items if isinstance(p, dict) and p.get('n') and p.get('c') and p.get('k') not in (None, 'city')]
-    cn = [p['c'] for p in items if isinstance(p, dict) and p.get('c')]
+    r = random.Random(11)   # its own random numbers, so the other decks stay as they were
+    cont = {}
+    for k, v in C.items():
+        c = [('Oceania' if x == 'Insular Oceania' else x) for x in v.get('cont', [])]
+        cont[k] = next((x for x in c if x != 'Antarctica'), '')
+    name = {k: C[k]['n'] for k in P if k in C and C[k]['n'] in countries}
+    by_cont = {}
+    for k in name:
+        by_cont.setdefault(cont.get(k, ''), []).append(name[k])
+    allc = sorted(name.values())
+
+    def wrong(k):   # other countries of the same continent, topped up from anywhere
+        same = sorted(x for x in by_cont.get(cont.get(k, ''), []) if x != name[k])
+        r.shuffle(same)
+        rest = [x for x in r.sample(allc, 8) if x != name[k] and x not in same[:3]]
+        return (same[:3] + rest)[:3]
+
+    others = {k: [n for kk, n in name.items() if kk != k] for k in name}
+    cities, marks = [], []
+    for k in sorted(name):
+        v = P[k]
+        big = (C[k].get('pop') or 0) >= 1e7
+        cs = [c for c in v.get('cities', []) if not c[5]]
+        for i, c in enumerate(cs[:8]):
+            if (c[3] or 0) >= 1e6 or (i < 2 and (c[3] or 0) >= 3e5):
+                cities.append(card(f"Which country is {c[0]} in?", name[k], wrong(k), g=c[4].replace('_', ' ')))
+        for s in v.get('sites', [])[:6 if big else 3]:
+            x = s[6] if len(s) > 6 else ''
+            if any(re.search(r'' + re.escape(n) + r'', x) for n in others[k]):
+                continue
+            marks.append(card(f"Which country is {s[0]} in?", name[k], wrong(k), x=(x[:1].upper() + x[1:] + '.') if x else None, g=s[4].replace('_', ' ')))
     D = []
-    for lst, id, n, d in ((cities, 'world-cities', 'Major cities: which country?', 'The world’s major cities and the country each is in.'),
-                          (marks, 'world-landmarks', 'Famous landmarks: which country?', 'Famous buildings, monuments and natural wonders, and where they are.')):
-        cards = [card(f"Which country is {p['n']} in?", p['c'], pick(cn, 3, {p['c']}), x=first(p.get('d') or p.get('x')), g=p.get('g') or p.get('wp')) for p in lst]
+    for cards, id, n, d, g in ((cities, 'world-cities', 'Major cities: which country?', 'The world’s major cities and the country each is in.', 'List_of_largest_cities'),
+                               (marks, 'world-landmarks', 'Famous landmarks: which country?', 'Famous buildings, monuments and natural wonders, and where they are.', 'Landmark')):
         if cards:
-            D.append(deck(id, n, 'geography', 2, d, cards, 'List_of_largest_cities' if id == 'world-cities' else 'Landmark'))
+            D.append(deck(id, n, 'geography', 2, d, cards, g))
     return D
 
 
