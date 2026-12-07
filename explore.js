@@ -280,7 +280,8 @@ function build() {
   <canvas id="xc" aria-label="Globe and sky. Drag to spin, scroll or pinch to zoom."></canvas>
   <div class="kg" id="kg" hidden></div>
   <div class="cur" id="cur"></div>
-  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a></div>
+  <div class="sp" id="sp" tabindex="-1"></div>
+  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#species" data-xm="species" role="tab">Species</a><a href="#topics" data-xm="graph" role="tab">Graph</a></div>
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
   <div class="xright"><aside class="xside" id="xside"></aside><aside class="xppl" id="xppl" hidden></aside><aside class="xppl xlife" id="xlife" hidden></aside></div>
@@ -324,7 +325,7 @@ function build() {
     if (!e.target.closest('#xpop') && !e.target.closest('canvas') && !e.target.closest('#xplace')) hidePop();
   });
   document.addEventListener('keydown', e => {
-    if (!visible || K.panelOpen()) return;
+    if (!visible || xmode === 'species' || K.panelOpen()) return;
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
     if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
@@ -641,12 +642,17 @@ function renderLife() {
   let list = [];
   if (!t.pre && T < -12000 && T > -3.6e9) list = LIFE.filter(o => ma <= o.from && ma >= o.to);
   list.sort((a, b) => (a.from - a.to) - (b.from - b.to));
-  list = list.slice(0, 6);
-  const key = list.map(o => o.k).join();
+  // "See all": every known species of this time (species.js)
+  const now = !t.pre && T >= -12000 && T < 200, old = !t.pre && T < -12000 && T > -3.6e9, at = old ? +ma.toPrecision(3) : 0;
+  const key = now ? 'now' : list.map(o => o.k).join() + at;
   if (key === lifeKey) return; lifeKey = key;
   const el2 = document.getElementById('xlifei');
-  el.innerHTML = list.length ? `<h3>Alive at this time</h3><div class="xlr">${list.map(o => `<a class="lf" href="${K.gkUrl(o.g)}" target="_blank" rel="noopener" title="${K.esc(o.n)} · silhouette: ${K.esc(o.credit)}"><svg viewBox="${o.vb}" preserveAspectRatio="xMidYMid meet"><g transform="${o.tf}">${o.d.map(d => `<path d="${d}"/>`).join('')}</g></svg><span>${K.esc(o.n.replace(/,.*$/, ''))}</span><small>${o.size >= 1 ? +o.size.toFixed(1) + ' m' : Math.round(o.size * 100) + ' cm'} ${K.esc(o.what)}</small></a>`).join('')}</div>` : '';
-  el.hidden = !list.length; if (el2) el2.innerHTML = el.innerHTML;
+  if (now) {
+    const put = L => { if (lifeKey !== 'now') return; el.innerHTML = `<h3>Alive at this time<a class="xall" href="#species">See all ›</a></h3>${L.length ? `<div class="xlr">${L.map(x => `<a class="lf ph" href="#species" title="Photo: ${K.esc(x.by)}"><img src="${K.esc(x.pic)}" alt="" loading="lazy"><span>${K.esc(x.n)}</span></a>`).join('')}</div>` : ''}`; el.hidden = false; const e2 = document.getElementById('xlifei'); if (e2) e2.innerHTML = el.innerHTML; };
+    put([]); Species.top().then(put); return;
+  }
+  el.innerHTML = old ? `<h3>Alive at this time<a class="xall" href="#species/at/${at}">See all ›</a></h3><div class="xlr">${list.map(o => `<a class="lf" href="${K.gkUrl(o.g)}" target="_blank" rel="noopener" title="${K.esc(o.n)} · silhouette: ${K.esc(o.credit)}"><svg viewBox="${o.vb}" preserveAspectRatio="xMidYMid meet"><g transform="${o.tf}">${o.d.map(d => `<path d="${d}"/>`).join('')}</g></svg><span>${K.esc(o.n.replace(/,.*$/, ''))}</span><small>${o.size >= 1 ? +o.size.toFixed(1) + ' m' : Math.round(o.size * 100) + ' cm'} ${K.esc(o.what)}</small></a>`).join('')}</div>` : '';
+  el.hidden = !old; if (el2) el2.innerHTML = el.innerHTML;
 }
 function toggleCredits() {
   const el = document.getElementById('xcred');
@@ -755,6 +761,12 @@ X.setMode = function (m, key) {
     return;
   }
   if (window.Current) Current.hide();
+  if (m === 'species') {
+    hidePop(); stopPlay();
+    if (window.KGraph) KGraph.hide();
+    Species.show(document.getElementById('sp'), key);
+    return;
+  }
   if (m === 'graph') {
     hidePop(); stopPlay();
     KGraph.mount(document.getElementById('kg'), graphApi());
