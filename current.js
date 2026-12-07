@@ -10,9 +10,9 @@ window.Current = (function () {
   const flag = iso2 => iso2 ? `<img class="flg" src="https://flagcdn.com/w40/${iso2.toLowerCase()}.png" alt="" loading="lazy">` : '';
   const D2R = Math.PI / 180;
 
-  let root = null, glc, ovc, gl = null, prog = null, ctx, W = 0, H = 0, DPR = 1;
+  let root = null, glc, ovc, gl = null, ctx, W = 0, H = 0, DPR = 1;
   let rot = [-10, -25], k = 1, rotT = null, kT = null, fly = null, raf = 0, dirty = true, shown = false;
-  let C = null, GEO = null, LENS = null, PLACES = null, lens = 'natural', sel = null, hov = null, texReady = 0;
+  let C = null, GEO = null, LENS = null, PLACES = null, lens = 'natural', sel = null, hov = null;
   const proj = d3.geoOrthographic().clipAngle(90).precision(0.3);
   let path = null;
 
@@ -165,11 +165,12 @@ window.Current = (function () {
     else if(uMode==2){ float l=dot(col,vec3(.3,.59,.11)); col=vec3(l)*.42+vec3(.02,.03,.05); }
     o=vec4(col*light,1.);
   }`;
-  function initGL() {
-    gl = glc.getContext('webgl2', {antialias: true, premultipliedAlpha: false});
-    if (!gl) return false;
+  /* An Earth drawn on a canvas (also used by the globe quizzes in quest.js). Returns null without WebGL 2. */
+  function earth(glc, onTex) {
+    const gl = glc.getContext('webgl2', {antialias: true, premultipliedAlpha: false});
+    if (!gl) return null;
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
-    prog = gl.createProgram();
+    const prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
     gl.useProgram(prog);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
@@ -189,20 +190,21 @@ window.Current = (function () {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 8);
       if (unit === 1) gl.uniform2f(prog.u('uTex'), im.width, im.height);
-      texReady++; dirty = true; kick(); if (then) then(); }; im.src = src; };
+      onTex(); if (then) then(); }; im.src = src; };
     put(tE, 0, 'data/tex/earth-2k.jpg', () => { if (big) put(tE, 0, 'data/tex/earth-4k.jpg'); });
     put(tH, 1, 'data/tex/elev-2k.jpg', () => { if (big) put(tH, 1, 'data/tex/elev-4k.jpg'); });
-    return true;
-  }
-  function drawGL(cx, cy, R) {
-    if (!gl) return;
-    gl.viewport(0, 0, glc.width, glc.height);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(prog.u('uC'), cx * DPR, (H - cy) * DPR);
-    gl.uniform1f(prog.u('uR'), R * DPR);
-    gl.uniform2f(prog.u('uRot'), rot[0] * D2R, rot[1] * D2R);
-    gl.uniform1i(prog.u('uMode'), lens === 'natural' ? 0 : lens === 'height' ? 1 : 2);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    return {
+      draw(cx, cy, R, rot, mode, H, DPR) {   // mode 0 natural, 1 height, 2 grey
+        gl.viewport(0, 0, glc.width, glc.height);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(prog.u('uC'), cx * DPR, (H - cy) * DPR);
+        gl.uniform1f(prog.u('uR'), R * DPR);
+        gl.uniform2f(prog.u('uRot'), rot[0] * D2R, rot[1] * D2R);
+        gl.uniform1i(prog.u('uMode'), mode);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      },
+      free() { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    };
   }
 
   /* ---------- drawing ---------- */
@@ -212,7 +214,8 @@ window.Current = (function () {
     if (!ctx || !W) return;
     const [cx, cy] = center(), R = baseR() * k;
     proj.translate([cx, cy]).scale(R).rotate([rot[0], rot[1], 0]);
-    drawGL(cx, cy, R); syncZoom();
+    if (gl) gl.draw(cx, cy, R, rot, lens === 'natural' ? 0 : lens === 'height' ? 1 : 2, H, DPR);
+    syncZoom();
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (!gl) { ctx.beginPath(); path({type: 'Sphere'}); ctx.fillStyle = '#16202c'; ctx.fill(); }
@@ -574,7 +577,7 @@ window.Current = (function () {
       <aside class="cpanel" id="cpanel"></aside><div class="ccard xpop" id="ccard" hidden></div><div class="ctip" id="ctip" hidden></div>`;
     glc = root.querySelector('#cgl'); ovc = root.querySelector('#cov'); ctx = ovc.getContext('2d');
     path = d3.geoPath(proj, ctx);
-    try { if (!initGL()) gl = null; } catch (e) { console.warn(e); gl = null; }
+    try { gl = earth(glc, () => { dirty = true; kick(); }); } catch (e) { console.warn(e); gl = null; }
     new ResizeObserver(resize).observe(root);
     zr = root.querySelector('#czoom input');
     zr.addEventListener('input', () => { spin = false; fly = null; k = fromS(+zr.value); hideTip(); kick(); });
@@ -627,7 +630,7 @@ window.Current = (function () {
     dirty = true; kick();
   }
   return {
-    mount,
+    mount, earth, data: () => load().then(() => ({C, GEO})),
     show() { shown = true; if (root) { resize(); renderPanel(); } kick(); },
     hide() { shown = false; hideTip(); closeCard(); },
     select: iso => { load().then(() => select(iso, true)); },

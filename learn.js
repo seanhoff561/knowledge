@@ -146,6 +146,7 @@ window.Learn = (function () {
     const r = parts[0] || 'home', a = decodeURIComponent(parts.slice(1).join('/'));
     if (!force && route === r && arg === a && main && el.contains(main)) { nav(); return; }
     if (route !== r || arg !== a) { review = null; if (!(r === 'quiz' && quiz && quiz.id === a)) quiz = null; }
+    if (window.Quest) Quest.stop();
     route = r; arg = a;
     el.innerHTML = `<div class="ps"><nav class="ptabs" id="ltabs"></nav><div class="pmain" id="lmain"><p class="note">Loading…</p></div></div>`;
     main = el.querySelector('#lmain');
@@ -157,7 +158,7 @@ window.Learn = (function () {
     const due = cardsDue().length, cur = route === 'area' ? 'area/' + arg : route === 'deck' || route === 'quiz' ? 'area/' + ((meta(arg) || {}).area || '') : route;
     const link = (h, l, c) => `<a href="#learn${h ? '/' + h : ''}" class="${cur === (h || 'home') ? 'on' : ''}">${l}${c ? `<span class="c">${c}</span>` : ''}</a>`;
     const nVis = a => IDX.decks.filter(d => d.area === a.id && visible(d)).length;
-    n.innerHTML = `<div class="grp">Learn</div>${link('', 'Start')}${link('route', 'Your route')}${link('review', 'Your flashcards', due || '')}${link('make', 'Make your own')}${link('setup', 'Settings')}
+    n.innerHTML = `<div class="grp">Learn</div>${link('', 'Start')}${link('route', 'Your route')}${window.Quest ? `<a href="#learn/3d" class="${route === '3d' ? 'on' : ''}">Globe and 3D</a>` : ''}${link('review', 'Your flashcards', due || '')}${link('make', 'Make your own')}${link('setup', 'Settings')}
       <div class="grp">Subjects</div>${IDX.areas.filter(nVis).map(a => link('area/' + a.id, esc(a.n), nVis(a))).join('')}`;
     if (innerWidth <= 860) { const on = n.querySelector('.on'); if (on) on.scrollIntoView({block: 'nearest', inline: 'center'}); }
   }
@@ -170,9 +171,12 @@ window.Learn = (function () {
     if (route === 'area' && area(arg)) return dArea(area(arg));
     if (route === 'deck') return dDeck(arg);
     if (route === 'quiz') return dQuiz(arg);
+    if (route === '3d') return Quest.render(main, arg);
     dHome();
   }
   const on = (type, f) => { main['on' + type] = f; };
+  const q3 = id => window.Quest && Quest.forDeck(id);   // the globe or 3D version of a deck's quiz
+  const quizHref = id => q3(id) ? '#learn/3d/' + q3(id).id : '#learn/quiz/' + encodeURIComponent(id);
   const bar = (x, of) => `<div class="lbar" title="${of ? Math.round(x / of * 100) : 0}%"><i style="width:${of ? Math.min(100, x / of * 100) : 0}%"></i></div>`;
   // speaker buttons work on every Learn page
   function speakers(e) { const b = e.target.closest && e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say); return true; } return false; }
@@ -232,11 +236,12 @@ window.Learn = (function () {
     main.innerHTML = `<h1>Learn</h1>
       <p class="lede">The general knowledge the rest of this app is built on, from learning to read to the end of high school: how the world works, its history and geography, the human body, plants and animals, maths, and clear thinking. Follow the route, or open any subject.</p>
       <div class="dash">
-        <div class="card"><h3>Next on your route <a href="#learn/route">All · ${ndone} of ${L.length} done</a></h3>${next.map(d => `<div class="li lnext"><span class="t"><a href="#learn/deck/${encodeURIComponent(d.id)}">${esc(d.n)}</a><small>${esc(stName(d.st))} · ${esc((area(d.area) || {}).n || '')} · ${d.size} cards</small></span><a class="ic" href="#learn/quiz/${encodeURIComponent(d.id)}">Quiz</a></div>`).join('') || '<div class="empty">You have finished the route. Make your own decks for anything further.</div>'}</div>
+        <div class="card"><h3>Next on your route <a href="#learn/route">All · ${ndone} of ${L.length} done</a></h3>${next.map(d => `<div class="li lnext"><span class="t"><a href="#learn/deck/${encodeURIComponent(d.id)}">${esc(d.n)}</a><small>${esc(stName(d.st))} · ${esc((area(d.area) || {}).n || '')} · ${d.size} cards</small></span><a class="ic" href="${quizHref(d.id)}">Quiz</a></div>`).join('') || '<div class="empty">You have finished the route. Make your own decks for anything further.</div>'}</div>
         <div class="card"><h3>Your flashcards <a href="#learn/review">Open</a></h3><div class="lrev" style="border:0;padding:0;background:none"><div><div class="big-n">${due.length - nNew}</div><span class="note">to review</span></div><div><div class="big-n">${nNew}</div><span class="note">new today</span></div>
           ${due.length ? '<a class="btn" href="#learn/review">Review</a>' : `<span class="note">${CD().cards.length ? 'Nothing due.' : 'Add a deck to start.'}</span>`}</div></div>
       </div>
       ${going.length ? `<h2>Carry on</h2><div class="ldecks">${going.map(d => deckRow(d, P, Q, K)).join('')}</div>` : ''}
+      ${window.Quest ? `<h2>On the globe and in 3D</h2><p class="note" style="margin:0 0 8px">Type where or when, then find it on the real thing. <a class="lk" href="#learn/3d">See all</a></p><div class="chips">${Quest.list().map(m => `<a class="chip" href="#learn/3d/${m.id}">${esc(m.n)}</a>`).join('')}</div>` : ''}
       <h2>Subjects</h2>
       <input class="in" id="lq" placeholder="Find a deck: capitals, cells, World War II…" value="${esc(q)}" autocomplete="off" style="width:100%;max-width:480px;margin:0 0 12px">
       <div id="lres"></div>
@@ -281,7 +286,7 @@ window.Learn = (function () {
           <div><div class="big-n">${size}</div><span class="note">cards · ${esc(stName(m ? m.st : ''))}</span></div>
           ${P ? `<div><div class="big-n">${P.learned}</div><span class="note">learned</span></div>` : ''}
           ${s ? `<div><div class="big-n">${s.best}%</div><span class="note">best quiz</span></div>` : ''}
-          <div class="btns" style="margin:0"><button class="btn" data-act="quiz" data-n="10">Quiz me: 10 questions</button><button class="ic" data-act="quiz" data-n="${Math.min(size, 30)}">${Math.min(size, 30)} questions</button>
+          <div class="btns" style="margin:0">${q3(id) ? `<a class="btn" href="#learn/3d/${q3(id).id}">Quiz me ${q3(id).scene ? 'in 3D' : 'on the globe'}</a><button class="ic" data-act="quiz" data-n="10">10 multiple-choice questions</button>` : '<button class="btn" data-act="quiz" data-n="10">Quiz me: 10 questions</button>'}<button class="ic" data-act="quiz" data-n="${Math.min(size, 30)}">${Math.min(size, 30)} questions</button>
           ${P ? `<a class="ic" href="#learn/review">In your flashcards (${P.added})</a><button class="ic" data-act="rm">Remove from flashcards</button>` : `<button class="ic" data-act="add">Add all ${size} to my flashcards</button>`}
           <button class="ic" data-act="known">${known()[id] ? '✓ Marked as known' : 'I know this already'}</button></div>
         </div>
