@@ -15,6 +15,8 @@ A free, minimal everything app: the world now, all of time, what is likely true,
 - **Markets**: indices, bonds, currencies, commodities, crypto, the largest companies and US sectors, with 1-day to 1-year changes.
 - **Current events**: each month's most important stories as checkable claims with a chance of being true, sources and related markets.
 
+The welcome pop-up offers a **tutorial**: a few questions about you or your child (name, country, religion, economic situation, education, two learning goals and two lifestyle goals), then a page on how to use the app for those goals, kept in Personal → Your guide. The answers stay on the device and are never synced or exported.
+
 Double-click any word for its definition and a translation; hover a gold link for a picture and summary. The search box (or `/`) finds anything.
 
 ## Your data, accounts and the app
@@ -62,6 +64,7 @@ The site is an installable web app (it has a manifest and an offline service wor
 - `lookup.js` — the dictionary and picture cards (dictionaryapi.dev, MyMemory, Wikipedia)
 - `data/agent.json`, `data/recs.json` — the Agent and What to get guides, with their sources and dates
 - `learn.js` — the Learn section and the flashcards; `data/learn/decks/` one file per deck (`id`, `n`, `area`, `lvl`, `cards` of `q`, `a`, three wrong answers `w`, explanation `x`, Grokipedia page `g`); `data/learn/index.json` the list. `python tools/build_learn.py` checks the hand-written decks, generates the rest from the site's data and `tools/learn_basics.py` (reading, counting, early maths), and writes the index
+- `guide.js` — the tutorial: its questions, and the text the personal guide is put together from
 - `manifest.webmanifest`, `sw.js`, `icons/` — the installable app
 - `prompts/monthly-update.md` — the exact monthly prompt
 - `build.py` — merges the skeleton and prose into `data/beliefs.json`, and the timeline into `data/time.json`

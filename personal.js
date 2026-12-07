@@ -20,7 +20,7 @@ window.Personal = (function () {
   const TABS = [
     ['Every day', [['today', 'Today'], ['recs', 'Next steps'], ['calendar', 'Calendar'], ['alarms', 'Alarms'], ['lists', 'Lists'], ['inbox', 'Inbox & notes']]],
     ['Grow', [['track', 'Tracking'], ['mind', 'Beliefs & actions']]],
-    ['Guides', [['agent', 'Agent'], ['buy', 'What to get'], ['money', 'Money'], ['ai', 'AI models'], ['auto', 'Automations'], ['security', 'Passwords & security']]],
+    ['Guides', [['guide', 'Your guide'], ['agent', 'Agent'], ['buy', 'What to get'], ['money', 'Money'], ['ai', 'AI models'], ['auto', 'Automations'], ['security', 'Passwords & security']]],
     ['You', [['account', 'Account & app'], ['author', 'About the author']]]
   ];
   let el = null, main = null, tab = 'today', calSel = today(), calMonth = today().slice(0, 7), listSel = null, noteSel = null, noteQ = '';
@@ -81,7 +81,7 @@ window.Personal = (function () {
   }
   function draw() {
     main.onclick = main.oninput = main.onchange = main.onkeydown = null;
-    ({today: dToday, recs: dRecs, calendar: dCal, alarms: dAlarms, lists: dLists, inbox: dInbox, track: dTrack, mind: dMind, money: dMoney, ai: dAI, auto: dAuto, security: dSec, account: dAccount, agent: dAgent, buy: dBuy, author: dSupport}[tab])();
+    ({today: dToday, recs: dRecs, calendar: dCal, alarms: dAlarms, lists: dLists, inbox: dInbox, track: dTrack, mind: dMind, money: dMoney, ai: dAI, auto: dAuto, security: dSec, account: dAccount, agent: dAgent, buy: dBuy, author: dSupport, guide: () => Guide.page(main)}[tab])();
     renderNav();
   }
   const on = (type, f) => { main['on' + type] = f; };   // one handler per event type for the tab on screen
@@ -594,7 +594,7 @@ window.Personal = (function () {
       if (a === 'cfg') { const u = main.querySelector('#sbu').value.trim(), k = main.querySelector('#sbk').value.trim(); if (!/^https:\/\/.+/.test(u) || k.length < 20) return toast('Paste both the URL and the anon key'); ac.setConfig(u, k).then(() => { toast('Accounts switched on'); draw(); }).catch(err => alert(err.message)); }
       if (a === 'install' && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; draw(); }); }
       if (a === 'notif') askNotif();
-      if (a === 'wipe') { if (!confirm('Remove everything this app saved on this device? Download a backup first if you might want it. This cannot be undone.')) return; KStore.keys().forEach(k => localStorage.removeItem(k)); ['knowledge.meta', 'knowledge.sync'].forEach(k => localStorage.removeItem(k)); location.reload(); }
+      if (a === 'wipe') { if (!confirm('Remove everything this app saved on this device? Download a backup first if you might want it. This cannot be undone.')) return; KStore.keys().forEach(k => localStorage.removeItem(k)); ['knowledge.meta', 'knowledge.sync', 'knowledge.guide'].forEach(k => localStorage.removeItem(k)); location.reload(); }
     });
   }
   const SHF = [['phone', 'Phone', 1], ['email', 'Email', 1], ['birthday', 'Birthday', 1], ['city', 'City', 1]];
@@ -802,6 +802,7 @@ window.Personal = (function () {
     d.innerHTML = `<div class="card" role="dialog" aria-label="Welcome">
       <h2 style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 6px">knowledge</h2>
       <p style="margin:0 0 14px;font-size:14px;line-height:1.6;font-style:italic;color:var(--ink2)">This is an app that was created by Sean R. Hoffman to make you feel like Tony Stark: everything you could possibly want at your fingertips, in an organized and minimal fashion.</p>
+      ${window.Guide ? `<div class="wtut"><div><b>${Guide.has() ? 'Your guide' : 'Tutorial'}</b>${Guide.has() ? '' : ' <span class="wrec">Recommended</span>'}<p>${Guide.has() ? 'How to use the app for the goals you picked.' : 'A few questions about you or your child, then a page on how to use the app for your goals. Takes about a minute.'}</p></div>${Guide.has() ? '<a class="btn" href="#personal/guide" data-w="1">Open it</a>' : '<button class="btn" data-tut="1">Take the tutorial</button>'}</div>` : ''}
       <dl class="wdl">
         <dt>Explore</dt><dd><b>Current</b>: the world now. Switch lenses (terrain, wealth, alliances, danger, democracy…), click any country. <b>Universe</b>: the Big Bang to the far future. <b>Graph</b>: 4,500 linked topics.</dd>
         <dt>Learn</dt><dd>The basics everything else here builds on, from geography and history to the human body, science and clear thinking: ready-made flashcards and quizzes, and a guide to making your own.</dd>
@@ -819,12 +820,12 @@ window.Personal = (function () {
         <li>Saved on this device. Sign in under Personal → Account to sync, or install it as an app.</li>
         <li>Click <b>knowledge</b> at the top left to see this again.</li>
       </ul>
-      <div class="btns"><button class="btn" data-w="1">Start</button></div></div>`;
+      <div class="btns">${window.Guide && !Guide.has() ? '<button class="btn" data-tut="1">Take the tutorial</button><button class="btn g" data-w="1">Skip and start</button>' : '<button class="btn" data-w="1">Start</button>'}</div></div>`;
     document.body.appendChild(d);
     const shut = () => { KStore.set('welcomed', Date.now()); d.remove(); removeEventListener('keydown', esc1); };
     const esc1 = e => { if (e.key === 'Escape') shut(); };
     addEventListener('keydown', esc1);
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-w]')) shut(); });
+    d.addEventListener('click', e => { if (e.target.closest('[data-tut]')) { shut(); Guide.open(); } else if (e.target === d || e.target.closest('[data-w]')) shut(); });
   }
 
   return {render, welcome};
