@@ -183,7 +183,7 @@ window.Current = (function () {
     if (!ctx || !W) return;
     const [cx, cy] = center(), R = baseR() * k;
     proj.translate([cx, cy]).scale(R).rotate([rot[0], rot[1], 0]);
-    drawGL(cx, cy, R);
+    drawGL(cx, cy, R); syncZoom();
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (!gl) { ctx.beginPath(); path({type: 'Sphere'}); ctx.fillStyle = '#16202c'; ctx.fill(); }
@@ -302,6 +302,17 @@ window.Current = (function () {
     fly = {i: d3.geoInterpolate(c0, ll), k0: k, k1: Math.max(0.6, Math.min(40, k1)), t0: performance.now(), ms: ms || 1100};
     kick();
   }
+  /* The zoom slider: each step multiplies the zoom by the same amount, so it feels even from the whole globe to a city. */
+  const K0 = 0.6, K1 = 40, toS = z => Math.log(z / K0) / Math.log(K1 / K0) * 100, fromS = v => K0 * Math.pow(K1 / K0, v / 100);
+  let zr = null;
+  function syncZoom() {
+    if (!zr) return;
+    const v = Math.max(0, Math.min(100, toS(k)));
+    if (Math.abs(zr.value - v) > 0.2) zr.value = v;
+    zr.style.setProperty('--z', v + '%');
+    zr.setAttribute('aria-valuetext', k < 9.95 ? k.toFixed(1) + ' times' : Math.round(k) + ' times');
+  }
+  function zoomBy(f) { spin = false; flyTo(fly ? fly.i(1) : [-rot[0], -rot[1]], (fly ? fly.k1 : k) * f, 260); }
   function fitCountry(f) {
     const [[x0, y0], [x1, y1]] = f.fb || f.b;
     const c = f.fc || f.c;
@@ -516,15 +527,24 @@ window.Current = (function () {
   function mount(el) {
     if (root) return;
     root = el;
-    root.innerHTML = `<canvas id="cgl"></canvas><canvas id="cov" aria-label="The world today. Drag to turn, scroll or pinch to zoom, tap a country."></canvas>
-      <div class="clens" id="clens"></div><div class="clegend" id="clegend"></div>
+    root.innerHTML = `<canvas id="cgl"></canvas><canvas id="cov" aria-label="The world today. Drag to turn, scroll, pinch or use the slider to zoom, tap a country."></canvas>
+      <div class="clens" id="clens"></div>
+      <div class="cbot"><div class="clegend" id="clegend"></div>
+        <div class="czoom" id="czoom" role="group" aria-label="Zoom"><button data-cz1="0.625" aria-label="Zoom out" title="Zoom out (−)">−</button><input type="range" min="0" max="100" step="0.1" aria-label="Zoom"><button data-cz1="1.6" aria-label="Zoom in" title="Zoom in (+)">+</button></div></div>
       <aside class="cpanel" id="cpanel"></aside><div class="ccard xpop" id="ccard" hidden></div><div class="ctip" id="ctip" hidden></div>`;
     glc = root.querySelector('#cgl'); ovc = root.querySelector('#cov'); ctx = ovc.getContext('2d');
     path = d3.geoPath(proj, ctx);
     try { if (!initGL()) gl = null; } catch (e) { console.warn(e); gl = null; }
     new ResizeObserver(resize).observe(root);
+    zr = root.querySelector('#czoom input');
+    zr.addEventListener('input', () => { spin = false; fly = null; k = fromS(+zr.value); hideTip(); kick(); });
+    document.addEventListener('keydown', e => {
+      if (!shown || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.alarm-pop') || (e.target.closest && e.target.closest('input:not([type=range]),textarea,select'))) return;
+      if (e.key === '+' || e.key === '=') zoomBy(1.6); else if (e.key === '-' || e.key === '_') zoomBy(0.625);
+    });
     resize(); bind();
     root.addEventListener('click', e => {
+      const zb = e.target.closest('[data-cz1]'); if (zb) { zoomBy(+zb.dataset.cz1); return; }
       const lz = e.target.closest('[data-lens]'); if (lz) { e.preventDefault(); setLens(lz.dataset.lens); return; }
       if (e.target.closest('[data-cback]')) { sel = null; renderPanel(); renderLegend(); closeCard(); flyTo([-rot[0], -rot[1]], 1); return; }
       if (e.target.closest('[data-cc]')) { closeCard(); return; }
