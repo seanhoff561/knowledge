@@ -1,0 +1,658 @@
+{
+ "id": "geo-landmarks",
+ "n": "Famous Landmarks",
+ "area": "geography",
+ "g": "Landmark",
+ "lvl": "basic",
+ "cards": [
+  {
+   "q": "In which country is the Great Wall?",
+   "a": "China",
+   "w": [
+    "Mongolia",
+    "Japan",
+    "Korea"
+   ],
+   "x": "Built and rebuilt over many centuries, most of what survives dates from the Ming dynasty.",
+   "g": "Great_Wall_of_China"
+  },
+  {
+   "q": "The Great Pyramid of Giza stands on the edge of which city?",
+   "a": "Cairo",
+   "w": [
+    "Luxor",
+    "Alexandria",
+    "Aswan"
+   ],
+   "x": "It was built as a tomb for the pharaoh Khufu around 2560 BC.",
+   "g": "Great_Pyramid_of_Giza"
+  },
+  {
+   "q": "Which is the only one of the Seven Wonders of the Ancient World still largely standing?",
+   "a": "Great Pyramid of Giza",
+   "w": [
+    "Colossus of Rhodes",
+    "Lighthouse of Alexandria",
+    "Hanging Gardens of Babylon"
+   ],
+   "x": "It was the tallest human-made structure for nearly 4,000 years.",
+   "g": "Seven_Wonders_of_the_Ancient_World"
+  },
+  {
+   "q": "In which country is Machu Picchu?",
+   "a": "Peru",
+   "w": [
+    "Bolivia",
+    "Ecuador",
+    "Mexico"
+   ],
+   "x": "The 15th-century Inca citadel sits high in the Andes above the Urubamba valley.",
+   "g": "Machu_Picchu"
+  },
+  {
+   "q": "In which US state is the Grand Canyon?",
+   "a": "Arizona",
+   "w": [
+    "Utah",
+    "Colorado",
+    "Nevada"
+   ],
+   "x": "It is about 446 km long and up to 1.8 km deep.",
+   "g": "Grand_Canyon"
+  },
+  {
+   "q": "Victoria Falls lies on the border of which two countries?",
+   "a": "Zambia and Zimbabwe",
+   "w": [
+    "Zimbabwe and Botswana",
+    "Zambia and Malawi",
+    "Tanzania and Kenya"
+   ],
+   "x": "Its local name, Mosi-oa-Tunya, means 'the smoke that thunders'.",
+   "g": "Victoria_Falls"
+  },
+  {
+   "q": "Niagara Falls lies on the border between Canada and which US state?",
+   "a": "New York",
+   "w": [
+    "Michigan",
+    "Ohio",
+    "Pennsylvania"
+   ],
+   "x": "The falls are on the Niagara River between Lake Erie and Lake Ontario.",
+   "g": "Niagara_Falls"
+  },
+  {
+   "q": "In which city is the Taj Mahal?",
+   "a": "Agra",
+   "w": [
+    "Delhi",
+    "Jaipur",
+    "Mumbai"
+   ],
+   "x": "Mughal emperor Shah Jahan built it as a tomb for his wife Mumtaz Mahal.",
+   "g": "Taj_Mahal"
+  },
+  {
+   "q": "In which city is the Colosseum?",
+   "a": "Rome",
+   "w": [
+    "Athens",
+    "Naples",
+    "Istanbul"
+   ],
+   "x": "The amphitheatre was completed in AD 80 and could hold about 50,000 spectators.",
+   "g": "Colosseum"
+  },
+  {
+   "q": "In which city is the Eiffel Tower?",
+   "a": "Paris",
+   "w": [
+    "Lyon",
+    "Brussels",
+    "Marseille"
+   ],
+   "x": "It was built for the 1889 World's Fair.",
+   "g": "Eiffel_Tower"
+  },
+  {
+   "q": "In which city is the Acropolis, with the Parthenon?",
+   "a": "Athens",
+   "w": [
+    "Rome",
+    "Sparta",
+    "Istanbul"
+   ],
+   "x": "The Parthenon was a temple to the goddess Athena, completed in 438 BC.",
+   "g": "Acropolis_of_Athens"
+  },
+  {
+   "q": "The Statue of Liberty was a gift to the United States from which country?",
+   "a": "France",
+   "w": [
+    "United Kingdom",
+    "Spain",
+    "Italy"
+   ],
+   "x": "It was dedicated in New York Harbor in 1886.",
+   "g": "Statue_of_Liberty"
+  },
+  {
+   "q": "Which Brazilian city is overlooked by the Christ the Redeemer statue?",
+   "a": "Rio de Janeiro",
+   "w": [
+    "São Paulo",
+    "Brasília",
+    "Salvador"
+   ],
+   "x": "The statue stands on Corcovado mountain and was completed in 1931.",
+   "g": "Christ_the_Redeemer_(statue)"
+  },
+  {
+   "q": "In which country is Angel Falls, the world's highest uninterrupted waterfall?",
+   "a": "Venezuela",
+   "w": [
+    "Brazil",
+    "Colombia",
+    "Guyana"
+   ],
+   "x": "Its waters drop about 979 m.",
+   "g": "Angel_Falls"
+  },
+  {
+   "q": "Iguazu Falls lies on the border of which two countries?",
+   "a": "Argentina and Brazil",
+   "w": [
+    "Brazil and Paraguay",
+    "Argentina and Uruguay",
+    "Brazil and Venezuela"
+   ],
+   "x": "It is a system of about 275 separate falls.",
+   "g": "Iguazu_Falls"
+  },
+  {
+   "q": "In which country is the ancient rock-cut city of Petra?",
+   "a": "Jordan",
+   "w": [
+    "Egypt",
+    "Syria",
+    "Lebanon"
+   ],
+   "x": "It was the capital of the Nabataeans and is carved into rose-red cliffs.",
+   "g": "Petra"
+  },
+  {
+   "q": "In which country is Angkor Wat?",
+   "a": "Cambodia",
+   "w": [
+    "Thailand",
+    "Laos",
+    "Vietnam"
+   ],
+   "x": "It is the largest religious monument in the world and appears on Cambodia's flag.",
+   "g": "Angkor_Wat"
+  },
+  {
+   "q": "In which country is Stonehenge?",
+   "a": "England",
+   "w": [
+    "Scotland",
+    "Wales",
+    "Ireland"
+   ],
+   "x": "The stone circle on Salisbury Plain is about 4,500 years old.",
+   "g": "Stonehenge"
+  },
+  {
+   "q": "Off the coast of which Australian state is the Great Barrier Reef?",
+   "a": "Queensland",
+   "w": [
+    "New South Wales",
+    "Western Australia",
+    "Northern Territory"
+   ],
+   "x": "It is the world's largest coral reef system, over 2,300 km long.",
+   "g": "Great_Barrier_Reef"
+  },
+  {
+   "q": "Which Australian city is home to the famous sail-roofed opera house on its harbour?",
+   "a": "Sydney",
+   "w": [
+    "Melbourne",
+    "Brisbane",
+    "Perth"
+   ],
+   "x": "The Sydney Opera House opened in 1973.",
+   "g": "Sydney_Opera_House"
+  },
+  {
+   "q": "Uluru, the giant sandstone monolith sacred to Aboriginal Australians, is in which Australian territory?",
+   "a": "Northern Territory",
+   "w": [
+    "Western Australia",
+    "South Australia",
+    "Queensland"
+   ],
+   "x": "It was formerly known as Ayers Rock.",
+   "g": "Uluru"
+  },
+  {
+   "q": "In which US state is Mount Rushmore?",
+   "a": "South Dakota",
+   "w": [
+    "North Dakota",
+    "Wyoming",
+    "Montana"
+   ],
+   "x": "It shows Washington, Jefferson, Theodore Roosevelt and Lincoln.",
+   "g": "Mount_Rushmore"
+  },
+  {
+   "q": "In which city is the Golden Gate Bridge?",
+   "a": "San Francisco",
+   "w": [
+    "Los Angeles",
+    "Seattle",
+    "New York City"
+   ],
+   "x": "It opened in 1937.",
+   "g": "Golden_Gate_Bridge"
+  },
+  {
+   "q": "Which canal connects the Atlantic and Pacific Oceans through Central America?",
+   "a": "Panama Canal",
+   "w": [
+    "Suez Canal",
+    "Kiel Canal",
+    "Corinth Canal"
+   ],
+   "x": "It opened in 1914, saving ships the long trip around South America.",
+   "g": "Panama_Canal"
+  },
+  {
+   "q": "Which canal links the Mediterranean Sea to the Red Sea?",
+   "a": "Suez Canal",
+   "w": [
+    "Panama Canal",
+    "Corinth Canal",
+    "Kiel Canal"
+   ],
+   "x": "It opened in 1869 and runs through Egypt.",
+   "g": "Suez_Canal"
+  },
+  {
+   "q": "Which was the world's first national park, established in 1872?",
+   "a": "Yellowstone",
+   "w": [
+    "Yosemite",
+    "Grand Canyon",
+    "Banff"
+   ],
+   "x": "Most of it is in Wyoming; it is famous for geysers such as Old Faithful.",
+   "g": "Yellowstone_National_Park"
+  },
+  {
+   "q": "What is the tallest building in the world?",
+   "a": "Burj Khalifa",
+   "w": [
+    "Shanghai Tower",
+    "Taipei 101",
+    "One World Trade Center"
+   ],
+   "x": "It is 828 m tall and has held the record since 2010.",
+   "g": "Burj_Khalifa"
+  },
+  {
+   "q": "In which city is the Burj Khalifa?",
+   "a": "Dubai",
+   "w": [
+    "Abu Dhabi",
+    "Doha",
+    "Riyadh"
+   ],
+   "x": "Dubai is in the United Arab Emirates.",
+   "g": "Dubai"
+  },
+  {
+   "q": "In which country is the Maya city of Chichén Itzá?",
+   "a": "Mexico",
+   "w": [
+    "Guatemala",
+    "Peru",
+    "Honduras"
+   ],
+   "x": "It lies on the Yucatán Peninsula and is famous for the El Castillo pyramid.",
+   "g": "Chichen_Itza"
+  },
+  {
+   "q": "The Pyramid of the Sun stands in which ancient city near Mexico City?",
+   "a": "Teotihuacan",
+   "w": [
+    "Chichén Itzá",
+    "Tikal",
+    "Tenochtitlan"
+   ],
+   "x": "Teotihuacan was one of the largest cities in the world around AD 500.",
+   "g": "Teotihuacan"
+  },
+  {
+   "q": "Easter Island, famous for its giant moai statues, belongs to which country?",
+   "a": "Chile",
+   "w": [
+    "Peru",
+    "France",
+    "New Zealand"
+   ],
+   "x": "It lies about 3,500 km off the Chilean coast.",
+   "g": "Easter_Island"
+  },
+  {
+   "q": "The Galápagos Islands, which inspired Darwin, belong to which country?",
+   "a": "Ecuador",
+   "w": [
+    "Peru",
+    "Chile",
+    "Colombia"
+   ],
+   "x": "Darwin visited them in 1835 aboard HMS Beagle.",
+   "g": "Galápagos_Islands"
+  },
+  {
+   "q": "In which city is the Forbidden City, the former imperial palace of China?",
+   "a": "Beijing",
+   "w": [
+    "Shanghai",
+    "Xi'an",
+    "Nanjing"
+   ],
+   "x": "It was home to emperors from the Ming dynasty to 1912.",
+   "g": "Forbidden_City"
+  },
+  {
+   "q": "Near which Chinese city was the Terracotta Army discovered?",
+   "a": "Xi'an",
+   "w": [
+    "Beijing",
+    "Nanjing",
+    "Luoyang"
+   ],
+   "x": "Thousands of clay soldiers guard the tomb of the first emperor, Qin Shi Huang.",
+   "g": "Terracotta_Army"
+  },
+  {
+   "q": "Which river is dammed by the Three Gorges Dam, the world's largest power station by capacity?",
+   "a": "Yangtze",
+   "w": [
+    "Yellow River",
+    "Mekong",
+    "Pearl River"
+   ],
+   "x": "The dam in Hubei province was completed in 2006, with its last generators added in 2012.",
+   "g": "Three_Gorges_Dam"
+  },
+  {
+   "q": "Red Square and St. Basil's Cathedral are in which city?",
+   "a": "Moscow",
+   "w": [
+    "Saint Petersburg",
+    "Kyiv",
+    "Warsaw"
+   ],
+   "x": "Red Square lies beside the Kremlin.",
+   "g": "Red_Square"
+  },
+  {
+   "q": "In which city is the Hagia Sophia?",
+   "a": "Istanbul",
+   "w": [
+    "Athens",
+    "Ankara",
+    "Jerusalem"
+   ],
+   "x": "Built in 537 as a cathedral, it later became a mosque.",
+   "g": "Hagia_Sophia"
+  },
+  {
+   "q": "In which city is the Sagrada Família basilica, designed by Antoni Gaudí?",
+   "a": "Barcelona",
+   "w": [
+    "Madrid",
+    "Seville",
+    "Valencia"
+   ],
+   "x": "Construction began in 1882 and is still under way.",
+   "g": "Sagrada_Família"
+  },
+  {
+   "q": "In which Spanish city is the Alhambra palace?",
+   "a": "Granada",
+   "w": [
+    "Seville",
+    "Córdoba",
+    "Toledo"
+   ],
+   "x": "It was built by the Moorish Nasrid rulers.",
+   "g": "Alhambra"
+  },
+  {
+   "q": "In which Italian region is the Leaning Tower of Pisa?",
+   "a": "Tuscany",
+   "w": [
+    "Lombardy",
+    "Veneto",
+    "Lazio"
+   ],
+   "x": "The bell tower began leaning during construction in the 12th century.",
+   "g": "Leaning_Tower_of_Pisa"
+  },
+  {
+   "q": "Which Italian city is built on more than 100 small islands in a lagoon, linked by canals?",
+   "a": "Venice",
+   "w": [
+    "Florence",
+    "Naples",
+    "Genoa"
+   ],
+   "x": "Its main waterway is the Grand Canal.",
+   "g": "Venice"
+  },
+  {
+   "q": "Which Paris museum houses the Mona Lisa?",
+   "a": "Louvre",
+   "w": [
+    "Musée d'Orsay",
+    "Centre Pompidou",
+    "Prado"
+   ],
+   "x": "The Louvre is the world's most-visited art museum.",
+   "g": "Louvre"
+  },
+  {
+   "q": "Big Ben is the nickname for the great bell in the clock tower of which London building?",
+   "a": "Palace of Westminster",
+   "w": [
+    "Tower of London",
+    "Buckingham Palace",
+    "St Paul's Cathedral"
+   ],
+   "x": "The palace is where the UK Parliament meets.",
+   "g": "Big_Ben"
+  },
+  {
+   "q": "In which city is the Brandenburg Gate?",
+   "a": "Berlin",
+   "w": [
+    "Munich",
+    "Vienna",
+    "Hamburg"
+   ],
+   "x": "It became a symbol of German reunification in 1989–1990.",
+   "g": "Brandenburg_Gate"
+  },
+  {
+   "q": "The abbey of Mont-Saint-Michel, on a tidal island, lies off the coast of which French region?",
+   "a": "Normandy",
+   "w": [
+    "Brittany",
+    "Provence",
+    "Aquitaine"
+   ],
+   "x": "At high tide the island is surrounded by the sea.",
+   "g": "Mont-Saint-Michel"
+  },
+  {
+   "q": "Neuschwanstein Castle, which inspired Disney's Sleeping Beauty castle, is in which German state?",
+   "a": "Bavaria",
+   "w": [
+    "Saxony",
+    "Hesse",
+    "Baden-Württemberg"
+   ],
+   "x": "King Ludwig II of Bavaria had it built from 1869.",
+   "g": "Neuschwanstein_Castle"
+  },
+  {
+   "q": "Which country is famous for fjords such as the Geirangerfjord?",
+   "a": "Norway",
+   "w": [
+    "Sweden",
+    "Finland",
+    "Denmark"
+   ],
+   "x": "Fjords are deep, narrow sea inlets carved by glaciers.",
+   "g": "Fjords_of_Norway"
+  },
+  {
+   "q": "Where is the Giant's Causeway, made of about 40,000 basalt columns?",
+   "a": "Northern Ireland",
+   "w": [
+    "Scotland",
+    "Republic of Ireland",
+    "Wales"
+   ],
+   "x": "The columns formed as lava cooled about 50–60 million years ago.",
+   "g": "Giant's_Causeway"
+  },
+  {
+   "q": "In which city is the Kaaba, the holiest site in Islam?",
+   "a": "Mecca",
+   "w": [
+    "Medina",
+    "Jerusalem",
+    "Riyadh"
+   ],
+   "x": "Muslims around the world face the Kaaba when they pray.",
+   "g": "Kaaba"
+  },
+  {
+   "q": "The Western Wall and the Dome of the Rock are in which city?",
+   "a": "Jerusalem",
+   "w": [
+    "Tel Aviv",
+    "Bethlehem",
+    "Amman"
+   ],
+   "x": "Both stand in Jerusalem's Old City.",
+   "g": "Western_Wall"
+  },
+  {
+   "q": "In which Indian city is the Golden Temple, the holiest shrine of Sikhism?",
+   "a": "Amritsar",
+   "w": [
+    "Delhi",
+    "Lahore",
+    "Chandigarh"
+   ],
+   "x": "It is in the state of Punjab.",
+   "g": "Golden_Temple"
+  },
+  {
+   "q": "The Potala Palace, former home of the Dalai Lama, is in which city?",
+   "a": "Lhasa",
+   "w": [
+    "Kathmandu",
+    "Thimphu",
+    "Xining"
+   ],
+   "x": "Lhasa is in Tibet, at about 3,650 m.",
+   "g": "Potala_Palace"
+  },
+  {
+   "q": "In which country is Borobudur, the world's largest Buddhist temple?",
+   "a": "Indonesia",
+   "w": [
+    "Cambodia",
+    "Thailand",
+    "Myanmar"
+   ],
+   "x": "It was built on the island of Java in the 9th century.",
+   "g": "Borobudur"
+  },
+  {
+   "q": "In which country is Ha Long Bay, with its thousands of limestone islands?",
+   "a": "Vietnam",
+   "w": [
+    "Thailand",
+    "Philippines",
+    "Indonesia"
+   ],
+   "x": "It is a UNESCO World Heritage Site.",
+   "g": "Hạ_Long_Bay"
+  },
+  {
+   "q": "In which city are the Petronas Twin Towers?",
+   "a": "Kuala Lumpur",
+   "w": [
+    "Singapore",
+    "Jakarta",
+    "Bangkok"
+   ],
+   "x": "They were the world's tallest buildings from 1998 to 2004.",
+   "g": "Petronas_Towers"
+  },
+  {
+   "q": "In which country is Serengeti National Park, known for its great wildebeest migration?",
+   "a": "Tanzania",
+   "w": [
+    "Kenya",
+    "Uganda",
+    "Botswana"
+   ],
+   "x": "The ecosystem continues north into Kenya's Maasai Mara.",
+   "g": "Serengeti_National_Park"
+  },
+  {
+   "q": "Table Mountain overlooks which city?",
+   "a": "Cape Town",
+   "w": [
+    "Johannesburg",
+    "Durban",
+    "Nairobi"
+   ],
+   "x": "Its flat top is often covered by a 'tablecloth' of cloud.",
+   "g": "Table_Mountain"
+  },
+  {
+   "q": "The Hoover Dam is on the border between Nevada and which state?",
+   "a": "Arizona",
+   "w": [
+    "California",
+    "Utah",
+    "New Mexico"
+   ],
+   "x": "It holds back the Colorado River to form Lake Mead.",
+   "g": "Hoover_Dam"
+  },
+  {
+   "q": "In which city is the CN Tower?",
+   "a": "Toronto",
+   "w": [
+    "Vancouver",
+    "Montreal",
+    "Ottawa"
+   ],
+   "x": "At 553 m, it was the world's tallest free-standing structure from 1975 to 2007.",
+   "g": "CN_Tower"
+  }
+ ]
+}

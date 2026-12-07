@@ -37,7 +37,7 @@ window.News = (function () {
   const ABOUT = `
     <p class="tx">Each month: the stories with the largest impact across politics, war, the economy, science, technology, health, climate, space and society. Each is a checkable claim with how widely it is believed, who stands behind it, the evidence, the strongest arguments on both sides, and a <b>percentage chance it is true</b>. Widely believed rumours are included and judged.</p>
     <p class="tx">The month then updates the rest of the site: beliefs, actions and timeline moments that its evidence moves, each with the old and new number and the reason. It also lists the most cost-effective charities per cause and the best AI model for each use.</p>
-    <p class="tx"><b>Importance</b> runs from 0 to 100 (an ordinary month is about 30) and is revised when later events change how a month looks. Every month is made with the same <a class="lk" href="#news/how">published prompt</a>.</p>`;
+    <p class="tx"><b>Importance</b> runs from 0 to 100 (an ordinary month is about 30) and is revised when later events change how a month looks. Events from the last days of a month often have no proof yet, so a month can include a story from the month before that was only confirmed later (it shows the real date), and weak late stories are marked and checked again next month. Every month is made with the same <a class="lk" href="#news/how">published prompt</a>.</p>`;
 
   /* ---------- home ---------- */
   function renderHome() {
@@ -112,7 +112,7 @@ window.News = (function () {
     const gk = A().gkUrl;
     return `<div class="story" id="${esc(s.id)}">
       <div class="sh"><div class="pt" style="color:${pcol(s.p)}">${fmtp(s.p)}<small>true</small></div>
-        <div><div class="ar">${esc(AREAS[s.area] || s.area)}</div><div class="st">${esc(s.t)}</div><div class="sd">${esc(s.d || '')}</div></div>
+        <div><div class="ar">${esc(AREAS[s.area] || s.area)}${s.when ? ` · happened ${esc(new Date(s.when + 'T12:00').toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}))}` : ''}${s.recheck ? ' · not yet confirmed, rechecked next month' : ''}</div><div class="st">${esc(s.t)}</div><div class="sd">${esc(s.d || '')}</div></div>
         <div class="im">Impact ${s.impact}<div class="bar"><i style="width:${s.impact}%"></i></div></div></div>
       <div class="body">
         ${s.support ? `<h4>How many believe it</h4><p>${esc(s.support)}</p>` : ''}

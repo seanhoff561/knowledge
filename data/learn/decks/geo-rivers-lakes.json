@@ -1,0 +1,592 @@
+{
+ "id": "geo-rivers-lakes",
+ "n": "Rivers and Lakes",
+ "area": "geography",
+ "g": "River",
+ "lvl": "high school",
+ "cards": [
+  {
+   "q": "What is traditionally considered the longest river in the world?",
+   "a": "Nile",
+   "w": [
+    "Amazon",
+    "Yangtze",
+    "Mississippi"
+   ],
+   "x": "The Nile is about 6,650 km long; some measurements make the Amazon slightly longer.",
+   "g": "Nile"
+  },
+  {
+   "q": "Which river carries the most water of any river in the world?",
+   "a": "Amazon",
+   "w": [
+    "Congo",
+    "Nile",
+    "Yangtze"
+   ],
+   "x": "The Amazon also has the largest drainage basin, and carries about a fifth of all river water reaching the oceans.",
+   "g": "Amazon_River"
+  },
+  {
+   "q": "What is the longest river in Asia?",
+   "a": "Yangtze",
+   "w": [
+    "Yellow River",
+    "Mekong",
+    "Ganges"
+   ],
+   "x": "At about 6,300 km it is the third-longest river in the world.",
+   "g": "Yangtze"
+  },
+  {
+   "q": "What is the longest river in Europe?",
+   "a": "Volga",
+   "w": [
+    "Danube",
+    "Rhine",
+    "Dnieper"
+   ],
+   "x": "The Volga flows through Russia into the Caspian Sea.",
+   "g": "Volga"
+  },
+  {
+   "q": "What is the largest lake in the world by area?",
+   "a": "Caspian Sea",
+   "w": [
+    "Lake Superior",
+    "Lake Victoria",
+    "Lake Baikal"
+   ],
+   "x": "Despite its name it is a saltwater lake, about 371,000 km².",
+   "g": "Caspian_Sea"
+  },
+  {
+   "q": "What is the deepest lake in the world?",
+   "a": "Lake Baikal",
+   "w": [
+    "Lake Tanganyika",
+    "Crater Lake",
+    "Caspian Sea"
+   ],
+   "x": "Baikal, in Siberia, is about 1,640 m deep and holds more fresh water than any other lake.",
+   "g": "Lake_Baikal"
+  },
+  {
+   "q": "What is the largest freshwater lake in the world by area?",
+   "a": "Lake Superior",
+   "w": [
+    "Lake Victoria",
+    "Lake Huron",
+    "Lake Baikal"
+   ],
+   "x": "It is the largest of North America's Great Lakes.",
+   "g": "Lake_Superior"
+  },
+  {
+   "q": "What is the largest lake in Africa?",
+   "a": "Lake Victoria",
+   "w": [
+    "Lake Tanganyika",
+    "Lake Malawi",
+    "Lake Chad"
+   ],
+   "x": "It is shared by Uganda, Kenya and Tanzania and feeds the White Nile.",
+   "g": "Lake_Victoria"
+  },
+  {
+   "q": "Into which body of water does the Nile empty?",
+   "a": "Mediterranean Sea",
+   "w": [
+    "Red Sea",
+    "Indian Ocean",
+    "Atlantic Ocean"
+   ],
+   "x": "The Nile flows north and forms a large delta in Egypt.",
+   "g": "Nile"
+  },
+  {
+   "q": "In which city do the White Nile and the Blue Nile meet?",
+   "a": "Khartoum",
+   "w": [
+    "Cairo",
+    "Juba",
+    "Addis Ababa"
+   ],
+   "x": "Khartoum is the capital of Sudan.",
+   "g": "Khartoum"
+  },
+  {
+   "q": "The Blue Nile flows out of which lake in Ethiopia?",
+   "a": "Lake Tana",
+   "w": [
+    "Lake Victoria",
+    "Lake Turkana",
+    "Lake Chad"
+   ],
+   "x": "The Blue Nile supplies most of the Nile's water during the summer floods.",
+   "g": "Lake_Tana"
+  },
+  {
+   "q": "Into which ocean does the Amazon River flow?",
+   "a": "Atlantic Ocean",
+   "w": [
+    "Pacific Ocean",
+    "Indian Ocean",
+    "Arctic Ocean"
+   ],
+   "x": "The Amazon rises in the Peruvian Andes and crosses Brazil to the Atlantic.",
+   "g": "Amazon_River"
+  },
+  {
+   "q": "Which river system, the largest in North America, empties into the Gulf of Mexico below New Orleans?",
+   "a": "Mississippi River",
+   "w": [
+    "Rio Grande",
+    "Colorado River",
+    "Ohio River"
+   ],
+   "x": "It drains all or part of 32 US states.",
+   "g": "Mississippi_River"
+  },
+  {
+   "q": "What is the longest tributary of the Mississippi River?",
+   "a": "Missouri River",
+   "w": [
+    "Ohio River",
+    "Arkansas River",
+    "Tennessee River"
+   ],
+   "x": "The Missouri is slightly longer than the Mississippi itself.",
+   "g": "Missouri_River"
+  },
+  {
+   "q": "Which river forms much of the border between the United States and Mexico?",
+   "a": "Rio Grande",
+   "w": [
+    "Colorado River",
+    "Pecos River",
+    "Gila River"
+   ],
+   "x": "In Mexico it is called the Río Bravo del Norte.",
+   "g": "Rio_Grande"
+  },
+  {
+   "q": "Which river carved the Grand Canyon?",
+   "a": "Colorado River",
+   "w": [
+    "Rio Grande",
+    "Snake River",
+    "Columbia River"
+   ],
+   "x": "The river has cut the canyon over millions of years.",
+   "g": "Colorado_River"
+  },
+  {
+   "q": "Which river connects the Great Lakes to the Atlantic Ocean?",
+   "a": "St. Lawrence River",
+   "w": [
+    "Hudson River",
+    "Ohio River",
+    "Mackenzie River"
+   ],
+   "x": "It flows past Montreal and Quebec City.",
+   "g": "Saint_Lawrence_River"
+  },
+  {
+   "q": "What is the longest river in Canada?",
+   "a": "Mackenzie River",
+   "w": [
+    "Yukon River",
+    "St. Lawrence River",
+    "Fraser River"
+   ],
+   "x": "It flows north into the Arctic Ocean.",
+   "g": "Mackenzie_River"
+  },
+  {
+   "q": "Which river flows through Vienna, Bratislava, Budapest and Belgrade?",
+   "a": "Danube",
+   "w": [
+    "Rhine",
+    "Elbe",
+    "Vistula"
+   ],
+   "x": "The Danube passes through or borders 10 countries, more than any other river.",
+   "g": "Danube"
+  },
+  {
+   "q": "Which major river flows from the Swiss Alps through Germany to the North Sea in the Netherlands?",
+   "a": "Rhine",
+   "w": [
+    "Danube",
+    "Elbe",
+    "Rhône"
+   ],
+   "x": "It is one of Europe's busiest waterways.",
+   "g": "Rhine"
+  },
+  {
+   "q": "Which river flows through London?",
+   "a": "Thames",
+   "w": [
+    "Seine",
+    "Severn",
+    "Trent"
+   ],
+   "x": "It is the longest river entirely in England.",
+   "g": "River_Thames"
+  },
+  {
+   "q": "Which river flows through Paris?",
+   "a": "Seine",
+   "w": [
+    "Loire",
+    "Rhône",
+    "Rhine"
+   ],
+   "x": "The Seine empties into the English Channel at Le Havre.",
+   "g": "Seine"
+  },
+  {
+   "q": "Which river flows through Rome?",
+   "a": "Tiber",
+   "w": [
+    "Po",
+    "Arno",
+    "Tagus"
+   ],
+   "x": "The Po is Italy's longest river; the Arno flows through Florence.",
+   "g": "Tiber"
+  },
+  {
+   "q": "Which sacred river of Hinduism flows across northern India into the Bay of Bengal?",
+   "a": "Ganges",
+   "w": [
+    "Indus",
+    "Brahmaputra",
+    "Yamuna"
+   ],
+   "x": "Its delta, shared with the Brahmaputra, is the largest in the world.",
+   "g": "Ganges"
+  },
+  {
+   "q": "Which river is the main river of Pakistan?",
+   "a": "Indus",
+   "w": [
+    "Ganges",
+    "Tigris",
+    "Amu Darya"
+   ],
+   "x": "The Indus Valley Civilization grew along its banks.",
+   "g": "Indus_River"
+  },
+  {
+   "q": "Ancient Mesopotamia lay between the Tigris and which other river?",
+   "a": "Euphrates",
+   "w": [
+    "Jordan",
+    "Nile",
+    "Indus"
+   ],
+   "x": "Mesopotamia means 'land between the rivers'; most of it is in modern Iraq.",
+   "g": "Euphrates"
+  },
+  {
+   "q": "Which Chinese river is called the cradle of Chinese civilization?",
+   "a": "Yellow River",
+   "w": [
+    "Yangtze",
+    "Pearl River",
+    "Mekong"
+   ],
+   "x": "It is named for the yellow silt it carries; in Chinese it is the Huang He.",
+   "g": "Yellow_River"
+  },
+  {
+   "q": "Which river flows through Laos, Cambodia and Vietnam into the South China Sea?",
+   "a": "Mekong",
+   "w": [
+    "Irrawaddy",
+    "Red River",
+    "Salween"
+   ],
+   "x": "It rises on the Tibetan Plateau in China.",
+   "g": "Mekong"
+  },
+  {
+   "q": "Which African river crosses the Equator twice?",
+   "a": "Congo River",
+   "w": [
+    "Niger River",
+    "Nile",
+    "Zambezi"
+   ],
+   "x": "The Congo is the deepest river in the world and second only to the Amazon in water flow.",
+   "g": "Congo_River"
+  },
+  {
+   "q": "Which river flows in a great arc through Mali, Niger and Nigeria?",
+   "a": "Niger River",
+   "w": [
+    "Senegal River",
+    "Volta River",
+    "Congo River"
+   ],
+   "x": "It is the main river of West Africa.",
+   "g": "Niger_River"
+  },
+  {
+   "q": "Victoria Falls is on which river?",
+   "a": "Zambezi",
+   "w": [
+    "Limpopo",
+    "Orange River",
+    "Congo River"
+   ],
+   "x": "The Zambezi flows east into the Indian Ocean through Mozambique.",
+   "g": "Zambezi"
+  },
+  {
+   "q": "Which South American river, the continent's second-longest, flows through Brazil, Paraguay and Argentina?",
+   "a": "Paraná River",
+   "w": [
+    "Orinoco River",
+    "São Francisco River",
+    "Uruguay River"
+   ],
+   "x": "It joins the Uruguay River to form the Río de la Plata estuary.",
+   "g": "Paraná_River"
+  },
+  {
+   "q": "Which is the main river of Venezuela?",
+   "a": "Orinoco River",
+   "w": [
+    "Magdalena River",
+    "Paraná River",
+    "Amazon River"
+   ],
+   "x": "It empties into the Atlantic through a large delta.",
+   "g": "Orinoco"
+  },
+  {
+   "q": "What is the longest river in Australia?",
+   "a": "Murray River",
+   "w": [
+    "Darling River",
+    "Murrumbidgee River",
+    "Lachlan River"
+   ],
+   "x": "With the Darling it forms Australia's largest river system.",
+   "g": "Murray_River"
+  },
+  {
+   "q": "In which direction do the great Siberian rivers Ob, Yenisei and Lena flow?",
+   "a": "North",
+   "w": [
+    "South",
+    "East",
+    "West"
+   ],
+   "x": "They empty into the Arctic Ocean.",
+   "g": "Yenisei"
+  },
+  {
+   "q": "Which river flows into the Dead Sea?",
+   "a": "Jordan River",
+   "w": [
+    "Euphrates",
+    "Litani River",
+    "Orontes River"
+   ],
+   "x": "The Dead Sea has no outlet; water leaves only by evaporation.",
+   "g": "Jordan_River"
+  },
+  {
+   "q": "Which river forms much of the border between Germany and Poland?",
+   "a": "Oder",
+   "w": [
+    "Elbe",
+    "Vistula",
+    "Rhine"
+   ],
+   "x": "The border follows the Oder and its tributary, the Lusatian Neisse.",
+   "g": "Oder"
+  },
+  {
+   "q": "Which river flows past Washington, D.C.?",
+   "a": "Potomac River",
+   "w": [
+    "Hudson River",
+    "Delaware River",
+    "James River"
+   ],
+   "x": "It flows into Chesapeake Bay.",
+   "g": "Potomac_River"
+  },
+  {
+   "q": "Which river flows along the west side of Manhattan in New York City?",
+   "a": "Hudson River",
+   "w": [
+    "Delaware River",
+    "Potomac River",
+    "Connecticut River"
+   ],
+   "x": "The Erie Canal once linked it to the Great Lakes.",
+   "g": "Hudson_River"
+  },
+  {
+   "q": "Which Great Lake lies entirely within the United States?",
+   "a": "Lake Michigan",
+   "w": [
+    "Lake Superior",
+    "Lake Huron",
+    "Lake Erie"
+   ],
+   "x": "The other four Great Lakes are shared with Canada.",
+   "g": "Lake_Michigan"
+  },
+  {
+   "q": "Which Great Lake is the smallest by area?",
+   "a": "Lake Ontario",
+   "w": [
+    "Lake Erie",
+    "Lake Huron",
+    "Lake Michigan"
+   ],
+   "x": "Lake Erie is the smallest by volume.",
+   "g": "Lake_Ontario"
+  },
+  {
+   "q": "Which Great Lake is the shallowest?",
+   "a": "Lake Erie",
+   "w": [
+    "Lake Ontario",
+    "Lake Michigan",
+    "Lake Superior"
+   ],
+   "x": "Its average depth is only about 19 m.",
+   "g": "Lake_Erie"
+  },
+  {
+   "q": "Which lake on the border of Peru and Bolivia is often called the highest navigable lake in the world?",
+   "a": "Lake Titicaca",
+   "w": [
+    "Lake Maracaibo",
+    "Lake Nicaragua",
+    "Lake Poopó"
+   ],
+   "x": "It lies about 3,800 m above sea level.",
+   "g": "Lake_Titicaca"
+  },
+  {
+   "q": "What is the lowest point on land on Earth?",
+   "a": "Shore of the Dead Sea",
+   "w": [
+    "Death Valley",
+    "Lake Assal",
+    "Caspian Depression"
+   ],
+   "x": "The Dead Sea shore is about 430 m below sea level, and the level is falling.",
+   "g": "Dead_Sea"
+  },
+  {
+   "q": "Which African lake is the longest freshwater lake in the world and the second-deepest?",
+   "a": "Lake Tanganyika",
+   "w": [
+    "Lake Malawi",
+    "Lake Victoria",
+    "Lake Turkana"
+   ],
+   "x": "It lies in the Great Rift Valley.",
+   "g": "Lake_Tanganyika"
+  },
+  {
+   "q": "Which Central Asian lake shrank drastically after its feeder rivers were diverted for irrigation?",
+   "a": "Aral Sea",
+   "w": [
+    "Caspian Sea",
+    "Lake Balkhash",
+    "Issyk-Kul"
+   ],
+   "x": "Once one of the four largest lakes in the world, it lost most of its water after the 1960s.",
+   "g": "Aral_Sea"
+  },
+  {
+   "q": "What is the largest lake entirely in Europe?",
+   "a": "Lake Ladoga",
+   "w": [
+    "Lake Onega",
+    "Lake Geneva",
+    "Lake Vänern"
+   ],
+   "x": "It lies in northwestern Russia, near Saint Petersburg.",
+   "g": "Lake_Ladoga"
+  },
+  {
+   "q": "Which large salt lake lies in Utah?",
+   "a": "Great Salt Lake",
+   "w": [
+    "Salton Sea",
+    "Mono Lake",
+    "Lake Mead"
+   ],
+   "x": "It is the largest saltwater lake in the Western Hemisphere.",
+   "g": "Great_Salt_Lake"
+  },
+  {
+   "q": "Loch Ness, famous for its legendary monster, is in which country?",
+   "a": "Scotland",
+   "w": [
+    "Ireland",
+    "Wales",
+    "Norway"
+   ],
+   "x": "Loch is the Scottish word for lake.",
+   "g": "Loch_Ness"
+  },
+  {
+   "q": "What is the area of land drained by a river and its tributaries called?",
+   "a": "Drainage basin",
+   "w": [
+    "Floodplain",
+    "Delta",
+    "Aquifer"
+   ],
+   "x": "It is also called a watershed or catchment.",
+   "g": "Drainage_basin"
+  },
+  {
+   "q": "What is a smaller stream that flows into a larger river called?",
+   "a": "Tributary",
+   "w": [
+    "Distributary",
+    "Estuary",
+    "Meander"
+   ],
+   "x": "A distributary is the opposite: a branch that flows away from the main river.",
+   "g": "Tributary"
+  },
+  {
+   "q": "What is the landform of sediment built up where a river meets the sea, named after a Greek letter?",
+   "a": "Delta",
+   "w": [
+    "Estuary",
+    "Fjord",
+    "Oxbow lake"
+   ],
+   "x": "The Nile delta's triangle shape resembles the Greek letter Δ.",
+   "g": "River_delta"
+  },
+  {
+   "q": "What is the place where a river begins called?",
+   "a": "Source",
+   "w": [
+    "Mouth",
+    "Confluence",
+    "Delta"
+   ],
+   "x": "The mouth is where it ends, and a confluence is where two rivers meet.",
+   "g": "River_source"
+  }
+ ]
+}

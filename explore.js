@@ -251,13 +251,16 @@ X.init = function (helpers) {
     STOPS.forEach((s, i) => { s.i = i; s.pos = posOf(stopTime(s)); SBYID[s.id] = s; });
     STOPS.sort((a, b) => a.pos - b.pos).forEach((s, i) => s.i = i);
     K.onStops && K.onStops(STOPS);
-    if (pendingStop) { const id = pendingStop; pendingStop = null; X.goStop(id, true); }
+    if (wantFirst) { wantFirst = false; pendingStop = null; X.goStop(STOPS[0].id, true); }
+    else if (pendingStop) { const id = pendingStop; pendingStop = null; X.goStop(id, true); }
     else if (cur == null) { const today = STOPS.filter(s => s.pos <= 0.8001).pop(); setPos(today ? today.pos : 0.8); }
     if (built) { buildBar(); update(true); }
   }).catch(e => { console.error(e); });
   fetch('data/geo/borders.json').then(r => r.json()).then(j => { BORDERS = {type: 'MultiLineString', coordinates: j.map(f => { const l = []; for (let i = 0; i < f.length; i += 2) l.push([f[i], f[i + 1]]); return l; })}; dirty = true; }).catch(() => {});
 };
 X.stops = () => STOPS;
+let wantFirst = false;   // the Universe opens at its first moment, before the Big Bang
+X.goFirst = () => { if (STOPS.length) X.goStop(STOPS[0].id, true); else wantFirst = true; };
 X.byId = id => SBYID[id];
 let pendingStop = null;
 
@@ -274,7 +277,7 @@ function build() {
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
   <aside class="xside" id="xside"></aside>
-  <div class="xlife" id="xlife"></div>
+  <div class="xbot"><form class="xwhen" id="xwhen" hidden><input id="xwq" placeholder="1969 · 3000 BC · 65 million years ago · in 1 billion years" autocomplete="off" aria-label="Go to a time"><button class="btn">Go</button><div class="xwq" id="xwerr"></div></form><div class="xlife" id="xlife"></div></div>
   <div class="xzoom" id="xzoom">${ZOOMS.map(([n, z], i) => `<button data-z="${z}" title="Zoom to ${n.toLowerCase()}"><i></i><span>${n}</span></button>`).join('')}</div>
   <div class="xhint" id="xhint">Drag to spin · ${matchMedia('(pointer:coarse)').matches ? 'pinch' : 'scroll'} to zoom out to the stars · move the time bar</div>
   <div class="xnote" id="xnote"></div>
@@ -286,7 +289,6 @@ function build() {
     <div class="xtrack" id="xtrack"><div class="xbands" id="xbands"></div><div class="xticks" id="xticks"></div><div class="xhandle" id="xhandle"><span id="xhd"></span></div></div>
     <button class="xsrc" id="xsrc" title="Sources and credits">Sources</button>
   </div>
-  <form class="xwhen" id="xwhen" hidden><input id="xwq" placeholder="1969 · 3000 BC · 65 million years ago · in 1 billion years" autocomplete="off" aria-label="Go to a time"><button class="btn">Go</button><div class="xwq" id="xwerr"></div></form>
   <div class="xpop" id="xpop" hidden></div>
   <div class="xcred" id="xcred" hidden></div>`;
   canvas = document.getElementById('xc');
@@ -507,7 +509,7 @@ function renderInfo() {
   <div class="xlifei" id="xlifei"></div>
   <div class="xbm">${sideList(s)}</div>
   <div class="xstats" id="xstats"></div>`;
-  el.scrollTop = 0; lifeKey = '';
+  el.scrollTop = 0; lifeKey = null;   // redraw both lists, even when the new moment has no animals
 }
 function renderSide() {
   const s = cur, el = document.getElementById('xside');

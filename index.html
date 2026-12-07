@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="sections.css?v=9">
+<link rel="stylesheet" href="sections.css?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
@@ -271,7 +271,33 @@ svg .nl.dim{display:none}
 .tg{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2);margin-top:6px;cursor:pointer}
 
 /* yours */
-.yo{max-width:760px;margin:0 auto;padding:30px 22px 90px}
+.yo{max-width:1120px;margin:0 auto;padding:30px 22px 90px}
+.ywrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;align-items:start}
+.ymain{max-width:760px;min-width:0}
+.ymenu{position:sticky;top:calc(var(--top) + 14px);max-height:calc(100vh - var(--top) - 30px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:10px;overflow:hidden}
+.ymenu[open]{display:flex}
+.ymenu>summary{cursor:pointer;font-size:13.5px;color:var(--mut);padding:2px 4px 8px;list-style:none}
+.ymenu>summary::-webkit-details-marker{display:none}
+.ymf{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.ymf button{background:none;border:1px solid var(--line2);color:var(--mut);border-radius:999px;padding:2px 9px;font-size:12.5px;cursor:pointer}
+.ymf button span{opacity:.7;font-size:11.5px}
+.ymf button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ymq{background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:5px 9px;font:inherit;font-size:13px;margin-bottom:6px}
+.yml{overflow:auto;min-height:0;flex:1;margin:0 -4px}
+.ymg{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut2);padding:10px 6px 4px}
+.yml a{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:baseline;padding:5px 6px;border-radius:6px;font-size:13px;line-height:1.35;color:var(--ink2)}
+.yml a:hover{background:#1d1d1d}
+.yml a.on{background:#262626;color:var(--ink)}
+.yml a i{width:7px;height:7px;border-radius:50%;border:1px solid #666;transform:translateY(-1px)}
+.yml a.done i{background:#7cc99a;border-color:#7cc99a}
+.yml a.skip i{background:#c9a14a;border-color:#c9a14a}
+.yml a b{font-size:12px;font-variant-numeric:tabular-nums;font-weight:500}
+.yml a.done span{color:var(--mut)}
+@media (max-width:900px){
+  .ywrap{display:block}
+  .ymenu{position:static;max-height:none;margin-bottom:6px}
+  .ymenu[open] .yml{max-height:50vh}
+}
 .rcard{border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:22px;margin:22px 0}
 .rcard .k{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 .rcard .s{font-family:var(--serif);font-size:23px;line-height:1.35;margin:8px 0 16px}
@@ -619,8 +645,8 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 <body data-mode="x">
 <div class="hdr">
   <header class="top">
-    <a class="brand" href="#explore">knowledge</a>
-    <div class="seg" id="seg"><a href="#explore" data-m="x">Explore</a><a href="#personal" data-m="m">Personal</a><a href="#yours" data-m="b">Predictions</a><a href="#people" data-m="p">People</a><a href="#markets" data-m="k">Markets</a><a href="#news" data-m="n"><span class="lg">Current events</span><span class="sm">News</span></a></div>
+    <a class="brand" href="#explore" id="brand" title="What is this app?">knowledge</a>
+    <div class="seg" id="seg"><a href="#explore" data-m="x">Explore</a><a href="#learn" data-m="l">Learn</a><a href="#personal" data-m="m">Personal</a><a href="#yours" data-m="b">Predictions</a><a href="#people" data-m="p">People</a><a href="#markets" data-m="k">Markets</a><a href="#news" data-m="n"><span class="lg">Current events</span><span class="sm">News</span></a></div>
     <nav class="navr" id="nav"></nav>
     <div class="gs" id="gs"><input id="gq" type="search" placeholder="Search everything" autocomplete="off" aria-label="Search beliefs, actions, moments in time and topics"><div class="gres" id="gres" hidden></div></div>
   </header>
@@ -683,6 +709,7 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
   <section id="v-news" class="view"></section>
   <section id="v-people" class="view"></section>
   <section id="v-personal" class="view"></section>
+  <section id="v-learn" class="view"></section>
   <section id="v-markets" class="view"></section>
   <section id="v-bets" class="view"></section>
 </main>
@@ -693,12 +720,13 @@ body[data-mode="x"] .sub,body[data-mode="n"] .sub,body[data-mode="p"] .sub,body[
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="config.js?v=1"></script>
 <script src="store.js?v=3"></script>
-<script src="explore.js?v=9"></script>
+<script src="explore.js?v=11"></script>
 <script src="current.js?v=4"></script>
 <script src="graph.js?v=4"></script>
 <script src="people.js?v=5"></script>
-<script src="news.js?v=6"></script>
-<script src="personal.js?v=9"></script>
+<script src="news.js?v=7"></script>
+<script src="learn.js?v=1"></script>
+<script src="personal.js?v=11"></script>
 <script src="markets.js?v=8"></script>
 <script src="lookup.js?v=1" defer></script>
 <script>
@@ -914,6 +942,8 @@ function init(data) {
   window.addEventListener('hashchange', route);
   route();
   if (window.Personal) Personal.welcome();
+  // the title shows the welcome again
+  $('#brand').addEventListener('click', e => { if (window.Personal) { e.preventDefault(); Personal.welcome(true); } });
 }
 function addUsed(id, label, hash, scroll) { if (!B[id]) return; (USED[id] = USED[id] || []).push({label, hash, scroll}); }
 function buildUsed() {
@@ -1010,8 +1040,8 @@ const ROUTES = {
   metacognition: ['a', 'sec'], behavior: ['a', 'sec'], organization: ['a', 'sec'], schedule: ['a', 'sec'], places: ['a', 'sec']
 };
 const hashOf = (m, v) => m === 'x' ? 'explore' : m === 'b' ? v : (v === 'intro' ? 'acting' : 'acting-' + v);
-const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec', 'news', 'people', 'personal', 'markets', 'bets'];
-const SECT = {news: ['n', 'news'], people: ['p', 'people'], personal: ['m', 'personal'], markets: ['k', 'markets'], bets: ['e', 'bets']};
+const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec', 'news', 'people', 'personal', 'learn', 'markets', 'bets'];
+const SECT = {news: ['n', 'news'], people: ['p', 'people'], personal: ['m', 'personal'], learn: ['l', 'learn'], markets: ['k', 'markets'], bets: ['e', 'bets']};
 let subPath = '';
 let mode = null, view = null, secId = null, curHash = 'explore', stopHash = null, openId = null, pendingFocus = null, pendingScroll = null;
 function route() {
@@ -1030,7 +1060,7 @@ function route() {
   else if (!openId && view !== 'explore') { if (mode === 'e') renderNav(); refreshView(); }
   if (view === 'explore') {
     if (gTopic != null) Explore.setMode('graph', gTopic || null);
-    else if (!openId) Explore.setMode(curHash === 'explore' ? 'current' : 'globe');
+    else if (!openId) { const wasGlobe = Explore.mode() === 'globe'; Explore.setMode(curHash === 'explore' ? 'current' : 'globe'); if (curHash === 'universe' && !wasGlobe) Explore.goFirst(); }
     if (goStop && goStop !== stopHash) Explore.goStop(goStop, !changed ? false : true);
     Explore.show();
   } else Explore.hide();
@@ -1069,6 +1099,7 @@ function refreshView(force) {
   if (view === 'news') News.render($('#v-news'), subPath, force);
   if (view === 'people') People.render($('#v-people'), subPath, force);
   if (view === 'personal') Personal.render($('#v-personal'), subPath, force);
+  if (view === 'learn') Learn.render($('#v-learn'), subPath, force);
   if (view === 'markets') Markets.render($('#v-markets'), subPath, force);
   if (view === 'bets') Bets.render($('#v-bets'), subPath, force);
   if (view === 'intro') { $('#v-intro').innerHTML = INTRO[mode]; initPct(); }
@@ -1569,28 +1600,39 @@ let specW = 0;
 new ResizeObserver(() => { const w = $('#spec').clientWidth; if (w && w !== specW && view === 'line') { specW = w; drawSpec(); } }).observe($('#spec'));
 
 /* ---------- yours ---------- */
-const RATE = {b: {id: null, rev: false}, a: {id: null, rev: false}};
+const RATE = {b: {id: null, rev: false, f: 'todo', q: ''}, a: {id: null, rev: false, f: 'todo', q: ''}};
+let skipped = store.get('yskip', {});   // id -> when you skipped it; skipped items come back after the rest
+const saveSkip = () => store.set('yskip', skipped);
 function renderYours() {
   const O = ORD[mode], R = RATE[mode], [one, many] = NOUN[mode];
-  const rated = O.filter(id => myP(id) != null);
-  if (!R.id || (myP(R.id) != null && !R.rev)) R.id = O.find(id => myP(id) == null) || null;
-  const nextId = () => { const i = O.indexOf(R.id); return O.slice(i + 1).concat(O.slice(0, i)).find(id => myP(id) == null) || null; };
+  const rated = O.filter(id => myP(id) != null), todo = id => myP(id) == null && !skipped[id];
+  const firstOpen = () => O.find(todo) || O.filter(id => myP(id) == null).sort((x, y) => skipped[x] - skipped[y])[0] || null;
+  if (!R.id || (myP(R.id) != null && !R.rev && !R.edit)) R.id = firstOpen();
+  const nextId = () => { const i = O.indexOf(R.id); return O.slice(i + 1).concat(O.slice(0, i)).find(id => id !== R.id && todo(id)) || O.filter(id => id !== R.id && myP(id) == null).sort((x, y) => skipped[x] - skipped[y])[0] || null; };
+  const nSkip = O.filter(id => myP(id) == null && skipped[id]).length;
+  const stat = id => myP(id) != null ? 'done' : skipped[id] ? 'skip' : 'todo';
+  const words = R.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = O.filter(id => (R.f === 'all' || stat(id) === R.f || (R.f === 'skipped' && stat(id) === 'skip')) && words.every(w => B[id].t.toLowerCase().includes(w)));
+  const groups = []; shown.forEach(id => { const c = catLabel(B[id]); let g = groups.find(x => x[0] === c); if (!g) groups.push(g = [c, []]); g[1].push(id); });
+  const menu = `<div class="ymf">${[['todo', 'To do', O.length - rated.length - nSkip], ['skipped', 'Skipped', nSkip], ['done', 'Done', rated.length], ['all', 'All', O.length]].map(([k, l, n]) => `<button class="${R.f === k ? 'on' : ''}" data-yf="${k}">${l} <span>${n}</span></button>`).join('')}</div>
+    <input class="ymq" id="ymq" type="search" placeholder="Find" value="${esc(R.q)}" autocomplete="off">
+    <div class="yml">${groups.map(([c, ids]) => `<div class="ymg">${esc(c)}</div>${ids.map(id => `<a href="#" data-yid="${id}" class="${stat(id)}${id === R.id ? ' on' : ''}"><i></i><span>${esc(B[id].t)}</span>${myP(id) != null ? `<b style="color:${pc(myP(id))}">${fmt(myP(id))}</b>` : ''}</a>`).join('')}`).join('') || '<div class="mut" style="padding:8px 4px;font-size:13px">Nothing here.</div>'}</div>`;
   const card = () => {
     if (!R.id) return `<div class="rcard"><div class="k">All done</div><div class="s">You have given a number for every ${one}.</div><p class="mut">Change any of them from its article.</p></div>`;
     const b = B[R.id], v = myP(R.id);
     return `<div class="rcard">
-      <div class="k">${esc(catLabel(b))} · ${rated.length} of ${O.length} given</div>
+      <div class="k">${esc(catLabel(b))} · ${rated.length} of ${O.length} given${skipped[R.id] && v == null ? ' · skipped earlier' : ''}</div>
       <div class="s">${esc(b.t)}</div>
       <div class="slider"><input type="range" id="rr" min="0" max="100" step="1" value="${v != null ? Math.round(v) : 50}" aria-label="Your estimate"${R.rev ? ' disabled' : ''}><input class="num" id="rn" type="number" min="0" max="100" step="0.1" value="${v != null ? v : 50}" aria-label="Your estimate in percent"${R.rev ? ' disabled' : ''}></div>
       ${R.rev ? `<div class="reveal">You said <b style="color:${pc(v)}">${fmt(v)}</b>. This document says <b style="color:${pc(b.p)}">${fmt(b.p)}</b>: ${oddsText(v, b.p)}. <a class="bl" href="#${R.id}">Read the reasoning</a>.${userConflicts(R.id)}</div>
-        <div class="btns"><button class="btn" id="rnext">Next</button></div>`
-      : `<div class="btns"><button class="btn" id="rsave">Save and reveal</button><button class="btn g" id="rskip">Skip</button><span class="mut" style="font-size:13px">The document's number stays hidden until you commit.</span></div>`}
+        <div class="btns"><button class="btn" id="rnext">Next</button><button class="btn g" id="redit">Change my number</button></div>`
+      : `<div class="btns"><button class="btn" id="rsave">Save and reveal</button><button class="btn g" id="rskip">Skip for now</button></div>`}
     </div>`;
   };
   const bad = CONS[mode].filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false);
   const dis = rated.map(id => [id, Math.abs(lg(myP(id)) - lg(B[id].p))]).filter(x => x[1] > Math.log(1.3)).sort((a, b) => b[1] - a[1]).slice(0, 30);
   const checked = CONS[mode].filter(([t, a, b]) => myP(a) != null && myP(b) != null).length;
-  $('#yo').innerHTML = `<div class="vh"><h1>Yours</h1>
+  $('#yo').innerHTML = `<div class="ywrap"><details class="ymenu" id="ymenu"${innerWidth > 900 || R.menuOpen ? ' open' : ''}><summary>Choose ${many}</summary>${menu}</details><div class="ymain"><div class="vh"><h1>Yours</h1>
     ${rated.length ? '' : `<p>${mode === 'a' ? 'Your own chance that each action helps, given before you see the site’s.' : 'Your own chance for each belief, given before you see the site’s. Pairs that cannot both be right are flagged.'}</p>`}</div>
     ${card()}
     <div class="stats">
@@ -1600,15 +1642,27 @@ function renderYours() {
     </div>
     ${bad.length ? `<div class="yh">Your own inconsistencies</div><p class="mut" style="margin:0 0 6px;font-size:14px">These are not disagreements with this document. They are places where your numbers contradict each other, whatever the truth is.</p>${bad.map(([t, a, b]) => `<div class="bad">${conflictText(t, a, b)}</div>`).join('')}` : ''}
     ${dis.length ? `<div class="yh">Where you disagree most</div>${dis.map(([id]) => `<a class="drow" href="#${id}"><span>${esc(B[id].t)}</span><span class="dv">you <b style="color:${pc(myP(id))}">${fmt(myP(id))}</b> · doc <b style="color:${pc(B[id].p)}">${fmt(B[id].p)}</b></span></a>`).join('')}` : ''}
-    ${rated.length ? `<div class="btns" style="margin-top:34px"><button class="btn g" id="yclr">Clear my ${many} estimates</button></div>` : ''}`;
+    ${rated.length ? `<div class="btns" style="margin-top:34px"><button class="btn g" id="yclr">Clear my ${many} estimates</button></div>` : ''}</div></div>`;
+  const ym = $('#ymenu');
+  ym.addEventListener('toggle', () => { R.menuOpen = ym.open; });
+  ym.addEventListener('click', e => {
+    const f = e.target.closest('[data-yf]'); if (f) { e.preventDefault(); R.f = f.dataset.yf; renderYours(); return; }
+    const a = e.target.closest('[data-yid]'); if (!a) return;
+    e.preventDefault(); R.id = a.dataset.yid; R.rev = myP(R.id) != null; R.edit = false;
+    if (innerWidth <= 900) R.menuOpen = false;
+    renderYours(); const c = document.querySelector('.rcard'); if (c && innerWidth <= 900) c.scrollIntoView({block: 'start'});
+  });
+  const yq = $('#ymq'); yq.addEventListener('input', () => { R.q = yq.value; const pos = yq.selectionStart; renderYours(); const q2 = $('#ymq'); q2.focus(); q2.setSelectionRange(pos, pos); });
+  const on1 = document.querySelector('.yml a.on'); if (on1 && innerWidth > 900) on1.scrollIntoView({block: 'nearest'});
   const rr = $('#rr'), rn = $('#rn');
   if (rr && !R.rev) {
     rr.addEventListener('input', () => { rn.value = rr.value; });
     rn.addEventListener('input', () => { rr.value = Math.round(+rn.value); });
-    $('#rsave').addEventListener('click', () => { const v = Math.max(0, Math.min(100, +rn.value)); if (isNaN(v)) return; mine[R.id] = v; saveMine(); R.rev = true; renderYours(); });
-    $('#rskip').addEventListener('click', () => { R.id = nextId(); renderYours(); });
+    $('#rsave').addEventListener('click', () => { const v = Math.max(0, Math.min(100, +rn.value)); if (isNaN(v)) return; mine[R.id] = v; saveMine(); if (skipped[R.id]) { delete skipped[R.id]; saveSkip(); } R.rev = true; R.edit = false; renderYours(); });
+    $('#rskip').addEventListener('click', () => { if (myP(R.id) == null) { skipped[R.id] = Date.now(); saveSkip(); } R.edit = false; R.id = nextId(); renderYours(); });
   }
-  const nx = $('#rnext'); if (nx) nx.addEventListener('click', () => { R.rev = false; R.id = nextId(); renderYours(); });
+  const nx = $('#rnext'); if (nx) nx.addEventListener('click', () => { R.rev = false; R.edit = false; R.id = nextId(); renderYours(); });
+  const ed = $('#redit'); if (ed) ed.addEventListener('click', () => { R.rev = false; R.edit = true; renderYours(); });
   const yc = $('#yclr'); if (yc) yc.addEventListener('click', () => { if (confirm(`Clear all of your ${many} estimates? This cannot be undone.`)) { O.forEach(id => delete mine[id]); saveMine(); R.id = null; R.rev = false; renderYours(); } });
 }
 }

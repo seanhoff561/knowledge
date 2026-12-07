@@ -1,0 +1,889 @@
+{
+ "id": "geo-us-states",
+ "n": "US States and Capitals",
+ "area": "geography",
+ "g": "U.S._state",
+ "lvl": "basic",
+ "cards": [
+  {
+   "q": "How many states make up the United States?",
+   "a": "50",
+   "w": [
+    "48",
+    "52",
+    "13"
+   ],
+   "x": "The 48 contiguous states plus Alaska and Hawaii; Washington, D.C. is a federal district, not a state.",
+   "g": "U.S._state"
+  },
+  {
+   "q": "What is the largest US state by area?",
+   "a": "Alaska",
+   "w": [
+    "Texas",
+    "California",
+    "Montana"
+   ],
+   "x": "Alaska is more than twice the size of Texas.",
+   "g": "Alaska"
+  },
+  {
+   "q": "What is the second-largest US state by area?",
+   "a": "Texas",
+   "w": [
+    "California",
+    "Montana",
+    "New Mexico"
+   ],
+   "x": "Texas is the largest of the contiguous 48 states.",
+   "g": "Texas"
+  },
+  {
+   "q": "What is the smallest US state by area?",
+   "a": "Rhode Island",
+   "w": [
+    "Delaware",
+    "Connecticut",
+    "Vermont"
+   ],
+   "x": "Rhode Island covers about 4,000 km².",
+   "g": "Rhode_Island"
+  },
+  {
+   "q": "What is the most populous US state?",
+   "a": "California",
+   "w": [
+    "Texas",
+    "Florida",
+    "New York"
+   ],
+   "x": "About 39 million people (2024).",
+   "g": "California"
+  },
+  {
+   "q": "What is the least populous US state?",
+   "a": "Wyoming",
+   "w": [
+    "Vermont",
+    "Alaska",
+    "North Dakota"
+   ],
+   "x": "Fewer than 600,000 people (2024).",
+   "g": "Wyoming"
+  },
+  {
+   "q": "What is the most populous city in the United States?",
+   "a": "New York City",
+   "w": [
+    "Los Angeles",
+    "Chicago",
+    "Houston"
+   ],
+   "x": "About 8.3 million people live in the city itself (2024).",
+   "g": "New_York_City"
+  },
+  {
+   "q": "Which was the 50th state, admitted in 1959?",
+   "a": "Hawaii",
+   "w": [
+    "Alaska",
+    "Arizona",
+    "New Mexico"
+   ],
+   "x": "Alaska became the 49th state earlier the same year; Hawaii is the only state made entirely of islands.",
+   "g": "Hawaii"
+  },
+  {
+   "q": "Which state is known as 'The First State' because it was first to ratify the Constitution in 1787?",
+   "a": "Delaware",
+   "w": [
+    "Pennsylvania",
+    "Virginia",
+    "Massachusetts"
+   ],
+   "x": "Delaware ratified on 7 December 1787.",
+   "g": "Delaware"
+  },
+  {
+   "q": "Which two states are not part of the contiguous United States?",
+   "a": "Alaska and Hawaii",
+   "w": [
+    "Alaska and Maine",
+    "Hawaii and Florida",
+    "Alaska and Washington"
+   ],
+   "x": "Alaska borders Canada; Hawaii lies in the middle of the Pacific.",
+   "g": "Contiguous_United_States"
+  },
+  {
+   "q": "Which four states meet at the Four Corners?",
+   "a": "Arizona, Colorado, New Mexico and Utah",
+   "w": [
+    "Arizona, Nevada, Utah and Colorado",
+    "Colorado, Kansas, Oklahoma and New Mexico",
+    "Utah, Wyoming, Colorado and Idaho"
+   ],
+   "x": "It is the only point in the US shared by four states.",
+   "g": "Four_Corners"
+  },
+  {
+   "q": "Which region of the United States includes Ohio, Michigan, Illinois and Iowa?",
+   "a": "Midwest",
+   "w": [
+    "Northeast",
+    "South",
+    "West"
+   ],
+   "x": "The US Census Bureau divides the country into these four regions.",
+   "g": "Midwestern_United_States"
+  },
+  {
+   "q": "How many states make up New England?",
+   "a": "6",
+   "w": [
+    "4",
+    "8",
+    "13"
+   ],
+   "x": "Maine, New Hampshire, Vermont, Massachusetts, Rhode Island and Connecticut.",
+   "g": "New_England"
+  },
+  {
+   "q": "What is the largest New England state by area?",
+   "a": "Maine",
+   "w": [
+    "Vermont",
+    "New Hampshire",
+    "Massachusetts"
+   ],
+   "x": "Maine is almost as large as the other five New England states combined.",
+   "g": "Maine"
+  },
+  {
+   "q": "Which is the only state that borders exactly one other state?",
+   "a": "Maine",
+   "w": [
+    "Florida",
+    "Vermont",
+    "Rhode Island"
+   ],
+   "x": "Maine's only neighboring state is New Hampshire.",
+   "g": "Maine"
+  },
+  {
+   "q": "Which two states each border eight other states, the most of any?",
+   "a": "Missouri and Tennessee",
+   "w": [
+    "Kentucky and Colorado",
+    "Texas and Ohio",
+    "Missouri and Kansas"
+   ],
+   "x": "Kentucky is next with seven.",
+   "g": "Missouri"
+  },
+  {
+   "q": "Which state is made of two peninsulas and touches four of the five Great Lakes?",
+   "a": "Michigan",
+   "w": [
+    "Wisconsin",
+    "Ohio",
+    "Minnesota"
+   ],
+   "x": "It borders Lakes Superior, Michigan, Huron and Erie.",
+   "g": "Michigan"
+  },
+  {
+   "q": "Which is the only state named after a US president?",
+   "a": "Washington",
+   "w": [
+    "Virginia",
+    "Georgia",
+    "Maryland"
+   ],
+   "x": "Virginia was named for Queen Elizabeth I and Georgia for King George II.",
+   "g": "Washington_(state)"
+  },
+  {
+   "q": "Which state is divided into parishes rather than counties?",
+   "a": "Louisiana",
+   "w": [
+    "Alaska",
+    "Mississippi",
+    "Texas"
+   ],
+   "x": "Alaska uses boroughs instead.",
+   "g": "Louisiana"
+  },
+  {
+   "q": "Which state is nicknamed the Lone Star State?",
+   "a": "Texas",
+   "w": [
+    "Montana",
+    "Oklahoma",
+    "Arizona"
+   ],
+   "x": "The single star on its flag recalls the Republic of Texas (1836–1845).",
+   "g": "Texas"
+  },
+  {
+   "q": "Which state is nicknamed the Sunshine State?",
+   "a": "Florida",
+   "w": [
+    "California",
+    "Hawaii",
+    "Arizona"
+   ],
+   "x": "Florida is the southernmost of the contiguous states.",
+   "g": "Florida"
+  },
+  {
+   "q": "Which state is nicknamed the Golden State?",
+   "a": "California",
+   "w": [
+    "Nevada",
+    "Colorado",
+    "Alaska"
+   ],
+   "x": "The name recalls the 1849 Gold Rush.",
+   "g": "California"
+  },
+  {
+   "q": "Which state is nicknamed the Empire State?",
+   "a": "New York",
+   "w": [
+    "Pennsylvania",
+    "Massachusetts",
+    "Illinois"
+   ],
+   "x": "The Empire State Building is named after it.",
+   "g": "New_York_(state)"
+  },
+  {
+   "q": "Which state is nicknamed the Grand Canyon State?",
+   "a": "Arizona",
+   "w": [
+    "Utah",
+    "Colorado",
+    "Nevada"
+   ],
+   "x": "Arizona joined the Union in 1912, the last of the contiguous 48.",
+   "g": "Arizona"
+  },
+  {
+   "q": "Which state is nicknamed the Land of Lincoln?",
+   "a": "Illinois",
+   "w": [
+    "Kentucky",
+    "Indiana",
+    "Nebraska"
+   ],
+   "x": "Lincoln was born in Kentucky and grew up in Indiana but built his career in Illinois.",
+   "g": "Illinois"
+  },
+  {
+   "q": "Which state is nicknamed the Last Frontier?",
+   "a": "Alaska",
+   "w": [
+    "Montana",
+    "Wyoming",
+    "Hawaii"
+   ],
+   "x": "The US bought Alaska from Russia in 1867.",
+   "g": "Alaska"
+  },
+  {
+   "q": "Which state is nicknamed the Garden State?",
+   "a": "New Jersey",
+   "w": [
+    "Connecticut",
+    "Iowa",
+    "Oregon"
+   ],
+   "x": "It is the most densely populated state.",
+   "g": "New_Jersey"
+  },
+  {
+   "q": "Which state is nicknamed the Keystone State?",
+   "a": "Pennsylvania",
+   "w": [
+    "Virginia",
+    "Ohio",
+    "New York"
+   ],
+   "x": "It held a central position among the original 13 colonies.",
+   "g": "Pennsylvania"
+  },
+  {
+   "q": "Which state is nicknamed Big Sky Country?",
+   "a": "Montana",
+   "w": [
+    "Wyoming",
+    "Idaho",
+    "Texas"
+   ],
+   "x": "Montana is the fourth-largest state by area.",
+   "g": "Montana"
+  },
+  {
+   "q": "Which state is nicknamed the Volunteer State?",
+   "a": "Tennessee",
+   "w": [
+    "Kentucky",
+    "Virginia",
+    "Alabama"
+   ],
+   "x": "The name comes from its many volunteer soldiers in the War of 1812.",
+   "g": "Tennessee"
+  },
+  {
+   "q": "What is the capital of Alabama?",
+   "a": "Montgomery",
+   "w": [
+    "Birmingham",
+    "Mobile",
+    "Huntsville"
+   ],
+   "x": "Huntsville is now Alabama's largest city.",
+   "g": "Montgomery,_Alabama"
+  },
+  {
+   "q": "What is the capital of Alaska?",
+   "a": "Juneau",
+   "w": [
+    "Anchorage",
+    "Fairbanks",
+    "Sitka"
+   ],
+   "x": "Juneau cannot be reached by road from the rest of North America.",
+   "g": "Juneau,_Alaska"
+  },
+  {
+   "q": "What is the capital of Arizona?",
+   "a": "Phoenix",
+   "w": [
+    "Tucson",
+    "Flagstaff",
+    "Mesa"
+   ],
+   "x": "Phoenix is also Arizona's largest city.",
+   "g": "Phoenix,_Arizona"
+  },
+  {
+   "q": "What is the capital of Arkansas?",
+   "a": "Little Rock",
+   "w": [
+    "Fayetteville",
+    "Fort Smith",
+    "Hot Springs"
+   ],
+   "x": "Little Rock is also the largest city.",
+   "g": "Little_Rock,_Arkansas"
+  },
+  {
+   "q": "What is the capital of California?",
+   "a": "Sacramento",
+   "w": [
+    "Los Angeles",
+    "San Francisco",
+    "San Diego"
+   ],
+   "x": "Los Angeles is California's largest city.",
+   "g": "Sacramento,_California"
+  },
+  {
+   "q": "What is the capital of Colorado?",
+   "a": "Denver",
+   "w": [
+    "Colorado Springs",
+    "Boulder",
+    "Aurora"
+   ],
+   "x": "Denver is nicknamed the Mile High City.",
+   "g": "Denver"
+  },
+  {
+   "q": "What is the capital of Connecticut?",
+   "a": "Hartford",
+   "w": [
+    "New Haven",
+    "Bridgeport",
+    "Stamford"
+   ],
+   "x": "Bridgeport is Connecticut's largest city.",
+   "g": "Hartford,_Connecticut"
+  },
+  {
+   "q": "What is the capital of Delaware?",
+   "a": "Dover",
+   "w": [
+    "Wilmington",
+    "Newark",
+    "Lewes"
+   ],
+   "x": "Wilmington is Delaware's largest city.",
+   "g": "Dover,_Delaware"
+  },
+  {
+   "q": "What is the capital of Florida?",
+   "a": "Tallahassee",
+   "w": [
+    "Miami",
+    "Orlando",
+    "Jacksonville"
+   ],
+   "x": "Jacksonville is Florida's largest city by population.",
+   "g": "Tallahassee,_Florida"
+  },
+  {
+   "q": "What is the capital of Georgia?",
+   "a": "Atlanta",
+   "w": [
+    "Savannah",
+    "Augusta",
+    "Macon"
+   ],
+   "x": "Atlanta is also Georgia's largest city.",
+   "g": "Atlanta"
+  },
+  {
+   "q": "What is the capital of Hawaii?",
+   "a": "Honolulu",
+   "w": [
+    "Hilo",
+    "Lahaina",
+    "Kailua"
+   ],
+   "x": "Honolulu is on the island of Oahu.",
+   "g": "Honolulu"
+  },
+  {
+   "q": "What is the capital of Idaho?",
+   "a": "Boise",
+   "w": [
+    "Pocatello",
+    "Idaho Falls",
+    "Coeur d'Alene"
+   ],
+   "x": "Boise is also Idaho's largest city.",
+   "g": "Boise,_Idaho"
+  },
+  {
+   "q": "What is the capital of Illinois?",
+   "a": "Springfield",
+   "w": [
+    "Chicago",
+    "Peoria",
+    "Rockford"
+   ],
+   "x": "Chicago is the largest city; Lincoln is buried in Springfield.",
+   "g": "Springfield,_Illinois"
+  },
+  {
+   "q": "What is the capital of Indiana?",
+   "a": "Indianapolis",
+   "w": [
+    "Fort Wayne",
+    "Gary",
+    "South Bend"
+   ],
+   "x": "Indianapolis hosts the Indy 500 car race.",
+   "g": "Indianapolis"
+  },
+  {
+   "q": "What is the capital of Iowa?",
+   "a": "Des Moines",
+   "w": [
+    "Cedar Rapids",
+    "Davenport",
+    "Iowa City"
+   ],
+   "x": "Des Moines is also Iowa's largest city.",
+   "g": "Des_Moines,_Iowa"
+  },
+  {
+   "q": "What is the capital of Kansas?",
+   "a": "Topeka",
+   "w": [
+    "Wichita",
+    "Kansas City",
+    "Lawrence"
+   ],
+   "x": "Wichita is the largest city in Kansas.",
+   "g": "Topeka,_Kansas"
+  },
+  {
+   "q": "What is the capital of Kentucky?",
+   "a": "Frankfort",
+   "w": [
+    "Louisville",
+    "Lexington",
+    "Bowling Green"
+   ],
+   "x": "Louisville is Kentucky's largest city.",
+   "g": "Frankfort,_Kentucky"
+  },
+  {
+   "q": "What is the capital of Louisiana?",
+   "a": "Baton Rouge",
+   "w": [
+    "New Orleans",
+    "Shreveport",
+    "Lafayette"
+   ],
+   "x": "New Orleans is the largest city.",
+   "g": "Baton_Rouge,_Louisiana"
+  },
+  {
+   "q": "What is the capital of Maine?",
+   "a": "Augusta",
+   "w": [
+    "Portland",
+    "Bangor",
+    "Lewiston"
+   ],
+   "x": "Portland is Maine's largest city.",
+   "g": "Augusta,_Maine"
+  },
+  {
+   "q": "What is the capital of Maryland?",
+   "a": "Annapolis",
+   "w": [
+    "Baltimore",
+    "Frederick",
+    "Rockville"
+   ],
+   "x": "Baltimore is Maryland's largest city.",
+   "g": "Annapolis,_Maryland"
+  },
+  {
+   "q": "What is the capital of Massachusetts?",
+   "a": "Boston",
+   "w": [
+    "Worcester",
+    "Springfield",
+    "Cambridge"
+   ],
+   "x": "Boston is also the largest city in New England.",
+   "g": "Boston"
+  },
+  {
+   "q": "What is the capital of Michigan?",
+   "a": "Lansing",
+   "w": [
+    "Detroit",
+    "Grand Rapids",
+    "Ann Arbor"
+   ],
+   "x": "Detroit is Michigan's largest city.",
+   "g": "Lansing,_Michigan"
+  },
+  {
+   "q": "What is the capital of Minnesota?",
+   "a": "Saint Paul",
+   "w": [
+    "Minneapolis",
+    "Duluth",
+    "Rochester"
+   ],
+   "x": "Minneapolis, its 'twin city', is larger.",
+   "g": "Saint_Paul,_Minnesota"
+  },
+  {
+   "q": "What is the capital of Mississippi?",
+   "a": "Jackson",
+   "w": [
+    "Biloxi",
+    "Gulfport",
+    "Tupelo"
+   ],
+   "x": "Jackson is also the largest city.",
+   "g": "Jackson,_Mississippi"
+  },
+  {
+   "q": "What is the capital of Missouri?",
+   "a": "Jefferson City",
+   "w": [
+    "St. Louis",
+    "Kansas City",
+    "Springfield"
+   ],
+   "x": "Kansas City is Missouri's largest city.",
+   "g": "Jefferson_City,_Missouri"
+  },
+  {
+   "q": "What is the capital of Montana?",
+   "a": "Helena",
+   "w": [
+    "Billings",
+    "Missoula",
+    "Bozeman"
+   ],
+   "x": "Billings is Montana's largest city.",
+   "g": "Helena,_Montana"
+  },
+  {
+   "q": "What is the capital of Nebraska?",
+   "a": "Lincoln",
+   "w": [
+    "Omaha",
+    "Grand Island",
+    "Kearney"
+   ],
+   "x": "Omaha is Nebraska's largest city.",
+   "g": "Lincoln,_Nebraska"
+  },
+  {
+   "q": "What is the capital of Nevada?",
+   "a": "Carson City",
+   "w": [
+    "Las Vegas",
+    "Reno",
+    "Henderson"
+   ],
+   "x": "Las Vegas is Nevada's largest city.",
+   "g": "Carson_City,_Nevada"
+  },
+  {
+   "q": "What is the capital of New Hampshire?",
+   "a": "Concord",
+   "w": [
+    "Manchester",
+    "Nashua",
+    "Portsmouth"
+   ],
+   "x": "Manchester is the largest city.",
+   "g": "Concord,_New_Hampshire"
+  },
+  {
+   "q": "What is the capital of New Jersey?",
+   "a": "Trenton",
+   "w": [
+    "Newark",
+    "Jersey City",
+    "Atlantic City"
+   ],
+   "x": "Newark is New Jersey's largest city.",
+   "g": "Trenton,_New_Jersey"
+  },
+  {
+   "q": "What is the capital of New Mexico?",
+   "a": "Santa Fe",
+   "w": [
+    "Albuquerque",
+    "Las Cruces",
+    "Roswell"
+   ],
+   "x": "Santa Fe, founded about 1610, is the oldest state capital in the US.",
+   "g": "Santa_Fe,_New_Mexico"
+  },
+  {
+   "q": "What is the capital of New York State?",
+   "a": "Albany",
+   "w": [
+    "New York City",
+    "Buffalo",
+    "Rochester"
+   ],
+   "x": "New York City is by far the largest city.",
+   "g": "Albany,_New_York"
+  },
+  {
+   "q": "What is the capital of North Carolina?",
+   "a": "Raleigh",
+   "w": [
+    "Charlotte",
+    "Greensboro",
+    "Durham"
+   ],
+   "x": "Charlotte is North Carolina's largest city.",
+   "g": "Raleigh,_North_Carolina"
+  },
+  {
+   "q": "What is the capital of North Dakota?",
+   "a": "Bismarck",
+   "w": [
+    "Fargo",
+    "Grand Forks",
+    "Minot"
+   ],
+   "x": "Fargo is North Dakota's largest city.",
+   "g": "Bismarck,_North_Dakota"
+  },
+  {
+   "q": "What is the capital of Ohio?",
+   "a": "Columbus",
+   "w": [
+    "Cleveland",
+    "Cincinnati",
+    "Toledo"
+   ],
+   "x": "Columbus is also Ohio's largest city.",
+   "g": "Columbus,_Ohio"
+  },
+  {
+   "q": "What is the capital of Oklahoma?",
+   "a": "Oklahoma City",
+   "w": [
+    "Tulsa",
+    "Norman",
+    "Lawton"
+   ],
+   "x": "Oklahoma City is also the largest city.",
+   "g": "Oklahoma_City"
+  },
+  {
+   "q": "What is the capital of Oregon?",
+   "a": "Salem",
+   "w": [
+    "Portland",
+    "Eugene",
+    "Bend"
+   ],
+   "x": "Portland is Oregon's largest city.",
+   "g": "Salem,_Oregon"
+  },
+  {
+   "q": "What is the capital of Pennsylvania?",
+   "a": "Harrisburg",
+   "w": [
+    "Philadelphia",
+    "Pittsburgh",
+    "Allentown"
+   ],
+   "x": "Philadelphia is the largest city.",
+   "g": "Harrisburg,_Pennsylvania"
+  },
+  {
+   "q": "What is the capital of Rhode Island?",
+   "a": "Providence",
+   "w": [
+    "Newport",
+    "Warwick",
+    "Cranston"
+   ],
+   "x": "Providence is also the largest city.",
+   "g": "Providence,_Rhode_Island"
+  },
+  {
+   "q": "What is the capital of South Carolina?",
+   "a": "Columbia",
+   "w": [
+    "Charleston",
+    "Greenville",
+    "Myrtle Beach"
+   ],
+   "x": "Charleston is South Carolina's largest city.",
+   "g": "Columbia,_South_Carolina"
+  },
+  {
+   "q": "What is the capital of South Dakota?",
+   "a": "Pierre",
+   "w": [
+    "Sioux Falls",
+    "Rapid City",
+    "Aberdeen"
+   ],
+   "x": "Sioux Falls is South Dakota's largest city.",
+   "g": "Pierre,_South_Dakota"
+  },
+  {
+   "q": "What is the capital of Tennessee?",
+   "a": "Nashville",
+   "w": [
+    "Memphis",
+    "Knoxville",
+    "Chattanooga"
+   ],
+   "x": "Nashville, the home of country music, is also the largest city.",
+   "g": "Nashville,_Tennessee"
+  },
+  {
+   "q": "What is the capital of Texas?",
+   "a": "Austin",
+   "w": [
+    "Houston",
+    "Dallas",
+    "San Antonio"
+   ],
+   "x": "Houston is the largest city in Texas.",
+   "g": "Austin,_Texas"
+  },
+  {
+   "q": "What is the capital of Utah?",
+   "a": "Salt Lake City",
+   "w": [
+    "Provo",
+    "Ogden",
+    "St. George"
+   ],
+   "x": "Salt Lake City is also Utah's largest city.",
+   "g": "Salt_Lake_City"
+  },
+  {
+   "q": "What is the capital of Vermont?",
+   "a": "Montpelier",
+   "w": [
+    "Burlington",
+    "Rutland",
+    "Bennington"
+   ],
+   "x": "Montpelier is the least populous state capital.",
+   "g": "Montpelier,_Vermont"
+  },
+  {
+   "q": "What is the capital of Virginia?",
+   "a": "Richmond",
+   "w": [
+    "Virginia Beach",
+    "Norfolk",
+    "Arlington"
+   ],
+   "x": "Richmond was the capital of the Confederacy during the Civil War.",
+   "g": "Richmond,_Virginia"
+  },
+  {
+   "q": "What is the capital of Washington State?",
+   "a": "Olympia",
+   "w": [
+    "Seattle",
+    "Spokane",
+    "Tacoma"
+   ],
+   "x": "Seattle is Washington's largest city.",
+   "g": "Olympia,_Washington"
+  },
+  {
+   "q": "What is the capital of West Virginia?",
+   "a": "Charleston",
+   "w": [
+    "Wheeling",
+    "Huntington",
+    "Morgantown"
+   ],
+   "x": "Not to be confused with Charleston, South Carolina.",
+   "g": "Charleston,_West_Virginia"
+  },
+  {
+   "q": "What is the capital of Wisconsin?",
+   "a": "Madison",
+   "w": [
+    "Milwaukee",
+    "Green Bay",
+    "Kenosha"
+   ],
+   "x": "Milwaukee is Wisconsin's largest city.",
+   "g": "Madison,_Wisconsin"
+  },
+  {
+   "q": "What is the capital of Wyoming?",
+   "a": "Cheyenne",
+   "w": [
+    "Casper",
+    "Laramie",
+    "Jackson"
+   ],
+   "x": "Cheyenne is also Wyoming's largest city.",
+   "g": "Cheyenne,_Wyoming"
+  }
+ ]
+}

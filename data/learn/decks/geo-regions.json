@@ -1,0 +1,603 @@
+{
+ "id": "geo-regions",
+ "n": "World Regions and Countries",
+ "area": "geography",
+ "g": "Country",
+ "lvl": "high school",
+ "cards": [
+  {
+   "q": "What is the largest country in the world by area?",
+   "a": "Russia",
+   "w": [
+    "Canada",
+    "China",
+    "United States"
+   ],
+   "x": "Russia covers about 17 million km², roughly one-eighth of Earth's land.",
+   "g": "Russia"
+  },
+  {
+   "q": "What is the second-largest country in the world by area?",
+   "a": "Canada",
+   "w": [
+    "United States",
+    "China",
+    "Brazil"
+   ],
+   "x": "Canada, the US and China are each a little under 10 million km².",
+   "g": "Canada"
+  },
+  {
+   "q": "What is the smallest country in the world?",
+   "a": "Vatican City",
+   "w": [
+    "Monaco",
+    "San Marino",
+    "Liechtenstein"
+   ],
+   "x": "It covers about 0.44 km² and lies inside the city of Rome.",
+   "g": "Vatican_City"
+  },
+  {
+   "q": "What is the second-smallest country in the world?",
+   "a": "Monaco",
+   "w": [
+    "Nauru",
+    "San Marino",
+    "Tuvalu"
+   ],
+   "x": "Monaco covers about 2 km² on the French Riviera.",
+   "g": "Monaco"
+  },
+  {
+   "q": "Which country has the largest population?",
+   "a": "India",
+   "w": [
+    "China",
+    "United States",
+    "Indonesia"
+   ],
+   "x": "India passed China in 2023 according to UN estimates, with about 1.4 billion people.",
+   "g": "India"
+  },
+  {
+   "q": "Which country has the second-largest population?",
+   "a": "China",
+   "w": [
+    "India",
+    "United States",
+    "Indonesia"
+   ],
+   "x": "China's population is about 1.4 billion (2024) and has begun to shrink.",
+   "g": "China"
+  },
+  {
+   "q": "Which country has the third-largest population?",
+   "a": "United States",
+   "w": [
+    "Indonesia",
+    "Pakistan",
+    "Brazil"
+   ],
+   "x": "About 340 million people (2024).",
+   "g": "United_States"
+  },
+  {
+   "q": "Which country has the fourth-largest population?",
+   "a": "Indonesia",
+   "w": [
+    "Pakistan",
+    "Brazil",
+    "Nigeria"
+   ],
+   "x": "About 280 million people (2024).",
+   "g": "Indonesia"
+  },
+  {
+   "q": "Roughly what was the world's population in 2022?",
+   "a": "8 billion",
+   "w": [
+    "6 billion",
+    "10 billion",
+    "12 billion"
+   ],
+   "x": "The UN marked 8 billion on 15 November 2022.",
+   "g": "World_population"
+  },
+  {
+   "q": "What is the most populous country in Africa?",
+   "a": "Nigeria",
+   "w": [
+    "Ethiopia",
+    "Egypt",
+    "DR Congo"
+   ],
+   "x": "Nigeria has over 220 million people (2024).",
+   "g": "Nigeria"
+  },
+  {
+   "q": "What is the largest country in Africa by area?",
+   "a": "Algeria",
+   "w": [
+    "DR Congo",
+    "Sudan",
+    "Libya"
+   ],
+   "x": "Algeria became the largest when South Sudan split from Sudan in 2011.",
+   "g": "Algeria"
+  },
+  {
+   "q": "What is the largest country in South America by area and population?",
+   "a": "Brazil",
+   "w": [
+    "Argentina",
+    "Peru",
+    "Colombia"
+   ],
+   "x": "Brazil covers nearly half of the continent.",
+   "g": "Brazil"
+  },
+  {
+   "q": "What is the largest country lying entirely within Europe?",
+   "a": "Ukraine",
+   "w": [
+    "France",
+    "Spain",
+    "Germany"
+   ],
+   "x": "Russia is larger but spans both Europe and Asia.",
+   "g": "Ukraine"
+  },
+  {
+   "q": "What is the largest country lying entirely within Asia?",
+   "a": "China",
+   "w": [
+    "India",
+    "Kazakhstan",
+    "Mongolia"
+   ],
+   "x": "Russia and Kazakhstan both extend into Europe.",
+   "g": "China"
+  },
+  {
+   "q": "Which country is the only one to occupy an entire continent?",
+   "a": "Australia",
+   "w": [
+    "Brazil",
+    "Russia",
+    "Indonesia"
+   ],
+   "x": "Australia is both a country and a continent.",
+   "g": "Australia"
+  },
+  {
+   "q": "Which country has the world's longest coastline?",
+   "a": "Canada",
+   "w": [
+    "Russia",
+    "Indonesia",
+    "Australia"
+   ],
+   "x": "Its many Arctic islands give it over 200,000 km of coast.",
+   "g": "Canada"
+  },
+  {
+   "q": "Which two countries share the world's longest international border?",
+   "a": "Canada and the United States",
+   "w": [
+    "Russia and Kazakhstan",
+    "Chile and Argentina",
+    "China and Mongolia"
+   ],
+   "x": "The border is about 8,900 km long, including Alaska.",
+   "g": "Canada–United_States_border"
+  },
+  {
+   "q": "Which two countries each border 14 other countries, the most of any?",
+   "a": "China and Russia",
+   "w": [
+    "Brazil and Germany",
+    "India and Turkey",
+    "Kazakhstan and Iran"
+   ],
+   "x": "Brazil, next on the list, borders 10 countries, including France through French Guiana.",
+   "g": "List_of_countries_and_territories_by_number_of_land_borders"
+  },
+  {
+   "q": "What is the world's largest landlocked country?",
+   "a": "Kazakhstan",
+   "w": [
+    "Mongolia",
+    "Chad",
+    "Bolivia"
+   ],
+   "x": "Kazakhstan borders the Caspian Sea, which is a lake.",
+   "g": "Kazakhstan"
+  },
+  {
+   "q": "Which two countries are doubly landlocked, surrounded only by other landlocked countries?",
+   "a": "Liechtenstein and Uzbekistan",
+   "w": [
+    "Switzerland and Austria",
+    "Bolivia and Paraguay",
+    "Andorra and San Marino"
+   ],
+   "x": "From either one you must cross two borders to reach the sea.",
+   "g": "Landlocked_country"
+  },
+  {
+   "q": "Which two South American countries are landlocked?",
+   "a": "Bolivia and Paraguay",
+   "w": [
+    "Uruguay and Paraguay",
+    "Bolivia and Ecuador",
+    "Paraguay and Guyana"
+   ],
+   "x": "Bolivia lost its coast to Chile in the War of the Pacific (1879–1884).",
+   "g": "Landlocked_country"
+  },
+  {
+   "q": "Which country is completely surrounded by South Africa?",
+   "a": "Lesotho",
+   "w": [
+    "Eswatini",
+    "Botswana",
+    "Malawi"
+   ],
+   "x": "Lesotho is a high mountain kingdom; its lowest point is over 1,400 m.",
+   "g": "Lesotho"
+  },
+  {
+   "q": "Which microstate, besides Vatican City, is completely surrounded by Italy?",
+   "a": "San Marino",
+   "w": [
+    "Monaco",
+    "Malta",
+    "Andorra"
+   ],
+   "x": "San Marino claims to be the world's oldest surviving republic.",
+   "g": "San_Marino"
+  },
+  {
+   "q": "Which microstate lies in the Pyrenees between France and Spain?",
+   "a": "Andorra",
+   "w": [
+    "Monaco",
+    "Liechtenstein",
+    "Luxembourg"
+   ],
+   "x": "Its two co-princes are the President of France and a Spanish bishop.",
+   "g": "Andorra"
+  },
+  {
+   "q": "Which microstate lies between Switzerland and Austria?",
+   "a": "Liechtenstein",
+   "w": [
+    "Luxembourg",
+    "Andorra",
+    "Monaco"
+   ],
+   "x": "It uses the Swiss franc as its currency.",
+   "g": "Liechtenstein"
+  },
+  {
+   "q": "Which island microstate in the Mediterranean lies south of Sicily?",
+   "a": "Malta",
+   "w": [
+    "Cyprus",
+    "Monaco",
+    "San Marino"
+   ],
+   "x": "Malta is the smallest country in the European Union.",
+   "g": "Malta"
+  },
+  {
+   "q": "Which sovereign country is the most densely populated?",
+   "a": "Monaco",
+   "w": [
+    "Singapore",
+    "Bangladesh",
+    "Vatican City"
+   ],
+   "x": "Among large countries, Bangladesh is the most densely populated.",
+   "g": "Monaco"
+  },
+  {
+   "q": "What is the smallest country on mainland Africa?",
+   "a": "The Gambia",
+   "w": [
+    "Eswatini",
+    "Djibouti",
+    "Rwanda"
+   ],
+   "x": "The Gambia is almost entirely surrounded by Senegal, following the Gambia River.",
+   "g": "The_Gambia"
+  },
+  {
+   "q": "What is the smallest country in Asia by area?",
+   "a": "Maldives",
+   "w": [
+    "Singapore",
+    "Bahrain",
+    "Brunei"
+   ],
+   "x": "The Maldives is also the lowest-lying country in the world.",
+   "g": "Maldives"
+  },
+  {
+   "q": "Kaliningrad is an exclave of which country, lying between Poland and Lithuania?",
+   "a": "Russia",
+   "w": [
+    "Germany",
+    "Belarus",
+    "Lithuania"
+   ],
+   "x": "It was the German city of Königsberg until 1945.",
+   "g": "Kaliningrad_Oblast"
+  },
+  {
+   "q": "Which country's largest city, Istanbul, straddles Europe and Asia?",
+   "a": "Turkey",
+   "w": [
+    "Russia",
+    "Greece",
+    "Egypt"
+   ],
+   "x": "Most of Turkey lies in Asia, on the Anatolian peninsula.",
+   "g": "Turkey"
+  },
+  {
+   "q": "Which African country is transcontinental because its Sinai Peninsula lies in Asia?",
+   "a": "Egypt",
+   "w": [
+    "Israel",
+    "Jordan",
+    "Saudi Arabia"
+   ],
+   "x": "The Suez Canal is usually taken as the boundary.",
+   "g": "Egypt"
+  },
+  {
+   "q": "Which country shares the island of Hispaniola with Haiti?",
+   "a": "Dominican Republic",
+   "w": [
+    "Cuba",
+    "Jamaica",
+    "Puerto Rico"
+   ],
+   "x": "Haiti occupies the western third of the island.",
+   "g": "Hispaniola"
+  },
+  {
+   "q": "Besides Ireland, which country occupies part of the island of Ireland?",
+   "a": "United Kingdom",
+   "w": [
+    "France",
+    "Norway",
+    "Iceland"
+   ],
+   "x": "Northern Ireland is part of the UK.",
+   "g": "Northern_Ireland"
+  },
+  {
+   "q": "Gibraltar, at the southern tip of Spain, is a territory of which country?",
+   "a": "United Kingdom",
+   "w": [
+    "Spain",
+    "Portugal",
+    "Morocco"
+   ],
+   "x": "Spain ceded it to Britain in 1713.",
+   "g": "Gibraltar"
+  },
+  {
+   "q": "Greenland is an autonomous territory within which kingdom?",
+   "a": "Denmark",
+   "w": [
+    "Norway",
+    "Sweden",
+    "United Kingdom"
+   ],
+   "x": "Geographically Greenland is part of North America.",
+   "g": "Greenland"
+  },
+  {
+   "q": "Which South American country is a long, narrow strip between the Andes and the Pacific?",
+   "a": "Chile",
+   "w": [
+    "Peru",
+    "Ecuador",
+    "Argentina"
+   ],
+   "x": "Chile is about 4,300 km long but averages under 200 km wide.",
+   "g": "Chile"
+  },
+  {
+   "q": "Which three countries make up Scandinavia in the strict sense?",
+   "a": "Denmark, Norway and Sweden",
+   "w": [
+    "Norway, Sweden and Finland",
+    "Denmark, Finland and Iceland",
+    "Norway, Iceland and Sweden"
+   ],
+   "x": "The wider Nordic countries also include Finland and Iceland.",
+   "g": "Scandinavia"
+  },
+  {
+   "q": "Which countries does the name 'Benelux' refer to?",
+   "a": "Belgium, the Netherlands and Luxembourg",
+   "w": [
+    "Belgium, the Netherlands and Liechtenstein",
+    "Belgium, Germany and Luxembourg",
+    "Britain, the Netherlands and Luxembourg"
+   ],
+   "x": "The name combines the first letters of each country.",
+   "g": "Benelux"
+  },
+  {
+   "q": "Which three countries are known as the Baltic states?",
+   "a": "Estonia, Latvia and Lithuania",
+   "w": [
+    "Finland, Estonia and Latvia",
+    "Latvia, Lithuania and Poland",
+    "Estonia, Latvia and Belarus"
+   ],
+   "x": "All three regained independence from the Soviet Union in 1991.",
+   "g": "Baltic_states"
+  },
+  {
+   "q": "Which two countries occupy most of the Iberian Peninsula?",
+   "a": "Spain and Portugal",
+   "w": [
+    "Spain and France",
+    "Spain and Italy",
+    "Portugal and Morocco"
+   ],
+   "x": "Andorra and Gibraltar also lie on the peninsula.",
+   "g": "Iberian_Peninsula"
+  },
+  {
+   "q": "Which peninsula in southeastern Europe includes Serbia, Bosnia and Herzegovina, and Albania?",
+   "a": "Balkan Peninsula",
+   "w": [
+    "Iberian Peninsula",
+    "Italian Peninsula",
+    "Crimean Peninsula"
+   ],
+   "x": "It is named after the Balkan Mountains in Bulgaria.",
+   "g": "Balkans"
+  },
+  {
+   "q": "Which region of Africa includes Somalia, Ethiopia, Eritrea and Djibouti?",
+   "a": "Horn of Africa",
+   "w": [
+    "Maghreb",
+    "Sahel",
+    "Great Lakes region"
+   ],
+   "x": "It is the easternmost projection of Africa.",
+   "g": "Horn_of_Africa"
+  },
+  {
+   "q": "What name is given to northwest Africa, including Morocco, Algeria and Tunisia?",
+   "a": "Maghreb",
+   "w": [
+    "Levant",
+    "Sahel",
+    "Horn of Africa"
+   ],
+   "x": "Maghreb means 'the west' in Arabic.",
+   "g": "Maghreb"
+  },
+  {
+   "q": "Which region on the eastern Mediterranean includes Syria, Lebanon, Israel and Jordan?",
+   "a": "Levant",
+   "w": [
+    "Maghreb",
+    "Anatolia",
+    "Arabian Peninsula"
+   ],
+   "x": "Levant comes from the French for 'rising', as in where the sun rises.",
+   "g": "Levant"
+  },
+  {
+   "q": "Which world region includes Thailand, Vietnam, Indonesia and the Philippines?",
+   "a": "Southeast Asia",
+   "w": [
+    "South Asia",
+    "East Asia",
+    "Oceania"
+   ],
+   "x": "Most Southeast Asian countries belong to ASEAN.",
+   "g": "Southeast_Asia"
+  },
+  {
+   "q": "Which world region includes India, Pakistan, Bangladesh and Sri Lanka?",
+   "a": "South Asia",
+   "w": [
+    "Southeast Asia",
+    "Central Asia",
+    "Middle East"
+   ],
+   "x": "It is also called the Indian subcontinent.",
+   "g": "South_Asia"
+  },
+  {
+   "q": "Which region is made up of Kazakhstan, Uzbekistan, Turkmenistan, Kyrgyzstan and Tajikistan?",
+   "a": "Central Asia",
+   "w": [
+    "South Asia",
+    "Caucasus",
+    "Middle East"
+   ],
+   "x": "The suffix '-stan' means 'land of' in Persian.",
+   "g": "Central_Asia"
+  },
+  {
+   "q": "Which three countries make up the South Caucasus?",
+   "a": "Georgia, Armenia and Azerbaijan",
+   "w": [
+    "Georgia, Turkey and Armenia",
+    "Armenia, Azerbaijan and Iran",
+    "Georgia, Ukraine and Azerbaijan"
+   ],
+   "x": "They lie between the Black Sea and the Caspian Sea.",
+   "g": "South_Caucasus"
+  },
+  {
+   "q": "How many countries are in Central America?",
+   "a": "7",
+   "w": [
+    "5",
+    "9",
+    "12"
+   ],
+   "x": "Belize, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica and Panama.",
+   "g": "Central_America"
+  },
+  {
+   "q": "Which Pacific island region includes Hawaii, Samoa, Tonga and New Zealand?",
+   "a": "Polynesia",
+   "w": [
+    "Melanesia",
+    "Micronesia",
+    "Australasia"
+   ],
+   "x": "Polynesia means 'many islands'.",
+   "g": "Polynesia"
+  },
+  {
+   "q": "Which Pacific island region includes Papua New Guinea, Fiji, the Solomon Islands and Vanuatu?",
+   "a": "Melanesia",
+   "w": [
+    "Polynesia",
+    "Micronesia",
+    "Australasia"
+   ],
+   "x": "Micronesia, to the north, includes Guam and Kiribati.",
+   "g": "Melanesia"
+  },
+  {
+   "q": "Near which line of latitude does the border between North and South Korea run?",
+   "a": "38th parallel",
+   "w": [
+    "17th parallel",
+    "49th parallel",
+    "54th parallel"
+   ],
+   "x": "The 1953 armistice line crosses the 38th parallel.",
+   "g": "38th_parallel_north"
+  },
+  {
+   "q": "Which line of latitude forms much of the US–Canada border in the west?",
+   "a": "49th parallel",
+   "w": [
+    "38th parallel",
+    "40th parallel",
+    "54th parallel"
+   ],
+   "x": "It runs from Lake of the Woods to the Pacific coast.",
+   "g": "49th_parallel_north"
+  }
+ ]
+}

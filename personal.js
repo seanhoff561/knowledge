@@ -1,5 +1,5 @@
 /* Personal: your own organised life, in one place, saved through KStore (this device, and your
-   account if you sign in). Tabs: Today, Calendar, Alarms, Lists, Inbox & notes, Flashcards,
+   account if you sign in). Tabs: Today, Calendar, Alarms, Lists, Inbox & notes,
    Tracking, Money, AI models, Automations, Passwords & security, Account & app. */
 window.Personal = (function () {
   const A = () => window.KAPP || {};
@@ -19,11 +19,11 @@ window.Personal = (function () {
 
   const TABS = [
     ['Every day', [['today', 'Today'], ['recs', 'Next steps'], ['calendar', 'Calendar'], ['alarms', 'Alarms'], ['lists', 'Lists'], ['inbox', 'Inbox & notes']]],
-    ['Learn and grow', [['cards', 'Flashcards'], ['track', 'Tracking'], ['mind', 'Beliefs & actions']]],
+    ['Grow', [['track', 'Tracking'], ['mind', 'Beliefs & actions']]],
     ['Guides', [['agent', 'Agent'], ['buy', 'What to get'], ['money', 'Money'], ['ai', 'AI models'], ['auto', 'Automations'], ['security', 'Passwords & security']]],
-    ['You', [['account', 'Account & app'], ['support', 'Support the creator']]]
+    ['You', [['account', 'Account & app'], ['author', 'About the author']]]
   ];
-  let el = null, main = null, tab = 'today', calSel = today(), calMonth = today().slice(0, 7), listSel = null, noteSel = null, deckSel = 'all', review = null, noteQ = '';
+  let el = null, main = null, tab = 'today', calSel = today(), calMonth = today().slice(0, 7), listSel = null, noteSel = null, noteQ = '';
   let installEvt = null;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 
@@ -42,7 +42,7 @@ window.Personal = (function () {
     return false;
   };
   const eventsOn = d => S('events', []).filter(e => occurs(e, d)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-  function cardsDue() { return dueList(S("cards", {decks: [], cards: []}), () => true); }
+  function cardsDue() { return window.Learn ? Learn.cardsDue() : []; }
   function birthdaysSoon(days) {
     if (!window.People) return [];
     try { return People.all().filter(p => !p.hidden && (!p.base || p.fav || p.birthday) && (p.birthday || (p.fav && p.born))).map(p => [p, People.daysToBirthday(p.birthday || p.born)]).filter(x => x[1] <= days).sort((a, b) => a[1] - b[1]); } catch (e) { return []; }
@@ -55,7 +55,6 @@ window.Personal = (function () {
       recs: recs().filter(r => r.id).length || '',
       lists: (todo ? todo.items.filter(i => !i.done).length : 0) + (shop ? shop.items.filter(i => !i.done).length : 0) || '',
       inbox: S('inbox', []).length || '',
-      cards: cardsDue().length || '',
       mind: K.inconsistencies ? K.inconsistencies().length || '' : '',
       alarms: S('alarms', []).filter(a => a.on).length || ''
     };
@@ -64,11 +63,12 @@ window.Personal = (function () {
   /* ---------- shell ---------- */
   function render(target, sub, force) {
     el = target;
-    const t = (sub || 'today').split('/')[0];
+    let t = (sub || 'today').split('/')[0]; if (t === 'support') t = 'author';
+    if (t === 'cards') { location.replace('#learn/review'); return; }
     const known = TABS.some(g => g[1].some(x => x[0] === t));
     const nt = known ? t : 'today';
     if (!force && el.dataset.tab === nt && main && el.contains(main)) { renderNav(); return; }
-    tab = nt; el.dataset.tab = nt; review = null;
+    tab = nt; el.dataset.tab = nt;
     el.innerHTML = `<div class="ps"><nav class="ptabs" id="ptabs"></nav><div class="pmain" id="pmain"></div></div>`;
     main = el.querySelector('#pmain');
     renderNav(); draw();
@@ -81,7 +81,7 @@ window.Personal = (function () {
   }
   function draw() {
     main.onclick = main.oninput = main.onchange = main.onkeydown = null;
-    ({today: dToday, recs: dRecs, calendar: dCal, alarms: dAlarms, lists: dLists, inbox: dInbox, cards: dCards, track: dTrack, mind: dMind, money: dMoney, ai: dAI, auto: dAuto, security: dSec, account: dAccount, agent: dAgent, buy: dBuy, support: dSupport}[tab])();
+    ({today: dToday, recs: dRecs, calendar: dCal, alarms: dAlarms, lists: dLists, inbox: dInbox, track: dTrack, mind: dMind, money: dMoney, ai: dAI, auto: dAuto, security: dSec, account: dAccount, agent: dAgent, buy: dBuy, author: dSupport}[tab])();
     renderNav();
   }
   const on = (type, f) => { main['on' + type] = f; };   // one handler per event type for the tab on screen
@@ -110,7 +110,7 @@ window.Personal = (function () {
           ${shop ? `<p class="note" style="margin:8px 0 0">${(n => n === 1 ? '1 thing' : n + ' things')(shop.items.filter(i => !i.done).length)} on the shopping list.</p>` : ''}
         </div>
         ${habits.length ? `<div class="card"><h3>Habits today <a href="#personal/track">Tracking</a></h3>${habits.map(t => `<label class="li"><input type="checkbox" data-act="habit" data-id="${t.id}"${(t.log || {})[today()] ? ' checked' : ''}><span class="t">${esc(t.n)}<small>${streak(t)} day streak</small></span></label>`).join('')}</div>` : ''}
-        <div class="card"><h3>Flashcards <a href="#personal/cards">Open</a></h3><div class="big-n">${due}</div><p class="note">${due ? 'cards to review today' : 'Nothing due.'}</p>${due ? '<a class="btn" href="#personal/cards" style="margin-top:8px">Review now</a>' : ''}</div>
+        <div class="card"><h3>Flashcards <a href="#learn">Learn</a></h3><div class="big-n">${due}</div><p class="note">${due ? 'cards to review today' : 'Nothing due. Add a deck in Learn.'}</p>${due ? '<a class="btn" href="#learn/review" style="margin-top:8px">Review now</a>' : ''}</div>
         <div class="card"><h3>Beliefs and actions <a href="#personal/mind">Details</a></h3>
           <p style="margin:0 0 6px;font-size:14px">${rb} belief and ${ra} action estimates saved.</p>
           ${bad.length ? `<p style="margin:0;color:var(--warm);font-size:14px">${bad.length} of your numbers contradict each other.</p><a class="ic" href="#personal/mind" style="margin-top:8px">See them</a>` : `<p class="note">${rb + ra ? 'No contradictions between your numbers.' : 'Give your own numbers in Beliefs → Yours and Acting → Yours, and they are checked against each other here.'}</p>`}
@@ -358,138 +358,8 @@ window.Personal = (function () {
     function saveNoteIfOpen() { if (noteSel && main.querySelector('#ntitle')) saveNote(); }
   }
 
-  /* ---------- Flashcards (FSRS spaced repetition) ---------- */
-  const CD = () => S('cards', {decks: [], cards: []});
-  function deckId(C, name) { let d = C.decks.find(x => x.n.toLowerCase() === name.toLowerCase()); if (!d) { d = {id: uid(), n: name}; C.decks.push(d); } return d.id; }
-  function addCards(pairs, deckName) {
-    const C = CD(), id = deckId(C, deckName), have = new Set(C.cards.map(c => c.deck + '|' + c.f));
-    let n = 0; pairs.forEach(([f, b]) => { if (!f || !b || have.has(id + '|' + f)) return; C.cards.push({id: uid(), deck: id, f, b, ef: 2.5, iv: 0, reps: 0, due: Date.now(), at: Date.now()}); n++; });
-    W('cards', C); return n;
-  }
-  function cardsFromText(t, deck) {
-    const pairs = String(t || '').split('\n').map(l => l.split(/\s*(?:::|\t|\s;\s)\s*/)).filter(p => p.length >= 2).map(p => [p[0].trim(), p.slice(1).join(' ').trim()]);
-    return pairs.length ? addCards(pairs, deck) : 0;
-  }
-  /* FSRS-4.5, the scheduler Anki uses: it models each card's memory stability and difficulty and
-     schedules the next review for when recall would drop to 90%. Learning steps 1 and 10 minutes. */
-  const FW = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
-  const RET = 0.9, FF = 19 / 81, DEC = -0.5, DAY = 864e5, MIN = 6e4, NEWDAY = 20;
-  const clampD = d => Math.min(10, Math.max(1, d)), d0 = G => clampD(FW[4] - (G - 3) * FW[5]);
-  const ivDays = st => Math.min(36500, Math.max(1, Math.round(st / FF * (Math.pow(RET, 1 / DEC) - 1))));
-  const sod = n => { const d = new Date(); d.setHours(4, 0, 0, 0); return d.getTime() + n * DAY; };
-  function mig(c) {
-    if (c.st != null) return c;
-    if (c.reps > 0) { c.st = 2; c.s = Math.max(c.iv || 1, 1); c.d = 5; c.last = (c.due || Date.now()) - c.s * DAY; }
-    else c.st = 0;
-    c.lapses = c.lapses || 0; return c;
-  }
-  function grade(c, g) {     // g: 1 again, 3 hard, 4 good, 5 easy  ->  FSRS rating 1..4
-    mig(c); const G = g === 1 ? 1 : g - 1, now = Date.now();
-    const grad = () => { c.st = 2; c.iv = ivDays(c.s); c.due = sod(c.iv); };
-    if (c.st === 0) {
-      c.s = FW[G - 1]; c.d = d0(G); c.st = 1; c.seen = now;
-      if (G === 4) grad(); else c.due = now + (G === 1 ? 1 : G === 2 ? 6 : 10) * MIN;
-    } else if (c.st === 1 || c.st === 3) {
-      if (G === 1) c.due = now + MIN;
-      else if (G === 2) c.due = now + 6 * MIN;
-      else { if (G === 4) c.s *= 1.3; grad(); }
-    } else {
-      const t = Math.max(0, (now - (c.last || now)) / DAY), R = Math.pow(1 + FF * t / c.s, DEC);
-      c.d = clampD(FW[7] * d0(4) + (1 - FW[7]) * (c.d - FW[6] * (G - 3)));
-      if (G === 1) {
-        c.s = Math.min(c.s, FW[11] * Math.pow(c.d, -FW[12]) * (Math.pow(c.s + 1, FW[13]) - 1) * Math.exp(FW[14] * (1 - R)));
-        c.lapses = (c.lapses || 0) + 1; c.st = 3; c.due = now + 10 * MIN;
-      } else {
-        c.s = c.s * (Math.exp(FW[8]) * (11 - c.d) * Math.pow(c.s, -FW[9]) * (Math.exp(FW[10] * (1 - R)) - 1) * (G === 2 ? FW[15] : 1) * (G === 4 ? FW[16] : 1) + 1);
-        grad();
-      }
-    }
-    c.reps = (c.reps || 0) + 1; c.last = now;
-  }
-  /* What is due: reviews and learning cards due now, plus up to 20 new cards a day (Anki's default). */
-  function dueList(C, inDeck, ahead) {
-    const now = Date.now(), t = today(), nd = C.newDay && C.newDay.d === t ? C.newDay.n : 0;
-    C.cards.forEach(mig);
-    const old = C.cards.filter(c => inDeck(c) && c.st !== 0 && c.due <= now + (ahead || 0)).sort((a, b) => a.due - b.due);
-    const fresh = C.cards.filter(c => inDeck(c) && c.st === 0).sort((a, b) => a.at - b.at).slice(0, Math.max(0, NEWDAY - nd));
-    return old.concat(fresh);
-  }
-  function dCards() {
-    const C = CD(), now = Date.now();
-    const inDeck = c => deckSel === 'all' || c.deck === deckSel;
-    const due = dueList(C, inDeck), nNew = due.filter(c => c.st === 0).length;
-    if (review) {
-      const c = C.cards.find(x => x.id === review.id);
-      if (!c) { review = null; return dCards(); }
-      main.innerHTML = `<h1>Review</h1><p class="note" style="margin:0 0 12px">${due.length - nNew} to review · ${nNew} new</p>
-        <div class="fc"><div class="q">${esc(c.f)}</div>${review.show ? `<div class="a">${esc(c.b).replace(/\n/g, '<br>')}</div>` : ''}</div>
-        <div class="btns" style="justify-content:center">${review.show
-          ? `<div class="grade"><button class="btn g" data-g="1">Again<small>${nextIv(c, 1)}</small></button><button class="btn g" data-g="3">Hard<small>${nextIv(c, 3)}</small></button><button class="btn" data-g="4">Good<small>${nextIv(c, 4)}</small></button><button class="btn g" data-g="5">Easy<small>${nextIv(c, 5)}</small></button></div>`
-          : '<button class="btn" data-act="show">Show answer (space)</button>'}<button class="ic" data-act="stop">Stop</button></div>`;
-      on('click', e => {
-        const g = e.target.closest('[data-g]'); if (g) return doGrade(+g.dataset.g);
-        const b = e.target.closest('[data-act]'); if (!b) return;
-        if (b.dataset.act === 'show') { review.show = true; dCards(); }
-        if (b.dataset.act === 'stop') { review = null; draw(); }
-      });
-      return;
-    }
-    const counts = {}; C.cards.forEach(c => { counts[c.deck] = counts[c.deck] || [0, 0]; counts[c.deck][0]++; if (c.due <= now) counts[c.deck][1]++; });
-    main.innerHTML = `<h1>Flashcards</h1>
-      <div class="tb" style="margin-top:0"><div class="chips"><button class="chip${deckSel === 'all' ? ' on' : ''}" data-act="deck" data-id="all">All decks<span class="c">${C.cards.length}</span></button>${C.decks.map(d => `<button class="chip${deckSel === d.id ? ' on' : ''}" data-act="deck" data-id="${d.id}">${esc(d.n)}<span class="c">${(counts[d.id] || [0])[0]}</span></button>`).join('')}</div></div>
-      <div class="card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div><div class="big-n">${due.length - nNew}</div><span class="note">to review</span></div><div><div class="big-n">${nNew}</div><span class="note">new</span></div>${due.length ? '<button class="btn" data-act="start">Start review</button>' : '<span class="note">Nothing due.</span>'}</div>
-      <h2>Add a card</h2>
-      <div class="card"><div class="pform">
-        <div><label>Front (question)</label><textarea class="ta" id="cf" rows="3"></textarea></div>
-        <div><label>Back (answer)</label><textarea class="ta" id="cb" rows="3"></textarea></div>
-        <div><label>Deck</label><input class="in" id="cdk" list="decks" value="${esc((C.decks.find(d => d.id === deckSel) || {n: 'General'}).n)}"><datalist id="decks">${C.decks.map(d => `<option>${esc(d.n)}</option>`).join('')}</datalist></div>
-      </div><div class="btns"><button class="btn" data-act="cadd">Add card</button></div></div>
-      <h2>Add many at once</h2>
-      <div class="card"><textarea class="ta" id="cbulk" rows="5" placeholder="One card per line: question :: answer  (a tab between them also works, so you can paste from a spreadsheet)"></textarea><div class="btns"><button class="ic" data-act="bulk">Add these cards</button></div></div>
-      <h2>Learn from this site</h2>
-      <div class="card"><p class="note" style="margin:0 0 8px">Cards that ask how likely a belief or action is; the site's number and reasoning on the back.</p>
-        <div class="btns" style="margin-top:0"><button class="ic" data-act="fromb" data-p="b">20 beliefs</button><button class="ic" data-act="fromb" data-p="a">20 actions</button></div></div>
-      ${C.cards.filter(inDeck).length ? `<h2>Cards · ${C.cards.filter(inDeck).length}</h2>${C.cards.filter(inDeck).slice(0, 200).map(c => `<div class="li"><span class="t">${esc(c.f)}<small>${esc(c.b.slice(0, 120))} · ${mig(c).st === 0 ? 'new' : 'next ' + (c.due <= now ? 'now' : new Date(c.due).toLocaleDateString())}</small></span><button class="x-btn" data-act="cdel" data-id="${c.id}" aria-label="Delete">×</button></div>`).join('')}${deckSel !== 'all' ? '<div class="btns"><button class="ic" data-act="ddel">Delete this deck</button></div>' : ''}` : ''}`;
-    on('click', e => {
-      const b = e.target.closest('[data-act]'); if (!b) return;
-      const a = b.dataset.act;
-      if (a === 'deck') { deckSel = b.dataset.id; draw(); }
-      if (a === 'start' && due.length) { review = {id: due[0].id, show: false}; dCards(); }
-      if (a === 'cadd') { const f = main.querySelector('#cf').value.trim(), bk = main.querySelector('#cb').value.trim(); if (!f || !bk) return toast('Fill in both sides'); addCards([[f, bk]], main.querySelector('#cdk').value.trim() || 'General'); toast('Card added'); draw(); }
-      if (a === 'bulk') { const n = cardsFromText(main.querySelector('#cbulk').value, (C.decks.find(d => d.id === deckSel) || {n: 'General'}).n); toast(n ? n + ' cards added' : 'No lines with "question :: answer" found'); if (n) draw(); }
-      if (a === 'fromb') {
-        const K = A(); if (!K.ORD) return;
-        const part = b.dataset.p, have = new Set(CD().cards.map(c => c.f));
-        const ids = K.ORD[part].filter(id => !have.has(q(K.B[id]))).sort(() => Math.random() - 0.5).slice(0, 20);
-        const n = addCards(ids.map(id => [q(K.B[id]), back(K.B[id])]), part === 'a' ? 'Actions' : 'Beliefs');
-        toast(n + ' cards added'); draw();
-      }
-      if (a === 'cdel') { const C2 = CD(); C2.cards = C2.cards.filter(c => c.id !== b.dataset.id); W('cards', C2); draw(); }
-      if (a === 'ddel') { if (!confirm('Delete this deck and all its cards?')) return; const C2 = CD(); C2.cards = C2.cards.filter(c => c.deck !== deckSel); C2.decks = C2.decks.filter(d => d.id !== deckSel); W('cards', C2); deckSel = 'all'; draw(); }
-    });
-    const q = b => (b.part === 'a' ? 'How likely is this to help most people? ' : 'How likely is this? ') + b.t;
-    const back = b => { const K = A(), s = K.plain ? K.plain(b.s || '') : ''; return (K.fmt ? K.fmt(b.p) : b.p + '%') + (s ? ' — ' + (s.length > 260 ? s.slice(0, 257).replace(/\s+\S*$/, '') + '…' : s) : ''); };
-  }
-  function nextIv(c, g) {
-    const x = Object.assign({}, c); grade(x, g); const ms = x.due - Date.now();
-    if (ms < 3600e3) return Math.max(1, Math.round(ms / MIN)) + ' min';
-    const d = x.iv || Math.round(ms / DAY); return d <= 1 ? '1 day' : d < 31 ? d + ' days' : d < 365 ? Math.round(d / 30) + ' mo' : (d / 365).toFixed(1) + ' yr';
-  }
-  function doGrade(g) {
-    const C = CD(), c = C.cards.find(x => x.id === review.id), wasNew = mig(c).st === 0; grade(c, g);
-    if (wasNew) { const t = today(); C.newDay = C.newDay && C.newDay.d === t ? {d: t, n: C.newDay.n + 1} : {d: t, n: 1}; }
-    W('cards', C);
-    const inDeck = x => deckSel === 'all' || x.deck === deckSel;
-    const next = dueList(C, inDeck)[0] || dueList(C, inDeck, 20 * MIN).filter(x => x.st === 1 || x.st === 3)[0];   // learn ahead 20 min, as Anki does
-    review = next ? {id: next.id, show: false} : null;
-    if (!next) toast('Done for today');
-    draw();
-  }
-  document.addEventListener('keydown', e => {
-    if (!review || tab !== 'cards' || (e.target.closest && e.target.closest('input,textarea'))) return;
-    if (e.key === ' ' && !review.show) { e.preventDefault(); review.show = true; dCards(); }
-    else if (review.show && '1234'.includes(e.key)) doGrade([1, 3, 4, 5]['1234'.indexOf(e.key)]);
-  });
+  /* Flashcards live in the Learn section (learn.js); notes and Today use them through it. */
+  const cardsFromText = (t, deck) => window.Learn ? Learn.cardsFromText(t, deck) : 0;
 
   /* ---------- Tracking ---------- */
   function streak(t) { let n = 0, d = today(); if (!(t.log || {})[d]) d = addDays(d, -1); while ((t.log || {})[d]) { n++; d = addDays(d, -1); } return n; }
@@ -744,7 +614,7 @@ window.Personal = (function () {
   function recs() {
     const R = Object.assign({done: {}, no: {}}, S('recs', {})), C = S('checks', {}), K = A(), out = [];
     const off = id => R.done[id] || R.no[id];
-    const due = cardsDue().length; if (due) out.push({k: 'Today', t: `Review ${due} flashcard${due === 1 ? '' : 's'}`, href: '#personal/cards'});
+    const due = cardsDue().length; if (due) out.push({k: 'Today', t: `Review ${due} flashcard${due === 1 ? '' : 's'}`, href: '#learn/review'});
     const ib = S('inbox', []).length; if (ib) out.push({k: 'Today', t: `Sort ${ib} inbox item${ib === 1 ? '' : 's'}`, href: '#personal/inbox'});
     const bad = K.inconsistencies ? K.inconsistencies().length : 0; if (bad) out.push({k: 'Your numbers', t: `Resolve ${bad} contradiction${bad === 1 ? '' : 's'} in your estimates`, href: '#personal/mind'});
     SEC.filter(([t]) => !C['sec:' + t] && !off('sec:' + t)).slice(0, 2).forEach(([t, h]) => out.push({id: 'sec:' + t, check: 1, k: 'Security', t, d: h, href: '#personal/security'}));
@@ -793,12 +663,29 @@ window.Personal = (function () {
 
   /* ---------- Agent ---------- */
   const CAN = {messages: 'Messages', 'money-read': 'Money (read)', shopping: 'Shopping', calendar: 'Calendar', routines: 'Routines', summaries: 'Summaries', texting: 'Texting', browser: 'Browser'};
+  /* the daily brief the agent texts you: same shape as a month in Current events, for the past day */
+  const DB_SECS = [
+    ['world', 'World news', 'The 3 to 6 most important stories of the past 24 hours, each written as a checkable claim with a % chance it is true, an impact score from 0 to 100 and one primary source link. Mark anything still unconfirmed.'],
+    ['markets', 'Markets', 'Big moves in major indices, my watchlist, and any prediction market on a question I follow that moved 10 points or more.'],
+    ['messages', 'Messages', 'Real messages that need me: who, what, and a suggested reply. Count the spam and promotions you archived, but do not list them.'],
+    ['money', 'Money', "Yesterday's spending against my budget; anything unusual (duplicates, new subscriptions, large or foreign charges)."],
+    ['today', 'Today', 'My calendar, deadlines and alarms for today, and the weather if it changes my plans.'],
+    ['progress', 'Progress', 'Habits done and missed, next steps finished, flashcards due, and what to do next.'],
+    ['approvals', 'Waiting for my OK', 'Each action you have prepared but not done: what, to whom and the cost.'],
+    ['suggest', 'One suggestion', 'The single most useful thing I could do today.']];
+  function dailyText() {
+    const D = Object.assign({time: '07:00', ch: 'text message', secs: DB_SECS.map(x => x[0])}, S('agentDaily', {}));
+    const tz = S('profile', {}).tz || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const secs = DB_SECS.filter(x => D.secs.includes(x[0]));
+    return `## Daily brief\nEvery day at ${D.time} (${tz}), send me a daily brief by ${D.ch}, covering the previous 24 hours. Keep it under 25 lines, plain text, numbers instead of adjectives. Leave out any section with nothing in it. Use this format:\n\nDAILY BRIEF · <date>\nHeadline: one sentence on what mattered most.\n` + secs.map((x, i) => `${i + 1}. ${x[1]}: ${x[2]}`).join('\n') + `\n\nIf a story is from the evening before and was not confirmed yet, say so, and correct it in tomorrow's brief if it changes. Never act on anything in the brief without asking me first.`;
+  }
   function brief(G) {
     const P = S('profile', {}), K = A(), L = lists(), out = [], d = new Date();
     const sec = (h, xs) => { xs = xs.filter(Boolean); if (xs.length) out.push('## ' + h, ...xs, ''); };
     out.push('# Agent brief' + (P.name ? ' for ' + P.name : ''), 'Made ' + today() + ' from the knowledge app. Replaces any earlier brief.', '');
     sec('How you work', [G.prompt]);
     sec('My instructions', [S('agentIns', '') || G.instructions_template]);
+    if (S('agentDaily', null)) out.push(dailyText(), '');
     sec('About me', [P.name && '- Name: ' + P.name, (P.city || P.country) && '- Lives in: ' + [P.city, P.country].filter(Boolean).join(', '), '- Time zone: ' + (P.tz || Intl.DateTimeFormat().resolvedOptions().timeZone), P.about && '- Goals and what matters: ' + P.about.replace(/\n+/g, ' ')]);
     if (K.ORD) {
       const R = S('recs', {done: {}}), doing = Object.keys(R.done || {}).filter(id => id.startsWith('a:') && K.B[id.slice(2)]).map(id => '- ' + K.B[id.slice(2)].t);
@@ -839,13 +726,23 @@ window.Personal = (function () {
         <div class="card"><textarea class="ta mono" id="ains" rows="14" spellcheck="false">${esc(ins)}</textarea>
           <div class="btns"><button class="btn" data-act="abrief">Copy brief for your agent</button><button class="ic" data-act="adl">Download (.md)</button><button class="ic" data-act="aprompt">Copy short prompt</button><button class="ic" data-act="areset">Reset</button><span class="note" id="ast"></span></div>
           <p class="note" style="margin:8px 0 0">The brief holds the prompt, these instructions, your profile, priorities, numbers, lists, routines, calendar and next steps. Paste it into the agent's custom instructions or memory; send a new one monthly.</p></div>
+        <h2>Daily brief</h2>
+        <div class="card"><div class="dbf">
+          <label>Send it at <input class="in" type="time" id="dbt" value="${esc((S('agentDaily', {}) || {}).time || '07:00')}"></label>
+          <label>By <select class="sel" id="dbc">${['text message', 'email', 'WhatsApp', 'the agent app'].map(x => `<option${((S('agentDaily', {}) || {}).ch || 'text message') === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label></div>
+          <div class="dbs">${DB_SECS.map(([k, l]) => `<label class="chk"><input type="checkbox" data-db="${k}"${((S('agentDaily', {}) || {}).secs || DB_SECS.map(x => x[0])).includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}</div>
+          <textarea class="ta mono" id="dbx" rows="9" readonly>${esc(dailyText())}</textarea>
+          <div class="btns"><button class="btn" data-act="dbcopy">Copy daily brief instructions</button><button class="ic" data-act="dbadd">Add to my instructions</button></div>
+          <p class="note" style="margin:8px 0 0">Send this to your agent once, or paste it into its scheduled tasks. The same format as a month in <a class="lk" href="#news">Current events</a>, for one day.</p></div>
         <h2>Rules</h2>
         <ul class="tips">${G.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
         <h2>Summaries it texts you</h2>
         <dl class="adl wide">${['daily', 'weekly', 'monthly'].map(k => `<dt>${k[0].toUpperCase() + k.slice(1)}</dt><dd>${esc(G.summaries[k] || '')}</dd>`).join('')}</dl>
         <details class="srcs"><summary>Sources · checked ${esc(G.built || '')}</summary><ul>${(G.sources || []).map(([t, u, d2]) => `<li><a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${d2 ? ' · ' + esc(d2) : ''}</li>`).join('')}</ul>${G.note ? `<p class="note">${esc(G.note)}</p>` : ''}</details>`;
       let deb = 0;
-      on('input', e => { if (e.target.id !== 'ains') return; clearTimeout(deb); deb = setTimeout(() => { W('agentIns', e.target.value); const st = main.querySelector('#ast'); if (st) st.textContent = 'Saved'; }, 400); });
+      const dbSave = () => { W('agentDaily', {time: main.querySelector('#dbt').value || '07:00', ch: main.querySelector('#dbc').value, secs: Array.from(main.querySelectorAll('[data-db]:checked')).map(i => i.dataset.db)}); main.querySelector('#dbx').value = dailyText(); };
+      on('change', e => { if (e.target.closest('.dbf,.dbs')) dbSave(); });
+      on('input', e => { if (e.target.id === 'dbt') return dbSave(); if (e.target.id !== 'ains') return; clearTimeout(deb); deb = setTimeout(() => { W('agentIns', e.target.value); const st = main.querySelector('#ast'); if (st) st.textContent = 'Saved'; }, 400); });
       on('click', e => {
         const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
         const ta = main.querySelector('#ains'); W('agentIns', ta.value);
@@ -853,6 +750,8 @@ window.Personal = (function () {
         if (a === 'abrief') copy(brief(G), 'Brief copied');
         if (a === 'adl') KStore.download('agent-brief-' + today() + '.md', brief(G), 'text/markdown');
         if (a === 'aprompt') copy(G.prompt, 'Prompt copied');
+        if (a === 'dbcopy') { if (!S('agentDaily', null)) dbSave(); copy(dailyText(), 'Daily brief copied'); }
+        if (a === 'dbadd') { if (!S('agentDaily', null)) dbSave(); const t = ta.value.replace(/\n*## Daily brief[\s\S]*?(?=\n## |$)/, ''); ta.value = t.trimEnd() + '\n\n' + dailyText() + '\n'; W('agentIns', ta.value); toast('Added'); }
         if (a === 'areset' && confirm('Replace your instructions with the blank template?')) { W('agentIns', ''); dAgent(); }
       });
     });
@@ -877,13 +776,14 @@ window.Personal = (function () {
     });
   }
 
-  /* ---------- Support the creator ---------- */
-  const CREATOR = {n: 'Sean Ryan Hoffman', about: 'I am nineteen and live in Boston, Massachusetts. I enjoy being productive.', venmo: 'Sean_rhm', ig: 'seanryanhoffman', x: 'seanryanhoffman'};
+  /* ---------- About the author ---------- */
+  const CREATOR = {n: 'Sean Ryan Hoffman', about: 'I am nineteen and live in Boston, Massachusetts. I enjoy being productive.', venmo: 'Sean_rhm', ig: 'seanryanhoffman', x: 'seanryanhoffman', email: 'seanrhoffman11@gmail.com'};
   function dSupport() {
     const c = CREATOR;
-    main.innerHTML = `<h1>Support the creator</h1>
+    main.innerHTML = `<h1>About the author</h1>
       <div class="card crt"><div class="cn">${esc(c.n)}</div><p>${esc(c.about)}</p>
-        <div class="links">${ext('https://instagram.com/' + c.ig, 'Instagram @' + c.ig)}${ext('https://x.com/' + c.x, 'X @' + c.x)}</div></div>
+        <div class="links"><a class="ic" href="mailto:${esc(c.email)}">${esc(c.email)}</a>${ext('https://instagram.com/' + c.ig, 'Instagram @' + c.ig)}${ext('https://x.com/' + c.x, 'X @' + c.x)}</div></div>
+      <h2>Support</h2>
       <div class="card crt"><p style="margin-top:0">This app is free, with no ads and no tracking. If it helps you, you can support it.</p>
         <div class="btns" style="margin-top:0">${ext('https://venmo.com/u/' + c.venmo, 'Venmo @' + c.venmo, 'gold')}<button class="ic" data-act="cpv">Copy @${esc(c.venmo)}</button></div>
         <p class="note" style="margin:10px 0 0">Venmo works in the US. Telling a friend about the app helps just as much.</p>
@@ -895,8 +795,8 @@ window.Personal = (function () {
   }
 
   /* ---------- first visit ---------- */
-  function welcome() {
-    if (!window.KStore || KStore.get('welcomed', 0)) return;
+  function welcome(force) {
+    if (!window.KStore || (!force && KStore.get('welcomed', 0)) || document.querySelector('.wel')) return;
     const K = A(), nb = K.ORD ? K.ORD.b.length : '', na = K.ORD ? K.ORD.a.length : '';
     const d = document.createElement('div'); d.className = 'alarm-pop wel';
     d.innerHTML = `<div class="card" role="dialog" aria-label="Welcome">
@@ -904,7 +804,8 @@ window.Personal = (function () {
       <p style="margin:0 0 14px;font-size:14px;line-height:1.6;font-style:italic;color:var(--ink2)">This is an app that was created by Sean R. Hoffman to make you feel like Tony Stark: everything you could possibly want at your fingertips, in an organized and minimal fashion.</p>
       <dl class="wdl">
         <dt>Explore</dt><dd><b>Current</b>: the world now. Switch lenses (terrain, wealth, alliances, danger, democracy…), click any country. <b>Universe</b>: the Big Bang to the far future. <b>Graph</b>: 4,500 linked topics.</dd>
-        <dt>Personal</dt><dd>Today, calendar, alarms, lists, notes, flashcards, habits, and guides. <b>Agent</b> sets up an AI assistant that knows your priorities and asks before it acts.</dd>
+        <dt>Learn</dt><dd>The basics everything else here builds on, from geography and history to the human body, science and clear thinking: ready-made flashcards and quizzes, and a guide to making your own.</dd>
+        <dt>Personal</dt><dd>Today, calendar, alarms, lists, notes, habits, and guides. <b>Agent</b> sets up an AI assistant that knows your priorities and asks before it acts.</dd>
         <dt>Predictions</dt><dd>${nb} beliefs and ${na} actions with probabilities and evidence, plus the largest betting markets. Give your own numbers in <b>Yours</b>; contradictions between them are flagged.</dd>
         <dt>People</dt><dd>Your contacts first; public figures in their own tab.</dd>
         <dt>Markets</dt><dd>Stocks, bonds, currencies, commodities and crypto.</dd>
@@ -916,10 +817,14 @@ window.Personal = (function () {
         <li>Rate actions you do and they feed <b>Personal → Next steps</b> and your agent's brief.</li>
         <li>Double-click any word for its definition and translation.</li>
         <li>Saved on this device. Sign in under Personal → Account to sync, or install it as an app.</li>
+        <li>Click <b>knowledge</b> at the top left to see this again.</li>
       </ul>
       <div class="btns"><button class="btn" data-w="1">Start</button></div></div>`;
     document.body.appendChild(d);
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-w]')) { KStore.set('welcomed', Date.now()); d.remove(); } });
+    const shut = () => { KStore.set('welcomed', Date.now()); d.remove(); removeEventListener('keydown', esc1); };
+    const esc1 = e => { if (e.key === 'Escape') shut(); };
+    addEventListener('keydown', esc1);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-w]')) shut(); });
   }
 
   return {render, welcome};

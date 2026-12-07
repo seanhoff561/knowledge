@@ -1,0 +1,559 @@
+{
+ "id": "geo-climate-biomes",
+ "n": "Climate, Weather and Biomes",
+ "area": "geography",
+ "g": "Climate",
+ "lvl": "high school",
+ "cards": [
+  {
+   "q": "What term describes the average atmospheric conditions of a place over a long period, usually 30 years?",
+   "a": "Climate",
+   "w": [
+    "Weather",
+    "Season",
+    "Microclimate"
+   ],
+   "x": "Climate is what you expect; weather is what you get.",
+   "g": "Climate"
+  },
+  {
+   "q": "What term describes the day-to-day state of the atmosphere, such as rain, wind and temperature?",
+   "a": "Weather",
+   "w": [
+    "Climate",
+    "Biome",
+    "Season"
+   ],
+   "x": "Weather can change within hours; climate changes over decades or longer.",
+   "g": "Weather"
+  },
+  {
+   "q": "What causes Earth's seasons?",
+   "a": "The tilt of Earth's axis",
+   "w": [
+    "Changing distance from the Sun",
+    "Ocean currents",
+    "Changes in the Sun's output"
+   ],
+   "x": "Earth is actually closest to the Sun in early January, during northern winter.",
+   "g": "Season"
+  },
+  {
+   "q": "By about how many degrees is Earth's axis tilted?",
+   "a": "23.4°",
+   "w": [
+    "10°",
+    "45°",
+    "66.5°"
+   ],
+   "x": "The tilt also sets the latitudes of the tropics and polar circles.",
+   "g": "Axial_tilt"
+  },
+  {
+   "q": "Why are places near the Equator generally hotter than places near the poles?",
+   "a": "The Sun's rays strike more directly",
+   "w": [
+    "They are closer to the Sun",
+    "They have more volcanoes",
+    "Their oceans are saltier"
+   ],
+   "x": "Near the poles, the same sunlight is spread over a larger area at a low angle.",
+   "g": "Latitude"
+  },
+  {
+   "q": "What is the region between the Tropic of Cancer and the Tropic of Capricorn called?",
+   "a": "The tropics",
+   "w": [
+    "The temperate zone",
+    "The polar zone",
+    "The subarctic"
+   ],
+   "x": "In the tropics the Sun is directly overhead at least once a year.",
+   "g": "Tropics"
+  },
+  {
+   "q": "Which climate zones lie between the tropics and the polar circles?",
+   "a": "Temperate zones",
+   "w": [
+    "Torrid zones",
+    "Frigid zones",
+    "Equatorial zones"
+   ],
+   "x": "They usually have four distinct seasons.",
+   "g": "Temperate_climate"
+  },
+  {
+   "q": "Roughly how much does air temperature fall for every 1,000 m of altitude gained?",
+   "a": "About 6.5 °C",
+   "w": [
+    "About 1 °C",
+    "About 15 °C",
+    "About 30 °C"
+   ],
+   "x": "This is why high mountains near the Equator, such as Kilimanjaro, can have snow.",
+   "g": "Lapse_rate"
+  },
+  {
+   "q": "What is the seasonal wind shift that brings a summer rainy season to South Asia?",
+   "a": "Monsoon",
+   "w": [
+    "Typhoon",
+    "El Niño",
+    "Jet stream"
+   ],
+   "x": "In winter the winds reverse and the weather turns dry.",
+   "g": "Monsoon"
+  },
+  {
+   "q": "What is a hurricane called in the western Pacific Ocean?",
+   "a": "Typhoon",
+   "w": [
+    "Cyclone",
+    "Tornado",
+    "Monsoon"
+   ],
+   "x": "In the Indian Ocean and South Pacific it is called a cyclone.",
+   "g": "Tropical_cyclone"
+  },
+  {
+   "q": "What is the day with the most daylight in the Northern Hemisphere called?",
+   "a": "Summer solstice",
+   "w": [
+    "Vernal equinox",
+    "Autumnal equinox",
+    "Winter solstice"
+   ],
+   "x": "It falls around 21 June.",
+   "g": "Solstice"
+  },
+  {
+   "q": "On what days are day and night roughly equal in length everywhere on Earth?",
+   "a": "Equinoxes",
+   "w": [
+    "Solstices",
+    "Perihelion",
+    "Aphelion"
+   ],
+   "x": "They fall around 20 March and 22 September.",
+   "g": "Equinox"
+  },
+  {
+   "q": "Which warm Atlantic current helps keep northwestern Europe mild?",
+   "a": "Gulf Stream",
+   "w": [
+    "Labrador Current",
+    "Canary Current",
+    "Humboldt Current"
+   ],
+   "x": "Its extension toward Europe is called the North Atlantic Drift.",
+   "g": "Gulf_Stream"
+  },
+  {
+   "q": "Which cold ocean current flows north along the coasts of Chile and Peru?",
+   "a": "Humboldt Current",
+   "w": [
+    "Gulf Stream",
+    "Kuroshio Current",
+    "Agulhas Current"
+   ],
+   "x": "It helps make the Atacama Desert so dry and supports rich fisheries.",
+   "g": "Humboldt_Current"
+  },
+  {
+   "q": "What is the periodic warming of surface waters in the central and eastern tropical Pacific called?",
+   "a": "El Niño",
+   "w": [
+    "La Niña",
+    "Monsoon",
+    "Gulf Stream"
+   ],
+   "x": "It happens every few years and shifts weather patterns worldwide; La Niña is the cooling phase.",
+   "g": "El_Niño"
+  },
+  {
+   "q": "What effect of Earth's rotation deflects winds and currents to the right in the Northern Hemisphere?",
+   "a": "Coriolis effect",
+   "w": [
+    "Greenhouse effect",
+    "Doppler effect",
+    "Albedo effect"
+   ],
+   "x": "In the Southern Hemisphere it deflects them to the left.",
+   "g": "Coriolis_force"
+  },
+  {
+   "q": "What are the steady easterly winds that blow toward the Equator in the tropics called?",
+   "a": "Trade winds",
+   "w": [
+    "Westerlies",
+    "Polar easterlies",
+    "Jet streams"
+   ],
+   "x": "Sailing ships used them to cross the Atlantic.",
+   "g": "Trade_winds"
+  },
+  {
+   "q": "Which prevailing winds blow from west to east across the mid-latitudes?",
+   "a": "Westerlies",
+   "w": [
+    "Trade winds",
+    "Polar easterlies",
+    "Monsoons"
+   ],
+   "x": "They carry weather systems across North America and Europe.",
+   "g": "Westerlies"
+  },
+  {
+   "q": "What is the calm, rainy belt near the Equator where the trade winds meet, known to sailors as the doldrums?",
+   "a": "Intertropical Convergence Zone",
+   "w": [
+    "Horse latitudes",
+    "Jet stream",
+    "Polar front"
+   ],
+   "x": "It shifts north and south with the seasons.",
+   "g": "Intertropical_Convergence_Zone"
+  },
+  {
+   "q": "What is the dry area on the downwind side of a mountain range called?",
+   "a": "Rain shadow",
+   "w": [
+    "Windward slope",
+    "Oasis",
+    "Monsoon trough"
+   ],
+   "x": "Air drops its moisture rising over the mountains and descends dry on the far side.",
+   "g": "Rain_shadow"
+  },
+  {
+   "q": "Why do coastal places usually have milder temperatures than inland places at the same latitude?",
+   "a": "Water heats and cools more slowly than land",
+   "w": [
+    "Sea air contains more oxygen",
+    "Coasts receive more sunlight",
+    "Coasts are always at lower altitude"
+   ],
+   "x": "Inland 'continental' climates have hotter summers and colder winters.",
+   "g": "Continental_climate"
+  },
+  {
+   "q": "Which climatologist created the most widely used climate classification system?",
+   "a": "Wladimir Köppen",
+   "w": [
+    "Alexander von Humboldt",
+    "Carl Linnaeus",
+    "Alfred Wegener"
+   ],
+   "x": "Alfred Wegener, of continental drift fame, was Köppen's son-in-law.",
+   "g": "Wladimir_Köppen"
+  },
+  {
+   "q": "How many main climate groups are there in the Köppen system?",
+   "a": "5",
+   "w": [
+    "3",
+    "7",
+    "12"
+   ],
+   "x": "They are A tropical, B dry, C temperate, D continental and E polar.",
+   "g": "Köppen_climate_classification"
+  },
+  {
+   "q": "In the Köppen system, which letter marks tropical climates?",
+   "a": "A",
+   "w": [
+    "B",
+    "C",
+    "E"
+   ],
+   "x": "Tropical climates have every month averaging at least 18 °C.",
+   "g": "Köppen_climate_classification"
+  },
+  {
+   "q": "In the Köppen system, which letter marks dry (arid and semi-arid) climates?",
+   "a": "B",
+   "w": [
+    "A",
+    "D",
+    "E"
+   ],
+   "x": "BW is desert and BS is steppe.",
+   "g": "Köppen_climate_classification"
+  },
+  {
+   "q": "In the Köppen system, which letter marks polar climates?",
+   "a": "E",
+   "w": [
+    "A",
+    "C",
+    "D"
+   ],
+   "x": "ET is tundra and EF is ice cap.",
+   "g": "Köppen_climate_classification"
+  },
+  {
+   "q": "What climate type has hot, dry summers and mild, wet winters, as in California and southern Europe?",
+   "a": "Mediterranean climate",
+   "w": [
+    "Humid subtropical climate",
+    "Oceanic climate",
+    "Tropical savanna climate"
+   ],
+   "x": "It is ideal for olives, grapes and citrus.",
+   "g": "Mediterranean_climate"
+  },
+  {
+   "q": "Which climate type, with mild temperatures and rain spread through the year, covers most of the British Isles?",
+   "a": "Oceanic climate",
+   "w": [
+    "Mediterranean climate",
+    "Humid continental climate",
+    "Subarctic climate"
+   ],
+   "x": "It is also called a marine west coast climate.",
+   "g": "Oceanic_climate"
+  },
+  {
+   "q": "Which land biome has the greatest biodiversity?",
+   "a": "Tropical rainforest",
+   "w": [
+    "Temperate deciduous forest",
+    "Savanna",
+    "Taiga"
+   ],
+   "x": "Rainforests cover a small share of land but hold over half of all land species.",
+   "g": "Tropical_rainforest"
+  },
+  {
+   "q": "What is the largest tropical rainforest in the world?",
+   "a": "Amazon rainforest",
+   "w": [
+    "Congo rainforest",
+    "Daintree Rainforest",
+    "Borneo rainforest"
+   ],
+   "x": "Most of it lies in Brazil.",
+   "g": "Amazon_rainforest"
+  },
+  {
+   "q": "What is the band of coniferous forest across Canada, Scandinavia and Russia called?",
+   "a": "Taiga",
+   "w": [
+    "Tundra",
+    "Steppe",
+    "Savanna"
+   ],
+   "x": "Also called boreal forest, it is the largest land biome.",
+   "g": "Taiga"
+  },
+  {
+   "q": "Which cold, treeless biome has permanently frozen subsoil?",
+   "a": "Tundra",
+   "w": [
+    "Taiga",
+    "Steppe",
+    "Chaparral"
+   ],
+   "x": "Tundra is found in the far north and on high mountains.",
+   "g": "Tundra"
+  },
+  {
+   "q": "What is ground that stays frozen for at least two years in a row called?",
+   "a": "Permafrost",
+   "w": [
+    "Glacier",
+    "Tundra",
+    "Sea ice"
+   ],
+   "x": "Thawing permafrost releases greenhouse gases.",
+   "g": "Permafrost"
+  },
+  {
+   "q": "In which biome do most trees shed their leaves each autumn?",
+   "a": "Temperate deciduous forest",
+   "w": [
+    "Taiga",
+    "Tropical rainforest",
+    "Chaparral"
+   ],
+   "x": "Oak, maple and beech are typical trees.",
+   "g": "Temperate_deciduous_forest"
+  },
+  {
+   "q": "What is a tropical grassland with scattered trees, like the Serengeti, called?",
+   "a": "Savanna",
+   "w": [
+    "Steppe",
+    "Prairie",
+    "Tundra"
+   ],
+   "x": "Savannas have a long dry season and a wet season.",
+   "g": "Savanna"
+  },
+  {
+   "q": "What are the vast temperate grasslands of Ukraine, Kazakhstan and Mongolia called?",
+   "a": "Steppe",
+   "w": [
+    "Pampas",
+    "Prairie",
+    "Savanna"
+   ],
+   "x": "The Eurasian Steppe stretches from Hungary to China.",
+   "g": "Eurasian_Steppe"
+  },
+  {
+   "q": "What are the temperate grasslands of central North America called?",
+   "a": "Prairie",
+   "w": [
+    "Steppe",
+    "Pampas",
+    "Veld"
+   ],
+   "x": "Most of the original prairie is now farmland.",
+   "g": "Prairie"
+  },
+  {
+   "q": "What are the fertile temperate grasslands of Argentina and Uruguay called?",
+   "a": "Pampas",
+   "w": [
+    "Llanos",
+    "Steppe",
+    "Prairie"
+   ],
+   "x": "They are famous for cattle ranching and gauchos.",
+   "g": "Pampas"
+  },
+  {
+   "q": "A desert is usually defined as a region receiving less than about how much precipitation per year?",
+   "a": "250 mm (10 in)",
+   "w": [
+    "500 mm (20 in)",
+    "1,000 mm (40 in)",
+    "50 mm (2 in)"
+   ],
+   "x": "Deserts can be hot or cold.",
+   "g": "Desert"
+  },
+  {
+   "q": "What is the semi-arid belt along the southern edge of the Sahara called?",
+   "a": "Sahel",
+   "w": [
+    "Maghreb",
+    "Sudd",
+    "Horn of Africa"
+   ],
+   "x": "Sahel comes from the Arabic for 'shore' or 'edge'.",
+   "g": "Sahel"
+  },
+  {
+   "q": "What is the process by which fertile land turns into desert, often through drought and overgrazing?",
+   "a": "Desertification",
+   "w": [
+    "Deforestation",
+    "Erosion",
+    "Salinization"
+   ],
+   "x": "The Sahel is one of the regions most affected.",
+   "g": "Desertification"
+  },
+  {
+   "q": "What is the warming of Earth's surface caused by gases such as carbon dioxide trapping heat called?",
+   "a": "Greenhouse effect",
+   "w": [
+    "Ozone depletion",
+    "Albedo effect",
+    "Coriolis effect"
+   ],
+   "x": "Without any greenhouse effect Earth would be about 33 °C colder.",
+   "g": "Greenhouse_effect"
+  },
+  {
+   "q": "Which gas released by burning fossil fuels is the main human-caused driver of climate change?",
+   "a": "Carbon dioxide",
+   "w": [
+    "Oxygen",
+    "Nitrogen",
+    "Helium"
+   ],
+   "x": "Methane is the second most important.",
+   "g": "Carbon_dioxide"
+  },
+  {
+   "q": "In which lowest layer of the atmosphere does almost all weather happen?",
+   "a": "Troposphere",
+   "w": [
+    "Stratosphere",
+    "Mesosphere",
+    "Thermosphere"
+   ],
+   "x": "It extends about 8–15 km up, highest over the tropics.",
+   "g": "Troposphere"
+  },
+  {
+   "q": "In which layer of the atmosphere is the ozone layer found?",
+   "a": "Stratosphere",
+   "w": [
+    "Troposphere",
+    "Mesosphere",
+    "Thermosphere"
+   ],
+   "x": "The ozone layer absorbs most of the Sun's harmful ultraviolet light.",
+   "g": "Ozone_layer"
+  },
+  {
+   "q": "In the water cycle, what process turns water vapor into liquid droplets, forming clouds?",
+   "a": "Condensation",
+   "w": [
+    "Evaporation",
+    "Precipitation",
+    "Transpiration"
+   ],
+   "x": "Evaporation is the reverse: liquid water turning into vapor.",
+   "g": "Water_cycle"
+  },
+  {
+   "q": "Which instrument measures air pressure?",
+   "a": "Barometer",
+   "w": [
+    "Thermometer",
+    "Anemometer",
+    "Hygrometer"
+   ],
+   "x": "An anemometer measures wind speed and a hygrometer measures humidity.",
+   "g": "Barometer"
+  },
+  {
+   "q": "What term describes how much sunlight a surface reflects?",
+   "a": "Albedo",
+   "w": [
+    "Insolation",
+    "Humidity",
+    "Lapse rate"
+   ],
+   "x": "Fresh snow has a high albedo; dark ocean water has a low one.",
+   "g": "Albedo"
+  },
+  {
+   "q": "Which continent is the coldest, driest and windiest?",
+   "a": "Antarctica",
+   "w": [
+    "Asia",
+    "North America",
+    "Australia"
+   ],
+   "x": "It also has the highest average elevation of any continent.",
+   "g": "Antarctica"
+  },
+  {
+   "q": "Where was the lowest natural air temperature on Earth recorded, at −89.2 °C?",
+   "a": "Vostok Station, Antarctica",
+   "w": [
+    "Oymyakon, Russia",
+    "Verkhoyansk, Russia",
+    "Snag, Canada"
+   ],
+   "x": "The record was set on 21 July 1983.",
+   "g": "Vostok_Station"
+  }
+ ]
+}

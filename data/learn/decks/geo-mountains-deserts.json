@@ -1,0 +1,614 @@
+{
+ "id": "geo-mountains-deserts",
+ "n": "Mountains, Volcanoes and Deserts",
+ "area": "geography",
+ "g": "Mountain",
+ "lvl": "high school",
+ "cards": [
+  {
+   "q": "What is the highest mountain on Earth above sea level?",
+   "a": "Mount Everest",
+   "w": [
+    "K2",
+    "Kangchenjunga",
+    "Aconcagua"
+   ],
+   "x": "Its height was measured at 8,849 m in a 2020 survey.",
+   "g": "Mount_Everest"
+  },
+  {
+   "q": "Mount Everest lies on the border of which two countries?",
+   "a": "Nepal and China",
+   "w": [
+    "India and Nepal",
+    "Nepal and Bhutan",
+    "China and Pakistan"
+   ],
+   "x": "The Chinese side of the border is Tibet.",
+   "g": "Mount_Everest"
+  },
+  {
+   "q": "In which mountain range is Mount Everest?",
+   "a": "Himalayas",
+   "w": [
+    "Karakoram",
+    "Hindu Kush",
+    "Andes"
+   ],
+   "x": "The Himalayas hold most of the world's highest peaks.",
+   "g": "Himalayas"
+  },
+  {
+   "q": "What is the second-highest mountain on Earth?",
+   "a": "K2",
+   "w": [
+    "Kangchenjunga",
+    "Lhotse",
+    "Makalu"
+   ],
+   "x": "K2 (8,611 m) is in the Karakoram, on the Pakistan–China border.",
+   "g": "K2"
+  },
+  {
+   "q": "What is the longest continental mountain range in the world?",
+   "a": "Andes",
+   "w": [
+    "Rocky Mountains",
+    "Himalayas",
+    "Ural Mountains"
+   ],
+   "x": "The Andes run about 7,000 km along western South America.",
+   "g": "Andes"
+  },
+  {
+   "q": "What is the highest mountain in South America?",
+   "a": "Aconcagua",
+   "w": [
+    "Chimborazo",
+    "Ojos del Salado",
+    "Huascarán"
+   ],
+   "x": "Aconcagua (about 6,960 m) is in Argentina and is the highest peak outside Asia.",
+   "g": "Aconcagua"
+  },
+  {
+   "q": "What is the highest mountain in Africa?",
+   "a": "Mount Kilimanjaro",
+   "w": [
+    "Mount Kenya",
+    "Mount Stanley",
+    "Mount Elgon"
+   ],
+   "x": "Kilimanjaro (about 5,895 m) is a dormant volcano in Tanzania.",
+   "g": "Mount_Kilimanjaro"
+  },
+  {
+   "q": "What is the highest mountain in North America?",
+   "a": "Denali",
+   "w": [
+    "Mount Logan",
+    "Mount Whitney",
+    "Pico de Orizaba"
+   ],
+   "x": "Denali (about 6,190 m) is in Alaska; since 2025 the US federal government calls it Mount McKinley.",
+   "g": "Denali"
+  },
+  {
+   "q": "Which peak in the Caucasus Mountains is usually counted as the highest in Europe?",
+   "a": "Mount Elbrus",
+   "w": [
+    "Mont Blanc",
+    "Matterhorn",
+    "Mount Kazbek"
+   ],
+   "x": "Elbrus (5,642 m) is in Russia; if the Caucasus is excluded, Mont Blanc is Europe's highest.",
+   "g": "Mount_Elbrus"
+  },
+  {
+   "q": "What is the highest mountain in the Alps?",
+   "a": "Mont Blanc",
+   "w": [
+    "Matterhorn",
+    "Monte Rosa",
+    "Eiger"
+   ],
+   "x": "Mont Blanc (about 4,800 m) is on the France–Italy border.",
+   "g": "Mont_Blanc"
+  },
+  {
+   "q": "What is the highest mountain on mainland Australia?",
+   "a": "Mount Kosciuszko",
+   "w": [
+    "Mount Bogong",
+    "Mount Ossa",
+    "Mount Bartle Frere"
+   ],
+   "x": "It is only 2,228 m high; Australia is the flattest continent.",
+   "g": "Mount_Kosciuszko"
+  },
+  {
+   "q": "What is the highest mountain in Antarctica?",
+   "a": "Vinson Massif",
+   "w": [
+    "Mount Erebus",
+    "Mount Kirkpatrick",
+    "Mount Terror"
+   ],
+   "x": "Vinson Massif is about 4,890 m high.",
+   "g": "Vinson_Massif"
+  },
+  {
+   "q": "What is the highest peak in the contiguous United States?",
+   "a": "Mount Whitney",
+   "w": [
+    "Mount Rainier",
+    "Mount Elbert",
+    "Pikes Peak"
+   ],
+   "x": "Mount Whitney (4,421 m) is in California's Sierra Nevada.",
+   "g": "Mount_Whitney"
+  },
+  {
+   "q": "How many mountains on Earth rise more than 8,000 m above sea level?",
+   "a": "14",
+   "w": [
+    "8",
+    "21",
+    "30"
+   ],
+   "x": "All 14 'eight-thousanders' are in the Himalayas and Karakoram.",
+   "g": "Eight-thousander"
+  },
+  {
+   "q": "In what year did Edmund Hillary and Tenzing Norgay first reach the summit of Mount Everest?",
+   "a": "1953",
+   "w": [
+    "1921",
+    "1938",
+    "1965"
+   ],
+   "x": "They reached the top on 29 May 1953.",
+   "g": "1953_British_Mount_Everest_expedition"
+  },
+  {
+   "q": "The Himalayas formed as the Indian Plate collided with which plate?",
+   "a": "Eurasian Plate",
+   "w": [
+    "African Plate",
+    "Pacific Plate",
+    "Arabian Plate"
+   ],
+   "x": "The collision is still pushing the mountains higher by a few millimetres a year.",
+   "g": "Himalayas"
+  },
+  {
+   "q": "Which major mountain range runs from western Canada to New Mexico in the United States?",
+   "a": "Rocky Mountains",
+   "w": [
+    "Appalachian Mountains",
+    "Sierra Nevada",
+    "Cascade Range"
+   ],
+   "x": "The Continental Divide runs along the Rockies.",
+   "g": "Rocky_Mountains"
+  },
+  {
+   "q": "Which old, worn-down mountain range runs through the eastern United States?",
+   "a": "Appalachian Mountains",
+   "w": [
+    "Rocky Mountains",
+    "Cascade Range",
+    "Sierra Nevada"
+   ],
+   "x": "The Appalachians formed more than 250 million years ago.",
+   "g": "Appalachian_Mountains"
+  },
+  {
+   "q": "Which mountain range is traditionally the boundary between Europe and Asia?",
+   "a": "Ural Mountains",
+   "w": [
+    "Caucasus Mountains",
+    "Carpathian Mountains",
+    "Altai Mountains"
+   ],
+   "x": "The Urals run north–south through western Russia.",
+   "g": "Ural_Mountains"
+  },
+  {
+   "q": "Which mountain range stretches between the Black Sea and the Caspian Sea?",
+   "a": "Caucasus Mountains",
+   "w": [
+    "Ural Mountains",
+    "Zagros Mountains",
+    "Taurus Mountains"
+   ],
+   "x": "Georgia, Armenia, Azerbaijan and southern Russia lie in or near the Caucasus.",
+   "g": "Caucasus_Mountains"
+  },
+  {
+   "q": "Which mountain range forms the border between France and Spain?",
+   "a": "Pyrenees",
+   "w": [
+    "Alps",
+    "Apennines",
+    "Cantabrian Mountains"
+   ],
+   "x": "The microstate of Andorra sits high in the Pyrenees.",
+   "g": "Pyrenees"
+  },
+  {
+   "q": "Which mountain range runs down the length of Italy like a backbone?",
+   "a": "Apennines",
+   "w": [
+    "Alps",
+    "Pyrenees",
+    "Dinaric Alps"
+   ],
+   "x": "The Alps form Italy's northern border instead.",
+   "g": "Apennine_Mountains"
+  },
+  {
+   "q": "The Matterhorn, on the Swiss–Italian border, is in which mountain range?",
+   "a": "Alps",
+   "w": [
+    "Pyrenees",
+    "Apennines",
+    "Carpathians"
+   ],
+   "x": "Its pyramid shape makes it one of the most recognizable peaks in the world.",
+   "g": "Matterhorn"
+  },
+  {
+   "q": "Which mountain range curves through Slovakia, Poland, Ukraine and Romania?",
+   "a": "Carpathian Mountains",
+   "w": [
+    "Balkan Mountains",
+    "Dinaric Alps",
+    "Sudetes"
+   ],
+   "x": "The Carpathians are Europe's second-longest range after the Scandinavian Mountains.",
+   "g": "Carpathian_Mountains"
+  },
+  {
+   "q": "Which mountain range stretches across Morocco, Algeria and Tunisia?",
+   "a": "Atlas Mountains",
+   "w": [
+    "Drakensberg",
+    "Ethiopian Highlands",
+    "Ahaggar Mountains"
+   ],
+   "x": "The Atlas separate the Mediterranean coast from the Sahara.",
+   "g": "Atlas_Mountains"
+  },
+  {
+   "q": "What is the highest mountain in Greece, home of the gods in Greek myth?",
+   "a": "Mount Olympus",
+   "w": [
+    "Mount Parnassus",
+    "Mount Athos",
+    "Mount Ida"
+   ],
+   "x": "It rises to about 2,900 m.",
+   "g": "Mount_Olympus"
+  },
+  {
+   "q": "What is the horseshoe-shaped belt of volcanoes and earthquakes around the Pacific Ocean called?",
+   "a": "Ring of Fire",
+   "w": [
+    "Mid-Atlantic Ridge",
+    "Great Rift Valley",
+    "Alpide belt"
+   ],
+   "x": "About three-quarters of the world's active volcanoes lie along it.",
+   "g": "Ring_of_Fire"
+  },
+  {
+   "q": "Which island country sits on the Mid-Atlantic Ridge, where two tectonic plates are pulling apart?",
+   "a": "Iceland",
+   "w": [
+    "Ireland",
+    "Portugal",
+    "Norway"
+   ],
+   "x": "This is why Iceland has many volcanoes, geysers and hot springs.",
+   "g": "Iceland"
+  },
+  {
+   "q": "What is the long system of faults running through East Africa, from Ethiopia toward Mozambique, called?",
+   "a": "Great Rift Valley",
+   "w": [
+    "Ring of Fire",
+    "Sahel",
+    "Olduvai Gorge"
+   ],
+   "x": "East Africa is slowly splitting apart along it.",
+   "g": "Great_Rift_Valley"
+  },
+  {
+   "q": "Which volcano buried the Roman city of Pompeii in AD 79?",
+   "a": "Mount Vesuvius",
+   "w": [
+    "Mount Etna",
+    "Stromboli",
+    "Vulcano"
+   ],
+   "x": "Vesuvius, near Naples, is still active.",
+   "g": "Mount_Vesuvius"
+  },
+  {
+   "q": "Which active volcano dominates eastern Sicily?",
+   "a": "Mount Etna",
+   "w": [
+    "Mount Vesuvius",
+    "Stromboli",
+    "Hekla"
+   ],
+   "x": "Etna is the highest and most active volcano in Europe.",
+   "g": "Mount_Etna"
+  },
+  {
+   "q": "What is the highest mountain in Japan, a near-perfect volcanic cone?",
+   "a": "Mount Fuji",
+   "w": [
+    "Mount Aso",
+    "Mount Ontake",
+    "Sakurajima"
+   ],
+   "x": "Fuji (3,776 m) last erupted in 1707.",
+   "g": "Mount_Fuji"
+  },
+  {
+   "q": "Which Hawaiian volcano is the largest active volcano on Earth?",
+   "a": "Mauna Loa",
+   "w": [
+    "Kīlauea",
+    "Mauna Kea",
+    "Haleakalā"
+   ],
+   "x": "It makes up about half of the Island of Hawaii.",
+   "g": "Mauna_Loa"
+  },
+  {
+   "q": "Which Hawaiian mountain is the tallest on Earth measured from its base on the ocean floor?",
+   "a": "Mauna Kea",
+   "w": [
+    "Mauna Loa",
+    "Mount Everest",
+    "Mount Kilimanjaro"
+   ],
+   "x": "From base to summit it is over 10,000 m, though only about 4,200 m is above sea level.",
+   "g": "Mauna_Kea"
+  },
+  {
+   "q": "Which Indonesian volcano's 1883 eruption was heard thousands of kilometres away?",
+   "a": "Krakatoa",
+   "w": [
+    "Tambora",
+    "Merapi",
+    "Pinatubo"
+   ],
+   "x": "The explosion and tsunamis killed more than 36,000 people.",
+   "g": "Krakatoa"
+  },
+  {
+   "q": "Which volcano in Washington State erupted violently in 1980?",
+   "a": "Mount St. Helens",
+   "w": [
+    "Mount Rainier",
+    "Mount Hood",
+    "Lassen Peak"
+   ],
+   "x": "The eruption blew away the top of the mountain.",
+   "g": "Mount_St._Helens"
+  },
+  {
+   "q": "What type of volcano, like Mount Fuji, is a steep cone built of layers of lava and ash?",
+   "a": "Stratovolcano",
+   "w": [
+    "Shield volcano",
+    "Cinder cone",
+    "Caldera"
+   ],
+   "x": "Stratovolcanoes are also called composite volcanoes and often erupt explosively.",
+   "g": "Stratovolcano"
+  },
+  {
+   "q": "What type of broad, gently sloping volcano, like those of Hawaii, is built from runny lava?",
+   "a": "Shield volcano",
+   "w": [
+    "Stratovolcano",
+    "Cinder cone",
+    "Lava dome"
+   ],
+   "x": "It is named for its resemblance to a warrior's shield lying on the ground.",
+   "g": "Shield_volcano"
+  },
+  {
+   "q": "What is molten rock called once it reaches Earth's surface?",
+   "a": "Lava",
+   "w": [
+    "Magma",
+    "Obsidian",
+    "Ash"
+   ],
+   "x": "Underground, molten rock is called magma.",
+   "g": "Lava"
+  },
+  {
+   "q": "What is the largest hot desert in the world?",
+   "a": "Sahara",
+   "w": [
+    "Arabian Desert",
+    "Gobi Desert",
+    "Kalahari Desert"
+   ],
+   "x": "The Sahara covers about 9 million km² of North Africa.",
+   "g": "Sahara"
+  },
+  {
+   "q": "What is the largest desert in the world, counting cold deserts?",
+   "a": "Antarctic Desert",
+   "w": [
+    "Sahara",
+    "Arctic Desert",
+    "Arabian Desert"
+   ],
+   "x": "A desert is defined by low precipitation, not heat; Antarctica gets very little.",
+   "g": "Antarctica"
+  },
+  {
+   "q": "What is the driest non-polar desert in the world?",
+   "a": "Atacama Desert",
+   "w": [
+    "Namib Desert",
+    "Sahara",
+    "Sonoran Desert"
+   ],
+   "x": "Some weather stations in Chile's Atacama have never recorded rain.",
+   "g": "Atacama_Desert"
+  },
+  {
+   "q": "Which desert covers much of southern Mongolia and northern China?",
+   "a": "Gobi Desert",
+   "w": [
+    "Taklamakan Desert",
+    "Kalahari Desert",
+    "Karakum Desert"
+   ],
+   "x": "The Gobi is a cold desert, with frost and sometimes snow in winter.",
+   "g": "Gobi_Desert"
+  },
+  {
+   "q": "Which desert covers much of Botswana?",
+   "a": "Kalahari Desert",
+   "w": [
+    "Namib Desert",
+    "Sahara",
+    "Karoo"
+   ],
+   "x": "Much of the Kalahari is semi-arid sandy savanna.",
+   "g": "Kalahari_Desert"
+  },
+  {
+   "q": "Which coastal desert in southwestern Africa is considered the oldest desert in the world?",
+   "a": "Namib Desert",
+   "w": [
+    "Kalahari Desert",
+    "Atacama Desert",
+    "Karoo"
+   ],
+   "x": "It has been arid for at least 55 million years.",
+   "g": "Namib"
+  },
+  {
+   "q": "By what name is the Rub' al Khali, the largest continuous sand desert, also known?",
+   "a": "Empty Quarter",
+   "w": [
+    "Fertile Crescent",
+    "Sahel",
+    "Negev"
+   ],
+   "x": "It covers much of the southern Arabian Peninsula.",
+   "g": "Rub'_al_Khali"
+  },
+  {
+   "q": "What is Australia's largest desert?",
+   "a": "Great Victoria Desert",
+   "w": [
+    "Great Sandy Desert",
+    "Simpson Desert",
+    "Gibson Desert"
+   ],
+   "x": "It stretches across Western Australia and South Australia.",
+   "g": "Great_Victoria_Desert"
+  },
+  {
+   "q": "Death Valley and Las Vegas are in which desert?",
+   "a": "Mojave Desert",
+   "w": [
+    "Sonoran Desert",
+    "Chihuahuan Desert",
+    "Great Basin Desert"
+   ],
+   "x": "The Mojave is the driest desert in North America.",
+   "g": "Mojave_Desert"
+  },
+  {
+   "q": "Which North American desert, home of the saguaro cactus, covers southern Arizona and northwestern Mexico?",
+   "a": "Sonoran Desert",
+   "w": [
+    "Mojave Desert",
+    "Chihuahuan Desert",
+    "Atacama Desert"
+   ],
+   "x": "The saguaro grows naturally almost only in the Sonoran Desert.",
+   "g": "Sonoran_Desert"
+  },
+  {
+   "q": "Which place in California holds the record for the highest reliably recorded air temperature on Earth?",
+   "a": "Death Valley",
+   "w": [
+    "Al Aziziyah",
+    "Dallol",
+    "Lut Desert"
+   ],
+   "x": "It reached 56.7 °C (134 °F) on 10 July 1913; Death Valley also has the lowest point in North America.",
+   "g": "Death_Valley"
+  },
+  {
+   "q": "Which high plateau in Asia is called the 'Roof of the World'?",
+   "a": "Tibetan Plateau",
+   "w": [
+    "Deccan Plateau",
+    "Iranian Plateau",
+    "Altiplano"
+   ],
+   "x": "Its average elevation is over 4,500 m; the Pamir Mountains share the nickname.",
+   "g": "Tibetan_Plateau"
+  },
+  {
+   "q": "Which plateau covers much of southern India?",
+   "a": "Deccan Plateau",
+   "w": [
+    "Tibetan Plateau",
+    "Iranian Plateau",
+    "Anatolian Plateau"
+   ],
+   "x": "It lies between the Western and Eastern Ghats.",
+   "g": "Deccan_Plateau"
+  },
+  {
+   "q": "What is the high plateau of the Andes in Bolivia and Peru called?",
+   "a": "Altiplano",
+   "w": [
+    "Pampas",
+    "Llanos",
+    "Gran Chaco"
+   ],
+   "x": "Lake Titicaca lies on the Altiplano.",
+   "g": "Altiplano"
+  },
+  {
+   "q": "What is the vast flat region east of the Rocky Mountains in the US and Canada called?",
+   "a": "Great Plains",
+   "w": [
+    "Great Basin",
+    "Colorado Plateau",
+    "Canadian Shield"
+   ],
+   "x": "Once a sea of grass, it is now a major farming region.",
+   "g": "Great_Plains"
+  },
+  {
+   "q": "Which large lowland stretches across Europe from France to Russia?",
+   "a": "North European Plain",
+   "w": [
+    "Great Plains",
+    "Pannonian Basin",
+    "Po Valley"
+   ],
+   "x": "It includes much of northern Germany and Poland.",
+   "g": "North_European_Plain"
+  }
+ ]
+}

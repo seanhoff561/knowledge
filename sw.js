@@ -1,7 +1,7 @@
 /* Offline support for the installed app: try the network first so updates show at once,
    and fall back to the last copy saved on this device when there is no connection. */
-const CACHE = 'knowledge-v2';
-const SHELL = ['./', './index.html', './sections.css', './explore.js', './current.js', './graph.js', './store.js', './config.js', './people.js', './personal.js', './news.js', './markets.js', './lookup.js',
+const CACHE = 'knowledge-v3';
+const SHELL = ['./', './index.html', './sections.css', './explore.js', './current.js', './graph.js', './store.js', './config.js', './people.js', './personal.js', './learn.js', './data/learn/index.json', './news.js', './markets.js', './lookup.js',
   './data/countries.json', './data/geo/countries.json', './data/lenses.json', './data/tex/earth-2k.jpg', './data/live/markets.json', './data/agent.json', './data/recs.json',
   './data/beliefs.json', './data/time.json', './data/people.json', './data/news/index.json', './manifest.webmanifest', './icons/icon-192.png'];
 self.addEventListener('install', e => {

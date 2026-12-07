@@ -1,0 +1,394 @@
+{
+ "id": "geo-maps-skills",
+ "n": "Maps and Map Skills",
+ "area": "geography",
+ "g": "Cartography",
+ "lvl": "basic",
+ "cards": [
+  {
+   "q": "What do lines of latitude measure?",
+   "a": "Distance north or south of the Equator",
+   "w": [
+    "Distance east or west of the Prime Meridian",
+    "Height above sea level",
+    "Time difference from Greenwich"
+   ],
+   "x": "Latitude runs from 0° at the Equator to 90° at the poles.",
+   "g": "Latitude"
+  },
+  {
+   "q": "What do lines of longitude measure?",
+   "a": "Distance east or west of the Prime Meridian",
+   "w": [
+    "Distance north or south of the Equator",
+    "Height above sea level",
+    "Distance from the nearest coast"
+   ],
+   "x": "Longitude runs from 0° to 180° east or west.",
+   "g": "Longitude"
+  },
+  {
+   "q": "What are lines of latitude also called?",
+   "a": "Parallels",
+   "w": [
+    "Meridians",
+    "Contours",
+    "Isobars"
+   ],
+   "x": "They run east–west and never meet.",
+   "g": "Circle_of_latitude"
+  },
+  {
+   "q": "What are lines of longitude also called?",
+   "a": "Meridians",
+   "w": [
+    "Parallels",
+    "Contours",
+    "Isotherms"
+   ],
+   "x": "They run from pole to pole and meet at both poles.",
+   "g": "Meridian_(geography)"
+  },
+  {
+   "q": "The Prime Meridian, 0° longitude, passes through which place?",
+   "a": "Greenwich",
+   "w": [
+    "Paris",
+    "Rome",
+    "Washington, D.C."
+   ],
+   "x": "Greenwich, in London, was chosen at an international conference in 1884.",
+   "g": "Prime_meridian_(Greenwich)"
+  },
+  {
+   "q": "Together with the 180th meridian, which line divides Earth into the Eastern and Western Hemispheres?",
+   "a": "Prime Meridian",
+   "w": [
+    "Equator",
+    "Tropic of Cancer",
+    "Arctic Circle"
+   ],
+   "x": "The Equator divides north from south instead.",
+   "g": "Prime_meridian"
+  },
+  {
+   "q": "What is the latitude of the North Pole?",
+   "a": "90° N",
+   "w": [
+    "180° N",
+    "66.5° N",
+    "0°"
+   ],
+   "x": "Latitude cannot be higher than 90°.",
+   "g": "North_Pole"
+  },
+  {
+   "q": "Which meridian does the International Date Line roughly follow?",
+   "a": "180°",
+   "w": [
+    "0°",
+    "90° W",
+    "90° E"
+   ],
+   "x": "It zigzags to avoid splitting countries and island groups.",
+   "g": "International_Date_Line"
+  },
+  {
+   "q": "When you cross the International Date Line traveling west, what happens to the calendar date?",
+   "a": "It moves forward one day",
+   "w": [
+    "It moves back one day",
+    "It stays the same",
+    "It moves forward one hour"
+   ],
+   "x": "Travelling east across the line, the date goes back one day.",
+   "g": "International_Date_Line"
+  },
+  {
+   "q": "In a coordinate pair such as 40° N, 74° W, which value is given first?",
+   "a": "Latitude",
+   "w": [
+    "Longitude",
+    "Altitude",
+    "Time zone"
+   ],
+   "x": "These coordinates are close to New York City.",
+   "g": "Geographic_coordinate_system"
+  },
+  {
+   "q": "About how far apart are two lines of latitude one degree apart?",
+   "a": "About 111 km",
+   "w": [
+    "About 11 km",
+    "About 1,000 km",
+    "About 60 km"
+   ],
+   "x": "That is about 69 miles; one minute of latitude is about one nautical mile.",
+   "g": "Latitude"
+  },
+  {
+   "q": "How many minutes are there in one degree of latitude or longitude?",
+   "a": "60",
+   "w": [
+    "100",
+    "360",
+    "24"
+   ],
+   "x": "Each minute is further divided into 60 seconds.",
+   "g": "Minute_and_second_of_arc"
+  },
+  {
+   "q": "What part of a map explains the meaning of its symbols?",
+   "a": "Legend",
+   "w": [
+    "Scale bar",
+    "Compass rose",
+    "Inset map"
+   ],
+   "x": "The legend is also called the key.",
+   "g": "Map_legend"
+  },
+  {
+   "q": "On a map with a scale of 1:100,000, what distance on the ground does 1 cm on the map represent?",
+   "a": "1 km",
+   "w": [
+    "100 m",
+    "10 km",
+    "100 km"
+   ],
+   "x": "100,000 cm equals 1,000 m, or 1 km.",
+   "g": "Scale_(map)"
+  },
+  {
+   "q": "What does a large-scale map show?",
+   "a": "A small area in great detail",
+   "w": [
+    "A large area with little detail",
+    "The whole world",
+    "Only elevation"
+   ],
+   "x": "A street map is large-scale; a world map is small-scale.",
+   "g": "Scale_(map)"
+  },
+  {
+   "q": "Which direction is exactly opposite northeast?",
+   "a": "Southwest",
+   "w": [
+    "Southeast",
+    "Northwest",
+    "South"
+   ],
+   "x": "The four cardinal directions are north, east, south and west.",
+   "g": "Cardinal_direction"
+  },
+  {
+   "q": "What compass bearing, in degrees, is due east?",
+   "a": "90°",
+   "w": [
+    "45°",
+    "180°",
+    "270°"
+   ],
+   "x": "Bearings are measured clockwise from north: south is 180° and west is 270°.",
+   "g": "Bearing_(angle)"
+  },
+  {
+   "q": "Which compass direction lies at a bearing of 225°?",
+   "a": "Southwest",
+   "w": [
+    "Southeast",
+    "Northwest",
+    "Northeast"
+   ],
+   "x": "It is halfway between south (180°) and west (270°).",
+   "g": "Points_of_the_compass"
+  },
+  {
+   "q": "Where does a magnetic compass needle point?",
+   "a": "Toward magnetic north",
+   "w": [
+    "Toward true north",
+    "Toward the North Star",
+    "Toward the Equator"
+   ],
+   "x": "Magnetic north is not the geographic North Pole; the angle between them is called declination.",
+   "g": "North_magnetic_pole"
+  },
+  {
+   "q": "Which star stays almost directly above the North Pole, helping navigators find north?",
+   "a": "Polaris",
+   "w": [
+    "Sirius",
+    "Vega",
+    "Betelgeuse"
+   ],
+   "x": "Polaris is also called the North Star.",
+   "g": "Polaris"
+  },
+  {
+   "q": "Why does every flat world map distort something?",
+   "a": "A sphere's surface can't be flattened without stretching",
+   "w": [
+    "Earth's magnetic field bends survey lines",
+    "Satellites can't photograph the poles",
+    "Countries keep changing their borders"
+   ],
+   "x": "Every projection distorts area, shape, distance or direction in some way.",
+   "g": "Map_projection"
+  },
+  {
+   "q": "Which map projection, popular for navigation, makes Greenland look about as big as Africa?",
+   "a": "Mercator projection",
+   "w": [
+    "Robinson projection",
+    "Gall–Peters projection",
+    "Winkel tripel projection"
+   ],
+   "x": "Mercator keeps angles correct but greatly enlarges areas near the poles.",
+   "g": "Mercator_projection"
+  },
+  {
+   "q": "Roughly how many times larger is Africa than Greenland in real area?",
+   "a": "14",
+   "w": [
+    "2",
+    "1",
+    "50"
+   ],
+   "x": "On a Mercator map they look roughly the same size.",
+   "g": "Africa"
+  },
+  {
+   "q": "Which projection shows countries' areas correctly but stretches their shapes?",
+   "a": "Gall–Peters projection",
+   "w": [
+    "Mercator projection",
+    "Robinson projection",
+    "Azimuthal equidistant projection"
+   ],
+   "x": "It is an equal-area projection.",
+   "g": "Gall–Peters_projection"
+  },
+  {
+   "q": "Which projection has National Geographic used for its world maps since 1998?",
+   "a": "Winkel tripel projection",
+   "w": [
+    "Robinson projection",
+    "Mercator projection",
+    "Gall–Peters projection"
+   ],
+   "x": "It balances distortion of area, direction and distance.",
+   "g": "Winkel_tripel_projection"
+  },
+  {
+   "q": "What is the shortest route between two points on a globe called?",
+   "a": "Great circle route",
+   "w": [
+    "Rhumb line",
+    "Meridian",
+    "Isoline"
+   ],
+   "x": "This is why flights from North America to Asia pass near the Arctic.",
+   "g": "Great-circle_distance"
+  },
+  {
+   "q": "On a topographic map, what do contour lines connect?",
+   "a": "Points of equal elevation",
+   "w": [
+    "Points of equal temperature",
+    "Points of equal rainfall",
+    "Points of equal air pressure"
+   ],
+   "x": "Lines of equal temperature are isotherms; equal pressure, isobars.",
+   "g": "Contour_line"
+  },
+  {
+   "q": "What do contour lines drawn very close together indicate?",
+   "a": "A steep slope",
+   "w": [
+    "Flat land",
+    "A gentle slope",
+    "A river"
+   ],
+   "x": "Widely spaced contours show gentle slopes.",
+   "g": "Contour_line"
+  },
+  {
+   "q": "Which type of map shows the shape and elevation of the land with contour lines?",
+   "a": "Topographic map",
+   "w": [
+    "Political map",
+    "Road map",
+    "Choropleth map"
+   ],
+   "x": "Topographic maps also show rivers, forests and buildings.",
+   "g": "Topographic_map"
+  },
+  {
+   "q": "Which type of map mainly shows countries, borders and cities?",
+   "a": "Political map",
+   "w": [
+    "Physical map",
+    "Topographic map",
+    "Climate map"
+   ],
+   "x": "A physical map shows landforms such as mountains and rivers.",
+   "g": "Political_map"
+  },
+  {
+   "q": "What type of map shades areas in different colors to show data, such as population density by country?",
+   "a": "Choropleth map",
+   "w": [
+    "Topographic map",
+    "Contour map",
+    "Dot map"
+   ],
+   "x": "The darker the shade, usually the higher the value.",
+   "g": "Choropleth_map"
+  },
+  {
+   "q": "On a weather map, what are lines joining places of equal air pressure called?",
+   "a": "Isobars",
+   "w": [
+    "Isotherms",
+    "Contours",
+    "Isohyets"
+   ],
+   "x": "Closely spaced isobars mean strong winds.",
+   "g": "Contour_line"
+  },
+  {
+   "q": "At minimum, how many GPS satellites must a receiver hear to fix a position in three dimensions?",
+   "a": "4",
+   "w": [
+    "1",
+    "2",
+    "12"
+   ],
+   "x": "Three give position; a fourth corrects the receiver's clock.",
+   "g": "Global_Positioning_System"
+  },
+  {
+   "q": "Which country operates the GPS satellite navigation system?",
+   "a": "United States",
+   "w": [
+    "Russia",
+    "China",
+    "Japan"
+   ],
+   "x": "Russia runs GLONASS, China BeiDou and the EU Galileo.",
+   "g": "Global_Positioning_System"
+  },
+  {
+   "q": "What is the science and art of making maps called?",
+   "a": "Cartography",
+   "w": [
+    "Topography",
+    "Geology",
+    "Demography"
+   ],
+   "x": "Mapmakers are called cartographers.",
+   "g": "Cartography"
+  }
+ ]
+}

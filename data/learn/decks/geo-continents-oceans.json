@@ -1,0 +1,658 @@
+{
+ "id": "geo-continents-oceans",
+ "n": "Continents, Oceans and Seas",
+ "area": "geography",
+ "g": "Continent",
+ "lvl": "basic",
+ "cards": [
+  {
+   "q": "How many continents are there in the model most commonly taught in English-speaking schools?",
+   "a": "7",
+   "w": [
+    "5",
+    "6",
+    "8"
+   ],
+   "x": "Africa, Antarctica, Asia, Australia (Oceania), Europe, North America and South America.",
+   "g": "Continent"
+  },
+  {
+   "q": "What is the largest continent by area?",
+   "a": "Asia",
+   "w": [
+    "Africa",
+    "North America",
+    "Antarctica"
+   ],
+   "x": "Asia covers about 30% of Earth's land area.",
+   "g": "Asia"
+  },
+  {
+   "q": "What is the smallest continent by area?",
+   "a": "Australia",
+   "w": [
+    "Europe",
+    "Antarctica",
+    "South America"
+   ],
+   "x": "The continent is often grouped with nearby Pacific islands as Oceania.",
+   "g": "Australia_(continent)"
+  },
+  {
+   "q": "What is the largest ocean?",
+   "a": "Pacific Ocean",
+   "w": [
+    "Atlantic Ocean",
+    "Indian Ocean",
+    "Southern Ocean"
+   ],
+   "x": "The Pacific covers about a third of Earth's surface, more than all the land combined.",
+   "g": "Pacific_Ocean"
+  },
+  {
+   "q": "What is the second-largest ocean?",
+   "a": "Atlantic Ocean",
+   "w": [
+    "Indian Ocean",
+    "Pacific Ocean",
+    "Arctic Ocean"
+   ],
+   "x": "The Atlantic separates the Americas from Europe and Africa.",
+   "g": "Atlantic_Ocean"
+  },
+  {
+   "q": "What is the smallest and shallowest ocean?",
+   "a": "Arctic Ocean",
+   "w": [
+    "Southern Ocean",
+    "Indian Ocean",
+    "Atlantic Ocean"
+   ],
+   "x": "Much of it is covered by sea ice for most of the year.",
+   "g": "Arctic_Ocean"
+  },
+  {
+   "q": "About what percentage of Earth's surface is covered by water?",
+   "a": "71%",
+   "w": [
+    "50%",
+    "61%",
+    "85%"
+   ],
+   "x": "About 97% of that water is salty ocean water.",
+   "g": "Earth"
+  },
+  {
+   "q": "Which ocean lies between Africa and Australia?",
+   "a": "Indian Ocean",
+   "w": [
+    "Pacific Ocean",
+    "Atlantic Ocean",
+    "Southern Ocean"
+   ],
+   "x": "It is the third-largest ocean.",
+   "g": "Indian_Ocean"
+  },
+  {
+   "q": "Which ocean surrounds Antarctica?",
+   "a": "Southern Ocean",
+   "w": [
+    "Arctic Ocean",
+    "Indian Ocean",
+    "Pacific Ocean"
+   ],
+   "x": "Its northern limit is usually set at 60° S.",
+   "g": "Southern_Ocean"
+  },
+  {
+   "q": "Which continent has the most countries?",
+   "a": "Africa",
+   "w": [
+    "Asia",
+    "Europe",
+    "South America"
+   ],
+   "x": "Africa has 54 UN member states.",
+   "g": "Africa"
+  },
+  {
+   "q": "Which continent has the most people?",
+   "a": "Asia",
+   "w": [
+    "Africa",
+    "Europe",
+    "North America"
+   ],
+   "x": "About six in ten people live in Asia.",
+   "g": "Asia"
+  },
+  {
+   "q": "What is the world's largest island that is not a continent?",
+   "a": "Greenland",
+   "w": [
+    "New Guinea",
+    "Borneo",
+    "Madagascar"
+   ],
+   "x": "Greenland covers about 2.2 million km².",
+   "g": "Greenland"
+  },
+  {
+   "q": "What is the world's second-largest island?",
+   "a": "New Guinea",
+   "w": [
+    "Borneo",
+    "Madagascar",
+    "Baffin Island"
+   ],
+   "x": "It is shared by Indonesia and Papua New Guinea.",
+   "g": "New_Guinea"
+  },
+  {
+   "q": "Which island is divided among Indonesia, Malaysia and Brunei?",
+   "a": "Borneo",
+   "w": [
+    "New Guinea",
+    "Sumatra",
+    "Timor"
+   ],
+   "x": "Borneo is the third-largest island in the world.",
+   "g": "Borneo"
+  },
+  {
+   "q": "What is the world's fourth-largest island, off the southeast coast of Africa?",
+   "a": "Madagascar",
+   "w": [
+    "Sri Lanka",
+    "Mauritius",
+    "Sumatra"
+   ],
+   "x": "Most of its plants and animals are found nowhere else.",
+   "g": "Madagascar"
+  },
+  {
+   "q": "In which ocean trench is Challenger Deep, the deepest known point on Earth?",
+   "a": "Mariana Trench",
+   "w": [
+    "Puerto Rico Trench",
+    "Java Trench",
+    "Tonga Trench"
+   ],
+   "x": "Challenger Deep, in the western Pacific, is about 10,900 m deep.",
+   "g": "Mariana_Trench"
+  },
+  {
+   "q": "Which line divides Earth into the Northern and Southern Hemispheres?",
+   "a": "Equator",
+   "w": [
+    "Prime Meridian",
+    "Tropic of Cancer",
+    "International Date Line"
+   ],
+   "x": "The Equator is at 0° latitude.",
+   "g": "Equator"
+  },
+  {
+   "q": "Which line of latitude lies at about 23.4° north?",
+   "a": "Tropic of Cancer",
+   "w": [
+    "Tropic of Capricorn",
+    "Arctic Circle",
+    "Equator"
+   ],
+   "x": "It marks the northernmost point where the Sun can be directly overhead, around the June solstice.",
+   "g": "Tropic_of_Cancer"
+  },
+  {
+   "q": "Which line of latitude lies at about 23.4° south?",
+   "a": "Tropic of Capricorn",
+   "w": [
+    "Tropic of Cancer",
+    "Antarctic Circle",
+    "Equator"
+   ],
+   "x": "The Sun is directly overhead there around the December solstice.",
+   "g": "Tropic_of_Capricorn"
+  },
+  {
+   "q": "Which line of latitude, at about 66.5° N, marks where the midnight sun can be seen?",
+   "a": "Arctic Circle",
+   "w": [
+    "Antarctic Circle",
+    "Tropic of Cancer",
+    "Tropic of Capricorn"
+   ],
+   "x": "North of it, the Sun stays up for at least one full day around the June solstice.",
+   "g": "Arctic_Circle"
+  },
+  {
+   "q": "On which continent is the South Pole?",
+   "a": "Antarctica",
+   "w": [
+    "Australia",
+    "South America",
+    "Africa"
+   ],
+   "x": "The South Pole sits on an ice sheet about 2,700 m thick.",
+   "g": "South_Pole"
+  },
+  {
+   "q": "The North Pole lies in the middle of which ocean?",
+   "a": "Arctic Ocean",
+   "w": [
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Southern Ocean"
+   ],
+   "x": "There is no land at the North Pole, only drifting sea ice.",
+   "g": "North_Pole"
+  },
+  {
+   "q": "When it is summer in the Northern Hemisphere, what season is it in the Southern Hemisphere?",
+   "a": "Winter",
+   "w": [
+    "Summer",
+    "Spring",
+    "Autumn"
+   ],
+   "x": "Seasons are reversed because Earth's tilted axis points one hemisphere toward the Sun while the other points away.",
+   "g": "Season"
+  },
+  {
+   "q": "Which continent is crossed by both the Equator and the Prime Meridian?",
+   "a": "Africa",
+   "w": [
+    "South America",
+    "Europe",
+    "Asia"
+   ],
+   "x": "The two lines meet in the Gulf of Guinea, off West Africa.",
+   "g": "Africa"
+  },
+  {
+   "q": "Which South American country is named after the Equator?",
+   "a": "Ecuador",
+   "w": [
+    "Colombia",
+    "Peru",
+    "Venezuela"
+   ],
+   "x": "Ecuador is Spanish for 'equator'.",
+   "g": "Ecuador"
+  },
+  {
+   "q": "Which strait connects the Mediterranean Sea to the Atlantic Ocean?",
+   "a": "Strait of Gibraltar",
+   "w": [
+    "Bosporus",
+    "Strait of Hormuz",
+    "Strait of Malacca"
+   ],
+   "x": "At its narrowest it is about 14 km wide, separating Spain from Morocco.",
+   "g": "Strait_of_Gibraltar"
+  },
+  {
+   "q": "Which sea lies between Europe and Africa?",
+   "a": "Mediterranean Sea",
+   "w": [
+    "Red Sea",
+    "Black Sea",
+    "Arabian Sea"
+   ],
+   "x": "It is almost enclosed by land, linked to the Atlantic only at Gibraltar.",
+   "g": "Mediterranean_Sea"
+  },
+  {
+   "q": "Which strait separates Asia from North America?",
+   "a": "Bering Strait",
+   "w": [
+    "Davis Strait",
+    "Strait of Magellan",
+    "Strait of Gibraltar"
+   ],
+   "x": "It lies between Russia and Alaska and is about 82 km wide.",
+   "g": "Bering_Strait"
+  },
+  {
+   "q": "Which body of water separates Great Britain from France?",
+   "a": "English Channel",
+   "w": [
+    "North Sea",
+    "Irish Sea",
+    "Bay of Biscay"
+   ],
+   "x": "The Channel Tunnel runs beneath it.",
+   "g": "English_Channel"
+  },
+  {
+   "q": "Which large gulf is bordered by the United States, Mexico and Cuba?",
+   "a": "Gulf of Mexico",
+   "w": [
+    "Gulf of California",
+    "Gulf of Honduras",
+    "Gulf of Panama"
+   ],
+   "x": "In 2025 the US government began calling it the Gulf of America for federal use.",
+   "g": "Gulf_of_Mexico"
+  },
+  {
+   "q": "Which gulf lies between Iran and the Arabian Peninsula?",
+   "a": "Persian Gulf",
+   "w": [
+    "Gulf of Aden",
+    "Gulf of Oman",
+    "Gulf of Suez"
+   ],
+   "x": "It holds some of the world's largest oil reserves.",
+   "g": "Persian_Gulf"
+  },
+  {
+   "q": "Which strait links the Persian Gulf to the Gulf of Oman and is a key oil shipping route?",
+   "a": "Strait of Hormuz",
+   "w": [
+    "Bab-el-Mandeb",
+    "Strait of Malacca",
+    "Bosporus"
+   ],
+   "x": "About a fifth of the world's oil passes through it.",
+   "g": "Strait_of_Hormuz"
+  },
+  {
+   "q": "Which strait runs through Istanbul, linking the Black Sea to the Sea of Marmara?",
+   "a": "Bosporus",
+   "w": [
+    "Dardanelles",
+    "Strait of Gibraltar",
+    "Strait of Otranto"
+   ],
+   "x": "It is part of the boundary between Europe and Asia.",
+   "g": "Bosporus"
+  },
+  {
+   "q": "Which strait between the Malay Peninsula and Sumatra is one of the world's busiest shipping lanes?",
+   "a": "Strait of Malacca",
+   "w": [
+    "Sunda Strait",
+    "Strait of Hormuz",
+    "Taiwan Strait"
+   ],
+   "x": "It links the Indian Ocean to the South China Sea.",
+   "g": "Strait_of_Malacca"
+  },
+  {
+   "q": "Which sea separates the Arabian Peninsula from northeast Africa?",
+   "a": "Red Sea",
+   "w": [
+    "Arabian Sea",
+    "Mediterranean Sea",
+    "Dead Sea"
+   ],
+   "x": "It is joined to the Mediterranean by the Suez Canal.",
+   "g": "Red_Sea"
+  },
+  {
+   "q": "Which strait connects the Red Sea to the Gulf of Aden?",
+   "a": "Bab-el-Mandeb",
+   "w": [
+    "Strait of Hormuz",
+    "Strait of Tiran",
+    "Bosporus"
+   ],
+   "x": "It lies between Yemen and Djibouti.",
+   "g": "Bab-el-Mandeb"
+  },
+  {
+   "q": "Which stretch of water between South America and Antarctica is known for very rough seas?",
+   "a": "Drake Passage",
+   "w": [
+    "Strait of Magellan",
+    "Bering Strait",
+    "Denmark Strait"
+   ],
+   "x": "It lies south of Cape Horn.",
+   "g": "Drake_Passage"
+  },
+  {
+   "q": "Which strait separates mainland South America from Tierra del Fuego?",
+   "a": "Strait of Magellan",
+   "w": [
+    "Drake Passage",
+    "Bering Strait",
+    "Strait of Gibraltar"
+   ],
+   "x": "It is named after Ferdinand Magellan, who sailed through it in 1520.",
+   "g": "Strait_of_Magellan"
+  },
+  {
+   "q": "Which sea lies south of Cuba and north of Venezuela and Colombia?",
+   "a": "Caribbean Sea",
+   "w": [
+    "Sargasso Sea",
+    "Gulf of Mexico",
+    "Coral Sea"
+   ],
+   "x": "It is part of the Atlantic Ocean.",
+   "g": "Caribbean_Sea"
+  },
+  {
+   "q": "Which sea, part of the Atlantic, lies between Great Britain and Norway?",
+   "a": "North Sea",
+   "w": [
+    "Baltic Sea",
+    "Irish Sea",
+    "Barents Sea"
+   ],
+   "x": "It has major oil and gas fields.",
+   "g": "North_Sea"
+  },
+  {
+   "q": "Which sea is bordered by Sweden, Finland, Estonia, Latvia, Lithuania and Poland?",
+   "a": "Baltic Sea",
+   "w": [
+    "North Sea",
+    "Black Sea",
+    "Barents Sea"
+   ],
+   "x": "Its water is brackish, much less salty than the open ocean.",
+   "g": "Baltic_Sea"
+  },
+  {
+   "q": "Which sea is bordered by Turkey, Ukraine, Romania, Bulgaria, Georgia and Russia?",
+   "a": "Black Sea",
+   "w": [
+    "Caspian Sea",
+    "Aegean Sea",
+    "Adriatic Sea"
+   ],
+   "x": "It connects to the Mediterranean through the Bosporus and Dardanelles.",
+   "g": "Black_Sea"
+  },
+  {
+   "q": "Which sea is bordered by China, Vietnam, the Philippines and Malaysia?",
+   "a": "South China Sea",
+   "w": [
+    "East China Sea",
+    "Philippine Sea",
+    "Java Sea"
+   ],
+   "x": "It is part of the western Pacific Ocean.",
+   "g": "South_China_Sea"
+  },
+  {
+   "q": "The Bay of Bengal is part of which ocean?",
+   "a": "Indian Ocean",
+   "w": [
+    "Pacific Ocean",
+    "Atlantic Ocean",
+    "Arctic Ocean"
+   ],
+   "x": "It lies between India and Myanmar, with Bangladesh at its head.",
+   "g": "Bay_of_Bengal"
+  },
+  {
+   "q": "What is the world's largest peninsula?",
+   "a": "Arabian Peninsula",
+   "w": [
+    "Scandinavian Peninsula",
+    "Iberian Peninsula",
+    "Labrador Peninsula"
+   ],
+   "x": "It covers about 3.2 million km².",
+   "g": "Arabian_Peninsula"
+  },
+  {
+   "q": "What is a narrow strip of land connecting two larger landmasses called?",
+   "a": "Isthmus",
+   "w": [
+    "Strait",
+    "Peninsula",
+    "Archipelago"
+   ],
+   "x": "A strait is the water equivalent: a narrow channel joining two larger bodies of water.",
+   "g": "Isthmus"
+  },
+  {
+   "q": "What is a group or chain of islands called?",
+   "a": "Archipelago",
+   "w": [
+    "Isthmus",
+    "Atoll",
+    "Peninsula"
+   ],
+   "x": "Examples include Japan, the Philippines and Indonesia.",
+   "g": "Archipelago"
+  },
+  {
+   "q": "Which isthmus connects North America and South America?",
+   "a": "Isthmus of Panama",
+   "w": [
+    "Isthmus of Suez",
+    "Isthmus of Corinth",
+    "Isthmus of Tehuantepec"
+   ],
+   "x": "It formed about 3 million years ago, joining the two continents.",
+   "g": "Isthmus_of_Panama"
+  },
+  {
+   "q": "Which two continents are joined by the Isthmus of Suez?",
+   "a": "Africa and Asia",
+   "w": [
+    "Europe and Asia",
+    "Africa and Europe",
+    "North and South America"
+   ],
+   "x": "The Suez Canal was cut through it in 1869.",
+   "g": "Isthmus_of_Suez"
+  },
+  {
+   "q": "Which country is the world's largest archipelagic state, with more than 17,000 islands?",
+   "a": "Indonesia",
+   "w": [
+    "Philippines",
+    "Japan",
+    "Malaysia"
+   ],
+   "x": "Its largest islands include Sumatra, Java and parts of Borneo and New Guinea.",
+   "g": "Indonesia"
+  },
+  {
+   "q": "What is the largest island in Europe?",
+   "a": "Great Britain",
+   "w": [
+    "Iceland",
+    "Ireland",
+    "Sicily"
+   ],
+   "x": "It contains England, Scotland and Wales.",
+   "g": "Great_Britain"
+  },
+  {
+   "q": "What is the largest island in the Mediterranean Sea?",
+   "a": "Sicily",
+   "w": [
+    "Sardinia",
+    "Cyprus",
+    "Crete"
+   ],
+   "x": "Sicily is part of Italy and home to Mount Etna.",
+   "g": "Sicily"
+  },
+  {
+   "q": "Which large bay lies in northeastern Canada?",
+   "a": "Hudson Bay",
+   "w": [
+    "Baffin Bay",
+    "Bay of Fundy",
+    "Chesapeake Bay"
+   ],
+   "x": "It is one of the largest bays in the world.",
+   "g": "Hudson_Bay"
+  },
+  {
+   "q": "Which sea lies between Australia and New Zealand?",
+   "a": "Tasman Sea",
+   "w": [
+    "Coral Sea",
+    "Arafura Sea",
+    "Timor Sea"
+   ],
+   "x": "It is named after the Dutch explorer Abel Tasman.",
+   "g": "Tasman_Sea"
+  },
+  {
+   "q": "Which sea is the only one with no land coastline, bounded instead by ocean currents?",
+   "a": "Sargasso Sea",
+   "w": [
+    "Coral Sea",
+    "Tasman Sea",
+    "Weddell Sea"
+   ],
+   "x": "It lies in the North Atlantic and is known for floating sargassum seaweed.",
+   "g": "Sargasso_Sea"
+  },
+  {
+   "q": "Nominally, how many standard time zones are there around the world, one for each hour?",
+   "a": "24",
+   "w": [
+    "12",
+    "36",
+    "48"
+   ],
+   "x": "In practice there are more, because some places use half-hour or quarter-hour offsets.",
+   "g": "Time_zone"
+  },
+  {
+   "q": "How many degrees of longitude does one standard time zone nominally span?",
+   "a": "15°",
+   "w": [
+    "10°",
+    "24°",
+    "30°"
+   ],
+   "x": "Earth turns 360° in 24 hours, which is 15° per hour.",
+   "g": "Time_zone"
+  },
+  {
+   "q": "Which country has 11 time zones, the most of any country's continuous territory?",
+   "a": "Russia",
+   "w": [
+    "United States",
+    "China",
+    "Canada"
+   ],
+   "x": "Counting overseas territories, France has the most time zones overall.",
+   "g": "Time_in_Russia"
+  },
+  {
+   "q": "Which large country officially uses a single time zone even though it spans about five geographical ones?",
+   "a": "China",
+   "w": [
+    "Russia",
+    "Brazil",
+    "Australia"
+   ],
+   "x": "All of China uses Beijing Time, UTC+8.",
+   "g": "Time_in_China"
+  }
+ ]
+}

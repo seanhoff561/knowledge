@@ -11,9 +11,11 @@ Run it once a month in Claude Code inside this repository, with `{MONTH}` replac
 
 > You are updating the "knowledge" site in this repository for **{MONTH}**, the month that just ended. People use it to decide what to believe and do, so be accurate, calibrated and even-handed. Work efficiently: research in parallel, change only what the month's evidence changes, and build once at the end.
 >
-> **1. Read what the site claims.** Skim `data/skeleton.json` and `data/acting.json` (beliefs and actions with probabilities), the timeline `data/timeline-4.json`, the last two months in `data/news/`, and the dated guides: `data/recs.json` (what to get), `data/agent.json` (AI agents), the AI-model list in last month's file, and the guide lists in `personal.js` (`AUTO`, `SEC`, Money). Note every fact that has a date or could go stale: leaders, prices, products, model names, laws, rankings.
+> **1. Read what the site claims.** Skim `data/skeleton.json` and `data/acting.json` (beliefs and actions with probabilities), the timeline `data/timeline-4.json`, the last two months in `data/news/` (and every story there marked `recheck`), and the dated guides: `data/recs.json` (what to get), `data/agent.json` (AI agents), the AI-model list in last month's file, and the guide lists in `personal.js` (`AUTO`, `SEC`, Money). Note every fact that has a date or could go stale: leaders, prices, products, model names, laws, rankings.
 >
 > **2. Gather the month's news.** Use subagents in parallel, one per area (politics, war and security, economy and markets, science, technology and AI, health, climate and energy, space, society). Each searches widely across countries and political leanings, and prefers primary sources: official statements, court rulings, data releases, central bank decisions, filings, papers, and posts by the people involved (link the post itself). Include forecasting signals (Polymarket, Kalshi, Manifold, Metaculus) and polls. Date every source; say when a claim exists only on social media. Each subagent returns a short list of candidate stories with sources, plus **any fact in the site that its news makes outdated**.
+>
+> **Late-month stories.** Events from the last days of a month often have no solid proof until the next. So this month may include a story that happened late in the previous month but was only confirmed or reported in this one: give it its real date in `when` and judge it on what is known now. First check last month's file: skip it if it is already there, and only record a change to its `p` in `updates`. In the other direction, a story from the last days of this month with weak evidence goes in with an honest `p` and `"recheck": true`, and next month's run must look at it again and record what changed.
 >
 > **3. Choose 12 to 20 stories** by impact: how much each should change what a careful person believes or does, weighted by people affected, size and duration, and by its bearing on the site's beliefs and actions. Cover each area that had something important; do not pad quiet ones. Include widely believed rumours and contested claims, because judging them is the point.
 >
@@ -25,6 +27,7 @@ Run it once a month in Claude Code inside this repository, with `{MONTH}` replac
 > - Beliefs and actions: move `p` in `data/skeleton.json` or `data/acting.json`, and the prose if the reasoning changed. Add a belief only for a question that became important. Add timeline moments (with map pins) for events history will remember.
 > - Countries: re-run `python tools/build_countries.py` (leaders, government, figures from Wikidata) and `python tools/build_lenses.py` if a source published new yearly data; fix overrides in those scripts for leaders who changed this month.
 > - People: re-run `python tools/build_people.py` if someone on the list died, took or lost major office, or became newly prominent.
+> - Learn: run `python tools/build_learn.py` after the steps above, so the decks made from the site's data (leaders, people, timeline, beliefs) match. Fix any hand-written card in `data/learn/decks/` that this month made wrong (a record broken, a country renamed, a new leader).
 > - Guides: update `data/recs.json` (products and services that were released, discontinued or repriced), `data/agent.json` (agent apps: launches, prices, regions, features), and the Personal guide text in `personal.js`, keeping each entry's source and date. Bump that file's `?v=` in `index.html`.
 > - Markets and betting markets update themselves through `.github/workflows/live-data.yml`; check its last run succeeded and fix `tools/fetch_live.py` if a source changed.
 > Do not move a number or rewrite text without a reason from this month. Record every change in `updates` with the old value, the new value and why.
@@ -63,7 +66,9 @@ Run it once a month in Claude Code inside this repository, with `{MONTH}` replac
     "against": ["Best argument that it is false, overstated or unimportant"],
     "src": [["Label, with date", "https://..."]],
     "b": ["belief-or-action-id"],
-    "g": "Grokipedia_page_title"
+    "g": "Grokipedia_page_title",
+    "when": "2026-10-30 (optional: the real date, when the story happened in an earlier month)",
+    "recheck": false
   }],
   "charities": [{"cause": "Global health", "n": "Charity name", "why": "What a dollar does", "cost": "About $5,000 per life saved", "eval": "GiveWell", "url": "https://...donate"}],
   "ai": [{"use": "Coding", "pick": "Model", "why": "Why", "alt": "Runner-up"}],
@@ -76,3 +81,4 @@ Run it once a month in Claude Code inside this repository, with `{MONTH}` replac
 ## Changelog
 
 - 2026-12-07: Added parallel research by area, a site-wide refresh of stale facts (countries, people, guides, agents), and a self-update step that keeps the model choice and prompting current.
+- 2026-12-07: Late-month rule: stories confirmed only after their month ends go in the next month with their real date (`when`); weak late stories are marked `recheck` and revisited.
