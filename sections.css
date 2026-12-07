@@ -381,7 +381,7 @@ table.mt{display:table;width:100%;border-collapse:collapse;font-size:14px;font-v
 .xhandle span{pointer-events:auto;cursor:pointer}
 .xhandle span:hover{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
 /* Universe: "Find a time" sits top right, where "Find a place" sits in Current */
-.xwhen{position:absolute;right:16px;top:16px;width:320px;z-index:6;margin:0}
+.xwhen{position:absolute;right:16px;top:16px;width:min(320px,calc(50% - var(--xmw,157px) - 26px));z-index:6;margin:0}
 #xwq{width:100%;background:rgba(18,18,18,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23a3a3a3' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='M7 4v3.2l2 1.3'/%3E%3C/svg%3E") no-repeat 13px center;border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px 8px 34px;outline:none;font-size:14px;color:var(--ink)}
 #xwq:focus{border-color:#4a4a4a}
 .xwq{margin-top:6px;font-size:12px;color:var(--warm);background:#1a1a1a;border:1px solid var(--line2);border-radius:10px;padding:7px 10px}
@@ -757,7 +757,7 @@ details.info[open]>summary{margin-bottom:10px}
 .xview button{height:24px;border:0;background:none;border-radius:999px;padding:0 12px;font-size:12.5px;color:var(--mut)}
 .xview button:hover{color:var(--ink)}.xview button.on{background:#333;color:#fff;font-weight:500}
 .xvn{position:absolute;left:50%;top:96px;transform:translateX(-50%);font-size:12px;color:#d0d0d0;text-align:center;text-shadow:0 1px 3px #000,0 0 8px #000;pointer-events:none;white-space:nowrap;z-index:3}
-@media (min-width:1360px){.xctls .xzoom{position:absolute;left:calc(50% + 132px);top:-42px;height:35px}}
+@media (min-width:1480px){.xctls .xzoom{position:absolute;left:calc(50% + var(--xmw,130px) + 10px);top:-42px;height:35px}}
 #v-explore[data-xm="current"] .xctls,#v-explore[data-xm="current"] .xvn,#v-explore[data-xm="current"] .xright,#v-explore[data-xm="current"] #xgl,#v-explore[data-xm="graph"] .xctls,#v-explore[data-xm="graph"] .xvn,#v-explore[data-xm="graph"] .xright,#v-explore[data-xm="graph"] #xgl{display:none!important}
 /* Universe: people and pictures */
 .xppl[hidden]{display:none}
@@ -814,5 +814,5 @@ details.info[open]>summary{margin-bottom:10px}
 .spbig img{display:block;width:100%;max-height:380px;object-fit:contain;border-radius:10px;background:#0c0c0c}.spby{font-size:11.5px;color:var(--mut);margin:6px 0 8px}.spby a:hover{text-decoration:underline}
 .spth{display:flex;gap:6px;flex-wrap:wrap}.spth button{border:0;padding:0;background:none;cursor:pointer}.spth img{width:48px;height:48px;border-radius:8px;display:block;object-fit:cover}
 .spd h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:12px 0 2px;text-transform:none;letter-spacing:-.3px;color:var(--ink)}.spsci{color:var(--mut);margin:0 0 10px}.spmore p{font-size:14.5px;line-height:1.65}
-.xall{float:right;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:#dcb866}.xall:hover{text-decoration:underline}.lf.ph{padding:0 0 6px;overflow:hidden}.lf.ph img{width:100%;aspect-ratio:1.2;object-fit:cover;display:block}.lf.ph span{padding:0 4px}
+.xall{float:right;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:#dcb866}.xall:hover{text-decoration:underline}
 @media(max-width:760px){.spin{padding:58px 12px 40px}.spg{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 8px}#v-explore .xmode{left:calc(50% + 20px)}#v-explore .xmode a{padding:4px 9px;font-size:13px}#spg,.spnar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}#spg .chip,.spnar .chip,.spnar .note{flex:none;white-space:nowrap}}

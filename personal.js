@@ -456,7 +456,7 @@ window.Personal = (function () {
     out.push('# Agent brief' + (P.name ? ' for ' + P.name : ''), 'Made ' + today() + ' from the knowledge app. Replaces any earlier brief.', '');
     sec('How you work', [G.prompt]);
     sec('My instructions', [S('agentIns', '') || G.instructions_template]);
-    if (S('agentDaily', null)) out.push(dailyText(), '');
+    if (!/^## Daily brief/m.test(S('agentIns', ''))) out.push(dailyText(), '');   // the prompt points to this format, so it is always there
     sec('About me', [P.name && '- Name: ' + P.name, (P.city || P.country) && '- Lives in: ' + [P.city, P.country].filter(Boolean).join(', '), '- Time zone: ' + (P.tz || Intl.DateTimeFormat().resolvedOptions().timeZone), P.about && '- Goals and what matters: ' + P.about.replace(/\n+/g, ' ')]);
     if (K.ORD) {
       const R = S('recs', {done: {}}), doing = Object.keys(R.done || {}).filter(id => id.startsWith('a:') && K.B[id.slice(2)]).map(id => '- ' + K.B[id.slice(2)].t);

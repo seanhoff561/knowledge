@@ -243,8 +243,5 @@ window.Species = (function () {
       ${links([x.w && [gk(x.w.replace(/ /g, '_')), 'Grokipedia'], ['https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=' + String(r.oid).replace(/\D/g, ''), 'Paleobiology Database']])}${txt ? '<p class="note">Text from Wikipedia, CC BY-SA.</p>' : ''}`;
   }
 
-  /* a few for the panel in Universe */
-  let topP = null;
-  const top = () => topP || (topP = inat('taxa?rank=species&is_active=true&locale=en&order=desc&order_by=observations_count&per_page=20&taxon_id=' + ALL).then(j => j.results.map(living).filter(x => x.pic).slice(0, 6)).catch(() => { topP = null; return []; }));
-  return {show, top};
+  return {show};
 })();

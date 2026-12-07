@@ -281,7 +281,7 @@ function build() {
   <div class="kg" id="kg" hidden></div>
   <div class="cur" id="cur"></div>
   <div class="sp" id="sp" tabindex="-1"></div>
-  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#species" data-xm="species" role="tab">Species</a><a href="#topics" data-xm="graph" role="tab">Graph</a></div>
+  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a><a href="#species" data-xm="species" role="tab">Species</a></div>
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
   <div class="xright"><aside class="xside" id="xside"></aside><aside class="xppl" id="xppl" hidden></aside><aside class="xppl xlife" id="xlife" hidden></aside></div>
@@ -343,6 +343,7 @@ function resize() {
   const r = canvas.parentNode.getBoundingClientRect();
   DPR = Math.min(2, window.devicePixelRatio || 1);
   W = r.width; H = r.height;
+  canvas.parentNode.style.setProperty('--xmw', document.getElementById('xmode').offsetWidth / 2 + 'px');   // the zoom dots stand right beside the tabs
   // the free part of the screen, between the menu and the time bar (on phones also above the text): the globe is centred in it
   if (W > 860) { VH = H - 124; CY = 66 + (VH - 66) / 2; } else { const free = Math.max(150, H * 0.62 - 194); CY = 88 + free / 2; VH = Math.min(free / 0.82, W * 0.98); }
   canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
@@ -640,17 +641,13 @@ function renderLife() {
   const el = document.getElementById('xlife'); if (!el || !LIFE.length) return;
   const t = curTime(), T = t.T, ma = -T / 1e6;
   let list = [];
-  if (!t.pre && T < -12000 && T > -3.6e9) list = LIFE.filter(o => ma <= o.from && ma >= o.to);
+  const old = !t.pre && T > -3.6e9 && yearOf(T) < -10000;      // only up to the first farms: from then on the panel is about people
+  if (old) list = LIFE.filter(o => ma <= o.from && ma >= o.to);
   list.sort((a, b) => (a.from - a.to) - (b.from - b.to));
   // "See all": every known species of this time (species.js)
-  const now = !t.pre && T >= -12000 && T < 200, old = !t.pre && T < -12000 && T > -3.6e9, at = old ? +ma.toPrecision(3) : 0;
-  const key = now ? 'now' : list.map(o => o.k).join() + at;
+  const at = old ? +ma.toPrecision(3) : 0, key = list.map(o => o.k).join() + at;
   if (key === lifeKey) return; lifeKey = key;
   const el2 = document.getElementById('xlifei');
-  if (now) {
-    const put = L => { if (lifeKey !== 'now') return; el.innerHTML = `<h3>Alive at this time<a class="xall" href="#species">See all ›</a></h3>${L.length ? `<div class="xlr">${L.map(x => `<a class="lf ph" href="#species" title="Photo: ${K.esc(x.by)}"><img src="${K.esc(x.pic)}" alt="" loading="lazy"><span>${K.esc(x.n)}</span></a>`).join('')}</div>` : ''}`; el.hidden = false; const e2 = document.getElementById('xlifei'); if (e2) e2.innerHTML = el.innerHTML; };
-    put([]); Species.top().then(put); return;
-  }
   el.innerHTML = old ? `<h3>Alive at this time<a class="xall" href="#species/at/${at}">See all ›</a></h3><div class="xlr">${list.map(o => `<a class="lf" href="${K.gkUrl(o.g)}" target="_blank" rel="noopener" title="${K.esc(o.n)} · silhouette: ${K.esc(o.credit)}"><svg viewBox="${o.vb}" preserveAspectRatio="xMidYMid meet"><g transform="${o.tf}">${o.d.map(d => `<path d="${d}"/>`).join('')}</g></svg><span>${K.esc(o.n.replace(/,.*$/, ''))}</span><small>${o.size >= 1 ? +o.size.toFixed(1) + ' m' : Math.round(o.size * 100) + ' cm'} ${K.esc(o.what)}</small></a>`).join('')}</div>` : '';
   el.hidden = !old; if (el2) el2.innerHTML = el.innerHTML;
 }
