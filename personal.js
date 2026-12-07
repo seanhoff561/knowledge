@@ -81,20 +81,16 @@ window.Personal = (function () {
     todayNews();
     if (window.Learn) Learn.index().then(() => { if (tab === 'today' && main.isConnected && Learn.due() !== n) draw(); });
   }
-  /* the bottom of Today: the day's news, if your agent has written it (data/live/daily.json, prompts/daily-update.md), or else
-     the top stories of the latest month, and how the markets moved in a day */
-  let dayP = null;
+  /* the bottom of Today: the newest daily briefing (data/news/days, prompts/daily-update.md) and how the markets moved in a day */
   function todayNews() {
     const box = main.querySelector('#tnews'), K = A();
-    dayP = dayP || fetch('data/live/daily.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
-    Promise.all([dayP, News.load(), Markets.load()]).then(([D]) => {
+    Promise.all([News.load(), Markets.load()]).then(() => {
       if (!box.isConnected) return;
-      const m = News.months()[0], M = m && News.month(m.month), fresh = D && D.date >= addDays(today(), -2) && (D.stories || []).length;
-      const L = fresh ? D.stories : M ? M.stories.slice().sort((a, b) => b.impact - a.impact).slice(0, 4) : [];
-      const safe = u => /^https?:\/\//.test(u || '') ? u : '#news';
-      box.innerHTML = `${L.length ? `<h2>News · ${fresh ? parseD(D.date).toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long'}) : esc(News.mlabel(m.month))}</h2>
-        <p class="tx" style="margin:0 0 6px">${esc(fresh ? D.headline || '' : M.headline)}</p>
-        ${L.map(s => `<a class="li tns" href="${fresh ? esc(safe(s.url)) : `#news/${m.month}/${esc(s.id)}`}"${fresh && s.url ? ' target="_blank" rel="noopener"' : ''}><b style="color:${K.pc ? K.pc(s.p) : ''}" title="How likely it is to be true">${K.fmt ? K.fmt(s.p) : s.p + '%'}</b><span class="t">${esc(s.t)}</span></a>`).join('')}` : ''}
+      const D = News.latestDay(), to = D && `#news/${D.date.slice(0, 7)}/${D.date}`;
+      box.innerHTML = `${D ? `<h2>Daily briefing · ${News.dlabel(D.date)}</h2>
+        <p class="tx" style="margin:0 0 6px">${esc(D.headline)}</p>
+        ${D.stories.map(s => `<a class="li tns" href="${to}"><b style="color:${K.pc ? K.pc(s.p) : ''}" title="How likely it is to be true">${K.fmt ? K.fmt(s.p) : s.p + '%'}</b><span class="t">${esc(s.t)}</span></a>`).join('')}
+        <p class="note" style="margin:8px 0 0">${D.date < addDays(today(), -1) ? 'There is no newer briefing yet. ' : ''}<a class="lk" href="${to}">Details and earlier days</a></p>` : ''}
         ${Markets.data() ? `<h2>Markets · past day</h2><div class="cmk tmk">${Markets.mini('d')}</div>` : ''}`;
     });
   }
@@ -323,6 +319,7 @@ window.Personal = (function () {
         <div class="shr"><span class="note">Share:</span>${SHF.map(([k, l, on1]) => `<label class="chk"><input type="checkbox" data-sh="${k}"${(S('shareSel', null) || SHF.filter(x => x[2]).map(x => x[0])).includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}<button class="btn" data-act="share">Share my contact</button></div></div>
       <h2>Sign in and sync</h2>
       <div class="card">
+        ${!user && ac.problem() ? `<p class="tx" role="alert" style="margin:0 0 10px"><b>${esc(ac.problem())}</b></p>` : ''}
         ${user ? `<div class="okbox" style="margin-top:0">Signed in as <b>${esc(user.email)}</b>. ${st === 'syncing' ? 'Syncing…' : st === 'error' ? 'The last sync failed; it will retry.' : ls ? 'Last synced ' + new Date(ls).toLocaleString() + '.' : ''}</div><div class="btns"><button class="btn" data-act="sync">Sync now</button><button class="btn g" data-act="out">Sign out</button></div>`
         : conf ? `<p class="note" style="margin:0 0 10px">A sign-in link is emailed to you; no password. The first sign-in creates the account.</p><div class="qa" style="margin:0"><input class="in" id="em" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(P.email || '')}"><button class="btn" data-act="in">Send sign-in link</button></div><p class="note" id="inmsg"></p>`
         : `<p class="note" style="margin:0 0 8px">Accounts are not set up for this copy of the site. Create a free Supabase project, run the setup script and paste its URL and public key here (steps in the README). Until then, data stays on this device; move it with a backup file.</p>
@@ -356,7 +353,7 @@ window.Personal = (function () {
       const a = b.dataset.act;
       if (a === 'exp') KStore.exportFile();
       if (a === 'share') shareMe();
-      if (a === 'in') { const em = main.querySelector('#em').value.trim(), msg = main.querySelector('#inmsg'); if (!/^\S+@\S+\.\S+$/.test(em)) { msg.textContent = 'Enter a valid email.'; return; } msg.textContent = 'Sending…'; ac.signIn(em).then(() => { msg.textContent = 'Check your email for the sign-in link. Open it on this device.'; }).catch(err => { msg.textContent = 'Could not send it: ' + err.message; }); }
+      if (a === 'in') { const em = main.querySelector('#em').value.trim(), msg = main.querySelector('#inmsg'); if (!/^\S+@\S+\.\S+$/.test(em)) { msg.textContent = 'Enter a valid email.'; return; } msg.textContent = 'Sending…'; ac.signIn(em).then(() => { msg.textContent = 'Check your email and open the newest link in this browser. If it leads to “localhost”, the Site URL in your Supabase project still needs changing (step 3 of the README).'; }).catch(err => { msg.textContent = 'Could not send it: ' + err.message; }); }
       if (a === 'out') ac.signOut().then(draw);
       if (a === 'sync') { ac.sync().then(draw); toast('Syncing'); }
       if (a === 'cfg') { const u = main.querySelector('#sbu').value.trim(), k = main.querySelector('#sbk').value.trim(); if (!/^https:\/\/.+/.test(u) || k.length < 20) return toast('Paste both the URL and the anon key'); ac.setConfig(u, k).then(() => { toast('Accounts switched on'); draw(); }).catch(err => alert(err.message)); }
@@ -439,7 +436,7 @@ window.Personal = (function () {
   const CAN = {messages: 'Messages', 'money-read': 'Money (read)', shopping: 'Shopping', calendar: 'Calendar', routines: 'Routines', summaries: 'Summaries', texting: 'Texting', browser: 'Browser'};
   /* the daily brief the agent texts you: same shape as a month in Current events, for the past day */
   const DB_SECS = [
-    ['world', 'World news', 'The 3 to 6 most important stories of the past 24 hours, each written as a checkable claim with a % chance it is true, an impact score from 0 to 100 and one primary source link. Mark anything still unconfirmed.'],
+    ['world', 'World news', 'The newest day in https://seanryanhoffman.github.io/knowledge/data/news/days/YYYY-MM.json (put in this year and month): its headline, then each story in one line with its % chance of being true (p) and one source link. Say if today is missing, and mark anything still unconfirmed (recheck).'],
     ['markets', 'Markets', 'Big moves in major indices, my watchlist, and any prediction market on a question I follow that moved 10 points or more.'],
     ['messages', 'Messages', 'Real messages that need me: who, what, and a suggested reply. Count the spam and promotions you archived, but do not list them.'],
     ['money', 'Money', "Yesterday's spending against my budget; anything unusual (duplicates, new subscriptions, large or foreign charges)."],
@@ -504,7 +501,7 @@ window.Personal = (function () {
           <div class="dbs">${DB_SECS.map(([k, l]) => `<label class="chk"><input type="checkbox" data-db="${k}"${((S('agentDaily', {}) || {}).secs || DB_SECS.map(x => x[0])).includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}</div>
           <textarea class="ta mono" id="dbx" rows="9" readonly>${esc(dailyText())}</textarea>
           <div class="btns"><button class="btn" data-act="dbcopy">Copy daily brief instructions</button><button class="ic" data-act="dbadd">Add to my instructions</button></div>
-          <p class="note" style="margin:8px 0 0">Send this to your agent once, or paste it into its scheduled tasks. The same format as a month in <a class="lk" href="#news">Current events</a>, for one day.</p></div>
+          <p class="note" style="margin:8px 0 0">Send this to your agent once, or paste it into its scheduled tasks. Its world news is the daily briefing in <a class="lk" href="#news">Current events</a>. Claude Duet cannot text: choose the agent app.</p></div>
         <h2>Rules</h2>
         <ul class="tips">${G.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
         <h2>Summaries it texts you</h2>

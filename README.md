@@ -12,7 +12,7 @@ A free, minimal everything app: the world now, all of time, what is likely true,
 - **Personal**: Today (the lists you pin, what is due in Learn, news and markets), Lists, Tracking, Contacts (from or to your phone), Beliefs & actions, Next steps, and guides: Studying, Passwords & security, Money, What to get, Automations, AI models, Agent (set up an always-on AI assistant with a brief built from your data).
 - **Predictions**: 238 beliefs and 159 actions, each with a probability, evidence and logical links, plus the largest betting markets (Polymarket, Kalshi, Manifold). Each has Yours, Index, Line, Graph and Info.
 - **Data**: three parts in one section.
-  - **Current events**: each month's most important stories as checkable claims with a chance of being true, sources and related markets.
+  - **Current events**: a short briefing every day, and each month's most important stories as checkable claims with a chance of being true, sources and related markets.
   - **Markets**: indices, bonds, currencies, commodities, crypto, the largest companies and US sectors, with 1-day to 1-year changes.
   - **Public figures**: about 290 of the most influential people alive.
 
@@ -30,7 +30,7 @@ Sign-in is by email link (no password), through a free [Supabase](https://supaba
 
 1. Create a free account and a new project at supabase.com.
 2. In the project, open **SQL Editor → New query**, paste [`tools/supabase.sql`](tools/supabase.sql) and click **Run**. It makes one table where each person can read and write only their own row.
-3. In **Authentication → URL Configuration**, set the Site URL to `https://seanryanhoffman.github.io/knowledge/` and add it to the Redirect URLs.
+3. In **Authentication → URL Configuration**, change the Site URL from `http://localhost:3000` to `https://seanryanhoffman.github.io/knowledge/`, save, and add the same address under Redirect URLs. If a sign-in email leads to `localhost:3000`, this step is missing: do it, then ask for a new email, because links that were already sent keep the old address.
 4. In **Project Settings → API**, copy the Project URL and the `anon` `public` key into [`config.js`](config.js), then commit and push. (Or paste them into Personal → Account & app on one device only.)
 
 The anon key is meant to be public; row-level security keeps each person's data private to them. Data is stored unencrypted in your Supabase project, so do not keep card numbers, ID numbers or passwords in the app. When two devices change the same thing, the newer change wins.
@@ -38,6 +38,15 @@ The anon key is meant to be public; row-level security keeps each person's data 
 ### The app
 
 The site is an installable web app (it has a manifest and an offline service worker), so it installs free on every platform with no app store: **Android** (Chrome → ⋮ → Install app), **iPhone and iPad** (Safari → Share → Add to Home Screen), **Windows** (Edge or Chrome → install icon in the address bar) and **Mac** (Safari → File → Add to Dock, or Chrome's install icon).
+
+## Daily and monthly updates
+
+Two [Claude scheduled tasks](https://claude.ai/code/routines) with this repository attached keep the news current. They run in the cloud, so your computer can be off.
+
+- **Daily**, early in the morning: `Follow "The prompt" in prompts/daily-update.md exactly. Work on the main branch and push to main, not to a new branch.`
+- **Monthly**, on the 1st: `Follow "The prompt" in prompts/monthly-update.md for the month that just ended. When python build.py reports no problems, commit, run git pull --rebase and push to main, not to a new branch.`
+
+Remove every connector (mail, calendar and so on) from both tasks: this repository is public and they do not need them. A personal agent such as Claude Duet is separate. It reads this site and handles your own things; **Personal → Agent** makes the text to give it.
 
 ## Files
 
@@ -76,7 +85,7 @@ The site is an installable web app (it has a manifest and an offline service wor
 - `data/agent.json`, `data/recs.json` — the Agent and What to get guides, with their sources and dates
 - `learn.js` — the Learn section, the flashcards, and the due dates of quiz questions (saved as `quizDue`; a question is remembered by its text, so rewording one starts it afresh); `data/learn/decks/` one file per deck (`id`, `n`, `area`, `lvl`, `cards` of `q`, `a`, three wrong answers `w`, explanation `x`, Grokipedia page `g`); `data/learn/course.json` the order of the subjects, what builds on what and the summaries, written by `python tools/build_course.py` from `tools/course.txt`. `python tools/build_learn.py` checks the hand-written decks, generates the rest from the site's data, and builds the course
 - `manifest.webmanifest`, `sw.js`, `icons/` — the installable app
-- `prompts/monthly-update.md` — the exact monthly prompt; `prompts/daily-update.md` — the one for the daily news on Personal → Today (`data/live/daily.json`)
+- `prompts/monthly-update.md` — the exact monthly prompt; `prompts/daily-update.md` — the one for the daily briefings on Personal → Today and in each month of Current events (`data/news/days/`, one file per month, checked and listed by `python tools/check_days.py`)
 - `build.py` — merges the skeleton and prose into `data/beliefs.json`, and the timeline into `data/time.json`
 
 ## Changing a belief

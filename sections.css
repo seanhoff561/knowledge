@@ -784,3 +784,14 @@ details.info[open]>summary{margin-bottom:10px}
 }
 
 #xpop:has(.tpic) .ib,.ccard:has(>img) .ib,#ccard:has(>img) .ib{background:rgba(0,0,0,.6);color:#fff;border-radius:50%;z-index:1}
+/* daily briefings inside a month */
+.story.day>.sh{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left}
+.story.day .st{align-self:center}
+.story.day .im{align-self:center}
+.story.day .body{padding:0 16px 14px}
+.dst{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.dst>b{font-size:16px;font-variant-numeric:tabular-nums}
+.dst .t{font-size:15.5px;line-height:1.5;color:var(--ink)}
+.story.day .dst p{font-size:13.5px;line-height:1.6;color:var(--mut);margin:4px 0 6px}
+.story.day .dst .fx{color:var(--ink2)}
+@media(max-width:760px){.dst{grid-template-columns:52px minmax(0,1fr);gap:10px}.story.day .body{padding:0 12px 12px}}

@@ -12,6 +12,8 @@ Sources:
                        with each deep-time pin's ancient position from data/geo/pins.json
   data/news/YYYY-MM.json one month of Current events (see prompts/monthly-update.md);
                        checked here and listed in data/news/index.json
+  data/news/days/YYYY-MM.json the daily briefings of a month (see prompts/daily-update.md);
+                       checked and listed by tools/check_days.py, also run from here
 
 Run from anywhere:  python build.py
 
@@ -26,6 +28,8 @@ import re
 import sys
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+sys.path.insert(0, os.path.join(os.path.dirname(DATA), "tools"))
+import check_days
 
 
 def load(name):
@@ -190,6 +194,7 @@ def main():
             p["pp"] = {str(x): paleo[key].get(str(x)) for x in want if paleo[key].get(str(x))}
 
     news_index = check_news(problems, set(byid) | {st["id"] for st in stops})
+    day_index = check_days.check(problems)
 
     if problems:
         print(f"{len(problems)} problem(s); beliefs.json was NOT updated:")
@@ -214,6 +219,7 @@ def main():
     with open(os.path.join(DATA, "news", "index.json"), "w", encoding="utf-8") as f:
         json.dump(news_index, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Wrote data/news/index.json: {len(news_index)} month(s) of current events.")
+    check_days.write(day_index)
     if missing_paleo:
         print(f"Note: {missing_paleo} deep-time pin(s) have no plate positions yet; run python tools/paleo_pins.py, then build again.")
     print(f"Wrote data/time.json: {len(stops)} moments on the timeline.")

@@ -76,6 +76,18 @@
     const c = window.KNOWLEDGE_CONFIG || {}, mine = readJ('knowledge.cfg', {});
     return {url: (mine.url || c.supabaseUrl || '').trim(), key: (mine.key || c.supabaseKey || '').trim()};
   };
+  /* Back from the sign-in email: Supabase puts the sign-in (or an error) after the # of the address. Take it out at once,
+     before the app reads the address as a page, and open the Account page. */
+  let back = null, problem = '';
+  (function () {
+    const h = location.hash, i = h.search(/(access_token|error|error_code|error_description)=/);
+    if (i < 0) return;
+    const q = new URLSearchParams(h.slice(i));
+    if (q.get('access_token') && q.get('refresh_token')) back = {access_token: q.get('access_token'), refresh_token: q.get('refresh_token')};
+    else problem = /expired|invalid/i.test((q.get('error_code') || '') + (q.get('error_description') || '')) ? 'That sign-in link has expired or was already used. Send a new one.' : 'Sign-in did not work: ' + (q.get('error_description') || q.get('error') || 'unknown error') + '.';
+    history.replaceState(null, '', location.pathname + location.search + '#personal/account');
+    if (back && !cfg().url) { back = null; problem = 'The sign-in link worked, but this browser does not have your Supabase address and key yet. Add them below, then send a new link.'; }
+  })();
   let sb = null, user = null, status = 'local', pushTimer = null, lastSync = readJ('knowledge.sync', {}).at || null, loading = null;
   const setStatus = s => { status = s; listeners.forEach(f => { try { f('status'); } catch (e) {} }); };
   function client() {
@@ -89,21 +101,23 @@
       s.onload = res; s.onerror = () => rej(new Error('Could not load the sign-in library.'));
       document.head.appendChild(s);
     }).then(() => {
-      sb = window.supabase.createClient(c.url, c.key, {auth: {persistSession: true, detectSessionInUrl: true, flowType: 'implicit'}});
+      sb = window.supabase.createClient(c.url, c.key, {auth: {persistSession: true, detectSessionInUrl: false, flowType: 'implicit'}});
       sb.auth.onAuthStateChange((ev, session) => {
         const was = user && user.id;
         user = session ? session.user : null;
+        if (user) problem = '';
         if (user && user.id !== was) sync();
         if (!user) setStatus('local');
       });
-      return sb.auth.getSession().then(({data}) => { user = data.session ? data.session.user : null; if (user) sync(); return sb; });
+      const b = back; back = null;
+      return (b ? sb.auth.setSession(b).then(r => { if (r.error) { problem = 'Sign-in did not work: ' + r.error.message + '. Send a new link.'; setStatus('local'); } }) : Promise.resolve()).then(() => sb.auth.getSession()).then(({data}) => { user = data.session ? data.session.user : null; if (user) sync(); return sb; });
     }).catch(e => { loading = null; setStatus('error'); throw e; });
     return loading;
   }
   function signIn(email) {
     return client().then(c => {
       if (!c) throw new Error('Sign-in is not set up yet. Add your Supabase address and key below.');
-      return c.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + location.pathname + '#personal/account'}});
+      return c.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + location.pathname.replace(/index\.html$/, '')}});
     }).then(r => { if (r.error) throw r.error; });
   }
   function signOut() { return sb ? sb.auth.signOut().then(() => { user = null; setStatus('local'); }) : Promise.resolve(); }
@@ -143,7 +157,7 @@
       config: cfg,
       start: () => client().catch(() => null),
       signIn, signOut, sync,
-      user: () => user, status: () => status, lastSync: () => lastSync,
+      user: () => user, problem: () => problem, status: () => status, lastSync: () => lastSync,
       // a saved sign-in on this device (read synchronously, before the sign-in library loads)
       hasSession() { try { for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (/^sb-.+-auth-token$/.test(k) && raw(k)) return true; } } catch (e) {} return false; }
     }

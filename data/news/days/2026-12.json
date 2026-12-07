@@ -1,0 +1,47 @@
+{
+ "month": "2026-12",
+ "days": [
+  {
+   "date": "2026-12-07",
+   "headline": "Violence is blocking the Ebola response in DR Congo, gunmen killed dozens in central Nigeria, and Israel is days from a vote on a government without Netanyahu.",
+   "stories": [
+    {
+     "t": "Two men carrying supplies for the Ebola response in DR Congo were killed in an armed attack late on 5 December 2026.",
+     "d": "The head of the WHO announced it on 6 December. Reuters says they were a driver and his assistant working for a WHO contractor, not WHO staff, and were killed at a checkpoint near the border of North Kivu and Ituri. The WHO counted 12,550 confirmed cases and 6,209 confirmed deaths by 2 December. The reports do not say who attacked.",
+     "area": "health", "p": 96, "impact": 65,
+     "src": [["Reuters, via Club of Mozambique, 7 Dec 2026", "https://clubofmozambique.com/news/whos-tedros-says-two-workers-killed-carrying-congo-relief-supplies/"], ["WHO outbreak report, 4 Dec 2026", "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632"], ["Al Jazeera, 6 Dec 2026", "https://www.aljazeera.com/news/2026/12/6/who-warns-violence-in-drc-making-it-nearly-impossible-to-contain-ebola"]]
+    },
+    {
+     "t": "Gunmen killed at least 72 people in attacks on communities in Plateau State, Nigeria, between about 3 and 5 December 2026.",
+     "d": "The figure of 72 is from Amnesty International. Local authorities later said at least 80, and a community leader said at least 98, with 11 missing. Nobody has claimed the attacks, and the final toll is not known.",
+     "area": "conflict", "p": 94, "impact": 60, "recheck": true,
+     "src": [["Al Jazeera, 7 Dec 2026", "https://www.aljazeera.com/news/2026/12/7/death-toll-in-central-nigeria-village-attacks-rises-to-98"], ["AP, via The Korea Times, 6 Dec 2026", "https://www.koreatimes.co.kr/world/20261206/at-least-72-people-killed-by-gunmen-in-simultaneous-attacks-in-north-central-nigeria"]]
+    },
+    {
+     "t": "On 6 December 2026 Gadi Eisenkot told Israel's president that he had formed a government, which the Knesset must still approve.",
+     "d": "His bloc has 47 of 120 seats, so it would probably be a minority government that needs votes or abstentions from Arab-led parties. The vote must be held by 13 December. Until then Benjamin Netanyahu stays on as interim prime minister, and it is not certain that the vote will pass.",
+     "area": "politics", "p": 98, "impact": 60,
+     "src": [["The Times of Israel, 7 Dec 2026", "https://www.timesofisrael.com/eisenkot-announced-he-formed-a-government-what-happens-now/"], ["CBS News and AP, 6 Dec 2026", "https://www.cbsnews.com/news/israel-gadi-eisenkot-new-government-netanyahu/"]]
+    },
+    {
+     "t": "US employers had 6,000 fewer jobs in November 2026 than in October, by the first official estimate.",
+     "d": "The Bureau of Labor Statistics reported it on 4 December and calls it essentially unchanged; unemployment was 4.0%. Forecasters expected about 86,000 more jobs. The Federal Reserve is still widely expected to raise interest rates by a quarter point on Wednesday 9 December. The first estimate will be revised.",
+     "area": "economy", "p": 99, "impact": 50,
+     "src": [["US Bureau of Labor Statistics, 4 Dec 2026", "https://www.bls.gov/news.release/empsit.nr0.htm"], ["CNBC, 4 Dec 2026", "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"]]
+    },
+    {
+     "t": "An Israeli strike on Gaza City, announced on 6 December 2026, killed Nafez Sbeih, the head of Hamas' armed wing.",
+     "d": "Israel's military announced it, and Hamas confirmed it and said three other commanders died. Palestinian health officials say six people were killed, two of them children.",
+     "area": "conflict", "p": 98, "impact": 50,
+     "src": [["Reuters, via Yahoo News, 6 Dec 2026", "https://www.yahoo.com/news/articles/israeli-military-says-chief-hamas-083251494.html"], ["Anadolu, via Yeni Safak, 6 Dec 2026", "https://en.yenisafak.com/world/hamas-confirms-military-wing-chief-3-other-commanders-killed-in-gaza-city-3726382"]]
+    },
+    {
+     "t": "Five tankers caught fire after hitting mines in the Strait of Hormuz on 5 December 2026.",
+     "d": "This is a claim by Iran's Revolutionary Guards. CBS News says it is unclear whether mines, drones or missiles were involved, and the US says the international lane is clear of mines. The British maritime agency UKMTO reported one ship hit by an unknown projectile in the Gulf of Oman that day, with the fire out and the crew safe.",
+     "area": "conflict", "p": 15, "impact": 45, "recheck": true,
+     "src": [["CBS News, live updates", "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"]]
+    }
+   ]
+  }
+ ]
+}
