@@ -1,15 +1,16 @@
-"""Builds data/models/body.json, body.bin and heart.bin, the 3D body used by the Learn quizzes.
+"""Builds data/models/body.json, body-shape.json and heart-shape.json, the 3D body used by the Learn quizzes.
 
 Source: BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International.
 https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
 Put these in tools/cache/body/ first: partof_BP3D_4.0_obj_99.zip, isa_BP3D_4.0_obj_99.zip and names.json
 (names.json is {file id: [set, English name, volume in cm3]}, read from the header of every .obj).
 
-The 2,234 pieces are merged into named parts and simplified. The .bin files hold, for each part in turn, its points
+The 2,234 pieces are merged into named parts and simplified. The -shape files hold, in base64, for each part in turn, its points
 (three int16 each, in tenths of a millimetre) and then its triangles (three uint16 each).
 
 Run: python -I tools/build_body.py
 """
+import base64
 import json
 import os
 import re
@@ -316,9 +317,9 @@ def main():
         tris += len(f)
         print('%-11s %3d pieces %6d points %6d triangles  y %5.0f..%5.0f' % (pid, got, len(v), len(f), q[:, 1].min() * k / 10, q[:, 1].max() * k / 10))
     os.makedirs(OUT, exist_ok=True)
-    for w, name in (('b', 'body.bin'), ('h', 'heart.bin')):
-        with open(os.path.join(OUT, name), 'wb') as fh:
-            fh.write(b''.join(blob[w]))
+    for w, name in (('b', 'body-shape.json'), ('h', 'heart-shape.json')):
+        with open(os.path.join(OUT, name), 'w', newline='\n') as fh:
+            json.dump({'b64': base64.b64encode(b''.join(blob[w])).decode()}, fh)
     with open(os.path.join(OUT, 'body.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'credit': 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International', 'url': 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html', 'parts': parts}, fh, ensure_ascii=False, separators=(',', ':'))
     print(len(parts), 'parts', tris, 'triangles', {k: round(x / 1e6, 2) for k, x in at.items()}, 'MB')

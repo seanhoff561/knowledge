@@ -151,7 +151,7 @@ window.Models = (function () {
     cerebrum: {n: 'Cerebrum', s: 'nerve', ids: ['frontal', 'parietal', 'temporal', 'occipital', 'cingulate'], d: 'The folded outer part of the brain, where you think, remember and decide. Flattened out, its surface would cover a large pillowcase.'}};
   const ASALSO = {heart: ['Heart'], larynx: ['Larynx', 'Voice box'], bronchi: ['Bronchi'], smallint: ['Small intestine']};
   const raw = {};
-  const fetched = u => raw[u] || (raw[u] = fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return /\.json$/.test(u) ? r.json() : r.arrayBuffer(); }).catch(e => { delete raw[u]; throw e; }));
+  const fetched = u => raw[u] || (raw[u] = fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }).then(j => { if (!j.b64) return j; const s = atob(j.b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; }).catch(e => { delete raw[u]; throw e; }));
   const info = () => fetched('data/models/body.json');
 
   function geom(p, buf) {
@@ -159,7 +159,7 @@ window.Models = (function () {
     g.setIndex(new T.BufferAttribute(new Uint16Array(buf, p.o + p.v * 6, p.t * 3), 1)); g.computeVertexNormals(); return g;
   }
   async function body(host, hit, over) {
-    const [J, buf] = await Promise.all([info(), fetched('data/models/body.bin'), three()]);
+    const [J, buf] = await Promise.all([info(), fetched('data/models/body-shape.json'), three()]);
     const V = View(host, hit, over); V.lim = [25, 6000]; V.size = 1800;
     J.parts.filter(p => !p.m).forEach(p => {
       const c = TONE[p.id] || SYS[p.s].c, mesh = new T.Mesh(geom(p, buf), null); mesh.scale.setScalar(.1 * (p.k || 1)); mesh.userData.part = p.id;
@@ -225,7 +225,7 @@ window.Models = (function () {
   const RICH = 0xd24a42, POOR = 0x5672c8;
   const FLOW = [['h-svc', 'h-ivc'], ['h-ra'], ['h-tri'], ['h-rv'], ['h-pulv'], ['h-pul'], ['h-pv'], ['h-la'], ['h-mit'], ['h-lv'], ['h-aov'], ['h-aorta']];
   async function heart(host, hit, over) {
-    const [J, buf] = await Promise.all([info(), fetched('data/models/heart.bin'), three()]);
+    const [J, buf] = await Promise.all([info(), fetched('data/models/heart-shape.json'), three()]);
     const V = View(host, hit, over); V.lim = [60, 900]; V.size = 250; const root = new T.Group(); V.scene.add(root);
     J.parts.filter(p => p.m === 'heart').forEach(p => {
       const me = new T.Mesh(geom(p, buf), null); me.scale.setScalar(.1); me.userData.part = p.id; root.add(me);
