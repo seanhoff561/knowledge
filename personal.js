@@ -580,7 +580,8 @@ window.Personal = (function () {
         <dt>Predictions</dt><dd>${nb} beliefs and ${na} actions, each with how likely it is and why, plus betting markets. Add your own numbers to see where you disagree, with the site or with yourself.</dd>
         <dt>Data</dt><dd>Each month's news with the chance each story is true, market prices, and the world's most influential people. It is what is going on, in numbers.</dd>
       </dl>
-      <div class="wnotes"><p>Double-click any word for its definition and translation, hover a highlighted word for a tooltip.</p>
+      <div class="wnotes"><p>This website is intended to be used with a mouse and keyboard, on a laptop or desktop computer.</p>
+        <p>Double-click any word for its definition and translation, hover a highlighted word for a tooltip.</p>
         <p>Saved on the device. Sign in under <a class="lk" href="#personal/account" data-w="1">personal → account</a> to sync, or install it as an app.</p>
         <p>Click knowledge at the top left to see this again.</p></div>
       <div class="btns"><button class="btn" data-w="1">Start</button></div></div>`;
