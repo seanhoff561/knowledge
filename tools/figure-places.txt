@@ -1,0 +1,240 @@
+# Where each person in tools/figures.txt mainly lived in the years they are known for. Read by tools/figure_places.py.
+# place | longitude latitude | pages of the people (separated by ;)
+# The state is looked up on the map of their best-known year (data/terr); lines that start with ! at the end give it by hand where the map has none or a misleading one.
+Thinis | 31.9 26.3 | Narmer
+Memphis | 31.25 29.85 | Djoser; Imhotep; Khufu
+Uruk | 45.64 31.32 | Gilgamesh
+Akkad | 44.4 33.1 | Sargon of Akkad
+Ur | 46.1 30.96 | Enheduanna; Ur-Nammu
+Babylon | 44.42 32.54 | Hammurabi; Nebuchadnezzar II
+Thebes | 32.64 25.7 | Hatshepsut; Thutmose III; Tutankhamun
+Amarna | 30.9 27.65 | Akhenaten; Nefertiti
+Pi-Ramesses | 31.83 30.8 | Ramesses II
+Yin (Anyang) | 114.3 36.12 | Fu Hao; Wu Ding
+Jerusalem | 35.23 31.77 | David
+Ionia | 27.1 38.4 | Homer
+Nineveh | 43.15 36.36 | Ashurbanipal
+Lesbos | 26.55 39.1 | Sappho
+Eastern Iran, perhaps | 61.5 34.5 | Zoroaster
+Miletus | 27.28 37.53 | Thales of Miletus
+Pasargadae | 53.18 30.2 | Cyrus the Great
+Croton | 17.12 39.08 | Pythagoras
+Magadha | 85.42 25.03 | Mahavira
+Shravasti and the Ganges plain | 82.05 27.5 | The Buddha
+Luoyang | 112.45 34.62 | Laozi; Cai Lun; Ban Zhao; Zhang Heng; Wu Zetian
+Qufu | 116.99 35.6 | Confucius
+Wu (Suzhou) | 120.6 31.3 | Sun Tzu
+Persepolis | 52.89 29.93 | Darius the Great
+Sparta | 22.43 37.07 | Leonidas I
+Athens | 23.73 37.98 | Pericles; Herodotus; Sophocles; Socrates; Plato; Aristotle
+Kos | 27.2 36.85 | Hippocrates
+Pella and on campaign | 22.52 40.76 | Alexander the Great
+Zou | 117.0 35.4 | Mencius
+Pataliputra | 85.14 25.6 | Chandragupta Maurya; Ashoka; Samudragupta; Aryabhata
+Alexandria | 29.95 31.1 | Euclid; Eratosthenes; Cleopatra; Ptolemy; Diophantus; Hypatia
+Syracuse | 15.2 37.07 | Archimedes
+Xianyang | 108.75 34.35 | Qin Shi Huang
+Carthage | 10.15 36.8 | Hannibal
+Chang'an | 108.94 34.27 | Emperor Wu of Han; Sima Qian; Emperor Taizong of Tang; Xuanzang; Li Bai; Du Fu
+Southern Italy | 14.25 41.08 | Spartacus
+Rome | 12.5 41.9 | Cicero; Julius Caesar; Virgil; Augustus; Trajan; Marcus Aurelius; Galen; Michelangelo; Benito Mussolini
+Vatican City | 12.45 41.9 | Pope John Paul II
+Galilee | 35.4 32.75 | Jesus; Mary, mother of Jesus
+Antioch and on journeys | 36.2 36.25 | Paul the Apostle
+Norfolk | 1.1 52.6 | Boudica
+Mê Linh | 105.75 21.15 | Trưng sisters
+Palmyra | 38.27 34.55 | Zenobia
+Constantinople | 28.95 41.03 | Constantine the Great; Justinian I; Theodora (wife of Justinian I); Mehmed II; Suleiman the Magnificent
+Aksum | 38.72 14.13 | Ezana of Axum
+Hippo | 7.75 36.85 | Augustine of Hippo
+Ujjain | 75.78 23.18 | Kālidāsa
+Hungarian plain | 20.5 46.8 | Attila
+Ctesiphon | 44.58 33.09 | Khosrow I
+Mecca and Medina | 39.6 24.45 | Muhammad
+Mecca | 39.83 21.42 | Khadija bint Khuwaylid
+Bhinmal | 72.27 25.0 | Brahmagupta
+Medina | 39.6 24.47 | Umar
+Palenque | -92.05 17.48 | K'inich Janaab' Pakal
+Aachen | 6.2 50.7 | Charlemagne
+Baghdad | 44.4 33.33 | Harun al-Rashid; al-Khwarizmi; Al-Ma'mun; Hunayn ibn Ishaq; Al-Farabi; Al-Ghazali
+Winchester | -1.31 51.06 | Alfred the Great
+Normandy and England | -1.31 51.06 | William the Conqueror
+Rey | 51.43 35.6 | Abu Bakr al-Razi
+Saxony | 11.6 52.1 | Otto the Great
+Kyoto | 135.77 35.02 | Murasaki Shikibu; Toyotomi Hideyoshi
+Brattahlíð | -45.4 61.1 | Leif Erikson
+Cairo | 31.25 30.05 | Ibn al-Haytham; Maimonides; Saladin
+Ghazni | 68.42 33.55 | Al-Biruni
+Hamadan and Isfahan | 49.5 34.0 | Avicenna
+Munster | -8.4 52.75 | Brian Boru
+Thanjavur | 79.14 10.79 | Rajaraja I
+Hangzhou | 120.15 30.2 | Bi Sheng
+Kaifeng | 114.3 34.8 | Shen Kuo
+Isfahan and Nishapur | 51.67 32.65 | Omar Khayyam
+Angkor | 103.87 13.41 | Suryavarman II
+Bingen | 7.9 49.96 | Hildegard of Bingen
+Poitiers | 0.34 46.58 | Eleanor of Aquitaine
+Córdoba | -4.78 37.89 | Averroes
+Kamakura | 139.55 35.33 | Minamoto no Yoritomo
+Pisa | 10.45 43.72 | Fibonacci
+Mongolia | 106.0 47.5 | Genghis Khan
+Assisi | 12.62 43.07 | Francis of Assisi
+Niani | -8.6 11.5 | Sundiata Keita
+Konya | 32.49 37.87 | Rumi
+Paris | 2.35 48.85 | Thomas Aquinas; Blaise Pascal; Voltaire; Denis Diderot; Jean-Jacques Rousseau; Antoine Lavoisier; Maximilien Robespierre; Olympe de Gouges; Napoleon; Louis Pasteur; Marie Curie; Pablo Picasso
+Khanbaliq (Beijing) | 116.4 39.9 | Kublai Khan; Marco Polo
+Söğüt | 30.18 40.02 | Osman I
+Florence | 11.25 43.77 | Dante Alighieri; Niccolò Machiavelli
+Niani and Timbuktu | -8.0 12.5 | Mansa Musa
+Tangier and on journeys | -5.6 35.5 | Ibn Battuta
+Munich | 11.58 48.14 | William of Ockham
+Avignon | 4.9 44.0 | Petrarch
+Tunis and Fez | 10.0 36.7 | Ibn Khaldun
+Nanjing | 118.75 32.0 | Hongwu Emperor; Zheng He
+London | -0.4 51.5 | Geoffrey Chaucer; Henry VIII; Elizabeth I; William Shakespeare; Francis Bacon; William Harvey; Oliver Cromwell; Robert Hooke; John Locke; Mary Wollstonecraft; Mary Shelley; William Wilberforce; Michael Faraday; Ada Lovelace; Karl Marx; Queen Victoria; Florence Nightingale; Emmeline Pankhurst; Alexander Fleming; John Maynard Keynes; Winston Churchill; George Orwell; Rosalind Franklin; The Beatles; Margaret Thatcher; Diana, Princess of Wales; Demis Hassabis; James Clerk Maxwell
+Samarkand | 66.97 39.65 | Timur
+Beijing | 116.4 39.9 | Yongle Emperor; Kangxi Emperor; Mao Zedong; Deng Xiaoping; Tu Youyou; Xi Jinping
+Orléans and on campaign | 1.9 47.9 | Joan of Arc
+Bruges | 3.23 51.15 | Jan van Eyck
+Seoul | 127.0 37.57 | Sejong the Great
+Tenochtitlan | -99.13 19.43 | Itzcoatl; Moctezuma II
+Cusco | -71.97 -13.52 | Pachacuti
+Mainz | 8.25 50.0 | Johannes Gutenberg
+Castile | -4.73 41.65 | Isabella I of Castile
+Seville and at sea | -5.95 37.4 | Christopher Columbus; Ferdinand Magellan
+Lisbon and at sea | -9.1 38.8 | Vasco da Gama
+Milan and Florence | 9.19 45.46 | Leonardo da Vinci
+Kartarpur | 75.0 32.08 | Guru Nanak
+Wittenberg | 12.65 51.87 | Martin Luther
+Mexico City | -99.13 19.43 | Hernán Cortés; Frida Kahlo
+Kabul and Agra | 78.0 27.18 | Babur
+Frombork | 19.75 54.3 | Nicolaus Copernicus
+Padua | 11.88 45.41 | Andreas Vesalius
+Geneva | 6.15 46.2 | John Calvin
+Agra | 78.0 27.18 | Akbar; Shah Jahan
+Hven | 12.95 55.75 | Tycho Brahe
+Edo (Tokyo) | 139.7 35.75 | Tokugawa Ieyasu
+Madrid | -3.7 40.42 | Miguel de Cervantes
+Prague | 14.42 50.08 | Johannes Kepler
+Padua and Florence | 11.25 43.77 | Galileo Galilei
+Tidewater Virginia | -76.75 37.4 | Pocahontas
+Matamba | 16.2 -8.5 | Nzinga of Ndongo and Matamba
+Amsterdam | 4.95 52.3 | Rembrandt; Maria Sibylla Merian; Anne Frank
+Holland | 4.6 52.2 | René Descartes
+Delft | 4.4 52.02 | Antonie van Leeuwenhoek
+Versailles | 2.12 48.8 | Louis XIV
+The Hague | 4.4 52.07 | Baruch Spinoza
+Cambridge | 0.1 52.2 | Isaac Newton; Stephen Hawking; Francis Crick
+Hanover | 9.73 52.37 | Gottfried Wilhelm Leibniz
+Saint Petersburg | 30.5 59.85 | Peter the Great; Catherine the Great; Dmitri Mendeleev; Nicholas II; Vladimir Lenin; Leon Trotsky
+Leipzig | 12.37 51.34 | Johann Sebastian Bach
+Cirey | 4.95 48.4 | Émilie du Châtelet
+Uppsala | 17.64 59.86 | Carl Linnaeus
+Philadelphia | -75.4 40.0 | Benjamin Franklin
+Berlin | 13.4 52.52 | Leonhard Euler; Robert Koch; Otto von Bismarck; Wilhelm II; Fritz Haber; Albert Einstein; Adolf Hitler; Angela Merkel; Emmanuelle Charpentier
+Edinburgh | -3.3 55.85 | Joseph Lister; David Hume; Adam Smith
+London and at sea | -0.4 51.5 | James Cook
+Birmingham | -1.9 52.48 | James Watt
+Königsberg | 20.6 54.65 | Immanuel Kant
+Virginia | -77.6 38.5 | George Washington; Thomas Jefferson; Katherine Johnson
+Vienna | 16.37 48.2 | Wolfgang Amadeus Mozart; Ludwig van Beethoven; Sigmund Freud; Franz Ferdinand, Archduke of Austria
+Saint-Domingue | -72.3 19.5 | Toussaint Louverture
+Haiti | -72.4 19.2 | Jean-Jacques Dessalines
+Berkeley, Gloucestershire | -2.4 51.7 | Edward Jenner
+Hampshire | -1.0 51.2 | Jane Austen
+Bogotá and Caracas | -74.07 4.65 | Simón Bolívar
+KwaBulawayo | 31.4 -28.7 | Shaka
+Rochester, New York | -77.6 43.0 | Frederick Douglass; Susan B. Anthony
+Kent | 0.1 51.3 | Charles Darwin
+Malay Archipelago and England | -0.6 51.2 | Alfred Russel Wallace
+Auburn, New York | -76.57 42.9 | Harriet Tubman
+Washington | -77.1 38.95 | Abraham Lincoln; Woodrow Wilson; Herbert Hoover; Franklin D. Roosevelt; Harry S. Truman; John F. Kennedy; Richard Nixon; Ronald Reagan; Barack Obama; Ben Bernanke; Donald Trump; Francis Collins
+Brno | 16.6 49.2 | Gregor Mendel
+Tokyo | 139.7 35.75 | Emperor Meiji; Hirohito
+Yasnaya Polyana | 37.53 54.07 | Leo Tolstoy
+Boston | -71.2 42.4 | Alexander Graham Bell
+New Jersey | -74.4 40.75 | Thomas Edison
+New York | -73.9 40.9 | Nikola Tesla; Margaret Sanger; Eleanor Roosevelt
+Provence | 4.65 43.7 | Vincent van Gogh
+Sils Maria and Italy | 9.76 46.43 | Friedrich Nietzsche
+Addis Ababa | 38.75 9.03 | Menelik II
+Dayton, Ohio | -84.2 39.76 | Wright brothers
+Guangzhou and in exile | 113.3 23.2 | Sun Yat-sen
+Detroit | -83.3 42.35 | Henry Ford
+Göttingen | 9.93 51.54 | Emmy Noether
+Ankara | 32.86 39.93 | Mustafa Kemal Atatürk
+California | -118.0 34.2 | Edwin Hubble; Steve Jobs; Craig Venter
+Gujarat and Maharashtra | 78.6 20.75 | Mahatma Gandhi
+Rye, New York | -73.7 41.05 | Amelia Earhart
+Moscow | 37.62 55.75 | Joseph Stalin; Yuri Gagarin; Nikita Khrushchev; Mikhail Gorbachev; Vladimir Putin
+Chongqing | 106.55 29.56 | Chiang Kai-shek
+Budapest | 19.1 47.5 | Raoul Wallenberg
+Oxford | -1.26 51.75 | Howard Florey; Tim Berners-Lee
+Bletchley and Manchester | -0.74 52.0 | Alan Turing
+Los Alamos | -106.3 35.88 | J. Robert Oppenheimer
+Delhi | 77.2 28.6 | Jawaharlal Nehru; B. R. Ambedkar; Narendra Modi
+Karachi | 67.1 24.95 | Muhammad Ali Jinnah
+Tel Aviv | 34.85 32.08 | David Ben-Gurion
+Cambridge, Massachusetts | -71.2 42.4 | James Watson
+Pittsburgh | -80.0 40.44 | Jonas Salk
+Montgomery, Alabama | -86.3 32.37 | Rosa Parks
+Accra | -0.2 5.7 | Kwame Nkrumah
+Memphis, Tennessee | -89.9 35.1 | Elvis Presley
+Massachusetts | -71.8 42.27 | Gregory Goodwin Pincus
+Havana | -82.35 23.05 | Fidel Castro
+Maryland | -77.0 39.1 | Rachel Carson
+Atlanta | -84.39 33.75 | Martin Luther King Jr.
+Mexico | -98.9 19.5 | Norman Borlaug
+Houston | -95.4 29.8 | Neil Armstrong
+Louisville, Kentucky | -85.75 38.2 | Muhammad Ali
+Hanoi | 105.85 21.03 | Ho Chi Minh
+Gombe | 29.75 -4.7 | Jane Goodall
+Tehran and Qom | 51.4 35.6 | Ruhollah Khomeini
+Geneva, for the WHO | 6.6 46.6 | Donald Henderson
+Gdańsk | 18.6 54.3 | Lech Wałęsa
+Johannesburg | 28.05 -26.2 | Nelson Mandela
+Seattle | -122.1 47.6 | Bill Gates
+Nairobi | 36.82 -1.29 | Wangari Maathai
+Afghanistan | 65.7 31.6 | Osama bin Laden
+Berkeley, California | -122.1 37.87 | Jennifer Doudna
+Birmingham | -1.9 52.48 | Malala Yousafzai
+Pennsylvania | -75.4 40.05 | Katalin Karikó
+Kyiv | 30.5 50.45 | Volodymyr Zelenskyy
+Stockholm | 17.9 59.35 | Greta Thunberg
+Toronto | -79.5 43.75 | Geoffrey Hinton
+Texas and California | -97.7 30.3 | Elon Musk
+San Francisco | -122.2 37.6 | Sam Altman
+# Names set by hand, for single people: ! page | state
+! Narmer | Early Dynastic Period of Egypt
+! Djoser; Imhotep; Khufu | Old Kingdom of Egypt
+! Gilgamesh | Sumerian City-States
+! Sargon of Akkad | Akkadian Empire
+! Ur-Nammu | Third Dynasty of Ur
+! The Buddha | Kosala
+! Sun Tzu | State of Wu
+! Mencius | State of Zou
+! Leif Erikson | Norse Greenland
+! Sundiata Keita | Mali Empire
+! Brian Boru | Kingdom of Munster
+! Boudica | Roman Britain
+! Zenobia | Palmyrene Empire
+! Maximilien Robespierre | French First Republic
+! Napoleon | First French Empire
+! Jean-Jacques Dessalines | Haiti
+! Simón Bolívar | Gran Colombia
+! Osman I | Ottoman Beylik
+! Babur | Mughal Empire
+! Kublai Khan; Marco Polo | Yuan Dynasty
+! Toyotomi Hideyoshi | Japan
+! Johann Sebastian Bach | Electorate of Saxony
+! Ludwig van Beethoven | Austrian Empire
+! Miguel de Cervantes | Kingdom of Spain
+! Nzinga of Ndongo and Matamba | Ndongo and Matamba
+! Mustafa Kemal Atatürk | Republic of Turkey
+! Nicholas II | Russian Empire
+! Vladimir Lenin; Leon Trotsky | Soviet Russia
+! Kwame Nkrumah | Ghana
+! Anne Frank | German-occupied Netherlands
+! Raoul Wallenberg | Hungary
+! Pocahontas | Powhatan Confederacy
+! Pope John Paul II | Vatican City

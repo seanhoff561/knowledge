@@ -319,6 +319,7 @@ function build() {
   root.querySelector('#xsrc').addEventListener('click', toggleCredits);
   root.addEventListener('click', e => {
     const a = e.target.closest('[data-stop]'); if (a) { e.preventDefault(); X.goStop(a.dataset.stop); }
+    const hm = e.target.closest('[data-home]'); if (hm) { goHome(hm.dataset.home); return; }
     const p = e.target.closest('[data-pin]'); if (p) { e.preventDefault(); focusPin(+p.dataset.pin); }
     const xm = e.target.closest('a[data-xm]'); if (xm && xm.dataset.xm === 'globe') { e.preventDefault(); if (xmode !== 'globe') location.hash = 'universe'; }
     if (xm && xm.dataset.xm === 'current') { e.preventDefault(); if (location.hash !== '#explore') location.hash = 'explore'; else X.setMode('current'); }
@@ -365,7 +366,7 @@ X.goStop = function (id, instant) {
   uniSeen = true;
   const s = SBYID[id];
   if (!s) { pendingStop = id; return; }
-  hidePop();
+  hidePop(); mark = null;
   const z = viewZoom(s);
   targetStop = s; follow(s.pos);
   if (instant) { posTarget = null; setPos(s.pos); zl = zlTarget = z; targetStop = null; } else { animatePos(s.pos); zlTarget = z; update(); }
@@ -625,6 +626,16 @@ function renderStats(t) {
 let pplKey = '';
 const yTxt = y => y < 0 ? -y + ' BC' : y < 1000 ? 'AD ' + y : String(y);
 const lived = p => p.g === 'The_Beatles' ? 'Together 1960 to 1970' : p.b == null ? 'Born ' + p.a : (p.y < 1300 ? 'About ' : '') + (p.a < 0 && p.b < 0 ? `${-p.a} to ${-p.b} BC` : `${yTxt(p.a)} to ${p.a < 0 ? yTxt(p.b) : p.b}`);
+const home = p => !p.l ? '' : !p.s || p.s === p.l ? p.l : `${p.l}, ${p.s}`;
+/* turn to where someone mainly lived and outline their state; if this moment's map lacks it, go to the nearest one in their life that has it */
+let mark = null;
+function goHome(g) {
+  const p = MEDIA.people.find(x => x.g === g); if (!p || !p.ll) return;
+  const name = p.k || p.s, slack = p.y < -1000 ? 200 : p.y < 500 ? 60 : p.y < 1500 ? 25 : 5, has = terrNow && terrNow.t.some(r => r.n === name);
+  hidePop(); stopPlay(); mark = {ll: p.ll, n: p.l, s: p.m != null ? name : '', a: Math.min(p.a - slack, p.m == null ? 1e9 : p.m), b: Math.max(p.b == null ? NOW + 2 : p.b + slack, p.m == null ? -1e9 : p.m + 1)}; uview = 'terr';
+  if (!has && p.m != null && p.m >= p.a - slack && p.m <= (p.b == null ? 1e4 : p.b + slack)) { const q = posOf({T: tOfY(p.m).T + 0.3, tb: tOfY(p.m).T + AGE}); targetStop = null; follow(q); animatePos(q); }
+  rotTarget = [-p.ll[0], -Math.max(-60, Math.min(60, p.ll[1]))]; zlTarget = 3.4; interacted(); kick();
+}
 function renderPeople(t) {
   const el = document.getElementById('xppl'); if (!el) return;
   const y = yearOf(t.T); let L = [];
@@ -633,7 +644,7 @@ function renderPeople(t) {
     L = MEDIA.people.filter(p => p.a + 14 <= y + near && (p.b == null || p.b + near >= y)).map(p => [p.w * 12 - Math.abs(p.y - y), p]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
   }
   const key = L.map(p => p.g).join(); if (key === pplKey) return; pplKey = key;
-  const html = L.length ? `<h3>People of this time</h3>${L.map(p => `<a class="xp" href="${K.gkUrl(p.g)}" target="_blank" rel="noopener"><span class="xpi"><em>${K.esc(p.n.replace(/^The /, '')[0])}</em>${p.i ? `<img src="${K.esc(p.i)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span><b>${K.esc(p.n)}</b><small>${lived(p)}</small>${K.esc(p.d)}</span></a>`).join('')}` : '';
+  const html = L.length ? `<h3>People of this time</h3>${L.map(p => { const u = `href="${K.gkUrl(p.g)}" target="_blank" rel="noopener"`, s = home(p); return `<div class="xp"><a class="xpi" ${u} tabindex="-1" aria-hidden="true"><em>${K.esc(p.n.replace(/^The /, '')[0])}</em>${p.i ? `<img src="${K.esc(p.i)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</a><span><a ${u}><b>${K.esc(p.n)}</b></a><small>${lived(p)}</small>${s ? `<button class="xph" data-home="${K.esc(p.g)}" title="Where they mainly lived. Show it on the globe">${K.esc(s)}</button>` : ''}<a ${u}>${K.esc(p.d)}</a></span></div>`; }).join('')}` : '';
   el.innerHTML = html; el.hidden = !html; el.scrollTop = 0;
   const e2 = document.getElementById('xppli'); if (e2) e2.innerHTML = html;
 }
@@ -715,7 +726,7 @@ function hoverNow(e) {
 }
 function click(e) {
   const h = hitAt(e), mouse = e.pointerType === 'mouse';
-  K.hideTip();
+  K.hideTip(); if (mark) { mark = null; kick(); }
   if (!h) {
     const T = terrAt(e); if (!T.length) { hidePop(); return; }
     if (mouse) { hidePop(); window.open(K.gkUrl(T[0].g), '_blank', 'noopener'); return; }
@@ -1150,7 +1161,9 @@ function drawStates(sat, R) {
   ctx.beginPath(); Terr.trace(ctx, Terr.borders(terrNow, sea), view3);
   ctx.strokeStyle = sat ? 'rgba(255,255,255,.5)' : 'rgba(12,14,16,.75)'; ctx.lineWidth = R > 700 ? 1.2 : 0.8; ctx.stroke();
   if (hoverT && terrNow.t.includes(hoverT)) { ctx.beginPath(); Terr.trace(ctx, Terr.outline(hoverT), view3); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke(); }
+  if (mark && mark.s) { const L = terrNow.t.filter(r => r.n === mark.s); if (L.length) { ctx.beginPath(); for (const r of L) Terr.trace(ctx, Terr.outline(r), view3); ctx.strokeStyle = '#f2cf7a'; ctx.lineWidth = 2.6; ctx.stroke(); } }
   const k = R * Math.PI / 180, taken = []; let n = 0, rank = 0;
+  const mb = mark && markBox(); if (mb) taken.push(mb.box);
   (cur && cur.pins || []).forEach(p => { if (p.off) return; const q = Terr.project(p.ll, view3); if (q[2]) taken.push([q[0] - 18, q[1] - 18, q[0] + 24 + p.n.length * 6.6, q[1] + 18]); });   // leave the pins readable
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   for (const r of terrNow.t) {
@@ -1295,14 +1308,16 @@ function drawEarth(ex, ey, R, st, t) {
     }
   } else flatEarth(ex, ey, R, st, t);
   if (terrNow && R > 90 && COAST[0]) drawStates(sat, R);
+  if (mark && posTarget == null && (yr < mark.a || yr > mark.b)) mark = null;       // another time than theirs
+  const mb = mark && R > 90 ? markBox() : null;
   if (st.label && R > 60) label(ex, ey + R + 22, st.label, 0.7, 'center');
   // the places of this moment, with a picture where there is room
   if (cur && R > 40) {
-    const big = [], used = [], late = [], clash = b => used.some(x => b[0] < x[2] && b[2] > x[0] && b[1] < x[3] && b[3] > x[1]);
+    const big = [], used = mb ? [mb.box] : [], late = [], clash = b => used.some(x => b[0] < x[2] && b[2] > x[0] && b[1] < x[3] && b[3] > x[1]);
     (cur.pins || []).forEach((p, i) => {
       const ll = pinLL(cur, i, t); if (!ll) return; const q = Terr.project(ll, view3); if (!q[2]) return;
       const [x, y] = q, key = cur.id + ':' + i, hov = hoverPin === key;
-      const im = R > 115 && !big.some(b => Math.hypot(b[0] - x, b[1] - y) < 42) ? pic(p.g) : null, r = im ? hov ? 22 : 17 : 3.4;
+      const im = R > 115 && !big.some(b => Math.hypot(b[0] - x, b[1] - y) < 42) && !(mb && clash([x - 19, y - 19, x + 19, y + 19])) ? pic(p.g) : null, r = im ? hov ? 22 : 17 : 3.4;
       if (im) {
         big.push([x, y]);
         const m = Math.min(im.naturalWidth, im.naturalHeight);
@@ -1322,6 +1337,18 @@ function drawEarth(ex, ey, R, st, t) {
     }
   }
   if (R > 40) drawPlaces(t);
+  if (mb) {
+    ctx.beginPath(); ctx.arc(mb.x, mb.y, 5.5, 0, 7); ctx.fillStyle = '#f2cf7a'; ctx.fill(); ctx.strokeStyle = '#15130d'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = MARKF; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(8,10,12,.85)'; ctx.lineWidth = 3.5;
+    ctx.strokeText(mark.n, mb.tx, mb.y); ctx.fillStyle = '#ffe3a3'; ctx.fillText(mark.n, mb.tx, mb.y); ctx.textBaseline = 'alphabetic';
+  }
+}
+/* the home of the person picked in the list: its dot, and its name to the right or, at the edge, to the left */
+const MARKF = '600 13px Inter, system-ui, sans-serif';
+function markBox() {
+  const [x, y, on] = Terr.project(mark.ll, view3); if (!on) return null;
+  const w = tw(mark.n, MARKF), tx = x + 11 + w > W - 6 && x - 11 - w > 6 ? x - 11 - w : x + 11;
+  return {x, y, tx, box: [Math.min(x - 8, tx - 3), y - 10, Math.max(x + 8, tx + w + 3), y + 10]};
 }
 function drawPlaces(t) {
   const center = [-rot[0], -rot[1]];
