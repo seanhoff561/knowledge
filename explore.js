@@ -281,7 +281,8 @@ function build() {
   <div class="kg" id="kg" hidden></div>
   <div class="cur" id="cur"></div>
   <div class="spv" id="sp" tabindex="-1"></div>
-  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a><a href="#species" data-xm="species" role="tab">Species</a></div>
+  <div class="spv" id="tec" tabindex="-1"></div>
+  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a><a href="#species" data-xm="species" role="tab">Species</a><a href="#technology" data-xm="tech" role="tab">Technology</a></div>
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
   <div class="xright"><aside class="xside" id="xside"></aside><aside class="xppl" id="xppl" hidden></aside><aside class="xppl xlife" id="xlife" hidden></aside></div>
@@ -325,7 +326,7 @@ function build() {
     if (!e.target.closest('#xpop') && !e.target.closest('canvas') && !e.target.closest('#xplace')) hidePop();
   });
   document.addEventListener('keydown', e => {
-    if (!visible || xmode === 'species' || K.panelOpen()) return;
+    if (!visible || xmode === 'species' || xmode === 'tech' || K.panelOpen()) return;
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
     if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
@@ -359,7 +360,7 @@ X.show = function (stopId) {
   if (xmode === 'current') { Current.show(); return; }
   resize(); kick();
 };
-X.hide = function () { visible = false; stopPlay(); hidePop(); if (window.KGraph && xmode === 'graph') KGraph.hide(); if (window.Current) Current.hide(); };
+X.hide = function () { visible = false; Tech.hide(); stopPlay(); hidePop(); if (window.KGraph && xmode === 'graph') KGraph.hide(); if (window.Current) Current.hide(); };
 X.goStop = function (id, instant) {
   uniSeen = true;
   const s = SBYID[id];
@@ -749,7 +750,7 @@ X.setMode = function (m, key) {
   const changed = m !== xmode;
   xmode = m;
   const root = document.getElementById('v-explore'); root.dataset.xm = m;
-  $$('#xmode [data-xm]').forEach(a => a.classList.toggle('on', a.dataset.xm === m));
+  $$('#xmode [data-xm]').forEach(a => { const on = a.dataset.xm === m; a.classList.toggle('on', on); if (on && innerWidth <= 760) a.parentNode.scrollLeft = a.offsetLeft - 60; });
   if (m === 'current') {
     hidePop(); stopPlay();
     if (window.KGraph) KGraph.hide();
@@ -758,10 +759,11 @@ X.setMode = function (m, key) {
     return;
   }
   if (window.Current) Current.hide();
-  if (m === 'species') {
+  if (m !== 'tech') Tech.hide();
+  if (m === 'species' || m === 'tech') {
     hidePop(); stopPlay();
     if (window.KGraph) KGraph.hide();
-    Species.show(document.getElementById('sp'), key);
+    if (m === 'tech') Tech.show(document.getElementById('tec'), key); else Species.show(document.getElementById('sp'), key);
     return;
   }
   if (m === 'graph') {

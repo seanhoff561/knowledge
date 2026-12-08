@@ -9,6 +9,7 @@ A free, minimal everything app: the world now, all of time, what is likely true,
   - **Universe**: the globe and a time bar from before the Big Bang to the far future, with 176 moments sorted into parts of time, drifting continents, and the people and animals of each era. From 3400 BC on you can switch between satellite view and the territories of that year; click a territory or a place to read about it.
   - **Graph**: about 4,500 linked Grokipedia topics.
   - **Species**: scroll through about 1.1 million living species with photos and names, by group or by search, or through the known fossil genera of any time in the past.
+  - **Technology**: what people invented, when, where and by whom, and what it is credited with and blamed for. Sort by importance, date, how it is regarded or country.
 - **Learn**: a course of 66 subjects from basic to expert that starts from nothing. Do the day's review, then learn for as long as you like: read a summary with pictures and Grokipedia links, do the flashcards, take the quiz (some on a globe or a 3D model). Everything comes back when you are about to forget it (FSRS, the scheduler Anki uses), and only the few subjects that follow naturally are offered next. Make your own subjects, by hand or with AI, and share them.
 - **Personal**: Today (the lists you pin, what is due in Learn, news and markets), Lists, Tracking, Contacts (from or to your phone), Beliefs & actions, Next steps, and guides: Studying, Passwords & security, Money, What to get, Automations, AI models, Agent (set up an always-on AI assistant with a brief built from your data).
 - **Predictions**: 238 beliefs and 159 actions, each with a probability, evidence and logical links, plus the largest betting markets (Polymarket, Kalshi, Manifold). Each has Yours, Index, Line, Graph and Info. In Yours you see the site's number and agree with it in one click (one, a topic or all that is left), or set your own.
@@ -57,6 +58,7 @@ Remove every connector (mail, calendar and so on) from both tasks: this reposito
 - `data/time.json` — the merged timeline the app loads
 - `data/geo/` — coastlines: `coast-0.json` today (Natural Earth), `coast-5.json` … `coast-1000.json` past continents every 5 to 50 million years (GPlates, model MERDITH2021), `borders.json` country borders, `pins.json` where each deep-time pin sat on the ancient globe
 - `species.js` — the Species page. It stores nothing here: living species come from the [iNaturalist](https://www.inaturalist.org) API and fossils from the [Paleobiology Database](https://paleobiodb.org) and Wikipedia, loaded as you scroll
+- `technology.js` — the Technology page. Its main list is written in `tools/tech.txt`; `python tools/build_tech.py` checks it, adds pictures and the lesser-known inventions from [Wikidata](https://www.wikidata.org), and writes `data/tech.json` and `data/tech-more.json`
 - `graph.js` — the topic graph
 - `data/graph.json` — the graph: topics (title, category, dates, position, number of connections, place) and the links between them
 - `data/life.json` — silhouettes of animals and plants from [PhyloPic](https://www.phylopic.org), with their credits and when each lived
