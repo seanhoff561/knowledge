@@ -520,7 +520,7 @@ details.info[open]>summary{margin-bottom:10px}
 .ldeck:hover{background:var(--bg2);border-color:var(--line2)}
 .ldeck b{font-weight:600;font-size:14.5px;display:block}
 .ldeck small{display:block;color:var(--mut);font-size:12.5px;line-height:1.45;margin-top:2px}
-.ldeck.done b{color:var(--green)}
+.ldeck.done b{color:var(--green)}.lrm{display:flex;gap:8px;align-items:center}.lrm .ldeck{flex:1;min-width:0}.lrm .ic{flex:none}
 .lmeta{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);text-align:right}
 .lmeta .lbar{width:100%}
 .lnext{display:flex;align-items:center;gap:10px}.lnext .t{flex:1}.lnext .t a{color:var(--ink)}.lnext .t a:hover{text-decoration:underline}

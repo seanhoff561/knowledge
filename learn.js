@@ -1,11 +1,11 @@
 /* Learn: one path from counting to the world today (math, physics, chemistry, the universe, Earth, life, mind,
    economics, geography, history), in an order where each subject builds on earlier ones.
    Every day: do the review, then learn as long as you like. A subject has a summary, flashcards and a quiz.
-   Starting one adds all its cards to your review; finishing the quiz brings its questions back there too,
+   Its cards join your review once you have done some of them; finishing the quiz brings its questions back there too,
    on the schedule FSRS gives (the scheduler Anki uses). Globe and 3D quizzes (quest.js, models.js) belong to
    their subject. The course is data/learn/course.json (tools/course.txt), its cards data/learn/decks/.
    People can also make subjects of their own and share them. Everything is saved through KStore:
-   cards (cards and their schedule), learnState ({subject: {at, read, done}}), quiz (scores), quizDue (globe and
+   cards (cards and their schedule), learnState ({subject: {at, pick, read, done}}), quiz (scores), quizDue (globe and
    3D questions), subjects (your own). */
 window.Learn = (function () {
   const A = () => window.KAPP || {};
@@ -131,7 +131,7 @@ window.Learn = (function () {
     return Object.keys(G).filter(h => G[h][0] <= now).sort((a, b) => G[a][0] - G[b][0]).map(h => ({x: by[h], due: G[h][0]}));
   }
 
-  /* Start a subject: all its cards join your review (new ones from tomorrow, a few a day). Returns a promise. */
+  /* Get a subject's cards ready. They only join the review, and the subject only counts as started, once you do some of them. Returns a promise. */
   function start(id) {
     return deck(id).then(D => {
       if (!D) return null;
@@ -170,18 +170,31 @@ window.Learn = (function () {
 
   /* ---------- how far along you are ---------- */
   function progress() {
-    const C = CD(), by = {}, src = {}, T = S('learnState', {}), Q = S('quiz', {}), K = S('learnKnown', {});
+    const C = CD(), by = {}, src = {}, T = S('learnState', {}), Q = S('quiz', {});
     C.decks.forEach(d => { if (d.src) { src[d.id] = d.src; by[d.src] = {seen: 0, learned: 0, all: 0}; } });
     C.cards.forEach(c => { const b = by[src[c.deck]]; if (!b) return; b.all++; if (mig(c).st) b.seen++; if (c.st === 2) b.learned++; });
     const of = id => {
       const b = by[id] || {seen: 0, learned: 0, all: 0}, t = T[id] || {}, q = Q[id];
-      return Object.assign({}, b, {on: !!(by[id] || T[id]), at: Math.max(t.at || 0, t.read || 0, t.done || 0, q ? q.at : 0), read: t.read, best: q ? q.best : null, done: !!(t.done || K[id] || (q && q.best >= 80) || (b.all > 3 && b.learned >= b.all * 0.8))});
+      return Object.assign({}, b, {on: !!(b.seen || t.pick || t.read || t.done || q || (by[id] && isOwn(id))), at: Math.max(t.at || 0, t.pick || 0, t.read || 0, t.done || 0, q ? q.at : 0), read: t.read, best: q ? q.best : null, done: !!(t.done || (q && q.best >= 80) || (b.all > 3 && b.learned >= b.all * 0.8))});
     };
     const memo = {}; return id => memo[id] || (memo[id] = of(id));
   }
+  const begun = p => p.seen > 0 || p.done;         // flashcards or quiz questions answered: only then is it listed
+  /* forget everything you did in a subject: its cards, scores, and globe and 3D questions */
+  function forget(id) {
+    const C = CD(), dk = C.decks.filter(d => d.src === id).map(d => d.id), M = near(id).concat(q3(id) || []).map(m => m.id);
+    C.decks = C.decks.filter(d => !dk.includes(d.id)); C.cards = C.cards.filter(c => !dk.includes(c.deck)); W('cards', C);
+    const drop = (k, L) => { const o = S(k, {}), has = L.filter(x => x in o); if (has.length) { has.forEach(x => delete o[x]); W(k, o); } };
+    drop('learnState', [id]); drop('quiz', [id]); drop('quiz3d', M); drop('quizDue', ['d:' + id].concat(M.map(x => 'q:' + x)));
+  }
+  function askForget(id) {
+    const s = sub(id);
+    if (!confirm(`Remove your progress in “${s.n}”? Its flashcards leave your review and its scores are deleted. The subject stays in the course, so you can start it again. This cannot be undone.`)) return false;
+    forget(id); toast('Progress removed'); return true;
+  }
   /* what to offer next: the next subject of the path, then others you are ready for, on different things */
   function options(P) {
-    const L = CO.s.filter(s => !P(s.id).on && !P(s.id).done && s.need.every(x => P(x).done));
+    const cur = going(P)[0], L = CO.s.filter(s => s !== cur && !begun(P(s.id)) && s.need.every(x => P(x).done));
     const out = [], kind = s => s.id.split('-')[0], add = s => { if (s && !out.includes(s)) out.push(s); };
     add(L[0]);
     L.forEach(s => { if (!out.some(o => kind(o) === kind(s))) add(s); }); L.forEach(add);
@@ -194,8 +207,9 @@ window.Learn = (function () {
     const now = Date.now(), t = today(), used = C.newDay && C.newDay.d === t ? C.newDay.n : 0, day = new Date().setHours(0, 0, 0, 0);
     C.cards.forEach(mig);
     const old = C.cards.filter(c => c.st !== 0 && c.due <= now + (ahead || 0)).sort((a, b) => a.due - b.due);
-    // new cards start the day after their subject, taking turns between subjects
-    const by = {}; C.cards.forEach(c => { if (c.st === 0 && (c.at || 0) < day) (by[c.deck] = by[c.deck] || []).push(c); });
+    // new cards come from subjects you have done some cards of, from the day after, taking turns between subjects
+    const T = S('learnState', {}), go = new Set(C.decks.filter(d => isOwn(d.src) || (T[d.src] || {}).done).map(d => d.id)); C.cards.forEach(c => { if (c.st !== 0) go.add(c.deck); });
+    const by = {}; C.cards.forEach(c => { if (c.st === 0 && go.has(c.deck) && (c.at || 0) < day) (by[c.deck] = by[c.deck] || []).push(c); });
     const L = Object.values(by).map(x => x.sort((a, b) => a.at - b.at)), fresh = [], room = newPerDay() - used;
     for (let i = 0; fresh.length < room && L.some(x => x[i]); i++) L.forEach(x => { if (x[i] && fresh.length < room) fresh.push(x[i]); });
     return old.concat(fresh);
@@ -221,7 +235,7 @@ window.Learn = (function () {
       if (!CO.s.length) { main.innerHTML = '<h1>Learn</h1><div class="empty">This could not load. Check your connection and open it again.</div>'; return; }
       if (r === 'review') return rest[0] === '3d' ? Quest.due(main, rest[1]) : dReview();
       if (r === 'subject' && sub(decodeURIComponent(rest[0] || ''))) return dSubject(decodeURIComponent(rest[0]), rest[1]);
-      if (r === '3d' && window.Quest && Quest.get(rest[0])) return start(subjectOf(Quest.get(rest[0]))).then(() => { if (main === me) Quest.render(main, rest[0]); });
+      if (r === '3d' && window.Quest && Quest.get(rest[0])) return Quest.render(main, rest[0]);
       if (r === 'make') return dMake();
       if (r === 'edit' && isOwn(rest[0])) return dMake(rest[0]);
       if (r === 'add') return dAdd(rest.join('/'));
@@ -246,12 +260,12 @@ window.Learn = (function () {
   function onChoice(e, again) {
     const b = e.target.closest('[data-start]'), m = e.target.closest('[data-more]');
     if (m) { skip += 3; again(); return; }
-    if (b) { const id = b.dataset.start; b.disabled = true; start(id).then(D => { if (D) location.hash = path(id); else { b.disabled = false; toast('This could not load. Check your connection.'); } }); }
+    if (b) { const id = b.dataset.start; b.disabled = true; start(id).then(D => { if (D) { note(id, {pick: Date.now()}); location.hash = path(id); } else { b.disabled = false; toast('This could not load. Check your connection.'); } }); }
   }
-  const rowOf = (s, p) => `<a class="ldeck${p.done ? ' done' : ''}" href="${path(s.id)}"><div><b>${p.done ? '✓ ' : ''}${esc(s.n)}</b></div><div class="lmeta">${p.all ? `<span>${p.learned} of ${p.all} cards learned</span>${bar(p.learned, p.all)}` : ''}</div></a>`;
+  const rowOf = (s, p) => `<a class="ldeck${p.done ? ' done' : ''}" href="${path(s.id)}"><div><b>${p.done ? '✓ ' : ''}${esc(s.n)}</b></div><div class="lmeta">${p.all ? `<span>${p.learned || !p.seen ? `${p.learned} of ${p.all} cards learned` : `${p.seen} of ${p.all} cards started`}</span>${bar(p.learned, p.all)}` : ''}</div></a>`;
   const going = P => CO.s.concat(own()).filter(s => P(s.id).on && !P(s.id).done).sort((a, b) => P(b.id).at - P(a.id).at);
   function dHome() {
-    const P = progress(), n = due(), mine = own(), G = going(P), cur = G[0], done = CO.s.filter(s => P(s.id).done);
+    const P = progress(), n = due(), mine = own(), G = going(P), cur = G[0], done = CO.s.filter(s => P(s.id).done), mark = CO.s.filter(s => begun(P(s.id)));
     const next = cur && step(P(cur.id)), first = !G.length && !done.length, opt = choices(P);
     main.innerHTML = `<h1>Learn</h1>
       ${first ? '<p class="lede">One path from counting to the world today. Each subject builds on the ones before it, and has a summary, flashcards and a quiz. What you learn comes back in a daily review, so you keep it.</p>' : ''}
@@ -259,11 +273,11 @@ window.Learn = (function () {
       <section class="card lstep col"><h3>2. Learn</h3>
         ${cur ? `<div class="lcur"><div><span class="note">${lvl(cur)}</span><b>${esc(cur.n)}</b></div><a class="btn${n ? ' g' : ''}" href="${path(cur.id, next[0])}">${next[1]}</a></div>${opt ? `<details class="lels"><summary>Start another subject</summary>${opt}</details>` : ''}`
         : opt ? `<p>${first ? 'The path starts here.' : 'Choose what to learn next.'}</p>${opt}` : '<p>You have finished the whole course. Keep reviewing, or make a subject of your own.</p>'}</section>
-      ${done.length || G.some(s => s.lv && s !== cur) ? `<h2>What you have learned · ${done.length} of ${CO.s.length}</h2>${CO.levels.map((l, i) => { const L = CO.s.filter(s => s.lv === i + 1 && (P(s.id).done || (P(s.id).on && s !== cur))); return L.length ? `<h3 class="llv">${l}</h3><div class="ldecks">${L.map(s => rowOf(s, P(s.id))).join('')}</div>` : ''; }).join('')}` : ''}
+      ${mark.length ? `<h2>What you have learned · ${done.length} of ${CO.s.length} finished</h2>${CO.levels.map((l, i) => { const L = mark.filter(s => s.lv === i + 1); return L.length ? `<h3 class="llv">${l}</h3><div class="ldecks">${L.map(s => `<div class="lrm">${rowOf(s, P(s.id))}<button class="ic" data-forget="${esc(s.id)}" aria-label="Remove progress in ${esc(s.n)}">Remove</button></div>`).join('')}</div>` : ''; }).join('')}` : ''}
       <details class="lels lpath"><summary>See the whole path</summary>${CO.levels.map((l, i) => { const L = CO.s.filter(s => s.lv === i + 1); return `<h3 class="llv">${i + 1}. ${esc(l)} <small>${L.filter(s => P(s.id).done).length} of ${L.length}</small></h3><p>${L.map(s => `<a href="${path(s.id)}"${P(s.id).done ? ' class="done"' : ''}>${P(s.id).done ? '✓ ' : ''}${esc(s.n)}</a>`).join('')}</p>`; }).join('')}</details>
       <h2>Your own subjects</h2>${mine.length ? `<div class="ldecks">${mine.map(s => rowOf(s, P(s.id))).join('')}</div>` : ''}
       <div class="btns"><a class="ic" href="#learn/make">Make a subject</a><a class="ic" href="#personal/study">How to study</a></div>`;
-    on('click', e => onChoice(e, () => { const was = !!main.querySelector('.lels'); dHome(); if (was) main.querySelector('.lels').open = true; }));
+    on('click', e => { const f = e.target.closest('[data-forget]'); if (f) { if (askForget(f.dataset.forget)) dHome(); return; } onChoice(e, () => { const was = !!main.querySelector('.lels'); dHome(); if (was) main.querySelector('.lels').open = true; }); });
   }
 
   /* ---------- a subject ---------- */
@@ -278,7 +292,7 @@ window.Learn = (function () {
       if (!D) { body('<div class="empty">This could not load. Check your connection and open it again.</div>'); return; }
       ({cards: tCards, quiz: tQuiz}[tab] || tSum)(s, D);
     };
-    (tab ? start(id) : deck(id)).then(go);      // opening the cards or the quiz starts the subject
+    (tab ? start(id) : deck(id)).then(go);
   }
   const body = h => { main.querySelector('#lbody').innerHTML = h; };
   const gkA = (g, t) => `<a href="${gk(g)}" target="_blank" rel="noopener">${t || 'Read more on Grokipedia'} ↗</a>`;
@@ -315,8 +329,9 @@ window.Learn = (function () {
   function tCards(s, D) {
     const p = progress()(s.id), left = p.all - p.seen, enough = p.seen >= Math.min(10, p.all);
     body(`<section class="card lstep"><div><h3>${p.seen} of ${p.all} seen</h3><p>${left ? 'Go through them in small groups. Any you leave come up in your daily review, a few a day.' : 'You have seen them all. They come back in your daily review just before you would forget them.'}</p>${bar(p.seen, p.all)}</div><div class="btns" style="margin:0">${left ? `<button class="btn${enough ? ' g' : ''}" data-act="go">Learn ${Math.min(10, left)}${p.seen ? ' more' : left > 1 ? ' cards' : ' card'}</button>` : ''}${enough ? `<a class="btn" href="${path(s.id, 'quiz')}">Next: quiz</a>` : ''}</div></section>
-      <details class="lels"><summary>See all the cards</summary><div class="lcards">${D.cards.map(c => `<div class="lcard">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ''}<div><div class="lq">${esc(c.q)}</div><div class="la">${esc(c.a)}</div>${c.x ? `<div class="note">${esc(c.x)}</div>` : ''}${c.g || c.b ? `<div class="lx">${c.g ? gkA(c.g, 'Grokipedia') : ''}${c.b ? `<a href="#${esc(c.b)}">In this app</a>` : ''}</div>` : ''}</div></div>`).join('')}</div></details>`);
+      <details class="lels"><summary>See all the cards</summary><div class="lcards">${D.cards.map(c => `<div class="lcard">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ''}<div><div class="lq">${esc(c.q)}</div><div class="la">${esc(c.a)}</div>${c.x ? `<div class="note">${esc(c.x)}</div>` : ''}${c.g || c.b ? `<div class="lx">${c.g ? gkA(c.g, 'Grokipedia') : ''}${c.b ? `<a href="#${esc(c.b)}">In this app</a>` : ''}</div>` : ''}</div></div>`).join('')}</div></details>${begun(p) ? '<div class="btns"><button class="ic" data-act="forget">Remove my progress</button></div>' : ''}`);
     on('click', e => {
+      if (e.target.closest('[data-act="forget"]')) { if (askForget(s.id)) dSubject(s.id, 'cards'); return; }
       if (!e.target.closest('[data-act="go"]')) return;
       const C = CD(), dk = C.decks.find(d => d.src === s.id);
       run = {kind: 'cards', s, ids: C.cards.filter(c => c.deck === dk.id && mig(c).st === 0).sort((a, b) => a.at - b.at).slice(0, 10).map(c => c.id)};
@@ -567,7 +582,7 @@ Write 4 to 6 summary lines, 20 to 30 flashcards and 10 to 15 quiz questions, eac
   }
 
   /* after a quiz on the globe or in 3D that is its subject's own quiz: the subject is finished. Others return false. */
-  const after = (m, pct, score, extra) => { if (!m.deck || !sub(m.deck)) return false; finish(m.deck, pct); dEnd(sub(m.deck), score, extra); return true; };
+  const after = (m, pct, score, extra) => { if (!m.deck || !sub(m.deck)) return false; finish(m.deck, pct); start(m.deck); dEnd(sub(m.deck), score, extra); return true; };
   const learned = () => { const P = progress(); return CO.s.filter(s => P(s.id).done).sort((a, b) => P(a.id).at - P(b.id).at); };   // the latest last
   return {render, index, cardsDue, quizDue, due, learned, subjectOf, sub, path, after, reviewed, q: {mark: qMark, pick: qPick, rec: qRec, due: qDue, find: qFind, ROUND}};
 })();
