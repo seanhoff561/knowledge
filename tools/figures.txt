@@ -353,3 +353,17 @@ Geoffrey Hinton | 2020 | 3 | His work on neural networks is a foundation of mode
 Demis Hassabis | 2024 | 2 | Led the AI that predicts the shapes of proteins. | 1976,
 Elon Musk | 2023 | 2 | Leads Tesla and SpaceX, whose rockets land and fly again. | 1971,
 Sam Altman | 2024 | 2 | Leads OpenAI, which made ChatGPT. | 1985,
+Cosimo de' Medici | 1440 | 2 | Banker who ruled Florence without an office and paid for its artists. | 1389,1464
+Thomas Robert Malthus = Thomas Malthus | 1798 | 2 | Warned that population would outgrow food. | 1766,1834
+David Ricardo | 1817 | 2 | Showed why trade helps even a country that is worse at everything. | 1772,1823
+J. P. Morgan | 1907 | 2 | Banker who helped stop the panic of 1907, before the US had a central bank. | 1837,1913
+Joseph Schumpeter | 1942 | 1 | Called the way new firms replace old ones creative destruction. | 1883,1950
+Friedrich Hayek | 1945 | 2 | Argued that prices carry knowledge no planner could gather. | 1899,1992
+John Forbes Nash Jr. = John Nash | 1950 | 2 | Found the resting point of games, now used in economics and biology. | 1928,2015
+Milton Friedman | 1963 | 2 | Tied inflation to the amount of money and argued for freer markets. | 1912,2006
+John C. Bogle = John Bogle | 1976 | 2 | Started the first index fund for ordinary investors. | 1929,2019
+Daniel Kahneman | 1979 | 2 | Psychologist who showed how people really judge risks and losses. | 1934,2024
+Amartya Sen | 1981 | 2 | Showed that famines come from lost incomes and rights more than from lack of food. | 1933,
+Muhammad Yunus | 1983 | 2 | Founded a bank in Bangladesh that makes tiny loans to the poor. | 1940,
+Elinor Ostrom | 1990 | 2 | Showed how communities look after shared forests, water and fish. | 1933,2012
+Warren Buffett | 1990 | 2 | Investor known for buying good businesses and holding them for decades. | 1930,2026

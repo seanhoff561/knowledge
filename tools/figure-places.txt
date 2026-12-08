@@ -84,14 +84,14 @@ Konya | 32.49 37.87 | Rumi
 Paris | 2.35 48.85 | Thomas Aquinas; Blaise Pascal; Voltaire; Denis Diderot; Jean-Jacques Rousseau; Antoine Lavoisier; Maximilien Robespierre; Olympe de Gouges; Napoleon; Louis Pasteur; Marie Curie; Pablo Picasso
 Khanbaliq (Beijing) | 116.4 39.9 | Kublai Khan; Marco Polo
 Söğüt | 30.18 40.02 | Osman I
-Florence | 11.25 43.77 | Dante Alighieri; Niccolò Machiavelli
+Florence | 11.25 43.77 | Cosimo de' Medici; Dante Alighieri; Niccolò Machiavelli
 Niani and Timbuktu | -8.0 12.5 | Mansa Musa
 Tangier and on journeys | -5.6 35.5 | Ibn Battuta
 Munich | 11.58 48.14 | William of Ockham
 Avignon | 4.9 44.0 | Petrarch
 Tunis and Fez | 10.0 36.7 | Ibn Khaldun
 Nanjing | 118.75 32.0 | Hongwu Emperor; Zheng He
-London | -0.4 51.5 | Geoffrey Chaucer; Henry VIII; Elizabeth I; William Shakespeare; Francis Bacon; William Harvey; Oliver Cromwell; Robert Hooke; John Locke; Mary Wollstonecraft; Mary Shelley; William Wilberforce; Michael Faraday; Ada Lovelace; Karl Marx; Queen Victoria; Florence Nightingale; Emmeline Pankhurst; Alexander Fleming; John Maynard Keynes; Winston Churchill; George Orwell; Rosalind Franklin; The Beatles; Margaret Thatcher; Diana, Princess of Wales; Demis Hassabis; James Clerk Maxwell
+London | -0.4 51.5 | David Ricardo; Friedrich Hayek; Geoffrey Chaucer; Henry VIII; Elizabeth I; William Shakespeare; Francis Bacon; William Harvey; Oliver Cromwell; Robert Hooke; John Locke; Mary Wollstonecraft; Mary Shelley; William Wilberforce; Michael Faraday; Ada Lovelace; Karl Marx; Queen Victoria; Florence Nightingale; Emmeline Pankhurst; Alexander Fleming; John Maynard Keynes; Winston Churchill; George Orwell; Rosalind Franklin; The Beatles; Margaret Thatcher; Diana, Princess of Wales; Demis Hassabis; James Clerk Maxwell
 Samarkand | 66.97 39.65 | Timur
 Beijing | 116.4 39.9 | Yongle Emperor; Kangxi Emperor; Mao Zedong; Deng Xiaoping; Tu Youyou; Xi Jinping
 Orléans and on campaign | 1.9 47.9 | Joan of Arc
@@ -154,7 +154,7 @@ Tokyo | 139.7 35.75 | Emperor Meiji; Hirohito
 Yasnaya Polyana | 37.53 54.07 | Leo Tolstoy
 Boston | -71.2 42.4 | Alexander Graham Bell
 New Jersey | -74.4 40.75 | Thomas Edison
-New York | -73.9 40.9 | Nikola Tesla; Margaret Sanger; Eleanor Roosevelt
+New York | -73.9 40.9 | J. P. Morgan; Nikola Tesla; Margaret Sanger; Eleanor Roosevelt
 Provence | 4.65 43.7 | Vincent van Gogh
 Sils Maria and Italy | 9.76 46.43 | Friedrich Nietzsche
 Addis Ababa | 38.75 9.03 | Menelik II
@@ -169,13 +169,13 @@ Rye, New York | -73.7 41.05 | Amelia Earhart
 Moscow | 37.62 55.75 | Joseph Stalin; Yuri Gagarin; Nikita Khrushchev; Mikhail Gorbachev; Vladimir Putin
 Chongqing | 106.55 29.56 | Chiang Kai-shek
 Budapest | 19.1 47.5 | Raoul Wallenberg
-Oxford | -1.26 51.75 | Howard Florey; Tim Berners-Lee
+Oxford | -1.26 51.75 | Amartya Sen; Howard Florey; Tim Berners-Lee
 Bletchley and Manchester | -0.74 52.0 | Alan Turing
 Los Alamos | -106.3 35.88 | J. Robert Oppenheimer
 Delhi | 77.2 28.6 | Jawaharlal Nehru; B. R. Ambedkar; Narendra Modi
 Karachi | 67.1 24.95 | Muhammad Ali Jinnah
 Tel Aviv | 34.85 32.08 | David Ben-Gurion
-Cambridge, Massachusetts | -71.2 42.4 | James Watson
+Cambridge, Massachusetts | -71.2 42.4 | Joseph Schumpeter; James Watson
 Pittsburgh | -80.0 40.44 | Jonas Salk
 Montgomery, Alabama | -86.3 32.37 | Rosa Parks
 Accra | -0.2 5.7 | Kwame Nkrumah
@@ -205,6 +205,14 @@ Toronto | -79.5 43.75 | Geoffrey Hinton
 Texas and California | -97.7 30.3 | Elon Musk
 San Francisco | -122.2 37.6 | Sam Altman
 # Names set by hand, for single people: ! page | state
+Haileybury | 0.0 51.78 | Thomas Robert Malthus
+Princeton | -74.66 40.35 | John Forbes Nash Jr.
+Chicago | -87.8 41.79 | Milton Friedman
+Valley Forge, Pennsylvania | -75.5 40.05 | John C. Bogle
+Jerusalem | 35.2 31.79 | Daniel Kahneman
+Chittagong and Dhaka | 91.0 23.2 | Muhammad Yunus
+Bloomington, Indiana | -86.52 39.17 | Elinor Ostrom
+Omaha | -95.94 41.26 | Warren Buffett
 ! Narmer | Early Dynastic Period of Egypt
 ! Djoser; Imhotep; Khufu | Old Kingdom of Egypt
 ! Gilgamesh | Sumerian City-States

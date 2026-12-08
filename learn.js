@@ -1,5 +1,5 @@
 /* Learn: one path from counting to the world today (math, physics, chemistry, the universe, Earth, life, mind,
-   geography, history), in an order where each subject builds on earlier ones.
+   economics, geography, history), in an order where each subject builds on earlier ones.
    Every day: do the review, then learn as long as you like. A subject has a summary, flashcards and a quiz.
    Starting one adds all its cards to your review; finishing the quiz brings its questions back there too,
    on the schedule FSRS gives (the scheduler Anki uses). Globe and 3D quizzes (quest.js, models.js) belong to
@@ -293,10 +293,11 @@ window.Learn = (function () {
       + (G.length ? `<h2>${uni ? 'Explore it in Universe' : 'Explore it in the app'}</h2><div class="chips">${G.map(g => `<a class="chip" href="#${esc(g[0])}">${esc(g[1])}</a>`).join('')}</div>` : '');
   }
   function tSum(s) {
-    const L = s.sum || s.s || [], then = CO.s.filter(x => (x.need || []).includes(s.id));
-    body(`${whyHTML(s)}${L.map(secHTML).join('') || '<p class="tx">This subject has no summary.</p>'}
+    const L = s.sum || s.s || [], then = CO.s.filter(x => (x.need || []).includes(s.id)), labs = window.Labs ? Labs.of(s.id) : [];
+    body(`${whyHTML(s)}${L.map(x => secHTML(x) + labs.filter(l => l.after === x[0]).map(l => Labs.html(l.id, s.id)).join('')).join('') || '<p class="tx">This subject has no summary.</p>'}
       ${seeHTML(s)}${then.length ? `<p class="note">You will need this for ${namesOf(then)}.</p>` : ''}
       <div class="btns lgo"><a class="btn" href="${path(s.id, 'cards')}" data-read="1">Next: flashcards</a></div>${isOwn(s.id) ? mineBar(s) : ''}`);
+    if (labs.length) Labs.mount(main);
     pictures(L.map(x => x[1]).filter(Boolean));
     on('click', e => { if (e.target.closest('[data-read]')) note(s.id, {read: Date.now()}); if (isOwn(s.id)) mineAct(e, s); });
   }

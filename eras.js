@@ -153,22 +153,26 @@ t-h-polynesia|Pacific settled|1
 t-h-great-zimbabwe|Great Zimbabwe|1
 t-h-mali|Mansa Musa|2
 t-h-black-death|Black Death|3
+t-h-medici|First big banks|1
 t-h-ming-voyages|Zheng He’s fleet|1
 t-h-gutenberg|Printing press|3
 t-h-aztec-inca|Aztecs and Incas|2
 t-h-columbus|Columbus|3
 t-m-reformation|Reformation|2
 t-m-columbian|Conquest of the Americas|2
+t-m-exchange|First stock market|2
 t-m-copernicus|Galileo|2
 t-m-newton|Newton|3
 t-m-slavetrade|Atlantic slave trade|2
 t-m-enlightenment|Enlightenment|2
 t-m-steam|Steam engine|3
+t-m-smith|Adam Smith|2
 t-m-revolutions|French Revolution|3
 t-m-haiti|Haitian Revolution|1
 t-m-jenner|First vaccine|2
 t-m-abolition|Slavery abolished|2
 t-m-darwin|Darwin|3
+t-m-marx|Marx’s Capital|1
 t-m-germs|Germ theory|2
 t-m-electricity|Electric power|2
 t-m-ww1|World War I|3
@@ -178,6 +182,7 @@ t-m-penicillin|Penicillin|2
 t-m-depression|Great Depression|2
 t-m-ww2|World War II|3
 t-m-holocaust|The Holocaust|2
+t-m-bretton|Bretton Woods|1
 t-m-nukes|Atomic bomb|3
 t-m-indep|India independent|2
 t-m-udhr|Human rights declared|1
@@ -185,11 +190,13 @@ t-m-dna|DNA|2
 t-m-pill|The pill|1
 t-m-greenrev|Green Revolution|1
 t-m-apollo|Moon landing|3
+t-m-fiat|Dollar leaves gold|1
 t-m-china|China opens up|2
 t-m-smallpox|Smallpox gone|1
 t-m-chernobyl|Chernobyl|1
 t-m-wall|Berlin Wall falls|3
 t-m-web|The Web|2
+t-m-euro|The euro|1
 t-m-genome|Human genome|2
 t-m-smartphone|Smartphones|3
 t-m-crash2008|Financial crisis|2

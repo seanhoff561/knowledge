@@ -2605,6 +2605,47 @@
   ]
  },
  {
+  "id": "t-h-medici",
+  "yr": 1397,
+  "n": "The Medici bank and the birth of modern finance",
+  "g": "Medici_Bank",
+  "v": "earth",
+  "d": "Giovanni de' Medici set up a bank in Florence in 1397, with branches later from London to Rome. Italian bankers moved money across Europe with letters instead of chests of coins, lent to merchants and popes, and kept books in which every sum is entered twice, so that errors show. Accounting still works this way. Loans to kings who did not pay helped bring the bank down in 1494.",
+  "pins": [
+   {
+    "n": "Florence",
+    "g": "Medici_Bank",
+    "ll": [
+     11.26,
+     43.77
+    ],
+    "k": "event",
+    "d": "Home of the bank and of the gold florin, trusted all over Europe."
+   },
+   {
+    "n": "Bank of Saint George, Genoa",
+    "g": "Bank_of_Saint_George",
+    "ll": [
+     8.93,
+     44.41
+    ],
+    "k": "place",
+    "d": "Founded in 1407 to manage the city's debts, and one of the oldest chartered banks."
+   },
+   {
+    "n": "Venice",
+    "g": "Luca_Pacioli",
+    "ll": [
+     12.34,
+     45.44
+    ],
+    "k": "idea",
+    "d": "Luca Pacioli's book of 1494, printed here, taught Europe double-entry bookkeeping."
+   }
+  ],
+  "b": []
+ },
+ {
   "id": "t-h-columbus",
   "yr": 1492,
   "n": "Columbus crosses the Atlantic",

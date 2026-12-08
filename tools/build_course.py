@@ -30,7 +30,7 @@ def order():
 
 
 # the places a subject may link to, besides the moments of the Universe
-PAGES = {'universe', 'explore', 'species', 'technology', 'topics', 'people', 'index', 'graph', 'acting-index'}
+PAGES = {'universe', 'explore', 'species', 'technology', 'topics', 'people', 'index', 'graph', 'acting-index', 'markets', 'bets', 'news', 'personal/money'} | {x['id'] for x in load('beliefs.json')['items']}
 STOP = {s['id']: s['n'] for s in load('time.json')['stops']}
 TECH = ' '.join(json.dumps(x, ensure_ascii=False) for f in ('tech.json', 'tech-more.json') for x in load(f)['items']).lower()
 
