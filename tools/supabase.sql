@@ -132,3 +132,6 @@ do $$ begin
   alter publication supabase_realtime add table public.chat;
 exception when duplicate_object then null;
 end $$;
+
+-- let the API see the new table and functions at once
+notify pgrst, 'reload schema';

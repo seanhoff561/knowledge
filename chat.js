@@ -28,7 +28,7 @@ window.Chat = (function () {
     if (!$('.cq')) {
       el.innerHTML = `<div class="cq"><div class="cqh"><h1>Chat</h1><span class="cqn" id="cqn"></span></div>
         <div class="cqw"><div class="cql" id="cql" role="log" aria-label="Messages" tabindex="0"></div><button class="btn cqj" id="cqj" hidden></button></div>
-        <p class="cqe" id="cqe" role="alert" hidden></p><div class="cqf" id="cqf"></div></div>`;
+        <p class="cqe" id="cqe" role="alert" hidden></p><div class="cqf" id="cqf"></div>${KStore.account.siteWide() ? '' : '<p class="note">Only this browser is connected. For everyone to see the chat, put the same address and key in <a class="lk" href="https://github.com/seanryanhoffman/knowledge/edit/main/config.js" target="_blank" rel="noopener">config.js ↗</a> and commit.</p>'}</div>`;
       wire(); form(); list();
     } else if (!$('#cqf').contains(document.activeElement)) form();   // a sync may have brought your name
     if (!shown) { shown = true; fit(); list(true); start(); }
@@ -130,9 +130,9 @@ window.Chat = (function () {
     if (!sb) return Promise.resolve();
     if (fetching) return fetching;
     const before = new Set(msgs.keys()), my = run;
-    return fetching = sb.from('chat').select('id,name,body,host,at').order('id', {ascending: false}).limit(SHOW).then(({data, error: e}) => {
+    return fetching = sb.from('chat').select('id,name,body,host,at').order('id', {ascending: false}).limit(SHOW).then(({data, error: e, status: st}) => {
       if (my !== run) return;
-      if (e) throw e;
+      if (e) throw Object.assign({}, e, {message: e.message, status: st});
       const was = msgs, end = atEnd(), first = !loaded, next = new Map();
       data.forEach(m => { if (!gone.has(m.id)) next.set(m.id, m); });
       was.forEach((m, id) => { if (!before.has(id)) next.set(id, m); });   // arrived while this was on its way
@@ -143,10 +143,21 @@ window.Chat = (function () {
       const last = Math.max(0, ...was.keys());
       if (!first && !end) unseen += fresh.filter(m => m.id > last && !hidden().includes(low(m.name))).length;
       list(first); jump();
-    }).catch(() => { if (my === run) offline(); }).finally(() => { fetching = null; });
+    }).catch(e => { if (my === run) offline(e); }).finally(() => { fetching = null; });
   }
-  function offline() {
-    if (!loaded) $('#cql').innerHTML = '<p class="empty">Could not reach the chat. Trying again…</p>';
+  // what is wrong, in words the owner of the site can act on
+  function why(e) {
+    const m = String(e && e.message || ''), c = e && e.code, s = e && e.status;
+    if (!navigator.onLine) return 'This device is offline.';
+    if (window.top !== window.self || /claude/.test(location.hostname)) return 'This copy of the app cannot connect to other sites. Open the chat at seanryanhoffman.github.io/knowledge.';
+    if (c === 'PGRST205' || c === '42P01' || c === '42501') return 'The project answers, but the chat is not set up in it yet. In Supabase, open SQL Editor → New query, paste all of tools/supabase.sql, and click Run.';
+    if (s === 401 || /api key|jwt/i.test(m)) return 'Supabase does not accept the key. Copy the publishable key again (it starts with sb_publishable_), from the same project as the address.';
+    if (s === 404 || /^PGRST1/.test(c || '')) return 'The project address looks wrong. It should look like https://abcdefghijklmnopqrst.supabase.co.';
+    if (!s) return 'Nothing answers at ' + KStore.account.config().url + '. Check the address for typos, and that the project is running and not paused in Supabase.';
+    return 'Supabase says: ' + (m || 'error ' + s) + '.';
+  }
+  function offline(e) {
+    if (!loaded) $('#cql').innerHTML = `<p class="empty">Could not reach the chat. Trying again…</p><p class="note">${esc(why(e))}${KStore.account.own() ? ' <a class="lk" href="#personal/account">Change the address or key</a>' : ''}</p>`;
     else { error('Connection lost. Trying again…'); }
     $('#cqe').dataset.net = '1';
   }
@@ -163,7 +174,7 @@ window.Chat = (function () {
         .on('postgres_changes', {event: 'DELETE', schema: 'public', table: 'chat'}, p => { if (my === run) drop(p.old.id); })
         .on('presence', {event: 'sync'}, () => { if (my === run) status(); })
         .subscribe(s => { if (my !== run) return; live = s === 'SUBSCRIBED'; if (live) { ch.track({}); load(); } status(); });
-    }).catch(() => { if (my === run) offline(); });
+    }).catch(e => { if (my === run) offline(e); });
     let n = 0; clearInterval(timer);
     timer = setInterval(() => {
       if (document.hidden) return;

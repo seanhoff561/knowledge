@@ -72,9 +72,19 @@
   }
 
   /* ---------- account (Supabase) ---------- */
+  /* the project's address in whichever form it was copied: with /rest/v1/ at the end, without https://, the dashboard's own address, or just the project's id */
+  function projectUrl(u) {
+    u = String(u || '').trim().replace(/^["']|["',;]+$/g, '');
+    const d = u.match(/supabase\.com\/dashboard\/project\/([a-z0-9]{20})/i) || u.match(/^([a-z0-9]{20})$/i) || u.match(/^(?:https?:\/\/)?([a-z0-9]{20})\.supabase\.co(?:[/:?#]|$)/i);
+    if (d) return 'https://' + d[1].toLowerCase() + '.supabase.co';
+    return u.replace(/\/(rest|auth|realtime)\/v1.*$/, '').replace(/\/+$/, '');
+  }
+  const cleanKey = k => String(k || '').trim().replace(/^["']|["',;]+$/g, '');
+  // a secret key gives full control of the project, so it must never be in a page
+  function isSecret(k) { if (/^sb_secret_/.test(k)) return true; try { return JSON.parse(atob(k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role === 'service_role'; } catch (e) { return false; } }
   const cfg = () => {
     const c = window.KNOWLEDGE_CONFIG || {}, mine = readJ('knowledge.cfg', {});
-    return {url: (mine.url || c.supabaseUrl || '').trim(), key: (mine.key || c.supabaseKey || '').trim()};
+    return {url: projectUrl(mine.url || c.supabaseUrl), key: cleanKey(mine.key || c.supabaseKey)};
   };
   /* Back from the sign-in email: Supabase puts the sign-in (or an error) after the # of the address. Take it out at once,
      before the app reads the address as a page, and open the Account page. */
@@ -119,8 +129,8 @@
   function shared() {
     const s = window.KNOWLEDGE_CONFIG || {};
     return client().then(c => {
-      if (!c || !s.supabaseUrl || !s.supabaseKey || s.supabaseUrl.trim() === cfg().url) return c;
-      return pub || (pub = window.supabase.createClient(s.supabaseUrl.trim(), s.supabaseKey.trim(), {auth: {persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'knowledge-chat'}}));
+      if (!c || !s.supabaseUrl || !s.supabaseKey || projectUrl(s.supabaseUrl) === cfg().url) return c;
+      return pub || (pub = window.supabase.createClient(projectUrl(s.supabaseUrl), cleanKey(s.supabaseKey), {auth: {persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'knowledge-chat'}}));
     });
   }
   function signIn(email) {
@@ -162,7 +172,13 @@
     onChange(f) { listeners.push(f); },
     account: {
       configured: () => { const c = cfg(); return !!(c.url && c.key); },
-      setConfig(url, key) { put('knowledge.cfg', JSON.stringify({url, key})); sb = null; loading = null; return client(); },
+      setConfig(url, key) {
+        key = cleanKey(key);
+        if (isSecret(key)) return Promise.reject(new Error('That is a secret key. It gives full control of your project, so never put it in a website. Use the publishable key, which starts with sb_publishable_.'));
+        put('knowledge.cfg', url ? JSON.stringify({url: projectUrl(url), key}) : null); sb = null; loading = null; return client();
+      },
+      own: () => !!readJ('knowledge.cfg', {}).url,   // entered on this device only
+      siteWide: () => { const c = window.KNOWLEDGE_CONFIG || {}; return !!(c.supabaseUrl && c.supabaseKey); },
       config: cfg,
       start: () => client().catch(() => null),
       signIn, signOut, sync, shared,
