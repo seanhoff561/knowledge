@@ -25,6 +25,7 @@ COLS = ["n", "y", "f", "pl", "by", "i", "v", "w", "g", "b", "t"]
 OLD = {"Soviet Union": "Russia", "Russian Empire": "Russia", "Russian Soviet Federative Socialist Republic": "Russia", "German Empire": "Germany", "Nazi Germany": "Germany", "West Germany": "Germany", "German Democratic Republic": "Germany", "Weimar Republic": "Germany", "Kingdom of Prussia": "Germany",
        "United Kingdom of Great Britain and Ireland": "United Kingdom", "Kingdom of Great Britain": "United Kingdom", "Kingdom of England": "United Kingdom", "England": "United Kingdom", "Scotland": "United Kingdom", "Wales": "United Kingdom", "British Raj": "India", "Kingdom of Italy": "Italy", "Kingdom of France": "France", "Empire of Japan": "Japan",
        "United States of America": "United States", "People's Republic of China": "China", "Song dynasty": "China", "Han dynasty": "China", "Tang dynasty": "China", "Ming dynasty": "China", "Czech Republic": "Czechia", "Kingdom of the Netherlands": "Netherlands", "Ancient Egypt": "Egypt", "Republic of Ireland": "Ireland"}
+FIRST = 'hint:Query hint:optimizer "None" . '   # take the parts of a question in the order written
 EN = "?a schema:about ?i ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t ."
 
 
@@ -135,7 +136,32 @@ KIND = {q: f for f, qs in {
 # found instead of invented, or not a technology: never kept
 NEVER = set(re.findall(r"Q\d+", "Q12136 disease, Q16521 taxon, Q11173 compound, Q11344 element, Q7946 mineral, Q7239 organism, Q8054 protein, Q43229 organization, Q27096213 geographic entity, "
                        "Q2221906 location, Q5 human, Q4936952 anatomy, Q34770 language, Q838948 work of art, Q7725634 literary work, Q11424 film, Q31629 type of sport, Q349 sport, Q11410 game, "
-                       "Q6999 astronomical object, Q169872 symptom, Q1441305 clinical sign, Q65943 theorem, Q220659 artefact, Q44539 temple, Q41176 building, Q811979 structure, Q11446 ship, Q2095 food"))
+                       "Q6999 astronomical object, Q169872 symptom, Q1441305 clinical sign, Q65943 theorem, Q220659 artefact, Q44539 temple, Q41176 building, Q811979 structure, Q11446 ship, Q2095 food, Q40050 drink, Q134768 cocktail, Q154 alcoholic drink, Q10943 cheese, Q13276 cake, Q746549 dish, Q14001 malware, Q483677 pseudoscience, Q159535 conspiracy theory, Q15831598 fictional object, Q14897293 fictional entity, Q10855061 archaeological find, Q40614 fossil, Q1066288 archaeological artifact, Q839954 archaeological site, Q133067 mosaic, Q860861 sculpture, Q1640824 inscription, Q87167 manuscript"))
+
+
+# read by hand: these are technologies although their kinds do not say so, and those in SKIP are not
+ADD = {n: f for f, names in {
+    "comp": "Graphical user interface|HTTP cookie|Hashtag|MOSFET|Memristor|Binary search tree|Red–black tree|B-tree|Relational model|Relational algebra|Traceroute|AltaVista|Merkle tree|Desktop metaphor|Programmable logic device|Suffix tree|Binomial heap|Fibonacci heap|K-d tree|Datagram|Generic Array Logic|Wiki|Common Intermediate Language|EdDSA|Bit blit|Poly1305|Paillier cryptosystem|Elias gamma coding|Log-structured merge-tree|Asymmetric numeral systems|Hash table|Disjoint-set data structure|Splay tree|R-tree|Always-on display|Van Emde Boas tree|Gunning transceiver logic|Audion",
+    "info": "QWERTY|Dvorak keyboard layout|Colemak|Phonograph record|Vinyl record|Alto flute|Saxhorn|Sarrusophone|A4 paper|Isotype (picture language)|View-Master|Tonic sol-fa|Dolby Surround|Movietone sound system|Phonofilm|Cinéorama|Pathécolor|Gestetner|Boehm system|Latham loop|Liquid Paper|Rolodex|Bar chart|Sparkline|Photography|Holography|Wireless communication|Cable radio|Pepper's ghost|Intonarumori",
+    "energy": "Wankel engine|Francis turbine|Induction coil|Savonius wind turbine|Ćuk converter|Hexamine fuel tablet|Arc converter|Underground coal gasification|Four-stroke engine|Gas lighting|Dalén light|Bitter electromagnet",
+    "health": "Lobotomy|Lugol's iodine|Vaseline|Snellen chart|Diathermy|Ilizarov apparatus|Insulin pen|French catheter scale|Transcatheter aortic valve replacement|Blalock–Thomas–Taussig shunt|Seldinger technique|Mohs surgery|Tommy John surgery|Norwood procedure|Heller myotomy|Ponseti method|B-Lynch suture|Billroth I|Billroth II|Mirror therapy|Varilux|Dover's powder|Rape kit|Ibuprofen|Methylphenidate|Nirmatrelvir/ritonavir|Limulus amebocyte lysate",
+    "move": "Caravel|Gyro monorail|Disc parking|Edmondson railway ticket|Ackermann steering geometry|Superbus (transport)|Walschaerts valve gear|Caprotti valve gear|Joy valve gear|Abt rack system|Buchli drive|Roper steam velocipede|Whaleback|Whirlpool Aero Car|Skybus Metro|Fourth-dimension roller coaster|Grid fin|Helicon double-layer thruster|Vacuum airship",
+    "make": "Gantt chart|Leonardo's robot|Nanoimprint lithography|Watt's linkage|Sarrus linkage|Parallel motion linkage|Coaxial escapement|Verge escapement|Galileo's escapement|Jewel bearing|Spherical bearing|Sanforization|Electronic lock|Justin (robot)|Cotton-spinning machinery|Taguchi methods",
+    "mat": "Aluminothermic reaction|Electric arc furnace|Gold cyanidation|Argon oxygen decarburization|Micarta|Ziegler process|Kaldo converter|Krupp–Renn process|Manhès–David process|Polyester|Polycarbonate|Parkesine|Open-hearth furnace|Basic oxygen steelmaking|Continuous casting|Czochralski method|Flash smelting|Hot blast",
+    "food": "Bee smoker|Queen excluder|Flow Hive|Conveyor belt sushi|Cup Noodles|Conching|Dutch process cocoa|Rotolactor|Canned coffee|Ultra-high-temperature processing|Pasteurization|Carbonated water|Cool Whip",
+    "home": "Nissen hut|Binishell|New Austrian tunneling method|Tunnelling shield|Wonderbra|AGA cooker|Finish (detergent)|Little Trees|Hippo water roller",
+    "sci": "Kater's pendulum|Photoelasticity|Köhler illumination|Winkler titration|Crystal oscillator|Optical amplifier|Phosphoroscope|Two-dimensional nuclear magnetic resonance spectroscopy|Fahrenheit|Lysogeny broth|Dragendorff's reagent",
+    "war": "Cannon|Bolt action|Rodman gun|Leonardo's fighting vehicle|Maynard tape primer",
+    "other": "Hartley oscillator|Pierce oscillator|Cuisenaire rods|Barbie|Fischertechnik|Stickle Bricks|Double-entry bookkeeping",
+}.items() for n in names.split("|")}
+FIELD_SET = {"Ball screw": "make", "NACA cowling": "move", "Wing fence": "move", **dict.fromkeys("Enigma machine|Jefferson disk|Rockex|Chaocipher|C-36 (cipher machine)|M-325|Syko Cipher Device".split("|"), "comp")}
+
+# years set by hand, for well-known ones where Wikidata has none or a wrong one; ~ for "about"
+YEARS = {m[1]: (int(m[3]), 1 if m[2] else 0) for m in re.finditer(r"([^|\n]+) (~?)(-?\d+)(?=[|\n])", """
+Capacitor 1745|Clarinet ~1700|Blockchain 2008|Fahrenheit 1724|ATM 1967|Loudspeaker 1925|Ibuprofen 1961|Ethernet 1973|Synthesizer 1964|Ukulele ~1880|Oscilloscope 1897|BIOS 1975|Remote control 1898|Matryoshka doll 1890|Hashtag 2007|HTTP cookie 1994|Tuning fork 1711|Shower 1872|Electric chair 1888|Cassette tape 1963|Polypropylene 1951|Coaxial cable 1880|Thermostat 1883|Miniskirt ~1964|Monte Carlo method 1946|Gram stain 1884|Safety pin 1849|Pantyhose 1959|Bunsen burner 1855|Faraday cage 1836|Theremin 1920|Wankel engine 1929|Field-effect transistor 1925|Fresnel lens 1822|Nitrocellulose 1846|Smart card 1968|CMOS 1963|Erlenmeyer flask 1860|Laser printer 1969|Tricycle ~1680|Neon lamp 1910|Pitot tube 1732|Segway 2001|Scanning electron microscope 1937|Thermite 1893|Dynamic programming ~1953|Brinell hardness test 1900|Post-it note 1974|Shrapnel shell 1784|Invar 1896|555 timer IC 1971|Magdeburg hemispheres 1654|Optogenetics 2005|Tunnel diode 1957|Achromatic lens ~1730|Prestressed concrete 1928|Adjustable spanner 1891|Lugol's iodine 1829|One-time pad 1882|WorldWideWeb 1990|Crayon 1903|Newtonian telescope 1668|Prim's algorithm 1930|IP camera 1996|Orthopedic cast 1851|Parking meter 1935|Davy lamp 1815|Fast Fourier transform 1965|Ishihara test 1917|Torque converter 1905|Volksempfänger 1933|XMLHttpRequest 1999|Traveling-wave tube 1943|Coherer 1890|Espresso machine 1884|Schmidt camera 1930|Arithmometer 1820|Delaunay triangulation 1934|Linotype machine 1884|Manchester Baby 1948|Calotype 1841|Playfair cipher 1854|Ice resurfacer 1949|Ondes Martenot 1928|Autochrome Lumière 1903|Choropleth map 1826|Phonograph cylinder 1877|Roland TB-303 1981|Crown cork 1892|Frequency-hopping spread spectrum 1941|Lempel–Ziv–Welch 1984|Universal Product Code 1973|Argand lamp 1780|Adrian helmet 1915|Roland TR-909 1983|Self-organizing map 1982|Hartley oscillator 1915|Cinerama 1952|Flyboard 2011|Gregorian telescope 1663|Hungarian algorithm 1955|Maksutov telescope 1941|Cassegrain reflector 1672|DBSCAN 1996|Electronic organ 1935|Heckelphone 1904|Mini-ITX 2001|Viterbi algorithm 1967|Wire chamber 1968|Bombe 1939|Zone System ~1940|Ballistite 1887|Cheese slicer 1925|Clipper chip 1993|Electric unicycle 2004|Ferrocerium 1903|Leonardo's robot ~1495|Nonius (device) 1542|Nissen hut 1916|Scoop (utensil) 1897|Toffoli gate 1980|Vortex tube 1933|BCH code 1959|Branch and bound 1960|Christofides algorithm 1976|Dazzle camouflage 1917|Einstein refrigerator 1926|Nagle's algorithm 1984|Toile ~1760|Automatic Computing Engine 1945|Blind signature 1982|Bootstrap aggregating 1996|Conjugate gradient method 1952|Needham–Schroeder protocol 1978|The Thing (listening device) 1945|Christmas seal 1904|Conching 1879|Leslie speaker 1941|RDS-6s 1953|Seldinger technique 1953|T-distributed stochastic neighbor embedding 2008|Flight data recorder ~1954|Linn LM-1 1980|Random early detection 1993|Alberti cipher 1467|Alberti cipher disk 1467|Elephant clock 1206|Infinite scrolling 2006|CHIRP (algorithm) 2016|Uno (dicycle) 2007|Cayley–Purser algorithm 1999|Underwater telescope 1845|Pencil sharpener 1828|Middle-square method 1949|Galileo's escapement ~1641|Interrotron 1997|Ion trap 1953|Keyboard instrument ~-250
+""")}
+
+SKIP = set("""Mathematical induction|Pointillism|M1 Garand|Hepburn romanization|Deus ex machina|Twelve-tone technique|Sfumato|Linear regression|Chicken or the egg|Student's t-test|Credit default swap|McCune–Reischauer|Transcendental Meditation|Action painting|Grid plan|Pomodoro Technique|Ampelmännchen|Johari window|Method acting|Bratz|Frequency analysis|WonderSwan|Nouvelle cuisine|Security dilemma|Mann–Whitney U test|Passenger train|Rabona|Thuluth|Kakiemon|Kolmogorov–Smirnov test|Münchhausen trilemma|Projective test|Stanislavski's system|Elliott wave principle|Time loop|Raven's Progressive Matrices|Wall of Sound|Differential cryptanalysis|Free European Song Contest|Insular script|Nihon-shiki|Sylvanian Families|Yōshoku|Fisher's exact test|Hook shot|Asadora|Blackboard bold|Dolly zoom|Slapping (music)|Tychonic system|Forcing (mathematics)|Likelihood-ratio test|Multi-stage fitness test|Ollie (skateboarding)|Shin-hanga|Rebirthing (breathwork)|Sybian|Too Old to Die Young|Flexagon|Rubidium–strontium dating|Troll doll|McNemar's test|Covered bond|Cunk on Earth|Spherification|16PF Questionnaire|Chopped and screwed|Draw-a-Person test|Nightrider (chess)|Otsu's method|Service dog|Van Eck phreaking|Żydokomuna|Grasshopper (chess)|Kewpie|Oblivious transfer|De Mol (TV series)|Floss (dance)|Gunpla|Index of coincidence|Lifeboat ethics|Rietveld refinement|SCAMPER|Sicherman dice|Wet-folding|Fruit machine (homosexuality test)|Goa stone|Humanist minuscule|Paranoiac-critical method|Tectonic weapon|Beck Anxiety Inventory|Caixa de Rotllan|Campus board|Evolutionary argument against naturalism|Fiat–Shamir transformation|Koshi guruma|Krasnikov tube|Mineral painting|6-3-5 Brainwriting|Calculus of communicating systems|Chabola de la Hechicera|Conflict tactics scale|Core Shamanism|Frippertronics|Logrank test|Novotny (chess)|Olympic cauldron|Operation Triangulation|Rosen Method Bodywork|360 Kickflip|D'Nealian|Flare (acrobatic move)|General Chinese|Italic script|Klecksography|Love Tester|Note by Note cuisine|Quasi-rent|Score test|Wingate test|Ballotin|Creative geography|Drehmann sign|Earring Magic Ken|Kino-Eye|Lammily|Novoolexandrian Draught|Ross 308|Toric code|Unchained camera technique|Adomian decomposition method|Balikbayan box|Beck Hopelessness Scale|Bouncing ball (music)|Dashabatar Cards|Duroziez's disease|Paperclip maximizer|Skiagraphia|Sumizuri-e|Takanawa Embankment|Transcendental Meditation technique|Xenochrony|Baseball rubbing mud|Big Bro|ClickFix|Davies attack|Forced normalization|Gamer's dilemma|Gibbons–Hawking ansatz|Heimler method of human social functioning|Inuit printmaking|Latihan|Moxie Girlz|Pfeffer integral|Sebastião Leme|Slopsquatting|Transport Plan|Venus for Men|Wilkinson spelling|Black Intelligence Test of Cultural Homogeneity|British Chinese cuisine|Canadian clowning|Cognitive Failures Questionnaire|Cœdès transliteration of Thai|Jason Latimer's Laser Fiction|Little Live "Gotta Go" Pets (brand)|Method of normals|MrBeast Lab|Nested association mapping|Playpal|Simplismo|Soundscapes (technique)|Squeeze box (magic trick)|Syuxtun Village|Tetrad of media effects|Totally Hair Barbie|Waddington landscape|Nordic|Ion trap quantum|Microplastics|Ishikawa diagram|Caesium-137|Cellulose|Pectin|Tholin|Phytoncide|Elephant's Foot (Chernobyl)|Pet Rock|Tsavorite|Shergotty meteorite|Yangnyeom chicken|Iron–nickel alloy|Chelyabinsk meteorite|Computronium|Käsekrainer|Yamato 000593|Sebilian|Spiegelman's Monster|Tissint meteorite|Harisen|Příbram meteorite|Zagami meteorite|Vitrain|Big Muley|Lunar basalt 70017|Sayh al Uhaymir 169|St. Augustine Monster|Fried onion burger|Gouge flap|La Mancha Negra|Los Angeles (meteorite)|Renal infarction|Troctolite 76535|Bramley Fall stone|Grey Ghost Streamer|Jessner lymphocytic infiltrate of the skin|Seatbelt basalt|Corinthian leather|Lewis lung carcinoma|Sylacauga marble|Tool stone|Wine Aroma Wheel|Carrickmacross lace|Kilt|Little black dress|Capri pants|Gakuran|A-line (clothing)|Nón lá|Baju Melayu|Jade mask of Pakal|Ukpe-okhue|"Five stars rising in the East" armband|Belted plaid|National liberation skirt|Poodle skirt|Salako|Carlton House desk|Drape suit|Hulk Hands|Energy dome|Human shield|Migration Period spear|Khufu ship|Chatham Island waka|O'Neill cylinder|Bracewell probe|Titan (submersible)|Dr. Young's Ideal Rectal Dilators|Krebiozen|Phall-O-Meter|Ionaco|Heidelberg test|Salk vaccine|Sulfozinum|Zicam|Newcomen Memorial Engine|Great Clock of Lima|Hieronymus machine|Wooden ox|Mitochondrial DNA|Linear B|Cuneiform|Oracle bone script|Cretan hieroglyphs|Karnak King List|Adolescence (TV series)|NGC 4461|Fellow Travelers (miniseries)|Swiss Leaks|Uber Files|Flextime|Rentenmark|Decimalisation|Domain coloring|Armanen runes|Telegraph (disambiguation)|Ejector seat (disambiguation)|Hot air balloon (disambiguation)|Slide rule (disambiguation)|Category:Coin hoards|This is True|Vienna Standard Mean Ocean Water|Egoyomi|Barchowsky Fluent Handwriting|Numbered-junction cycle network|Quantum money|Caxirola|Traffic Light Protocol|Wikipedia:WikiVault|Fizeau's measurement of the speed of light in air|Foucault's measurements of the speed of light|Euler's Disk|Tianchi basin|Beauty micrometer|Imaginary audience|Learning by teaching|Felicific calculus|Hebbian theory|Reversal test|Tai's model|Note G|Checkm8|FORCEDENTRY|Smoothing|Reynolds-averaged Navier–Stokes equations|Ewald's sphere|Cox–Zucker machine|Method of analytic tableaux|Shoelace formula|Trial division|Polynomial long division|Tit for tat|Dining cryptographers problem|Simon's problem|Imaginary|Zeller's congruence|Euler method|Loubignac iteration|Head/tail breaks|Conway's LUX method for magic squares|Clear (Unix)|Miro (video software)|ChatGPT Search|Anderson acceleration|Nussinov algorithm|Irish logarithm|Hello, world|Solar thermal energy|Sampling (music)|Galton board""".split("|"))
 
 
 def field_of(kinds, up):
@@ -165,9 +191,11 @@ def save(cache):
 
 
 def year_of(value, precision):
-    m = re.match(r"([+-]?)(\d+)-", value)
+    m = re.match(r"([+-]?)(\d+)-", value)            # dates that are "unknown" are links, and give None
     y = int(m[2]) * (-1 if m[1] == "-" else 1) if m else None
-    return (y, 0 if int(precision) >= 9 else 1) if y else (None, 0)
+    if y is not None and y < 1:
+        y -= 1                                      # Wikidata counts 1 BC as year 0
+    return y, 0 if int(precision) >= 9 else 1
 
 
 def lesser(main_items, cache):
@@ -201,41 +229,69 @@ def lesser(main_items, cache):
         print("kinds, step", depth + 1, len(new), flush=True)
     have = {cache["page"].get(x["t"], [""])[0] for x in main_items}
     titles = {x["t"] for x in main_items} | {x["n"] for x in main_items}
-    keep = {i: f for i, x in pages.items() for f in [field_of(x["k"], up)] if f and i not in have and x["t"] not in titles}
+    keep = {i: f for i, x in pages.items() for f in [FIELD_SET.get(x["t"]) or ADD.get(x["t"]) or field_of(x["k"], up)] if f and i not in have and x["t"] not in titles}
     print(len(keep), "are technologies", flush=True)
     more = cache.setdefault("more", {})
     for part in chunks([i for i in keep if i not in more], 120):
         for i in part:
             more[i] = {}
         ids = " ".join("wd:" + i for i in part)
-        for r in ask("SELECT ?i ?d ?p WHERE { VALUES ?i { %s } OPTIONAL { ?i schema:description ?d FILTER(LANG(?d) = 'en') } OPTIONAL { ?i wdt:P18 ?p } }" % ids):
-            x = more[qid(r["i"])]
-            x.setdefault("w", r.get("d", ""))
-            if "p" in r:
-                x.setdefault("p", file_of(r["p"]))
-        for r in ask("SELECT ?i ?k ?v ?pr WHERE { VALUES ?i { %s } { ?i p:P575/psv:P575 ?n BIND(1 AS ?k) } UNION { ?i p:P571/psv:P571 ?n BIND(2 AS ?k) } ?n wikibase:timeValue ?v ; wikibase:timePrecision ?pr }" % ids):
-            x, y = more[qid(r["i"])], year_of(r["v"], r["pr"])
-            if y[0] is not None and (r["k"], y[0]) < tuple(x.get("y", ["9", 0])[:2]):
-                x["y"] = [r["k"], y[0], y[1]]
-        for r in ask("SELECT ?i ?b ?bl ?cl WHERE { VALUES ?i { %s } ?i wdt:P61 ?b . ?b rdfs:label ?bl FILTER(LANG(?bl) = 'en') OPTIONAL { ?i wdt:P495 ?c . ?c rdfs:label ?cl FILTER(LANG(?cl) = 'en') } }" % ids):
-            x = more[qid(r["i"])]
-            if r["bl"] not in x.setdefault("by", []):
-                x["by"].append(r["bl"])
+        for r in ask("SELECT ?i ?d WHERE { VALUES ?i { %s } ?i schema:description ?d FILTER(LANG(?d) = 'en') }" % ids):
+            more[qid(r["i"])]["w"] = r["d"]
+        for r in ask("SELECT ?i ?p WHERE { VALUES ?i { %s } ?i wdt:P18 ?p }" % ids):
+            more[qid(r["i"])].setdefault("p", file_of(r["p"]))
+        # one old object, dug up or kept in a museum, or a thing from a story: not an invention
+        for r in ask("SELECT DISTINCT ?i WHERE { " + FIRST + "VALUES ?i { %s } ?i wdt:P189|wdt:P195|wdt:P217|wdt:P1441|wdt:P1080 ?x }" % ids):
+            more[qid(r["i"])]["no"] = 1
+        for k, p in (("1", "P575"), ("2", "P571"), ("3", "P1249"), ("4", "P577"), ("5", "P729"), ("6", "P580")):
+            for r in ask("SELECT ?i ?v ?pr WHERE { " + FIRST + "VALUES ?i { %s } ?i p:%s ?s . ?s psv:%s ?n . ?n wikibase:timeValue ?v . ?n wikibase:timePrecision ?pr }" % (ids, p, p)):
+                x, y = more[qid(r["i"])], year_of(r["v"], r["pr"])
+                if y[0] is not None and (k, y[0]) < tuple(x.get("y", ["9", 0])[:2]):
+                    x["y"] = [k, y[0], y[1]]
+        for r in ask("SELECT ?i ?b ?d ?e WHERE { " + FIRST + "VALUES ?i { %s } ?i wdt:P61 ?b . ?b wdt:P569 ?d OPTIONAL { ?b wdt:P570 ?e } }" % ids):
+            more[qid(r["i"])].setdefault("life", {})[qid(r["b"])] = [year_of(r["d"], 9)[0], year_of(r.get("e", ""), 9)[0]]
+        for r in ask("SELECT DISTINCT ?i ?b ?cl WHERE { " + FIRST + "VALUES ?i { %s } ?i wdt:P61 ?b . ?b wdt:P27 ?c . ?c rdfs:label ?cl FILTER(LANG(?cl) = 'en') }" % ids):
+            more[qid(r["i"])].setdefault("from", {}).setdefault(qid(r["b"]), []).append(r["cl"])
         for r in ask("SELECT ?i ?cl WHERE { VALUES ?i { %s } ?i wdt:P495 ?c . ?c rdfs:label ?cl FILTER(LANG(?cl) = 'en') }" % ids):
             x = more[qid(r["i"])]
             if r["cl"] not in x.setdefault("co", []):
                 x["co"].append(r["cl"])
+        save(cache)
+    # inventors, one name each: the English one, or the one for all languages
+    by = cache.setdefault("by", {})
+    for part in chunks([i for i in keep if i not in by], 150):
+        rows = ask("SELECT ?i ?b ?bl (LANG(?bl) AS ?g) WHERE { " + FIRST + "VALUES ?i { %s } ?i wdt:P61 ?b . ?b rdfs:label ?bl FILTER(LANG(?bl) IN ('en', 'mul')) }" % " ".join("wd:" + i for i in part))
+        by.update({i: {} for i in part})
+        for r in sorted(rows, key=lambda r: r["g"] == "en"):
+            by[qid(r["i"])][qid(r["b"])] = r["bl"]
         save(cache)
     with open(os.path.join(DATA, "countries.json"), encoding="utf-8") as f:
         c = json.load(f)["c"]
     countries = {x["n"] for x in (c.values() if isinstance(c, dict) else c)} | {"Russia", "United States", "United Kingdom", "China", "Czechia"}
     out = []
     for i, f in keep.items():
-        x, m = pages[i], more[i]
-        y = m.get("y")
+        x, m, who = pages[i], more[i], list(dict.fromkeys(by[i].values()))
+        if m.get("no") or x["t"] in SKIP:
+            continue
+        y = ["0", *YEARS[x["t"]]] if x["t"] in YEARS else m.get("y")
+        life = [v for v in m.get("life", {}).values() if v[0] is not None]
+        if y and life and y[0] != "0" and y[1] < min(v[0] for v in life) + 8:      # a date from before its inventors were born is wrong
+            print("date left out:", x["t"], y[1], who, life)
+            y = None
+        if y is None and life:                          # no date on record: the years its first inventor lived, marked as such
+            a, b = min(life, key=lambda v: (v[0], v[1] or 9999))
+            y, life = ["9", min(a + 40, b or 9999, time.gmtime().tm_year), 2], [[a, b]]
+        else:
+            life = []
+        if y is None and not who:
+            continue
         co = sorted({OLD.get(c, c) for c in m.get("co", [])} & countries)
-        out.append([i.lower(), x["t"], y[1] if y else None, y[2] if y else 0, f, co[0] if len(co) == 1 else "", ", ".join(m.get("by", [])[:4]), m.get("w", ""), m.get("p", ""), x["n"]])
-    out.sort(key=lambda x: (-x[-1], x[1]))
+        # no place on record: the country that all its inventors belong to, marked as such
+        own = [{OLD.get(c, c) for c in cs} & countries for cs in m.get("from", {}).values()]
+        own = set.intersection(*own) if own else set()
+        co = co[0] if len(co) == 1 else "~" + min(own) if len(own) == 1 and not co else ""
+        out.append([i.lower(), x["t"], y[1] if y else None, y[2] if y else 0, f, co, ", ".join(who[:4]), m.get("w", ""), m.get("p", ""), x["n"]] + life)
+    out.sort(key=lambda x: (-x[9], x[1]))
     return out
 
 

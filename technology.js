@@ -16,6 +16,7 @@ window.Tech = (function () {
   const VCOL = {'3': '#7cc99a', '2': '#7cc99a', '1': '#a9c7a0', '0': '#b5b5b5', '-1': '#e0a878', '-2': '#e07a5f', '-3': '#e07a5f'};
   function when(x) {
     const y = x.y, a = x.c ? 'about ' : '';
+    if (x.life) return x.life[1] ? `Inventor lived ${x.life[0]} to ${x.life[1]}` : `Inventor born ${x.life[0]}`;
     if (y == null) return 'Date unknown';
     if (y <= -10000) { const ago = -y + 2000, n = ago >= 1e6 ? +(ago / 1e6).toPrecision(2) + ' million' : num(+ago.toPrecision(2)); return a + n + ' years ago'; }
     return a + (y < 0 ? num(-y) + ' BCE' : y < 1000 ? y + ' CE' : y);
@@ -26,7 +27,7 @@ window.Tech = (function () {
   const get = f => fetch('data/' + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const words = x => (x.s || (x.s = [x.n, x.t, x.by, x.pl, x.co, x.w, FN[x.f]].join(' ').toLowerCase()));
   const load = () => asked || (asked = get('tech.json').then(j => { main = j.items; }).catch(e => { asked = null; throw e; }));
-  const loadMore = () => rest ? Promise.resolve() : get('tech-more.json').then(j => { rest = j.items.map(([id, n, y, c, f, co, by, w, p, s]) => ({id, n, y, c, f, co, by, w, p, t: n, i: s / 1000, lesser: true})); });
+  const loadMore = () => rest ? Promise.resolve() : get('tech-more.json').then(j => { rest = j.items.map(([id, n, y, c, f, co, by, w, p, s, life]) => ({id, n, y, c, f, co: co.replace('~', ''), home: co[0] === '~', by, w, p, life, t: n, i: s / 1000, lesser: true})); });
   const all = () => st.more && rest ? main.concat(rest) : main;
 
   function pick() {
@@ -61,7 +62,7 @@ window.Tech = (function () {
         <select class="sel" id="tecs" aria-label="Sort by">${SORTS.map(([k, l]) => opt(k, l, st.sort)).join('')}</select>
         <select class="sel" id="tece" aria-label="Time">${opt('', 'Any time', st.era) + ERAS.map((e, i) => opt(i, e[0], st.era)).join('')}</select>
         <select class="sel" id="tecc" aria-label="Country"></select>
-        <label class="chk" style="display:none"><input type="checkbox" id="tecm"${st.more ? ' checked' : ''}> Also lesser-known inventions</label>
+        <label class="chk"><input type="checkbox" id="tecm"${st.more ? ' checked' : ''}> Also lesser-known inventions</label>
       </div>
       <div class="chips tecf" id="tecf"></div>
       <p class="note" id="tecn" aria-live="polite"></p>
@@ -70,7 +71,7 @@ window.Tech = (function () {
       <details class="info"><summary>How this list is made</summary>
         <p class="note"><b>Importance</b> (1 to 100) is this site's own judgment of how much something changed how people live, over all of history, for good or bad. The notes on how it is seen sum up what it is commonly credited with and blamed for. Both are opinions to argue with, not measurements.</p>
         <p class="note"><b>Who and when.</b> Most inventions had several authors and took years. The date is the first clear version, and “about” marks an estimate. For the oldest, it is the oldest find so far, so older ones may turn up. Places use today's country names.</p>
-        <p class="note"><b>Lesser-known inventions</b> come from <a class="lk" href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (public domain), in order of how many languages of Wikipedia have a page on them. They have facts only, with gaps and some errors. No list can hold every invention: patent databases alone hold over 100 million documents.</p>
+        <p class="note"><b>Lesser-known inventions</b> come from <a class="lk" href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (public domain), in order of how many languages of Wikipedia have a page on them. They have facts only, with gaps and some errors. Where no date or place is recorded, the inventor’s lifetime or country stands in and is marked. No list can hold every invention: patent databases alone hold over 100 million documents.</p>
         <p class="note">Pictures: Wikimedia Commons. Open one for its author and licence.</p></details></div>`;
     root.scrollTop = 0;
     const $ = s => root.querySelector(s); let deb = 0;
@@ -85,7 +86,7 @@ window.Tech = (function () {
       loadMore().then(fill).catch(() => { st.more = box.checked = false; fill(); $('#tecn').textContent = 'Could not load the lesser-known ones. Check your connection.'; });
     });
     $('#tecl').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) detail(list[+b.dataset.i]); });
-    $('#tecx').addEventListener('click', e => { if (e.target.closest('button')) { st.q = st.f = st.era = st.co = ''; $('#tecq').value = ''; $('#tece').value = ''; fill(); } });
+    $('#tecx').addEventListener('click', e => { if (e.target.closest('[data-more]')) { $('#tecm').click(); return; } if (e.target.closest('button')) { st.q = st.f = st.era = st.co = ''; $('#tecq').value = ''; $('#tece').value = ''; fill(); } });
     if (io) io.disconnect();
     io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) add(); }, {root, rootMargin: '1500px'});
     io.observe($('#tecx'));
@@ -106,10 +107,10 @@ window.Tech = (function () {
     const part = list.slice(shown, shown + 60), box = root.querySelector('#tecl'), end = root.querySelector('#tecx'); let h = '';
     part.forEach((x, k) => { const i = shown + k, hd = headOf(x); if (hd && (!i || headOf(list[i - 1]) !== hd)) h += `<h2>${esc(hd)}</h2>`; h += card(x, i); });
     box.insertAdjacentHTML('beforeend', h); shown += part.length;
-    end.innerHTML = !list.length ? 'Nothing matches. <button class="ic">Show everything</button>' : shown < list.length ? 'Loading…' : '';
+    end.innerHTML = !list.length ? `Nothing matches. ${st.more ? '' : '<button class="ic" data-more>Search lesser-known inventions too</button> '}<button class="ic">Show everything</button>` : shown < list.length ? 'Loading…' : '';
     if (shown < list.length && root.offsetParent !== null && end.getBoundingClientRect().top < root.getBoundingClientRect().bottom + 1500) add();
   }
-  const where = x => x.pl || x.co || '';
+  const where = x => x.home ? `${x.co} (inventor’s country)` : x.pl || x.co || '';
   const pm = x => x.lesser ? '' : `<span class="tecp"><i class="g">+</i><span>${esc(x.g)}</span></span><span class="tecp"><i class="b">−</i><span>${esc(x.b)}</span></span>`;
   const card = (x, i) => `<button class="tec" data-i="${i}"><span class="teci"><em>${esc(x.n[0])}</em>${x.p ? `<img src="${esc(pic(x.p, 250))}" alt="" loading="lazy" onload="this.className='in1'" onerror="this.remove()">` : ''}</span><span class="tect"><span class="tech"><b>${esc(x.n)}</b>${x.lesser ? '' : `<u title="Importance, out of 100">${x.i}</u>`}</span><small>${esc([cap(String(when(x))), where(x)].filter(Boolean).join(' · '))}</small>${x.by ? `<small>${esc(x.by)}</small>` : ''}${x.lesser ? (x.w ? `<span class="tecw">${esc(cap(x.w))}</span>` : '') : pm(x)}</span></button>`;
 
