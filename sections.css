@@ -796,9 +796,9 @@ details.info[open]>summary{margin-bottom:10px}
 .story.day .dst .fx{color:var(--ink2)}
 @media(max-width:760px){.dst{grid-template-columns:52px minmax(0,1fr);gap:10px}.story.day .body{padding:0 12px 12px}}
 /* Species */
-.sp{display:none;position:absolute;inset:0;overflow-y:auto;background:var(--bg);outline:0;scrollbar-width:thin}
-#v-explore[data-xm="species"]>*:not(.xmode):not(.sp){display:none!important}
-#v-explore[data-xm="species"] .sp{display:block}
+.spv{display:none;position:absolute;inset:0;overflow-y:auto;background:var(--bg);outline:0;scrollbar-width:thin}
+#v-explore[data-xm="species"]>*:not(.xmode):not(.spv){display:none!important}
+#v-explore[data-xm="species"] .spv{display:block}
 .spin{max-width:1240px;margin:0 auto;padding:66px 24px 60px}.spin h1{font-family:var(--serif);font-weight:500;font-size:36px;letter-spacing:-.8px;line-height:1.15;margin:0 0 14px}
 .sptb{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:12px}.sptb .chips{margin:0}.sptb .in{flex:1 1 220px;max-width:340px;width:auto}.sptb .sel{max-width:100%}
 .spin .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.spnar{margin-top:10px}.spnar .note{margin:0 4px 0 0}.spin .crumb{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.spin .crumb a:hover{color:var(--ink)}

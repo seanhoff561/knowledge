@@ -280,7 +280,7 @@ function build() {
   <canvas id="xc" aria-label="Globe and sky. Drag to spin, scroll or pinch to zoom."></canvas>
   <div class="kg" id="kg" hidden></div>
   <div class="cur" id="cur"></div>
-  <div class="sp" id="sp" tabindex="-1"></div>
+  <div class="spv" id="sp" tabindex="-1"></div>
   <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a><a href="#species" data-xm="species" role="tab">Species</a></div>
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>

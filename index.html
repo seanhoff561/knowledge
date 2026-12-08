@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="sections.css?v=27">
+<link rel="stylesheet" href="sections.css?v=28">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
@@ -284,7 +284,8 @@ svg .nl.dim{display:none}
 .ymq{background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:5px 9px;font:inherit;font-size:13px;margin-bottom:6px}
 .yml{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - var(--top) - 150px);margin:0 -4px;padding-right:4px;scrollbar-width:thin;scrollbar-color:#7a7a7a #1a1a1a}
 .yml::-webkit-scrollbar{width:8px}.yml::-webkit-scrollbar-thumb{background:#7a7a7a;border-radius:4px}.yml::-webkit-scrollbar-thumb:hover{background:#999}.yml::-webkit-scrollbar-track{background:transparent}
-.ymg{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut2);padding:10px 6px 4px}
+.ymg button{font-size:12px;text-transform:none;letter-spacing:0;white-space:nowrap}.yml a b.ysite{color:var(--mut2)}
+.ymg{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut2);padding:10px 6px 4px}
 .yml a{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:baseline;padding:5px 6px;border-radius:6px;font-size:13px;line-height:1.35;color:var(--ink2)}
 .yml a:hover{background:#1d1d1d}
 .yml a.on{background:#262626;color:var(--ink)}
@@ -310,6 +311,9 @@ svg .nl.dim{display:none}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
 .reveal{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink2)}
 .reveal b{font-weight:500}
+.rsite{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 0 10px;color:var(--ink2)}.rsite b{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}.rsite span{font-size:13px;color:var(--mut)}
+.rwhy a.bl{color:#8cc3ee}.rwhy{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink2)}
+.rfoot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.rfoot label{display:flex;align-items:center;gap:6px;cursor:pointer;margin-left:auto}.rfoot button,.ymg button{background:none;border:0;padding:0;color:#dcb866;font:inherit;cursor:pointer}.rfoot button:hover,.ymg button:hover{text-decoration:underline}
 .yh{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:40px 0 10px}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);align-items:center}
 .drow:hover{background:var(--bg2)}
@@ -681,7 +685,7 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub{displ
 <script src="terr.js?v=1"></script>
 <script src="eras.js?v=1"></script>
 <script src="species.js?v=2"></script>
-<script src="explore.js?v=16"></script>
+<script src="explore.js?v=17"></script>
 <script src="layers.js?v=3"></script>
 <script src="compare.js?v=2"></script>
 <script src="current.js?v=13"></script>
@@ -822,9 +826,10 @@ ${pctConverter(11)}
 </ul>`;
 }
 function oddsText(u, p) {
+  if (u === p) return 'the same as the site';
   const d = lg(u) - lg(p), r = Math.exp(Math.abs(d));
-  if (r < 1.3) return 'close to this document';
-  return `your odds are ${r < 10 ? r.toFixed(1) : Math.round(r).toLocaleString()}× ${d > 0 ? 'higher' : 'lower'} than this document's`;
+  if (r < 1.3) return 'close to the site';
+  return `your odds are ${r < 10 ? r.toFixed(1) : Math.round(r).toLocaleString()}× ${d > 0 ? 'higher' : 'lower'} than the site's`;
 }
 function check(t, a, b, P, tol) {
   const x = P(a), y = P(b);
@@ -1141,7 +1146,7 @@ ${linkDefs}
 <p class="ip" style="margin-top:12px"><span class="ldot" style="background:#8cc3ee"></span> Blue: inside this app. <span class="ldot" style="background:#dcb866"></span> Gold: <a class="gk" href="https://grokipedia.com" target="_blank" rel="noopener">Grokipedia</a>.</p>
 <h2>Tips</h2>
 <ul class="tips">
-  <li>In <b>Yours</b>, set your own number on anything; pairs of your numbers that cannot both be right are flagged.</li>
+  <li>In <b>Yours</b>, agree with the site’s number or set your own; pairs of your numbers that cannot both be right are flagged.</li>
   <li><b>Line</b> puts every belief on one scale; <b>Graph</b> shows what rests on what.</li>
   <li>If your number is far from the one here, read the article's case against before deciding.</li>
   <li>The search box at the top finds any belief, action, person, place or story.</li>
@@ -1373,7 +1378,8 @@ function renderPanel() {
   ${b.src && b.src.length ? `<h3>Sources</h3><ol class="src">${b.src.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
   <h3>Your estimate</h3>
   <div class="mine">
-    <div class="slider"><input type="range" id="pmr" min="0" max="100" step="1" value="${m != null ? Math.round(m) : 50}" aria-label="Your estimate"><input class="num" id="pmn" type="number" min="0" max="100" step="0.1" value="${m != null ? m : ''}" placeholder="—" aria-label="Your estimate in percent"><button class="btn g" id="pmc">Clear</button></div>
+    <div class="slider"><input type="range" id="pmr" min="0" max="100" step="1" value="${Math.round(m != null ? m : b.p)}" aria-label="Your estimate"><input class="num" id="pmn" type="number" min="0" max="100" step="any" value="${m != null ? m : ''}" placeholder="—" aria-label="Your estimate in percent"></div>
+    <div class="btns" style="margin-top:10px"><button class="btn" id="pma">Agree: ${fmt(b.p)}</button><button class="btn g" id="pmc">Clear</button></div>
     <div class="cmp" id="pmcmp"></div>
   </div>
   <div class="pact"><a class="btn g" href="#${hashOf(part, 'graph')}" data-graph="${id}">Show in graph</a><a class="btn g" href="#${hashOf(part, 'index')}" data-cat="${b.c}">More in ${esc(cat.n)}</a></div>
@@ -1383,14 +1389,15 @@ function renderPanel() {
   if (part === 'b' && window.KLive && window.Bets) KLive.load('predictions.json', 30 * 60e3).then(() => { const r = document.getElementById('prel'); if (r && openId === id) r.innerHTML = Bets.relatedHTML(b.t, 3); });
   const upd = () => {
     const v = myP(id);
-    $('#pmcmp').innerHTML = v == null ? 'Drag the slider or type a number. It stays in this browser.' : `You: <b style="color:${pc(v)}">${fmt(v)}</b> · ${oddsText(v, b.p)}.` + userConflicts(id);
+    $('#pmcmp').innerHTML = v == null ? 'Agree with the site, drag the slider or type a number.' : `You: <b style="color:${pc(v)}">${fmt(v)}</b> · ${oddsText(v, b.p)}.` + userConflicts(id);
     const my = $('#pmy');
     if (v == null) my.style.display = 'none'; else { my.style.display = ''; my.style.left = X(v) + '%'; }
   };
   const set = v => { if (v == null || isNaN(v)) delete mine[id]; else mine[id] = Math.max(0, Math.min(100, v)); saveMine(); upd(); };
   $('#pmr').addEventListener('input', e => { const v = +e.target.value; $('#pmn').value = v; set(v); });
   $('#pmn').addEventListener('input', e => { if (e.target.value === '') return set(null); const v = +e.target.value; $('#pmr').value = Math.round(v); set(v); });
-  $('#pmc').addEventListener('click', () => { $('#pmn').value = ''; $('#pmr').value = 50; set(null); });
+  $('#pmc').addEventListener('click', () => { $('#pmn').value = ''; $('#pmr').value = Math.round(b.p); set(null); });
+  $('#pma').addEventListener('click', () => { $('#pmn').value = b.p; $('#pmr').value = Math.round(b.p); set(b.p); });
   upd();
 }
 function userConflicts(id) {
@@ -1576,6 +1583,14 @@ new ResizeObserver(() => { const w = $('#spec').clientWidth; if (w && w !== spec
 const RATE = {b: {id: null, rev: false, f: 'todo', q: ''}, a: {id: null, rev: false, f: 'todo', q: ''}};
 let skipped = store.get('yskip', {});   // id -> when you skipped it; skipped items come back after the rest
 const saveSkip = () => store.set('yskip', skipped);
+let yhide = store.get('yhide', false);  // true: answer first, then see the site's number
+/* save numbers for one or many items; R.last is what Undo puts back */
+function giveP(R, vals) {
+  const ids = Object.keys(vals);
+  R.last = {ids, old: ids.map(id => [myP(id), skipped[id]])};
+  ids.forEach(id => { mine[id] = vals[id]; delete skipped[id]; });
+  saveMine(); saveSkip();
+}
 function renderYours() {
   const O = ORD[mode], R = RATE[mode], [one, many] = NOUN[mode];
   const rated = O.filter(id => myP(id) != null), todo = id => myP(id) == null && !skipped[id];
@@ -1586,39 +1601,52 @@ function renderYours() {
   const stat = id => myP(id) != null ? 'done' : skipped[id] ? 'skip' : 'todo';
   const words = R.q.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = O.filter(id => (R.f === 'all' || stat(id) === R.f || (R.f === 'skipped' && stat(id) === 'skip')) && words.every(w => B[id].t.toLowerCase().includes(w)));
+  const open = ids => ids.filter(id => myP(id) == null && (!skipped[id] || R.f === 'skipped'));   // what “Agree with all” covers: never what you skipped, unless you are looking at those
   const groups = []; shown.forEach(id => { const c = catLabel(B[id]); let g = groups.find(x => x[0] === c); if (!g) groups.push(g = [c, []]); g[1].push(id); });
   const menu = `<div class="ymf">${[['todo', 'To do', O.length - rated.length - nSkip], ['skipped', 'Skipped', nSkip], ['done', 'Done', rated.length], ['all', 'All', O.length]].map(([k, l, n]) => `<button class="${R.f === k ? 'on' : ''}" data-yf="${k}">${l} <span>${n}</span></button>`).join('')}</div>
     <input class="ymq" id="ymq" type="search" placeholder="Find" value="${esc(R.q)}" autocomplete="off">
-    <div class="yml">${groups.map(([c, ids]) => `<div class="ymg">${esc(c)}</div>${ids.map(id => `<a href="#" data-yid="${id}" class="${stat(id)}${id === R.id ? ' on' : ''}"><i></i><span>${esc(B[id].t)}</span>${myP(id) != null ? `<b style="color:${pc(myP(id))}">${fmt(myP(id))}</b>` : ''}</a>`).join('')}`).join('') || '<div class="mut" style="padding:8px 4px;font-size:13px">Nothing here.</div>'}</div>`;
+    <div class="yml">${groups.map(([c, ids]) => `<div class="ymg"><span>${esc(c)}</span>${!yhide && open(ids).length > 1 ? `<button data-yall="${esc(c)}" title="Use the site’s number for these ${open(ids).length}">Agree with all ${open(ids).length}</button>` : ''}</div>${ids.map(id => `<a href="#" data-yid="${id}" class="${stat(id)}${id === R.id ? ' on' : ''}"><i></i><span>${esc(B[id].t)}</span>${myP(id) != null ? `<b style="color:${pc(myP(id))}">${fmt(myP(id))}</b>` : yhide ? '' : `<b class="ysite" title="The site’s number">${fmt(B[id].p)}</b>`}</a>`).join('')}`).join('') || '<div class="mut" style="padding:8px 4px;font-size:13px">Nothing here.</div>'}</div>`;
+  const foot = () => { const L = R.last; return `<div class="rfoot">${L ? `<span>${L.ids.length > 1 ? `Saved the site’s number for ${L.ids.length} ${many}.` : `Saved ${fmt(myP(L.ids[0]))} for “${esc(short(B[L.ids[0]].t))}”.`} <button id="rundo">Undo</button></span>` : ''}<label><input type="checkbox" id="rhide"${yhide ? ' checked' : ''}> Hide the site’s number until I answer</label></div>`; };
   const card = () => {
-    if (!R.id) return `<div class="rcard"><div class="k">All done</div><div class="s">You have given a number for every ${one}.</div><p class="mut">Change any of them from its article.</p></div>`;
-    const b = B[R.id], v = myP(R.id);
+    if (!R.id) return `<div class="rcard"><div class="k">All done</div><div class="s">You have given a number for every ${one}.</div><p class="mut">Change any of them from the list or its article.</p>${foot()}</div>`;
+    const b = B[R.id], v = myP(R.id), at = v != null ? v : yhide ? 50 : b.p;
     return `<div class="rcard">
       <div class="k">${esc(catLabel(b))} · ${rated.length} of ${O.length} given${skipped[R.id] && v == null ? ' · skipped earlier' : ''}</div>
       <div class="s">${esc(b.t)}</div>
-      <div class="slider"><input type="range" id="rr" min="0" max="100" step="1" value="${v != null ? Math.round(v) : 50}" aria-label="Your estimate"${R.rev ? ' disabled' : ''}><input class="num" id="rn" type="number" min="0" max="100" step="0.1" value="${v != null ? v : 50}" aria-label="Your estimate in percent"${R.rev ? ' disabled' : ''}></div>
-      ${R.rev ? `<div class="reveal">You said <b style="color:${pc(v)}">${fmt(v)}</b>. This document says <b style="color:${pc(b.p)}">${fmt(b.p)}</b>: ${oddsText(v, b.p)}. <a class="bl" href="#${R.id}">Read the reasoning</a>.${userConflicts(R.id)}</div>
+      ${yhide || R.rev ? '' : `<div class="rsite">The site says <b style="color:${pc(b.p)}">${fmt(b.p)}</b><span>${PL[b.k] || 'probability true'} · ${GN[b.g]}</span></div>`}
+      <div class="slider"><input type="range" id="rr" min="0" max="100" step="1" value="${Math.round(at)}" aria-label="Your estimate"${R.rev ? ' disabled' : ''}><input class="num" id="rn" type="number" min="0" max="100" step="any" value="${at}" aria-label="Your estimate in percent"${R.rev ? ' disabled' : ''}></div>
+      ${R.rev ? `<div class="reveal">You said <b style="color:${pc(v)}">${fmt(v)}</b>. The site says <b style="color:${pc(b.p)}">${fmt(b.p)}</b>: ${oddsText(v, b.p)}. <a class="bl" href="#${R.id}">Read the reasoning</a>.${userConflicts(R.id)}</div>
         <div class="btns"><button class="btn" id="rnext">Next</button><button class="btn g" id="redit">Change my number</button></div>`
-      : `<div class="btns"><button class="btn" id="rsave">Save and reveal</button><button class="btn g" id="rskip">Skip for now</button></div>`}
+      : yhide ? `<div class="btns"><button class="btn" id="rsave">Save and reveal</button><button class="btn g" id="rskip">Skip for now</button></div>`
+      : `<div class="btns"><button class="btn" id="ragree">Agree: ${fmt(b.p)}</button><button class="btn g" id="rsave">Save my number</button><button class="btn g" id="rskip">Skip for now</button></div>
+        ${b.s ? `<p class="rwhy">${esc(plain(b.s))} <a class="bl" href="#${R.id}">Read the reasoning</a></p>` : `<p class="rwhy"><a class="bl" href="#${R.id}">Read the reasoning</a></p>`}`}
+      ${foot()}
     </div>`;
   };
   const bad = CONS[mode].filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false);
   const dis = rated.map(id => [id, Math.abs(lg(myP(id)) - lg(B[id].p))]).filter(x => x[1] > Math.log(1.3)).sort((a, b) => b[1] - a[1]).slice(0, 30);
   const checked = CONS[mode].filter(([t, a, b]) => myP(a) != null && myP(b) != null).length;
+  const left = O.filter(todo), top = (document.querySelector('.yml') || {}).scrollTop || 0;
   $('#yo').innerHTML = `<div class="ywrap"><details class="ymenu" id="ymenu"${innerWidth > 900 || R.menuOpen ? ' open' : ''}><summary>Choose ${many}</summary>${menu}</details><div class="ymain"><div class="vh"><h1>Yours</h1>
-    ${rated.length ? '' : `<p>${mode === 'a' ? 'Your own chance that each action helps, given before you see the site’s.' : 'Your own chance for each belief, given before you see the site’s. Pairs that cannot both be right are flagged.'}</p>`}</div>
+    ${rated.length ? '' : `<p>${mode === 'a' ? 'How likely you think each action is to help. Agree with the site’s number, or set your own.' : 'How likely you think each belief is to be true. Agree with the site’s number, or set your own. Pairs that cannot both be right are flagged.'}</p>`}</div>
     ${card()}
     <div class="stats">
       <div class="stat"><b>${rated.length}</b><span>estimates given</span></div>
       <div class="stat"><b>${dis.length}</b><span>clear disagreements</span></div>
       ${CONS[mode].length ? `<div class="stat${checked && !bad.length ? ' ok' : ''}"><b>${checked ? checked - bad.length + ' / ' + checked : '—'}</b><span>of your logical constraints satisfied</span></div>` : ''}
     </div>
-    ${bad.length ? `<div class="yh">Your own inconsistencies</div><p class="mut" style="margin:0 0 6px;font-size:14px">These are not disagreements with this document. They are places where your numbers contradict each other, whatever the truth is.</p>${bad.map(([t, a, b]) => `<div class="bad">${conflictText(t, a, b)}</div>`).join('')}` : ''}
-    ${dis.length ? `<div class="yh">Where you disagree most</div>${dis.map(([id]) => `<a class="drow" href="#${id}"><span>${esc(B[id].t)}</span><span class="dv">you <b style="color:${pc(myP(id))}">${fmt(myP(id))}</b> · doc <b style="color:${pc(B[id].p)}">${fmt(B[id].p)}</b></span></a>`).join('')}` : ''}
-    ${rated.length ? `<div class="btns" style="margin-top:34px"><button class="btn g" id="yclr">Clear my ${many} estimates</button></div>` : ''}</div></div>`;
+    ${bad.length ? `<div class="yh">Your own inconsistencies</div><p class="mut" style="margin:0 0 6px;font-size:14px">These are not disagreements with the site. They are places where your numbers contradict each other, whatever the truth is.</p>${bad.map(([t, a, b]) => `<div class="bad">${conflictText(t, a, b)}</div>`).join('')}` : ''}
+    ${dis.length ? `<div class="yh">Where you disagree most</div>${dis.map(([id]) => `<a class="drow" href="#${id}"><span>${esc(B[id].t)}</span><span class="dv">you <b style="color:${pc(myP(id))}">${fmt(myP(id))}</b> · site <b style="color:${pc(B[id].p)}">${fmt(B[id].p)}</b></span></a>`).join('')}` : ''}
+    <div class="btns" style="margin-top:34px">${!yhide && left.length > 1 ? `<button class="btn g" id="yrest">Agree with the other ${left.length} ${many}</button>` : ''}${rated.length ? `<button class="btn g" id="yclr">Clear my ${many} estimates</button>` : ''}</div></div></div>`;
+  const yml = document.querySelector('.yml'); yml.scrollTop = top;
+  const site = ids => Object.fromEntries(ids.map(id => [id, B[id].p]));
+  const agreeAll = ids => { giveP(R, site(ids)); if (R.id && myP(R.id) != null) R.id = null; R.rev = R.edit = false; renderYours(); };
+  // a saved number moves straight on, unless it contradicts your others or you were changing an old one
+  const give = v => { const was = R.edit; giveP(R, {[R.id]: v}); R.edit = false; R.rev = yhide || was || !!userConflicts(R.id); if (!R.rev) R.id = nextId(); renderYours(); };
   const ym = $('#ymenu');
   ym.addEventListener('toggle', () => { R.menuOpen = ym.open; });
   ym.addEventListener('click', e => {
+    const g = e.target.closest('[data-yall]'); if (g) { e.preventDefault(); return agreeAll(open(groups.find(x => x[0] === g.dataset.yall)[1])); }
     const f = e.target.closest('[data-yf]'); if (f) { e.preventDefault(); R.f = f.dataset.yf; renderYours(); return; }
     const a = e.target.closest('[data-yid]'); if (!a) return;
     e.preventDefault(); R.id = a.dataset.yid; R.rev = myP(R.id) != null; R.edit = false;
@@ -1631,12 +1659,19 @@ function renderYours() {
   if (rr && !R.rev) {
     rr.addEventListener('input', () => { rn.value = rr.value; });
     rn.addEventListener('input', () => { rr.value = Math.round(+rn.value); });
-    $('#rsave').addEventListener('click', () => { const v = Math.max(0, Math.min(100, +rn.value)); if (isNaN(v)) return; mine[R.id] = v; saveMine(); if (skipped[R.id]) { delete skipped[R.id]; saveSkip(); } R.rev = true; R.edit = false; renderYours(); });
+    $('#rsave').addEventListener('click', () => { const v = Math.max(0, Math.min(100, +rn.value)); if (rn.value === '' || isNaN(v)) return; give(v); });
+    const ra = $('#ragree'); if (ra) ra.addEventListener('click', () => { give(B[R.id].p); const n = $('#ragree') || $('#rnext'); if (n) n.focus({preventScroll: true}); });   // so Enter agrees with the next one too
     $('#rskip').addEventListener('click', () => { if (myP(R.id) == null) { skipped[R.id] = Date.now(); saveSkip(); } R.edit = false; R.id = nextId(); renderYours(); });
   }
+  const ru = $('#rundo'); if (ru) ru.addEventListener('click', () => {
+    R.last.ids.forEach((id, i) => { const [p, s] = R.last.old[i]; if (p == null) delete mine[id]; else mine[id] = p; if (s) skipped[id] = s; });
+    saveMine(); saveSkip(); R.id = R.last.ids[0]; R.rev = myP(R.id) != null; R.edit = false; R.last = null; renderYours();
+  });
+  const rh = $('#rhide'); if (rh) rh.addEventListener('change', () => { yhide = rh.checked; store.set('yhide', yhide); renderYours(); });
+  const yr = $('#yrest'); if (yr) yr.addEventListener('click', () => { if (confirm(`Use the site’s number for the ${left.length} ${many} you have not decided yet? Your own numbers and the ones you skipped stay as they are.`)) agreeAll(left); });
   const nx = $('#rnext'); if (nx) nx.addEventListener('click', () => { R.rev = false; R.edit = false; R.id = nextId(); renderYours(); });
   const ed = $('#redit'); if (ed) ed.addEventListener('click', () => { R.rev = false; R.edit = true; renderYours(); });
-  const yc = $('#yclr'); if (yc) yc.addEventListener('click', () => { if (confirm(`Clear all of your ${many} estimates? This cannot be undone.`)) { O.forEach(id => delete mine[id]); saveMine(); R.id = null; R.rev = false; renderYours(); } });
+  const yc = $('#yclr'); if (yc) yc.addEventListener('click', () => { if (confirm(`Clear all of your ${many} estimates? This cannot be undone.`)) { O.forEach(id => delete mine[id]); saveMine(); R.id = R.last = null; R.rev = false; renderYours(); } });
 }
 }
 </script>
