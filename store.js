@@ -6,7 +6,7 @@
      newer copy wins when two devices disagree. */
 (function () {
   const PRE = ['knowledge.', 'beliefs.'];
-  const LOCAL_ONLY = new Set(['knowledge.meta', 'knowledge.cfg', 'knowledge.sync', 'knowledge.guide']);   // never synced or exported (guide: the tutorial's answers, such as religion)
+  const LOCAL_ONLY = new Set(['knowledge.meta', 'knowledge.cfg', 'knowledge.sync', 'knowledge.guide', 'knowledge.place']);   // never synced or exported (guide: the tutorial's answers, such as religion; place: where you are, for sunrise and sunset)
   const ls = window.localStorage;
   const raw = k => { try { return ls.getItem(k); } catch (e) { return null; } };
   const put = (k, v) => { try { v == null ? ls.removeItem(k) : ls.setItem(k, v); return true; } catch (e) { return false; } };

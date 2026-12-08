@@ -75,7 +75,8 @@ window.Personal = (function () {
         ${pins.map(l => { const open = l.items.filter(i => !i.done); return `<div class="card"><h3>${esc(l.n)} <a href="#personal/lists" data-l="${esc(l.id)}">Open</a></h3>${open.slice(0, 10).map(i => `<label class="li"><input type="checkbox" data-act="tick" data-l="${esc(l.id)}" data-id="${i.id}"><span class="t">${esc(i.t)}</span></label>`).join('') || '<div class="empty">Nothing left.</div>'}${open.length > 10 ? `<p class="note" style="margin:8px 0 0">And ${open.length - 10} more.</p>` : ''}</div>`; }).join('')}
       </div>
       ${pins.length ? '' : '<p class="note" style="margin-top:12px">To see a list here, open it in <a class="lk" href="#personal/lists">Lists</a> and press Pin to Today.</p>'}
-      <div id="tnews"></div>`;
+      <div id="tnews"></div><div id="tsky" class="sky"></div>`;
+    if (window.Sky) Sky.mount(main.querySelector('#tsky'));      // the Sun, the Earth's orbit and the Moon (sky.js)
     on('click', e => { const a = e.target.closest('a[data-l]'); if (a) listSel = a.dataset.l; });
     on('change', e => { const t = act(e, 'tick'); if (t) { const L2 = lists(), l = L2.find(x => x.id === t.dataset.l), i = l.items.find(x => x.id === t.dataset.id); i.done = t.checked; i.doneAt = Date.now(); W('lists', L2); setTimeout(() => { if (tab === 'today') draw(); }, 250); } });
     todayNews();
