@@ -600,7 +600,7 @@ function renderSide() {
 }
 function sideList(s) {
   const ids = (s.b || []).filter(id => K.B[id]);
-  return `<h3>What to weigh here</h3>${ids.map(id => { const b = K.B[id]; return `<a class="xbel" href="#${id}"><b style="color:${K.pc(b.p)}">${K.fmt(b.p)}</b><span>${K.esc(b.t)}</span><i>${b.part === 'a' ? 'Action' : b.part === 'q' ? 'Policy' : K.esc(K.catName(b))}</i></a>`; }).join('')}`;
+  return `<h3>What to weigh here</h3>${ids.map(id => { const b = K.B[id]; return `<a class="xbel" href="#${id}"><b style="color:${K.pc(b.p)}">${K.fmt(b.p)}</b><span>${K.esc(b.t)}</span><i>${b.part === 'a' ? 'Action' : K.esc(K.catName(b))}</i></a>`; }).join('')}`;
 }
 const clipT = (t, n) => t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t;
 function renderStats(t) {

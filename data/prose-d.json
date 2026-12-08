@@ -34,43 +34,6 @@
   ]
  },
  {
-  "id": "x-pricecap",
-  "s": "A price ceiling is binding when it holds the legal price below what the market would set. Basic supply and demand ([[x-markets]]) predicts that at the lower price more people want the good and fewer will supply it, so queues, black markets and quality cuts follow. Rent control is the most studied case, and strict versions show reduced rental supply and maintenance over time. The probability is 90 rather than higher because 'strict' matters: mild rent stabilization with generous exemptions has weaker effects, and covered tenants do gain stability, so the harms are real but sometimes moderate.",
-  "for": [
-   "Diamond, McQuade and Qian (2019) found San Francisco's 1994 rent control expansion led landlords to cut rental housing supply by 15%, raising rents citywide.",
-   "Autor, Palmer and Pathak (2014) found that ending rent control in Cambridge, Massachusetts in 1995 raised property values in and around formerly controlled buildings.",
-   "US price controls on gasoline in the 1970s contributed to long lines and shortages, which ended after decontrol in 1981."
-  ],
-  "against": [
-   "The same San Francisco study found rent control let covered tenants stay in their homes and neighborhoods much longer, a real benefit to them.",
-   "Modern rent stabilization with vacancy decontrol and exemptions for new buildings may cause far smaller supply effects than the strict controls studied historically."
-  ],
-  "src": [
-   "Diamond, McQuade and Qian, 'The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality', American Economic Review, 2019",
-   "Autor, Palmer and Pathak, Journal of Political Economy, 2014"
-  ]
- },
- {
-  "id": "x-minwage",
-  "s": "The claim is that raising the minimum wage by a moderate amount, for example to around half the local median wage, causes few or no lost jobs. Simple supply and demand predicts job losses, as with other price controls ([[x-pricecap]]), but employers with some wage-setting power may absorb higher wages through lower turnover, higher prices or lower profits. Many careful studies since 1994 find small or zero employment effects, but others find losses, especially in hours or for teenagers. Results depend on method, and economics shares the replication worries of other fields ([[s-replication]]). So the claim is more likely than not but contested, and does not cover large increases.",
-  "for": [
-   "Card and Krueger (1994) compared fast-food restaurants in New Jersey and Pennsylvania after New Jersey's 1992 increase and found no employment decline.",
-   "Cengiz, Dube, Lindner and Zipperer (2019) studied 138 state increases and found the number of low-wage jobs essentially unchanged over the following five years.",
-   "Evidence of employer wage-setting power (monopsony) means a modest wage floor can raise pay without reducing hiring."
-  ],
-  "against": [
-   "Neumark and Wascher, reviewing decades of studies, conclude that most find job losses for teenagers and the least skilled.",
-   "Jardim et al. (2017) found Seattle's rise toward $13 cut hours for low-wage workers enough to lower their total earnings.",
-   "The CBO (2019) estimated a $15 federal minimum would cost 1.3 million jobs in its central case."
-  ],
-  "src": [
-   "Card and Krueger, American Economic Review, 1994",
-   "Cengiz, Dube, Lindner and Zipperer, Quarterly Journal of Economics, 2019",
-   "Neumark and Wascher, 'Minimum Wages', MIT Press, 2008",
-   "Congressional Budget Office, 'The Effects on Employment and Family Income of Increasing the Federal Minimum Wage', 2019"
-  ]
- },
- {
   "id": "x-inflation",
   "s": "The claim is about sustained high inflation, years of rapid price rises, not one-off jumps. It says the main cause is demand outrunning supply, usually because governments or central banks create money or fund large deficits. This follows from how prices clear markets ([[x-markets]]): if spending grows much faster than output, prices must rise. Every known hyperinflation involved money-financed deficits, and across countries high money growth tracks high inflation closely. The number is 85, not higher, because supply shocks such as oil embargoes and pandemic bottlenecks can start inflation, and economists still argue how much of the 2021 to 2023 surge came from demand versus supply.",
   "for": [
@@ -142,24 +105,6 @@
   ]
  },
  {
-  "id": "x-lvt",
-  "s": "A land value tax charges owners each year on the value of the land itself, excluding buildings. Because the supply of land is fixed, the tax cannot shrink the amount of land and does not discourage building, unlike taxes on work, savings or structures. Standard price theory ([[x-markets]]) therefore predicts little lost economic activity, and economists from Adam Smith to Milton Friedman agreed. The claim is 'among the least damaging', not 'costless'. The number is 85, not higher, because assessing land separately from buildings is hard, real-world examples are small, and a large shift can hurt owners with valuable land but little cash income.",
-  "for": [
-   "Henry George's 'Progress and Poverty' (1879) argued land rent can be taxed without reducing production, a point most public finance economists accept.",
-   "The Mirrlees Review (2011) recommended a land value tax in the UK as an efficient replacement for business rates and stamp duty.",
-   "Oates and Schwab (1997) found Pittsburgh's shift toward taxing land more than buildings coincided with a building boom relative to similar cities."
-  ],
-  "against": [
-   "Valuing land apart from buildings is difficult where vacant land rarely sells, and errors create unfairness and disputes.",
-   "A large new land tax is capitalized into land prices, imposing a one-time loss on current owners, many of them ordinary homeowners."
-  ],
-  "src": [
-   "George, 'Progress and Poverty', 1879",
-   "Mirrlees et al., 'Tax by Design', Institute for Fiscal Studies, 2011",
-   "Oates and Schwab, 'The Impact of Urban Land Taxation: The Pittsburgh Experience', National Tax Journal, 1997"
-  ]
- },
- {
   "id": "x-inherit",
   "s": "The claim is that people who receive large inheritances leave the workforce or retire early at noticeably higher rates than similar people who do not. This follows from ordinary economic choice ([[x-markets]]): extra wealth lets people buy more leisure. Studies using tax and survey data in the US and Sweden find measurable effects, and lottery studies give clean evidence that unearned wealth reduces work. The number is 80, not higher, because the effects are modest for most heirs, inheritances often arrive near retirement age anyway, and whether the effect is 'noticeable' depends on how large the inheritance is.",
   "for": [
@@ -194,24 +139,6 @@
    "Haushofer and Shapiro, Quarterly Journal of Economics, 2016",
    "Jones and Marinescu, American Economic Journal: Economic Policy, 2022",
    "Vivalt et al., 'The Employment Effects of a Guaranteed Income', NBER Working Paper, 2024"
-  ]
- },
- {
-  "id": "x-immigration",
-  "s": "The claim has two parts. Total GDP rises with immigration because there are more workers and consumers, which is close to arithmetic. The harder part is that average native wages change little. As with trade ([[x-trade]]), immigration lets people specialize, and capital and businesses expand to employ newcomers, so average wage effects tend to be small. Most studies, and a 2017 National Academies review, agree. The number is 85, not higher, because some studies find larger losses for natives without a high school degree, and effects on GDP per person, housing and local budgets are more contested.",
-  "for": [
-   "Card (1990) found the 1980 Mariel boatlift, which enlarged Miami's labor force by about 7%, had no measurable effect on wages of less-skilled local workers.",
-   "The National Academies (2017) concluded that long-run effects of immigration on overall native wages and employment are very small.",
-   "Azoulay et al. (2022) found immigrants to the US are about 80% more likely than natives to found firms, creating jobs on net."
-  ],
-  "against": [
-   "Borjas (2017) reanalyzed the Mariel data and found sharp wage declines for native men without a high school degree.",
-   "Gains in total GDP do not ensure gains in GDP per native, and local costs for housing and services can be significant where arrivals concentrate."
-  ],
-  "src": [
-   "Card, 'The Impact of the Mariel Boatlift on the Miami Labor Market', Industrial and Labor Relations Review, 1990",
-   "National Academies of Sciences, Engineering, and Medicine, 'The Economic and Fiscal Consequences of Immigration', 2017",
-   "Borjas, 'The Wage Impact of the Marielitos: A Reappraisal', Industrial and Labor Relations Review, 2017"
   ]
  },
  {
@@ -483,24 +410,6 @@
   ]
  },
  {
-  "id": "p-deterrence",
-  "s": "The claim is that the threat of execution prevents more murders than the threat of long imprisonment, such as life without parole. Testing it well, as good science requires ([[r-science]]), is hard: executions are rare, slow and unevenly applied, and murder rates move for many reasons. The National Research Council reviewed the studies in 2012 and concluded they do not show whether the death penalty raises, lowers or has no effect on homicide. US states without capital punishment have not had higher murder rates. So the claim is unlikely. It stays at 15, not lower, because a small deterrent effect cannot be ruled out.",
-  "for": [
-   "Dezhbakhsh, Rubin and Shepherd (2003) estimated, using US county panel data, that each execution deterred multiple murders.",
-   "Ehrlich (1975) reported a deterrent effect in US national time-series data, a study widely cited in policy debates."
-  ],
-  "against": [
-   "The National Research Council (2012) found existing studies uninformative and said they should not be used to guide policy.",
-   "Donohue and Wolfers (2005) showed that published deterrence estimates were fragile and often reversed sign under small changes in method.",
-   "US states without the death penalty have had murder rates consistently at or below those of states with it."
-  ],
-  "src": [
-   "National Research Council, 'Deterrence and the Death Penalty', 2012",
-   "Donohue and Wolfers, 'Uses and Abuses of Empirical Evidence in the Death Penalty Debate', Stanford Law Review, 2005",
-   "Dezhbakhsh, Rubin and Shepherd, American Law and Economics Review, 2003"
-  ]
- },
- {
   "id": "p-innocent",
   "s": "The claim is that among the more than 1,500 people executed in the US since 1976, at least one did not commit the crime. Reasoning in probabilities ([[r-degrees]]) makes this likely: more than 190 people sentenced to death have later been exonerated, a 2014 study estimated that over 4% of death-sentenced defendants are innocent, and case reviews usually stop after execution. With so many executions and that error rate, at least one wrongful execution is very likely. The number is 90, not higher, because no executed person has been officially exonerated, and each specific case remains disputed.",
   "for": [
@@ -534,42 +443,6 @@
    "Anglemyer, Horvath and Rutherford, Annals of Internal Medicine, 2014",
    "Studdert et al., 'Handgun Ownership and Suicide in California', New England Journal of Medicine, 2020",
    "RAND Corporation, 'The Science of Gun Policy'"
-  ]
- },
- {
-  "id": "p-immcrime",
-  "s": "The claim is that immigrants in the US, including those here illegally, are arrested, convicted or imprisoned at lower rates than people born in the US. It concerns rates, not totals. Texas records immigration status of arrested people in unusual detail, and its data show lower conviction rates for both legal and undocumented immigrants. Census data on incarceration show the same gap for well over a century. The number is 85, not higher, because national data on undocumented status are incomplete, rates differ by group and offense, and deportation may remove some offenders from the counts. The economic effects of immigration ([[x-immigration]]) are a separate question.",
-  "for": [
-   "Light, He and Robey (2020) in PNAS found undocumented immigrants in Texas had lower felony arrest rates than native-born citizens.",
-   "Cato Institute analyses by Nowrasteh of Texas Department of Public Safety data found lower conviction rates for both illegal and legal immigrants than for natives.",
-   "Abramitzky et al. (2023) found immigrant men have had lower incarceration rates than US-born men for about 150 years."
-  ],
-  "against": [
-   "Most US jurisdictions outside Texas do not record immigration status, so national estimates for undocumented immigrants rely on indirect methods.",
-   "Rates vary by country of origin, age and offense, so some groups or specific crimes may not follow the overall pattern."
-  ],
-  "src": [
-   "Light, He and Robey, 'Comparing crime rates between undocumented immigrants, legal immigrants, and native-born US citizens in Texas', PNAS, 2020",
-   "Nowrasteh, Cato Institute reports on Texas criminal conviction data",
-   "Abramitzky, Boustan, Jacome, Perez and Torres, 'Law-Abiding Immigrants', NBER Working Paper, 2023"
-  ]
- },
- {
-  "id": "p-drugs",
-  "s": "The claim is that removing criminal penalties for possessing small amounts of drugs, while sales stay illegal, does not cause a large rise in how many people use them. It concerns use, not overdoses or public disorder. Portugal decriminalized in 2001 without a large rise in use, and studies of cannabis decriminalization find small effects. Applying ordinary scientific standards ([[r-science]]) is hard here because policies often change alongside treatment funding or drug supply. The claim is more likely than not but contested: Oregon's 2020 Measure 110 coincided with the fentanyl surge and was rolled back in 2024, and its effects on use are poorly measured.",
-  "for": [
-   "After Portugal decriminalized all drugs in 2001 and expanded treatment, surveys showed no large rise in use, while problem use and HIV infections among users fell (Hughes and Stevens 2010).",
-   "Studies of US states that decriminalized cannabis in the 1970s found little or no increase in use.",
-   "Degenhardt et al. (2008), using WHO surveys in 17 countries, found US drug use among the highest despite its punitive policies."
-  ],
-  "against": [
-   "Portugal's reform came with major treatment investment, so it may not isolate the effect of decriminalization, and some Portuguese cities reported more visible drug use in the 2020s.",
-   "Oregon rolled back Measure 110 in 2024 amid public concern over drug use and overdoses, though studies disagree on whether it raised deaths beyond the fentanyl trend."
-  ],
-  "src": [
-   "Hughes and Stevens, 'What Can We Learn from the Portuguese Decriminalization of Illicit Drugs?', British Journal of Criminology, 2010",
-   "Degenhardt et al., PLoS Medicine, 2008",
-   "Greenwald, 'Drug Decriminalization in Portugal', Cato Institute, 2009"
   ]
  },
  {

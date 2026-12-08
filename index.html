@@ -27,7 +27,7 @@
   --top:52px;
   color-scheme:dark;
 }
-body[data-mode="a"],body[data-mode="b"],body[data-mode="q"],body[data-mode="e"],body[data-mode="n"],body[data-mode="k"],body[data-mode="p"]{--top:93px}
+body[data-mode="a"],body[data-mode="b"],body[data-mode="e"],body[data-mode="n"],body[data-mode="k"],body[data-mode="p"]{--top:93px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -48,7 +48,7 @@ button{cursor:pointer}
 .navr a:hover{color:var(--ink)}
 .navr a.on{color:var(--ink);background:var(--bg3)}
 .sub{display:none;align-items:center;height:40px;padding:0 14px;border-top:1px solid var(--line)}
-body[data-mode="a"] .sub,body[data-mode="b"] .sub,body[data-mode="q"] .sub,body[data-mode="e"] .sub,body[data-mode="n"] .sub,body[data-mode="k"] .sub,body[data-mode="p"] .sub{display:flex}
+body[data-mode="a"] .sub,body[data-mode="b"] .sub,body[data-mode="e"] .sub,body[data-mode="n"] .sub,body[data-mode="k"] .sub,body[data-mode="p"] .sub{display:flex}
 .ba{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:2px;flex:none;margin-right:6px}
 .ba a{padding:2px 11px!important;font-size:13px!important}
 .ba a.on{background:var(--ink)!important;color:var(--bg)!important;font-weight:500}
@@ -212,7 +212,6 @@ body[data-mode="a"] .sub,body[data-mode="b"] .sub,body[data-mode="q"] .sub,body[
 .rb{display:block;height:3px;background:var(--bg4);border-radius:2px;margin-top:5px;width:46px;overflow:hidden}
 .rb i{display:block;height:100%}
 .rt{color:var(--ink);font-size:15.5px;line-height:1.45}
-.rn{font-size:12.5px;color:var(--mut);margin-bottom:1px}.yml em{display:block;font-style:normal;font-size:11.5px;color:var(--mut)}
 .rm{font-size:12.5px;color:var(--mut);margin-top:2px}
 .rm .y{color:var(--ink2)}
 .empty{padding:50px 0;color:var(--mut)}
@@ -558,7 +557,7 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub,body[
   .ixm{padding:16px 16px 80px}
 }
 @media (max-width:760px){
-  :root,body[data-mode="a"],body[data-mode="b"],body[data-mode="q"],body[data-mode="e"],body[data-mode="n"],body[data-mode="k"],body[data-mode="p"]{--top:93px}
+  :root,body[data-mode="a"],body[data-mode="b"],body[data-mode="e"],body[data-mode="n"],body[data-mode="k"],body[data-mode="p"]{--top:93px}
   body[data-mode="x"],body[data-mode="m"],body[data-mode="l"],body[data-mode="c"]{--top:52px}
   .seg{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
   .seg::-webkit-scrollbar{display:none}
@@ -688,7 +687,7 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub,body[
 <script src="eras.js?v=1"></script>
 <script src="species.js?v=2"></script>
 <script src="technology.js?v=2"></script>
-<script src="explore.js?v=20"></script>
+<script src="explore.js?v=21"></script>
 <script src="layers.js?v=3"></script>
 <script src="compare.js?v=2"></script>
 <script src="current.js?v=14"></script>
@@ -700,7 +699,7 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub,body[
 <script src="quest.js?v=4"></script>
 <script src="study.js?v=4"></script>
 <script src="learn.js?v=6"></script>
-<script src="personal.js?v=22"></script>
+<script src="personal.js?v=23"></script>
 <script src="markets.js?v=10"></script>
 <script src="chat.js?v=1"></script>
 <script src="lookup.js?v=1" defer></script>
@@ -714,18 +713,16 @@ const store = {
   set(k, v) { try { localStorage.setItem('beliefs.' + k, JSON.stringify(v)); } catch (e) {} if (window.KStore) KStore.touch('beliefs.' + k); }
 };
 
-let D, B = {}, CAT = {}, SEC = {}, OUT = {}, INC = {}, NB = {}, DEG = {}, USED = {}, NLINKS = {b: 0, a: 0, q: 0, ab: 0, qx: 0};
-/* parts: b beliefs, a actions, q policies; ab and qx are links between parts (qx when one side is a policy) */
-const ORD = {b: [], a: [], q: []}, CATS = {b: [], a: [], q: []}, CONS = {b: [], a: [], q: [], ab: [], qx: []};
+let D, B = {}, CAT = {}, SEC = {}, OUT = {}, INC = {}, NB = {}, DEG = {}, USED = {}, NLINKS = {b: 0, a: 0, ab: 0};
+const ORD = {b: [], a: []}, CATS = {b: [], a: []}, CONS = {b: [], a: [], ab: []};
 let mine = store.get('mine', {});
 const saveMine = () => store.set('mine', mine);
 
 const GN = {E: 'Settled', S: 'Supported', C: 'Contested', U: 'Open'};
-const KN = {empirical: 'Empirical', historical: 'Historical', philosophical: 'Philosophical', moral: 'Moral', forecast: 'Forecast', action: 'Action', policy: 'Policy'};
-const PL = {empirical: 'probability true', historical: 'probability it happened', philosophical: 'credence', moral: 'expected agreement on reflection', forecast: 'probability it happens', action: 'probability it helps', policy: 'probability the claim is true'};
+const KN = {empirical: 'Empirical', historical: 'Historical', philosophical: 'Philosophical', moral: 'Moral', forecast: 'Forecast', action: 'Action'};
+const PL = {empirical: 'probability true', historical: 'probability it happened', philosophical: 'credence', moral: 'expected agreement on reflection', forecast: 'probability it happens', action: 'probability it helps'};
 const BANDS = [['under 1%', 0, 1], ['1–10', 1, 10], ['10–40', 10, 40], ['40–60', 40, 60], ['60–90', 60, 90], ['90–99', 90, 99], ['99+', 99, 101]];
-const NOUN = {b: ['belief', 'beliefs'], a: ['action', 'actions'], q: ['policy', 'policies']};
-const PART = {b: 'Belief', a: 'Action', q: 'Policy'};
+const NOUN = {b: ['belief', 'beliefs'], a: ['action', 'actions']};
 
 const fmt = p => p >= 99.95 ? '>99.9%' : p <= 0.05 ? '<0.1%' : (p < 1 || p > 99) ? (+p.toFixed(1)) + '%' : Math.round(p) + '%';
 const lg = p => { const q = Math.min(Math.max(p / 100, 1e-5), 1 - 1e-5); return Math.log(q / (1 - q)); };
@@ -862,7 +859,7 @@ function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e)
 function hideTip() { tip.hidden = true; }
 function tipFor(id, more) {
   const b = B[id];
-  let h = `<div class="tp" style="color:${pc(b.p)}">${fmt(b.p)}</div><div class="tt">${esc(b.t)}</div><div class="tm">${b.part === 'a' ? 'Action · ' : b.n ? esc(b.n) + ' · ' : ''}${esc(catLabel(b))} · ${GN[b.g]}${myP(id) != null ? ' · you: ' + fmt(myP(id)) : ''}</div>`;
+  let h = `<div class="tp" style="color:${pc(b.p)}">${fmt(b.p)}</div><div class="tt">${esc(b.t)}</div><div class="tm">${b.part === 'a' ? 'Action · ' : ''}${esc(catLabel(b))} · ${GN[b.g]}${myP(id) != null ? ' · you: ' + fmt(myP(id)) : ''}</div>`;
   if (more && b.s) { const s = plain(b.s); h += `<div class="tx">${esc(s.length > 190 ? s.slice(0, 187).replace(/\s+\S*$/, '') + '…' : s)}</div>`; }
   return h;
 }
@@ -895,7 +892,7 @@ function init(data) {
     if (!B[o]) continue;
     OUT[it.id].push([t, o]); INC[o].push([t, it.id]);
     NB[it.id].add(o); NB[o].add(it.id);
-    const k = it.part === B[o].part ? it.part : it.part === 'q' || B[o].part === 'q' ? 'qx' : 'ab';
+    const k = it.part === B[o].part ? it.part : 'ab';
     NLINKS[k]++;
     if (t === 'imp' || t === 'ex' || t === 'not') CONS[k].push([t, it.id, o]);
   }
@@ -906,8 +903,8 @@ function init(data) {
     setHash: h => { curHash = h; if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); },
     setStop: id => { stopHash = id; if (view === 'explore' && !openId && location.hash.slice(1) !== id) { curHash = id; history.replaceState(null, '', '#' + id); } }});
   window.KAPP = {B, CAT, D, ORD, CONS, CATS, esc, fmt, pc, gk, gkUrl, plain, check, docP, myP, catLabel, pctExplainer,
-    inconsistencies(part) { return (part ? CONS[part] : Object.values(CONS).flat()).filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false); },
-    rated(part) { return (part ? ORD[part] : Object.values(ORD).flat()).filter(id => myP(id) != null); },
+    inconsistencies(part) { return (part ? CONS[part] : CONS.b.concat(CONS.a, CONS.ab)).filter(([t, a, b]) => check(t, a, b, myP, 0.5) === false); },
+    rated(part) { return (part ? ORD[part] : ORD.b.concat(ORD.a)).filter(id => myP(id) != null); },
     stops: () => STOPS,
     relText: t => ({imp: 'implies', ex: 'excludes', not: 'is the opposite of'})[t] || t};
   if (window.KStore) KStore.onChange(what => { if (what === 'status') return; mine = store.get('mine', {}); if (view !== 'explore' && !openId) refreshView(true); });
@@ -966,14 +963,14 @@ function buildSearch() {
     const score = (title, more) => { const t = norm(title), m = norm(more); let sc = 0; for (const w of words) { if (t.includes(w)) sc += t.startsWith(w) || t.includes(' ' + w) ? 3 : 2; else if (m.includes(w)) sc += 1; else return 0; } return sc; };
     const res = [];
     for (const st of STOPS) { const sc = score(st.n, st.d + ' ' + (st.pins || []).map(p => p.n).join(' ')); if (sc) res.push({sc: sc + 0.5, kind: 'time', st}); }
-    for (const id in B) { const b = B[id]; const sc = score((b.n ? b.n + ' ' : '') + b.t, plain(b.s)); if (sc) res.push({sc, kind: b.part, id}); }
+    for (const id in B) { const b = B[id]; const sc = score(b.t, plain(b.s)); if (sc) res.push({sc, kind: b.part, id}); }
     res.sort((a, b) => b.sc - a.sc);
     const hits = res.slice(0, 9), graph = Explore.graphFind(raw, 5), ppl = window.People ? People.find(raw, 4) : [], nws = window.News ? News.find(raw, 4) : [], tec = Tech.find(raw, 4);
     sel = 0;
     let html = hits.map(h => {
       if (h.kind === 'time') return `<a href="#${h.st.id}"><span class="k">Time</span><span class="t">${esc(h.st.n)}</span><span class="s">${esc(stopDateShort(h.st))}</span></a>`;
       const b = B[h.id];
-      return `<a href="#${h.id}"><span class="k"><b style="color:${pc(b.p)}">${fmt(b.p)}</b></span><span class="t">${esc(b.t)}</span><span class="s">${PART[b.part]} · ${esc(b.n || CAT[b.c].n)}</span></a>`;
+      return `<a href="#${h.id}"><span class="k"><b style="color:${pc(b.p)}">${fmt(b.p)}</b></span><span class="t">${esc(b.t)}</span><span class="s">${b.part === 'a' ? 'Action' : 'Belief'} · ${esc(CAT[b.c].n)}</span></a>`;
     }).join('');
     if (ppl.length) html += '<div class="h">People</div>' + ppl.map(p => `<a href="#${People.hrefOf(p)}"><span class="k" style="color:#e8b04a">${p.base ? 'Person' : 'Contact'}</span><span class="t">${esc(p.n)}</span><span class="s">${esc(p.d || '')}</span></a>`).join('');
     if (nws.length) html += '<div class="h">Current events</div>' + nws.map(n => `<a href="#news/${n.month}/${encodeURIComponent(n.id)}"><span class="k"><b style="color:${pc(n.p)}">${fmt(n.p)}</b></span><span class="t">${esc(n.t)}</span><span class="s">${esc(n.label)}</span></a>`).join('');
@@ -1020,10 +1017,9 @@ const ROUTES = {
   explore: ['x', 'explore'], universe: ['x', 'explore'],
   intro: ['b', 'intro'], index: ['b', 'index'], graph: ['b', 'graph'], line: ['b', 'line'], spectrum: ['b', 'line'], yours: ['b', 'yours'],
   acting: ['a', 'intro'], 'acting-index': ['a', 'index'], 'acting-graph': ['a', 'graph'], 'acting-line': ['a', 'line'], 'acting-yours': ['a', 'yours'],
-  policies: ['q', 'intro'], 'policies-index': ['q', 'index'], 'policies-graph': ['q', 'graph'], 'policies-line': ['q', 'line'], 'policies-yours': ['q', 'yours'],
   metacognition: ['a', 'sec'], behavior: ['a', 'sec'], organization: ['a', 'sec'], schedule: ['a', 'sec'], places: ['a', 'sec']
 };
-const hashOf = (m, v) => m === 'x' ? 'explore' : m === 'b' ? v : (m === 'q' ? 'policies' : 'acting') + (v === 'intro' ? '' : '-' + v);
+const hashOf = (m, v) => m === 'x' ? 'explore' : m === 'b' ? v : (v === 'intro' ? 'acting' : 'acting-' + v);
 const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec', 'news', 'people', 'personal', 'learn', 'markets', 'bets', 'chat'];
 const SECT = {news: ['n', 'news'], people: ['p', 'people'], personal: ['m', 'personal'], learn: ['l', 'learn'], markets: ['k', 'markets'], bets: ['e', 'bets'], chat: ['c', 'chat']};
 let subPath = '';
@@ -1065,15 +1061,15 @@ function doScroll() {
 function renderNav() {
   document.body.dataset.mode = mode;
   $('.seg a[data-m="c"]').hidden = !KStore.account.configured();   // the chat needs the project in config.js
-  $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode || (a.dataset.m === 'b' && 'aqe'.includes(mode)) || (a.dataset.m === 'n' && (mode === 'k' || mode === 'p'))));
+  $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode || (a.dataset.m === 'b' && (mode === 'a' || mode === 'e')) || (a.dataset.m === 'n' && (mode === 'k' || mode === 'p'))));
   const on1 = $('.seg a.on'); if (on1 && innerWidth <= 760) on1.scrollIntoView({block: 'nearest', inline: 'center'});
   const SUBS = [['yours', 'Yours'], ['index', 'Index'], ['line', 'Line'], ['graph', 'Graph'], ['intro', 'Info']];
   const betSub = mode === 'e' ? (window.Bets ? Bets.sub(subPath) : 'index') : null;
   const items = mode === 'e' ? SUBS.map(([v, l]) => ['bets/' + (v === 'intro' ? 'info' : v), l, v === 'intro' ? 'info' : v])
-    : !ORD[mode] ? [] : SUBS.map(([v, l]) => [hashOf(mode, v), l, v]);
+    : mode !== 'a' && mode !== 'b' ? [] : SUBS.map(([v, l]) => [hashOf(mode, v), l, v]);
   $('#nav').innerHTML = '';
   const same = mode === 'e' ? (betSub === 'info' ? 'intro' : betSub) : view === 'sec' ? 'intro' : view;
-  const ba = ORD[mode] || mode === 'e' ? `<span class="ba"><a href="#${hashOf('b', same)}" class="${mode === 'b' ? 'on' : ''}">Beliefs</a><a href="#${hashOf('a', same)}" class="${mode === 'a' ? 'on' : ''}">Actions</a><a href="#${hashOf('q', same)}" class="${mode === 'q' ? 'on' : ''}">Policies</a><a href="#bets/${same === 'intro' ? 'info' : same}" class="${mode === 'e' ? 'on' : ''}">Betting</a></span>`
+  const ba = mode === 'a' || mode === 'b' || mode === 'e' ? `<span class="ba"><a href="#${hashOf('b', same)}" class="${mode === 'b' ? 'on' : ''}">Beliefs</a><a href="#${hashOf('a', same)}" class="${mode === 'a' ? 'on' : ''}">Actions</a><a href="#bets/${same === 'intro' ? 'info' : same}" class="${mode === 'e' ? 'on' : ''}">Betting</a></span>`
     : 'nkp'.includes(mode) ? `<span class="ba">${[['n', 'news', 'Current events'], ['k', 'markets', 'Markets'], ['p', 'people', 'Public figures']].map(([m, h, l]) => `<a href="#${h}" class="${mode === m ? 'on' : ''}">${l}</a>`).join('')}</span>` : '';
   const secs = mode === 'a' ? (D.sections || []).map(s => `<a href="#${s.id}" class="${secId === s.id ? 'on' : ''}">${esc(s.n.split(',')[0])}</a>`).join('') : '';
   $('#sub').innerHTML = ba + items.map(([h, l, v]) => `<a href="#${h}" class="${(mode === 'e' ? betSub : view) === v ? 'on' : ''}">${l}</a>`).join('') + (secs ? `<span class="dv"></span>${secs}` : '');
@@ -1163,7 +1159,7 @@ ${linkDefs}
   <li>In <b>Yours</b>, agree with the site’s number or set your own; pairs of your numbers that cannot both be right are flagged.</li>
   <li><b>Line</b> puts every belief on one scale; <b>Graph</b> shows what rests on what.</li>
   <li>If your number is far from the one here, read the article's case against before deciding.</li>
-  <li>The search box at the top finds any belief, action, policy, person, place or story.</li>
+  <li>The search box at the top finds any belief, action, person, place or story.</li>
 </ul>
 <h2>Categories</h2>
 <div class="cats">${catCards('b')}</div>
@@ -1207,29 +1203,6 @@ ${pctExplainer()}
 </ul>
 <h2>Categories</h2>
 <div class="cats">${catCards('a')}</div>
-</div>`;
-
-  const qGrades = {E: 0, S: 0, C: 0, U: 0}; ORD.q.forEach(id => qGrades[B[id].g]++);
-  const qFirst = ['q-taxwork', 'q-enforce', 'q-immspeed', 'q-immskill', 'x-minwage', 'q-housing', 'q-cover'];
-  INTRO.q = `<div class="intro">
-<h1>Policies</h1>
-<p class="ip">${ORD.q.length} policies that people often propose or argue about, mostly in the US. Each one is turned into a claim about what the policy does, with a probability of being true and the evidence on both sides.</p>
-<h2>What the number means</h2>
-<p class="ip"><b>The number is how likely the claim is to be true. It is not a vote for or against the policy.</b> Two people can agree on what a policy does and still disagree on it, because they weigh freedom, fairness, safety or growth differently. Check which way the claim points: a low number can speak for a policy or against it.</p>
-<div class="scale"></div>
-<div class="scalel"><span>almost certainly false</span><span>a coin flip</span><span>almost certainly true</span></div>
-<p class="ip" style="margin-top:12px"><b>Settled</b> (${qGrades.E}), <b>Supported</b> (${qGrades.S}), <b>Contested</b> (${qGrades.C}) and <b>Open</b> (${qGrades.U}) say how firm the evidence is.</p>
-<h2>Topics</h2>
-<div class="cats">${catCards('q')}</div>
-<h2>Often argued about</h2>
-<ol class="thread">${qFirst.filter(id => B[id]).map(id => `<li><a href="#${id}"><span class="pp" style="color:${pc(B[id].p)}">${fmt(B[id].p)}</span><span class="tx">${esc(B[id].t)}</span></a></li>`).join('')}</ol>
-<h2>Tips</h2>
-<ul class="tips">
-  <li><a href="#a-policy">How to judge a policy</a>: look at where it was tried, who pays, and what else changes.</li>
-  <li>In <a href="#policies-yours">Yours</a>, give your own numbers before reading, then compare.</li>
-  <li>Read the side you disagree with first. Every article has both.</li>
-</ul>
-<p class="foot">Evidence and laws as of December 2026. Laws change quickly, so check the current state before relying on it.</p>
 </div>`;
 }
 
@@ -1276,8 +1249,8 @@ function placesHtml(seen) {
 
 /* ---------- index ---------- */
 const F = {};
-for (const m of ['b', 'a', 'q']) F[m] = Object.assign({cats: [], kinds: [], grades: [], bands: [], secs: [], sort: 'chain'}, store.get('f' + m, {}), {q: ''});
-const saveF = () => { for (const m of ['b', 'a', 'q']) { const f = F[m]; store.set('f' + m, {cats: f.cats, kinds: f.kinds, grades: f.grades, bands: f.bands, secs: f.secs, sort: f.sort}); } };
+for (const m of ['b', 'a']) F[m] = Object.assign({cats: [], kinds: [], grades: [], bands: [], secs: [], sort: 'chain'}, store.get('f' + m, {}), {q: ''});
+const saveF = () => { for (const m of ['b', 'a']) { const f = F[m]; store.set('f' + m, {cats: f.cats, kinds: f.kinds, grades: f.grades, bands: f.bands, secs: f.secs, sort: f.sort}); } };
 let filtMode = null;
 function buildFilters() {
   $('#fl').addEventListener('click', e => {
@@ -1303,7 +1276,7 @@ function syncFilters() {
       sec('Evidence', 'grades', Object.keys(GN).map(g => [g, GN[g], cnt('g', g)]).filter(x => x[2])) +
       (mode === 'b' ? sec('Kind', 'kinds', ['empirical', 'historical', 'philosophical', 'moral', 'forecast'].map(k => [k, KN[k], cnt('k', k)])) : '') +
       `<button class="clr" id="fclr">Clear all filters</button>`;
-    $('#q').placeholder = `Search ${NOUN[mode][1]} and reasoning`;
+    $('#q').placeholder = mode === 'a' ? 'Search actions and reasoning' : 'Search beliefs and reasoning';
   }
   $('#sort').value = F[mode].sort;
   $('#sort option[value="hi"]').textContent = mode === 'a' ? 'Most helpful first' : 'Most likely first';
@@ -1326,14 +1299,14 @@ function filtered() {
     if (f.kinds.length && !f.kinds.includes(b.k)) return false;
     if (f.grades.length && !f.grades.includes(b.g)) return false;
     if (f.bands.length && !f.bands.some(i => b.p >= BANDS[i][1] && b.p < BANDS[i][2])) return false;
-    if (words.length) { const hay = ((b.n || '') + ' ' + b.t + ' ' + plain(b.s) + ' ' + (b.how || []).join(' ') + ' ' + catLabel(b) + ' ' + b.id).toLowerCase(); if (!words.every(w => hay.includes(w))) return false; }
+    if (words.length) { const hay = (b.t + ' ' + plain(b.s) + ' ' + (b.how || []).join(' ') + ' ' + catLabel(b) + ' ' + b.id).toLowerCase(); if (!words.every(w => hay.includes(w))) return false; }
     return true;
   });
 }
 function rowHtml(id, showCat) {
   const b = B[id], col = pc(b.p), m = myP(id);
   const meta = [showCat ? esc(catLabel(b)) : null, GN[b.g], b.part === 'b' ? KN[b.k] : null, m != null ? `<span class="y">you: ${fmt(m)}</span>` : null].filter(Boolean).join(' · ');
-  return `<a class="row" href="#${id}"><div><div class="rp" style="color:${col}">${fmt(b.p)}</div><span class="rb"><i style="width:${Math.max(2, b.p)}%;background:${col}"></i></span></div><div>${b.n ? `<div class="rn">${esc(b.n)}</div>` : ''}<div class="rt">${esc(b.t)}</div><div class="rm">${meta}</div></div></a>`;
+  return `<a class="row" href="#${id}"><div><div class="rp" style="color:${col}">${fmt(b.p)}</div><span class="rb"><i style="width:${Math.max(2, b.p)}%;background:${col}"></i></span></div><div><div class="rt">${esc(b.t)}</div><div class="rm">${meta}</div></div></a>`;
 }
 function renderList() {
   let ids = filtered();
@@ -1344,7 +1317,7 @@ function renderList() {
     lo: (a, b) => B[a].p - B[b].p || idx.get(a) - idx.get(b),
     unc: (a, b) => Math.abs(lg(B[a].p)) - Math.abs(lg(B[b].p)) || idx.get(a) - idx.get(b),
     conn: (a, b) => DEG[b] - DEG[a] || idx.get(a) - idx.get(b),
-    az: (a, b) => (B[a].n || B[a].t).localeCompare(B[b].n || B[b].t),
+    az: (a, b) => B[a].t.localeCompare(B[b].t),
     dis: (a, b) => {
       const da = myP(a) == null ? -1 : Math.abs(lg(myP(a)) - lg(B[a].p)), db = myP(b) == null ? -1 : Math.abs(lg(myP(b)) - lg(B[b].p));
       return db - da || idx.get(a) - idx.get(b);
@@ -1374,21 +1347,20 @@ function renderPanel() {
   const X = p => ((Math.min(7.6, Math.max(-7.6, lg(p))) + 7.6) / 15.2 * 100).toFixed(2);
   const tks = [0.1, 1, 10, 50, 90, 99, 99.9];
   const m = myP(id);
-  const tagOf = o => B[o].part !== part ? `<i>${PART[B[o].part].toLowerCase()}</i>` : '';
+  const tagOf = o => B[o].part !== part ? `<i>${B[o].part === 'a' ? 'action' : 'belief'}</i>` : '';
   const line = (oid, okTxt, okv) => `<a class="cx" href="#${oid}"><span class="pp" style="color:${pc(B[oid].p)}">${fmt(B[oid].p)}</span><span class="t">${tagOf(oid)}${esc(B[oid].t)}</span>${okTxt ? `<span class="ok${okv === false ? ' x' : ''}">${okTxt}</span>` : '<span></span>'}</a>`;
   const groups = [];
   const outT = t => OUT[id].filter(r => r[0] === t).map(r => r[1]);
   const inT = t => INC[id].filter(r => r[0] === t).map(r => r[1]);
   const uniq = a => Array.from(new Set(a));
-  const g1 = outT('bld'); if (g1.length) groups.push(['Rests on', part === 'a' ? 'the beliefs and actions this depends on' : part === 'q' ? 'what this claim depends on' : 'what this belief depends on', g1.map(o => line(o))]);
+  const g1 = outT('bld'); if (g1.length) groups.push(['Rests on', part === 'a' ? 'the beliefs and actions this depends on' : 'what this belief depends on', g1.map(o => line(o))]);
   const g2 = outT('imp'); if (g2.length) groups.push(['Implies', 'if this is true, these must be too', g2.map(o => { const v = b.p <= B[o].p + 1e-9; return line(o, `${v ? '✓' : '✗'} ${fmt(b.p)} ≤ ${fmt(B[o].p)}`, v); })]);
   const g3 = inT('imp'); if (g3.length) groups.push(['Implied by', 'each of these would make this true', g3.map(o => { const v = B[o].p <= b.p + 1e-9; return line(o, `${v ? '✓' : '✗'} ${fmt(B[o].p)} ≤ ${fmt(b.p)}`, v); })]);
   const g4 = uniq(outT('not').concat(inT('not'))); if (g4.length) groups.push(['Opposite of', 'exactly one is true, so they sum to 100%', g4.map(o => { const v = Math.abs(b.p + B[o].p - 100) < 1e-6; return line(o, `${v ? '✓' : '✗'} sum ${+(b.p + B[o].p).toFixed(3)}%`, v); })]);
   const g5 = uniq(outT('ex').concat(inT('ex'))); if (g5.length) groups.push(['Excludes', 'cannot both be true, so they sum to at most 100%', g5.map(o => { const v = b.p + B[o].p <= 100 + 1e-9; return line(o, `${v ? '✓' : '✗'} sum ${+(b.p + B[o].p).toFixed(3)}%`, v); })]);
   const g6 = uniq(outT('con').concat(inT('con'))); if (g6.length) groups.push(['In tension with', 'evidence for one weighs against the other', g6.map(o => line(o))]);
-  const g7 = inT('bld').filter(o => B[o].part === part); if (g7.length) groups.push(['Supports', part === 'a' ? 'actions that build on this one' : part === 'q' ? 'policy claims that rest on this one' : 'beliefs that rest on this one', g7.map(o => line(o))]);
+  const g7 = inT('bld').filter(o => B[o].part === part); if (g7.length) groups.push(['Supports', part === 'a' ? 'actions that build on this one' : 'beliefs that rest on this one', g7.map(o => line(o))]);
   const acts = part === 'b' ? inT('bld').filter(o => B[o].part === 'a').sort((x, y) => B[y].p - B[x].p) : [];
-  const pols = part !== 'q' ? inT('bld').filter(o => B[o].part === 'q') : [];
   const used = USED[id] || [], seen = new Set();
 
   panel.innerHTML = `<div class="ph">
@@ -1398,7 +1370,7 @@ function renderPanel() {
   <button class="ib" id="pclose" title="Close (Esc)" aria-label="Close">×</button>
 </div>
 <article class="art">
-  <div class="part">${PART[part]}${b.n ? ` · ${esc(b.n)}` : ''}</div>
+  <div class="part">${part === 'a' ? 'Action' : 'Belief'}</div>
   <h1>${esc(b.t)}</h1>
   <div class="big"><span class="bp" style="color:${pc(b.p)}">${fmt(b.p)}</span><span class="bl">${PL[b.k] || 'probability true'}</span></div>
   <p class="freq">${freqLine(b)}</p>
@@ -1412,7 +1384,6 @@ function renderPanel() {
   <div id="prel"></div>
   ${groups.length ? `<h3>Logical connections</h3>` + groups.map(([h, sub, items]) => `<div class="cg"><div class="h">${h} <span>· ${sub}</span></div>${items.join('')}</div>`).join('') : ''}
   ${acts.length ? `<h3>What to do about it</h3><div class="cg"><div class="h">Actions that rest on this belief</div>${acts.map(o => line(o)).join('')}</div>` : ''}
-  ${pols.length ? `<h3>Policies it bears on</h3><div class="cg"><div class="h">Policy claims that rest on this ${NOUN[part][0]}</div>${pols.map(o => line(o)).join('')}</div>` : ''}
   ${used.length ? `<h3>Where it fits</h3><div class="used">${used.map(u => `<a href="#${u.hash}"${u.scroll ? ` data-scroll="${u.scroll}"` : ""}>${esc(u.label)} <span>→</span></a>`).join('')}</div>` : ''}
   ${b.src && b.src.length ? `<h3>Sources</h3><ol class="src">${b.src.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
   <h3>Your estimate</h3>
@@ -1425,7 +1396,7 @@ function renderPanel() {
 </article>`;
   panel.classList.add('open');
   panel.scrollTop = 0;
-  if (part !== 'a' && window.KLive && window.Bets) KLive.load('predictions.json', 30 * 60e3).then(() => { const r = document.getElementById('prel'); if (r && openId === id) r.innerHTML = Bets.relatedHTML(b.t, 3); });
+  if (part === 'b' && window.KLive && window.Bets) KLive.load('predictions.json', 30 * 60e3).then(() => { const r = document.getElementById('prel'); if (r && openId === id) r.innerHTML = Bets.relatedHTML(b.t, 3); });
   const upd = () => {
     const v = myP(id);
     $('#pmcmp').innerHTML = v == null ? 'Agree with the site, drag the slider or type a number.' : `You: <b style="color:${pc(v)}">${fmt(v)}</b> · ${oddsText(v, b.p)}.` + userConflicts(id);
@@ -1456,7 +1427,7 @@ function conflictText(t, a, b) {
 const G = {};
 function showGraph() {
   $$('#gwrap svg').forEach(s => s.style.display = s.dataset.m === mode ? '' : 'none');
-  $('#glgx').textContent = mode === 'b' ? 'Size: number of connections' : `Size: connections · faint inner points: beliefs the ${NOUN[mode][1]} rest on`;
+  $('#glgx').textContent = mode === 'a' ? 'Size: connections · faint inner points: beliefs the actions rest on' : 'Size: number of connections';
   if (G[mode]) { G[mode].controls(); G[mode].resize(); return; }
   if (!window.d3) { $('#gwrap').insertAdjacentHTML('beforeend', '<div class="gerr">The graph needs a library that could not be loaded. Check your connection and reload.</div>'); return; }
   G[mode] = makeGraph(mode);
@@ -1467,14 +1438,14 @@ function makeGraph(M) {
   const svg = d3.select(svgEl);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const main = ORD[M];
-  const inner = M !== 'b' ? Array.from(new Set(main.flatMap(id => OUT[id].map(r => r[1]).filter(o => B[o].part === 'b')))) : [];
+  const inner = M === 'a' ? Array.from(new Set(main.flatMap(id => OUT[id].map(r => r[1]).filter(o => B[o].part === 'b')))) : [];
   const ids = main.concat(inner), inSet = new Set(ids);
-  const nodes = ids.map(id => ({id, c: B[id].c, p: B[id].p, deg: DEG[id], bel: M !== 'b' && B[id].part === 'b'}));
+  const nodes = ids.map(id => ({id, c: B[id].c, p: B[id].p, deg: DEG[id], bel: M === 'a' && B[id].part === 'b'}));
   const links = [];
   for (const id of main) for (const [t, o] of OUT[id]) if (inSet.has(o)) links.push({source: id, target: o, t: B[o].part !== B[id].part ? 'ab' : t});
   const cats = CATS[M].map(c => c.id), R = 520, cpos = {};
   cats.forEach((c, i) => { const a = i / cats.length * 2 * Math.PI - Math.PI / 2; cpos[c] = [R * Math.cos(a), R * Math.sin(a)]; });
-  if (M !== 'b') CATS.b.forEach((c, i) => { const a = i / CATS.b.length * 2 * Math.PI - Math.PI / 2 + .2; cpos[c.id] = [170 * Math.cos(a), 170 * Math.sin(a)]; });
+  if (M === 'a') CATS.b.forEach((c, i) => { const a = i / CATS.b.length * 2 * Math.PI - Math.PI / 2 + .2; cpos[c.id] = [170 * Math.cos(a), 170 * Math.sin(a)]; });
   nodes.forEach(n => { n.x = cpos[n.c][0] + (rnd() - .5) * 60; n.y = cpos[n.c][1] + (rnd() - .5) * 60; n.r = n.bel ? 2.5 + Math.sqrt(n.deg) * .8 : 3.6 + Math.sqrt(n.deg) * 1.7; });
   const same = l => l.source.c === l.target.c;
   const sim = d3.forceSimulation(nodes).randomSource(rnd)
@@ -1494,7 +1465,7 @@ function makeGraph(M) {
     .attr('class', d => 'n' + (d.bel ? ' nbel' : '')).attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => d.r).attr('fill', d => pc(d.p));
   const lab = root.append('g').selectAll('text').data(nodes).join('text')
     .attr('class', d => 'nl' + (d.bel ? ' nbel' : '')).attr('x', d => d.x + d.r + 3).attr('y', d => d.y + 3)
-    .text(d => B[d.id].n || clip(B[d.id].t, 52));
+    .text(d => clip(B[d.id].t, 52));
   const cl = cats.map(c => {
     const ns = nodes.filter(n => n.c === c && !n.bel); const cx = d3.mean(ns, n => n.x), cy = d3.mean(ns, n => n.y);
     const len = Math.hypot(cx, cy) || 1, ux = cx / len, uy = cy / len;
@@ -1547,7 +1518,6 @@ function makeGraph(M) {
   }
   const ET = M === 'a'
     ? [['ab', 'Rests on a belief', '#6d7f74'], ['bld', 'Builds on an action', '#6b737e'], ['con', 'Tension', '#c9a14a']]
-    : M === 'q' ? [['ab', 'Link to a belief', '#6d7f74'], ['bld', 'Rests on a policy claim', '#6b737e'], ['con', 'Tension', '#c9a14a']]
     : [['imp', 'Implies', '#7f95ab'], ['bld', 'Rests on', '#6b737e'], ['ex', 'Excludes', '#e87650'], ['con', 'Tension', '#c9a14a']];
   const hidden = new Set(store.get('gedges' + M, []));
   const syncE = () => ET.forEach(([t]) => { svgEl.classList.toggle('no-' + t, hidden.has(t)); const b = $(`#gctl [data-e="${t}"]`); if (b) b.classList.toggle('on', !hidden.has(t)); });
@@ -1582,9 +1552,8 @@ smine.checked = store.get('smine', true);
 smine.addEventListener('change', () => { store.set('smine', smine.checked); drawSpec(); });
 function drawSpec() {
   const wrap = $('#spec'), W = wrap.clientWidth;
-  $('#lineP').textContent = mode === 'q'
-    ? 'Every policy claim, one line per topic, placed by how likely the claim is to be true, not by how good the policy is. The scale is in log-odds, so 90% → 99% → 99.9% get equal room. Hover for the claim, click to read it.'
-    : mode === 'a' ? 'Every action, one line per category, placed by how likely it is to help. The scale is in log-odds, so 90% → 99% → 99.9% get equal room: each step means ten times more confidence. Hover for the action, click to read it.'
+  $('#lineP').textContent = mode === 'a'
+    ? 'Every action, one line per category, placed by how likely it is to help. The scale is in log-odds, so 90% → 99% → 99.9% get equal room: each step means ten times more confidence. Hover for the action, click to read it.'
     : 'Every belief, one line per category, placed by how likely it is. The scale is in log-odds, so 90% → 99% → 99.9% get equal room: each step means ten times more confidence. Hover for the statement, click to read it.';
   if (!W) return;
   $('#smineL').style.display = ORD[mode].some(id => myP(id) != null) ? '' : 'none';
@@ -1621,7 +1590,7 @@ let specW = 0;
 new ResizeObserver(() => { const w = $('#spec').clientWidth; if (w && w !== specW && view === 'line') { specW = w; drawSpec(); } }).observe($('#spec'));
 
 /* ---------- yours ---------- */
-const RATE = {b: {id: null, rev: false, f: 'todo', q: ''}, a: {id: null, rev: false, f: 'todo', q: ''}, q: {id: null, rev: false, f: 'todo', q: ''}};
+const RATE = {b: {id: null, rev: false, f: 'todo', q: ''}, a: {id: null, rev: false, f: 'todo', q: ''}};
 let skipped = store.get('yskip', {});   // id -> when you skipped it; skipped items come back after the rest
 const saveSkip = () => store.set('yskip', skipped);
 let yhide = store.get('yhide', false);  // true: answer first, then see the site's number
@@ -1641,18 +1610,18 @@ function renderYours() {
   const nSkip = O.filter(id => myP(id) == null && skipped[id]).length;
   const stat = id => myP(id) != null ? 'done' : skipped[id] ? 'skip' : 'todo';
   const words = R.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const shown = O.filter(id => (R.f === 'all' || stat(id) === R.f || (R.f === 'skipped' && stat(id) === 'skip')) && words.every(w => ((B[id].n || '') + ' ' + B[id].t).toLowerCase().includes(w)));
+  const shown = O.filter(id => (R.f === 'all' || stat(id) === R.f || (R.f === 'skipped' && stat(id) === 'skip')) && words.every(w => B[id].t.toLowerCase().includes(w)));
   const open = ids => ids.filter(id => myP(id) == null && (!skipped[id] || R.f === 'skipped'));   // what “Agree with all” covers: never what you skipped, unless you are looking at those
   const groups = []; shown.forEach(id => { const c = catLabel(B[id]); let g = groups.find(x => x[0] === c); if (!g) groups.push(g = [c, []]); g[1].push(id); });
   const menu = `<div class="ymf">${[['todo', 'To do', O.length - rated.length - nSkip], ['skipped', 'Skipped', nSkip], ['done', 'Done', rated.length], ['all', 'All', O.length]].map(([k, l, n]) => `<button class="${R.f === k ? 'on' : ''}" data-yf="${k}">${l} <span>${n}</span></button>`).join('')}</div>
     <input class="ymq" id="ymq" type="search" placeholder="Find" value="${esc(R.q)}" autocomplete="off">
-    <div class="yml">${groups.map(([c, ids]) => `<div class="ymg"><span>${esc(c)}</span>${!yhide && open(ids).length > 1 ? `<button data-yall="${esc(c)}" title="Use the site’s number for these ${open(ids).length}">Agree with all ${open(ids).length}</button>` : ''}</div>${ids.map(id => `<a href="#" data-yid="${id}" class="${stat(id)}${id === R.id ? ' on' : ''}"><i></i><span>${B[id].n ? `<em>${esc(B[id].n)}</em>` : ''}${esc(B[id].t)}</span>${myP(id) != null ? `<b style="color:${pc(myP(id))}">${fmt(myP(id))}</b>` : yhide ? '' : `<b class="ysite" title="The site’s number">${fmt(B[id].p)}</b>`}</a>`).join('')}`).join('') || '<div class="mut" style="padding:8px 4px;font-size:13px">Nothing here.</div>'}</div>`;
+    <div class="yml">${groups.map(([c, ids]) => `<div class="ymg"><span>${esc(c)}</span>${!yhide && open(ids).length > 1 ? `<button data-yall="${esc(c)}" title="Use the site’s number for these ${open(ids).length}">Agree with all ${open(ids).length}</button>` : ''}</div>${ids.map(id => `<a href="#" data-yid="${id}" class="${stat(id)}${id === R.id ? ' on' : ''}"><i></i><span>${esc(B[id].t)}</span>${myP(id) != null ? `<b style="color:${pc(myP(id))}">${fmt(myP(id))}</b>` : yhide ? '' : `<b class="ysite" title="The site’s number">${fmt(B[id].p)}</b>`}</a>`).join('')}`).join('') || '<div class="mut" style="padding:8px 4px;font-size:13px">Nothing here.</div>'}</div>`;
   const foot = () => { const L = R.last; return `<div class="rfoot">${L ? `<span>${L.ids.length > 1 ? `Saved the site’s number for ${L.ids.length} ${many}.` : `Saved ${fmt(myP(L.ids[0]))} for “${esc(short(B[L.ids[0]].t))}”.`} <button id="rundo">Undo</button></span>` : ''}<label><input type="checkbox" id="rhide"${yhide ? ' checked' : ''}> Hide the site’s number until I answer</label></div>`; };
   const card = () => {
     if (!R.id) return `<div class="rcard"><div class="k">All done</div><div class="s">You have given a number for every ${one}.</div><p class="mut">Change any of them from the list or its article.</p>${foot()}</div>`;
     const b = B[R.id], v = myP(R.id), at = v != null ? v : yhide ? 50 : b.p;
     return `<div class="rcard">
-      <div class="k">${esc(b.n || catLabel(b))} · ${rated.length} of ${O.length} given${skipped[R.id] && v == null ? ' · skipped earlier' : ''}</div>
+      <div class="k">${esc(catLabel(b))} · ${rated.length} of ${O.length} given${skipped[R.id] && v == null ? ' · skipped earlier' : ''}</div>
       <div class="s">${esc(b.t)}</div>
       ${yhide || R.rev ? '' : `<div class="rsite">The site says <b style="color:${pc(b.p)}">${fmt(b.p)}</b><span>${PL[b.k] || 'probability true'} · ${GN[b.g]}</span></div>`}
       <div class="slider"><input type="range" id="rr" min="0" max="100" step="1" value="${Math.round(at)}" aria-label="Your estimate"${R.rev ? ' disabled' : ''}><input class="num" id="rn" type="number" min="0" max="100" step="any" value="${at}" aria-label="Your estimate in percent"${R.rev ? ' disabled' : ''}></div>
@@ -1669,9 +1638,9 @@ function renderYours() {
   const checked = CONS[mode].filter(([t, a, b]) => myP(a) != null && myP(b) != null).length;
   const left = O.filter(todo), top = (document.querySelector('.yml') || {}).scrollTop || 0;
   $('#yo').innerHTML = `<div class="ywrap"><details class="ymenu" id="ymenu"${innerWidth > 900 || R.menuOpen ? ' open' : ''}><summary>Choose ${many}</summary>${menu}</details><div class="ymain"><div class="vh"><h1>Yours</h1>
-    ${rated.length ? '' : `<p>${mode === 'a' ? 'How likely you think each action is to help. Agree with the site’s number, or set your own.' : mode === 'q' ? 'How likely you think each claim about a policy is to be true, whether or not you like the policy. Agree with the site’s number, or set your own.' : 'How likely you think each belief is to be true. Agree with the site’s number, or set your own. Pairs that cannot both be right are flagged.'}</p>`}</div>
+    ${rated.length ? '' : `<p>${mode === 'a' ? 'How likely you think each action is to help. Agree with the site’s number, or set your own.' : 'How likely you think each belief is to be true. Agree with the site’s number, or set your own. Pairs that cannot both be right are flagged.'}</p>`}</div>
     ${card()}
-    ${left.length && mode !== 'q' ? `<p class="mut" style="margin:14px 0 0;font-size:14px">No need to finish these first: <a class="bl" href="#personal/recs">your next steps</a> are ready now and get better with each number.</p>` : ''}
+    ${left.length ? `<p class="mut" style="margin:14px 0 0;font-size:14px">No need to finish these first: <a class="bl" href="#personal/recs">your next steps</a> are ready now and get better with each number.</p>` : ''}
     <div class="stats">
       <div class="stat"><b>${rated.length}</b><span>estimates given</span></div>
       <div class="stat"><b>${dis.length}</b><span>clear disagreements</span></div>

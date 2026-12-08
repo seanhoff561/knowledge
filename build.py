@@ -4,8 +4,7 @@ Sources:
   data/skeleton.json   beliefs: categories, statements, probabilities, relations
   data/acting.json     actions: categories, statements, probabilities, relations,
                        plus the section pages, the schedule and the places pathways
-  data/policies.json   policies: categories, names, statements, probabilities, relations
-  data/prose-*.json    summaries, evidence and sources for beliefs and policies
+  data/prose-*.json    summaries, evidence and sources for beliefs
   data/aprose-*.json   summaries, how-to steps, evidence and sources for actions
   data/glossary.json   people, places, things and concepts linked to Grokipedia:
                        {"g": page title, "m": [words that link to it], "i": 1 to ignore case}
@@ -41,20 +40,16 @@ def load(name):
 def main():
     sk = load("skeleton.json")
     ac = load("acting.json")
-    po = load("policies.json")
     problems = []
 
-    cats = [dict(c, part="b") for c in sk["cats"]] + [dict(c, part="a") for c in ac["cats"]] + [dict(c, part="q") for c in po["cats"]]
+    cats = [dict(c, part="b") for c in sk["cats"]] + [dict(c, part="a") for c in ac["cats"]]
     catids = {c["id"] for c in cats}
     secids = {s["id"] for s in ac.get("sections", [])}
     for c in ac["cats"]:
         if c.get("sec") not in secids:
             problems.append(f"category {c['id']}: unknown section {c.get('sec')}")
 
-    items = sk["items"] + ac["items"] + po["items"]
-    for it in po["items"]:
-        if not it.get("n") or it["k"] != "policy":
-            problems.append(f"{it['id']}: a policy needs a short name 'n' and the kind 'policy'")
+    items = sk["items"] + ac["items"]
     byid = {}
     for it in items:
         if it["id"] in byid:
@@ -209,7 +204,7 @@ def main():
 
     out = {
         "cats": cats,
-        "kinds": dict(sk["kinds"], **ac.get("kinds", {}), **po.get("kinds", {})),
+        "kinds": dict(sk["kinds"], **ac.get("kinds", {})),
         "grades": sk["grades"],
         "items": items,
         "sections": ac.get("sections", []),
@@ -228,8 +223,8 @@ def main():
     if missing_paleo:
         print(f"Note: {missing_paleo} deep-time pin(s) have no plate positions yet; run python tools/paleo_pins.py, then build again.")
     print(f"Wrote data/time.json: {len(stops)} moments on the timeline.")
-    nb, na, nq = len(sk["items"]), len(ac["items"]), len(po["items"])
-    print(f"Wrote data/beliefs.json: {nb} beliefs, {na} actions, {nq} policies, {checks} logical checks, all satisfied, {len(gloss)} Grokipedia links.")
+    nb, na = len(sk["items"]), len(ac["items"])
+    print(f"Wrote data/beliefs.json: {nb} beliefs, {na} actions, {checks} logical checks, all satisfied, {len(gloss)} Grokipedia links.")
 
 
 AREAS = {"politics", "conflict", "economy", "science", "tech", "health", "climate", "space", "society"}

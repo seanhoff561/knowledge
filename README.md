@@ -12,7 +12,7 @@ A free, minimal everything app: the world now, all of time, what is likely true,
   - **Technology**: what people invented, when, where and by whom, and what it is credited with and blamed for. Sort by importance, date, how it is regarded or country, and add lesser-known inventions.
 - **Learn**: a course of 66 subjects from basic to expert that starts from nothing. Do the day's review, then learn for as long as you like: read a summary with pictures and Grokipedia links, do the flashcards, take the quiz (some on a globe or a 3D model). Everything comes back when you are about to forget it (FSRS, the scheduler Anki uses), and only the few subjects that follow naturally are offered next. Make your own subjects, by hand or with AI, and share them.
 - **Personal**: Today (the lists you pin, what is due in Learn, news and markets), Lists, Tracking, Contacts (from or to your phone), Beliefs & actions, Next steps, and guides: Studying, Passwords & security, Money, What to get, Automations, AI models, Agent (set up an always-on AI assistant with a brief built from your data).
-- **Predictions**: 258 beliefs, 176 actions and 67 commonly debated policies, each with a probability, evidence and logical links, plus the largest betting markets (Polymarket, Kalshi, Manifold). A policy's number is how likely a claim about its effects is to be true, not a vote for or against it. Each part has Yours, Index, Line, Graph and Info. In Yours you see the site's number and agree with it in one click (one, a topic or all that is left), or set your own.
+- **Predictions**: 258 beliefs and 176 actions, each with a probability, evidence and logical links, plus the largest betting markets (Polymarket, Kalshi, Manifold). Each has Yours, Index, Line, Graph and Info. In Yours you see the site's number and agree with it in one click (one, a topic or all that is left), or set your own.
 - **Data**: three parts in one section.
   - **Current events**: a short briefing every day, and each month's most important stories as checkable claims with a chance of being true, sources and related markets.
   - **Markets**: indices, bonds, currencies, commodities, crypto, the largest companies and US sectors, with 1-day to 1-year changes.
@@ -73,7 +73,6 @@ Remove every connector (mail, calendar and so on) from both tasks: this reposito
 - `tools/` — scripts that fetch the map and life data (`fetch_modern.py`, `fetch_coastlines.py`, `paleo_pins.py`, `fetch_life.py` with its list in `life_list.py`). `build_graph.py` (with `layout.js`; run `npm install` in `tools/` once) rebuilds the graph from Grokipedia pages and Wikidata. Run `python tools/paleo_pins.py` after adding pins to moments older than 2.5 million years, then `python build.py`
 - `data/beliefs.json` — the merged data the app loads
 - `data/skeleton.json` — beliefs: statements, probabilities, categories and logical relations
-- `data/policies.json` — policies: topic, short name, claim, probability, relations (summaries and evidence in `data/prose-q.json`)
 - `data/acting.json` — actions, plus the section pages, schedule and places pathways
 - `data/prose-*.json` — summaries, evidence and sources for each belief
 - `data/aprose-*.json` — summaries, how-to steps, evidence and sources for each action
@@ -104,7 +103,7 @@ Remove every connector (mail, calendar and so on) from both tasks: this reposito
 
 ## Changing a belief
 
-1. Edit `data/skeleton.json`, `data/acting.json` or `data/policies.json` (statement `t`, probability `p`, relations `r`), or a prose file (summary `s`, `how`, `for`, `against`, `src`). In summaries, link to another belief with `[[id]]` or `[[id|link text]]`.
+1. Edit `data/skeleton.json` or `data/acting.json` (statement `t`, probability `p`, relations `r`), or a prose file (summary `s`, `how`, `for`, `against`, `src`). In summaries, link to another belief with `[[id]]` or `[[id|link text]]`.
 2. Run `python build.py`. It checks that every link exists and that the numbers obey the logical relations (`imp`: A cannot be more likely than what it implies; `ex`: two exclusive claims sum to at most 100; `not`: opposites sum to exactly 100). If anything fails it lists the problems and leaves `beliefs.json` unchanged.
 3. Commit and push. GitHub Pages updates the site within about a minute.
 
