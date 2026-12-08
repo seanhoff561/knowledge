@@ -2,6 +2,36 @@
  "month": "2026-12",
  "days": [
   {
+   "date": "2026-12-08",
+   "headline": "US federal funding runs out on Friday and the Pentagon has drafted a halt to Ukraine aid if it does; Pakistan struck Afghanistan after a deadly attack on a mine; Tesla and SpaceX dropped their merger.",
+   "stories": [
+    {
+     "t": "A draft, unsigned memo from US Defense Secretary Pete Hegseth, reported on 7 December 2026, would stop all US military support for Ukraine and start pulling US forces out of Europe if federal funding lapses after Friday 11 December.",
+     "d": "Reuters saw the memo, provided by a Pentagon official, and the Wall Street Journal reported it first. It cites \"insufficient funding for the Joint Force\" and does not say how many of the roughly 80,000 US troops in Europe would leave. President Trump posted that a shutdown would mean no more foreign aid, including to Ukraine. The House and Senate have not agreed on a stopgap bill; whether the memo will be signed or Congress will act by Friday is not known.",
+     "area": "politics", "p": 92, "impact": 50, "recheck": true,
+     "src": [["Reuters, via Investing.com, 7 Dec 2026", "https://www.investing.com/news/economy-news/pentagon-readies-ukraine-aid-halt-european-troop-drawdown-if-no-budget-deal-in-congress-memo-says-5072313"], ["Just Security, Early Edition, 8 Dec 2026", "https://www.justsecurity.org/177080/early-edition-december-8-2026/"]]
+    },
+    {
+     "t": "Pakistan carried out an airstrike in Nimroz province, Afghanistan, overnight into 8 December 2026, three days after an attack on the Reko Diq copper and gold mine in Balochistan killed eight hostages.",
+     "d": "Both governments confirm the strike. Pakistan's information minister says it killed more than three dozen militants at a compound where the mine attack was planned; a Nimroz police official says it hit a security post and killed three officers. The mine attack killed five Pakistanis, two South Africans and one Australian, and Pakistan says all attackers died. Pakistan blames militants based in Afghanistan and backed by India; both deny it. Neither side's casualty figures are independently confirmed.",
+     "area": "conflict", "p": 95, "impact": 40, "recheck": true,
+     "src": [["AP, via KSAT, 8 Dec 2026", "https://www.ksat.com/news/2026/12/08/pakistan-airstrike-on-afghanistan-security-post-kills-3-and-wounds-4-afghan-official-says/"], ["Just Security (citing Reuters), 8 Dec 2026", "https://www.justsecurity.org/177080/early-edition-december-8-2026/"]]
+    },
+    {
+     "t": "Tesla and SpaceX said on 7 December 2026 that they had ended talks on merging, and Tesla's shares fell about 10.4% that day.",
+     "d": "Both companies said so in filings; Tesla said they could not agree on terms, including valuation. People familiar with the talks told CNBC that a premium of 10% to 30% on Tesla's shares was discussed without agreement. SpaceX shares fell 2.9%. Analysts' views on other reasons, such as regulatory scrutiny, are not confirmed by the companies.",
+     "area": "economy", "p": 99, "impact": 35,
+     "src": [["CNBC, 7 Dec 2026", "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"], ["Al Jazeera, 7 Dec 2026", "https://www.aljazeera.com/economy/2026/12/7/tesla-spacex-merger-fails-to-take-off-amid-valuation-roadblock"]]
+    },
+    {
+     "t": "US state health departments count 17 measles-associated deaths in 2026, against 12 counted by federal officials, as of 7 December 2026.",
+     "d": "On 7 December the Council of State and Territorial Epidemiologists adopted a common definition of a measles death (for example, death within 30 days of infection with no other cause) and said states should make the call; it asked the CDC to accept state totals. The CDC has started its own review of deaths states linked to measles. Two recent deaths were newborns with congenital measles, in Wisconsin and Indiana. It is the highest US measles death toll in more than three decades, and the US lost its measles-elimination status in November.",
+     "area": "health", "p": 95, "impact": 35,
+     "src": [["AP, via The Philadelphia Inquirer, 7 Dec 2026", "https://www.inquirer.com/news/nation-world/measles-death-definition-council-state-territorial-epidemiologists-explosion-cases-us-congenital-20261207.html"], ["STAT, 7 Dec 2026", "https://www.statnews.com/2026/12/07/new-definition-measles-associated-death-council-state-territorial-epidemiologists/"]]
+    }
+   ]
+  },
+  {
    "date": "2026-12-07",
    "headline": "Violence is blocking the Ebola response in DR Congo, gunmen killed dozens in central Nigeria, and Israel is days from a vote on a government without Netanyahu.",
    "stories": [
