@@ -1,0 +1,481 @@
+[
+ {
+  "id": "x-research",
+  "s": "Research here means both science paid for by governments and development done by firms. Its benefits spread far beyond whoever paid, because others copy, improve and build on the results, which is why [[x-growth|long-run growth]] leans so heavily on it. Studies using very different methods find social returns well above those of ordinary investment. The number is 85, not higher, because tracing a benefit back to one grant is hard, averages hide many projects that lead nowhere, and extra money may return less than past money did.",
+  "for": [
+   "Jones and Summers (2020) estimate that a dollar spent on innovation has returned several dollars of benefits in the US, even under cautious assumptions.",
+   "Bloom, Schankerman and Van Reenen (2013) found social returns to company research at least twice as high as the returns to the companies themselves.",
+   "Azoulay and colleagues (2019) found that extra US public health research money led to more patents by private firms."
+  ],
+  "against": [
+   "Most projects produce little, and a few large successes drive the average, so any single program may disappoint.",
+   "Public money can replace private research that would have happened anyway, and scientists' limited time can push up costs instead of output."
+  ],
+  "src": [
+   "Jones & Summers 2020, A Calculation of the Social Returns to Innovation, NBER",
+   "Bloom, Schankerman & Van Reenen 2013, Identifying Technology Spillovers and Product Market Rivalry, Econometrica",
+   "Azoulay, Graff Zivin, Li & Sampat 2019, Public R&D Investments and Private-sector Patenting, Review of Economic Studies"
+  ]
+ },
+ {
+  "id": "x-capture",
+  "s": "When someone invents a better product, rivals copy it and prices fall, so most of the gain ends up with users. Nordhaus estimated that US innovators kept only about 2% of the total value of their advances. This matters in arguments about very rich founders and about how to help others: useful inventions can be a large gift even when they are sold. The number is 80 because the estimate rests on one main method, shares differ widely between industries, and some fortunes come from market power rather than invention.",
+  "for": [
+   "Nordhaus (2004) estimated that producers captured about 2.2% of the social value of technological advances in the US from 1948 to 2001.",
+   "The price of light, computing and many medicines fell by large factors after their inventors lost exclusive control."
+  ],
+  "against": [
+   "Platforms and patent holders with little competition can keep a much larger share, and for longer.",
+   "Value is not the whole story: some innovations also create harms that nobody pays for, such as pollution or addiction."
+  ],
+  "src": [
+   "Nordhaus 2004, Schumpeterian Profits in the American Economy: Theory and Measurement, NBER",
+   "Nordhaus 1996, Do Real-Output and Real-Wage Measures Capture Reality? The History of Lighting Suggests Not"
+  ]
+ },
+ {
+  "id": "x-harder",
+  "s": "The claim is about effort, not about progress stopping. In chips, crops and medicine, the number of researchers has grown many times over while the pace of improvement has stayed level or slowed. Easy discoveries may come first, and each new researcher has more to learn before reaching the edge of knowledge. It sits at 72 because measuring 'ideas' is difficult, the slowdown could reflect how research is funded and organized, and AI may change the trend. It pulls against the case for more spending in [[x-research]], though it can also mean we need more of it.",
+  "for": [
+   "Bloom, Jones, Van Reenen and Webb (2020): doubling chip density now takes about 18 times as many researchers as in the early 1970s.",
+   "Jones (2009) found that inventors start later, specialize more and work in larger teams than in the past.",
+   "Park, Leahey and Funk (2023) reported that papers and patents have become less likely to break with earlier work."
+  ],
+  "against": [
+   "Later work argues that part of the fall in 'disruptive' papers comes from how citations are recorded and counted.",
+   "New fields start with fresh easy discoveries, so looking only at old fields can exaggerate the slowdown."
+  ],
+  "src": [
+   "Bloom, Jones, Van Reenen & Webb 2020, Are Ideas Getting Harder to Find?, American Economic Review",
+   "Jones 2009, The Burden of Knowledge and the Death of the Renaissance Man, Review of Economic Studies",
+   "Park, Leahey & Funk 2023, Papers and patents are becoming less disruptive over time, Nature"
+  ]
+ },
+ {
+  "id": "x-patents",
+  "s": "Patents reward inventors with a temporary monopoly in return for publishing how the invention works. That helps where copying is cheap and testing is expensive, as with drugs. In fields such as software, where products combine thousands of ideas, patents can also block later inventors and feed lawsuits. Evidence points both ways and depends on the industry, and nobody can rerun history without patents, so the fair number is near a coin flip.",
+  "for": [
+   "Galasso and Schankerman (2015): when US courts struck down a patent, later work citing it rose by about half, mainly in computing, electronics and medical devices.",
+   "Moser (2005) studied 19th-century world fairs and found that countries without patent laws innovated too, though in different industries."
+  ],
+  "against": [
+   "Sampat and Williams (2019) found that patents on human genes had no measurable effect on follow-on research, for good or bad.",
+   "Patents help small firms: Farre-Mensa, Hegde and Ljungqvist (2020) found that startups lucky enough to get a first patent grew faster and raised money more easily."
+  ],
+  "src": [
+   "Galasso & Schankerman 2015, Patents and Cumulative Innovation, Quarterly Journal of Economics",
+   "Moser 2005, How Do Patent Laws Influence Innovation?, American Economic Review",
+   "Sampat & Williams 2019, How Do Patents Affect Follow-On Innovation?, American Economic Review",
+   "Farre-Mensa, Hegde & Ljungqvist 2020, What Is a Patent Worth?, Journal of Finance"
+  ]
+ },
+ {
+  "id": "x-marketpoor",
+  "s": "Most people who left extreme poverty since 1980 lived in countries, above all China, India, Vietnam and Indonesia, that opened to trade and private enterprise. This is the strongest point in favor of capitalism as it exists. The number is 85, not higher, because the same countries also had active governments: land reform, schools, public health, roads and state-owned firms all played a part, so 'one of the main reasons' is easier to defend than 'the reason'. Where markets arrived without working institutions, as in 1990s Russia, living standards fell at first.",
+  "for": [
+   "China's rural poverty fell sharply after farming was returned to households in 1978 to 1984, before most other reforms.",
+   "Dollar, Kleineberg and Kraay (2016) found, in data from more than 110 countries, that incomes of the poorest 40% rise about as fast as average incomes.",
+   "Vietnam's poverty rate dropped by well over half in the two decades after its 1986 market reforms."
+  ],
+  "against": [
+   "China kept large state firms, capital controls and industrial planning, so its success is not a simple case of free markets.",
+   "Some researchers argue that the standard poverty line misses how people fared when food and housing were provided outside markets."
+  ],
+  "src": [
+   "Dollar, Kleineberg & Kraay 2016, Growth still is good for the poor, European Economic Review",
+   "Ravallion & Chen 2007, China's (uneven) progress against poverty, Journal of Development Economics",
+   "Lin 1992, Rural Reforms and Agricultural Growth in China, American Economic Review"
+  ]
+ },
+ {
+  "id": "x-socialism",
+  "s": "The word 'socialism' is used for two very different things. This claim is about the classic one: the state or the public owns most factories, farms and firms. Generous public services inside a market economy, as in Denmark, are a separate idea, covered in [[x-welfare]]. The classic version has been tried in dozens of countries, usually with shortages, slow innovation and [[p-power|concentrated power]]. The number is 10 rather than lower because most trials were also dictatorships, versions with markets and worker ownership have rarely been tried at scale, and some public firms run well.",
+  "for": [
+   "Supporters point to fast early gains in literacy, health and basic security in places such as Cuba and the Soviet Union.",
+   "Public ownership works reasonably well for some natural monopolies, such as water and power grids.",
+   "Democratic versions, with elected governments, markets and social ownership, have little track record either way."
+  ],
+  "against": [
+   "Comparable pairs that split into two systems, such as East and West Germany or North and South Korea, ended far apart in income.",
+   "Without prices and profits, planners lack the information and motive to fix mistakes quickly.",
+   "When one owner controls most jobs, opposing that owner becomes costly, which puts political freedom at risk."
+  ],
+  "src": [
+   "Kornai 1992, The Socialist System: The Political Economy of Communism",
+   "Roemer 1994, A Future for Socialism",
+   "Megginson & Netter 2001, From State to Market: A Survey of Empirical Studies on Privatization, Journal of Economic Literature"
+  ]
+ },
+ {
+  "id": "x-laissez",
+  "s": "This is capitalism in its purest form, the mirror image of [[x-socialism]]: keep courts, police and defense, and leave nearly everything else to private choice. Supporters argue that it would grow faster and respect freedom more. But every rich country today has a mixed economy, with taxes of roughly a quarter to a half of income, and the period closest to the minimal state, the 19th century, had dirty cities, child labor and frequent bank panics. The number is 10 rather than lower because regulation often does fail, and a modern minimal state has never been tested.",
+  "for": [
+   "Hong Kong grew rich with low taxes and few trade barriers, though with large public housing.",
+   "Rules written by the firms they govern can protect incumbents more than the public."
+  ],
+  "against": [
+   "Markets alone do not price pollution or pay for basic science, and private insurance tends to leave out those who need it most.",
+   "Government spending on health and schooling rose along with incomes in every country that became rich, with no clear loss of growth."
+  ],
+  "src": [
+   "Lindert 2004, Growing Public: Social Spending and Economic Growth since the Eighteenth Century",
+   "Friedman 1962, Capitalism and Freedom",
+   "Stiglitz 2000, Economics of the Public Sector"
+  ]
+ },
+ {
+  "id": "x-welfare",
+  "s": "Denmark, Sweden, Norway, the Netherlands and Austria tax and spend far more than the US, yet stay among the richest and most productive places on Earth. What they share is open markets, broad taxes on spending and work, and services that help people work, such as child care and training. So 'capitalism or socialism' is mostly a false choice: real arguments are about the mix. The number is 88 because high taxes do carry costs, people in these countries work fewer hours, and what suits small, trusting countries may not transfer.",
+  "for": [
+   "Output per hour worked in Denmark and Norway is about as high as in the US, or higher.",
+   "Lindert (2004) found no clear link between the size of social spending and slower growth across rich countries.",
+   "Kleven (2014) explains high Scandinavian employment by well-enforced, broad taxes and spending that supports work."
+  ],
+  "against": [
+   "Income per person is higher in the US than in most of these countries, partly because people there work more hours.",
+   "Sweden cut back its welfare state in the 1990s after slow growth and a banking crisis, which suggests there are limits."
+  ],
+  "src": [
+   "Lindert 2004, Growing Public: Social Spending and Economic Growth since the Eighteenth Century",
+   "Kleven 2014, How Can Scandinavians Tax So Much?, Journal of Economic Perspectives",
+   "OECD, GDP per hour worked"
+  ]
+ },
+ {
+  "id": "x-coops",
+  "s": "Worker cooperatives are a small-scale test of an old socialist idea, workers owning the business, inside a market. Studies in Italy, France, Spain and Uruguay find that they produce about as much from the same people and equipment, survive at least as well, and protect jobs better in bad times by adjusting pay. They remain rare, probably because workers find it hard to raise money and risky to tie both savings and job to one firm. The number is 72 because those that exist are a select group, so average firms might not do as well after converting.",
+  "for": [
+   "Fakhfakh, Pérotin and Gago (2012) found that French cooperatives were as productive as conventional firms, and in several industries organized production better.",
+   "Burdín (2014) found that worker-managed firms in Uruguay were less likely to close than conventional ones.",
+   "Pencavel, Pistaferri and Schivardi (2006): Italian cooperatives paid about 14% less but had steadier employment."
+  ],
+  "against": [
+   "Cooperatives are concentrated in industries with low capital needs, so the comparison may not extend to steel or chips.",
+   "Able workers may leave when pay is very equal, as seen in some Israeli kibbutzim."
+  ],
+  "src": [
+   "Fakhfakh, Pérotin & Gago 2012, Productivity, Capital, and Labor in Labor-Managed and Conventional Firms, ILR Review",
+   "Burdín 2014, Are Worker-Managed Firms More Likely to Fail Than Conventional Enterprises?, ILR Review",
+   "Pencavel, Pistaferri & Schivardi 2006, Wages, Employment, and Capital in Capitalist and Worker-Owned Firms, ILR Review"
+  ]
+ },
+ {
+  "id": "x-monopsony",
+  "s": "In a perfect market, a worker who is underpaid simply leaves. In practice, moving jobs is slow and costly, and many areas have few employers in a given line of work. That gives employers some power to set pay, often called monopsony. It helps explain why [[x-minwage|moderate minimum wages]] cost few jobs. The number is 78 because the size of the effect is debated, estimates vary a lot between methods, and strong competition for workers, as in 2021 and 2022, shrinks it.",
+  "for": [
+   "Sokolova and Sorensen (2021) reviewed 53 studies and found that workers respond to wages far less than full competition would imply.",
+   "Azar, Marinescu and Steinbaum (2022) found that US areas with fewer employers advertising for a job post clearly lower wages.",
+   "Agreements that ban workers from joining rivals cover many low-paid US jobs, and wages rose in Oregon after it banned them for hourly workers."
+  ],
+  "against": [
+   "Some of the gap pays for training and for the cost of finding and matching workers.",
+   "Large employers usually pay more than small ones, which does not fit the simplest version of the idea."
+  ],
+  "src": [
+   "Sokolova & Sorensen 2021, Monopsony in Labor Markets: A Meta-Analysis, ILR Review",
+   "Azar, Marinescu & Steinbaum 2022, Labor Market Concentration, Journal of Human Resources",
+   "Manning 2021, Monopsony in Labor Markets: A Review, ILR Review"
+  ]
+ },
+ {
+  "id": "x-prodpay",
+  "s": "A country cannot pay people much more than they produce, so pay over decades follows output per hour. Workers in Switzerland earn many times more than similar workers in Kenya mainly because each hour there produces far more. The dispute is about recent decades: in the US, typical pay has grown more slowly than productivity since the 1970s. Most of that gap reflects [[x-inequality|more unequal pay]], and some reflects measurement. The number is 82 because the link clearly holds over long periods and between countries, but it is not automatic, and policy and bargaining affect who gains.",
+  "for": [
+   "Stansbury and Summers (2018): since 1973, when US productivity grew 1 percentage point faster, typical pay grew about 0.7 to 1 point faster.",
+   "Across countries, average wages and output per worker line up closely."
+  ],
+  "against": [
+   "US productivity rose much more than the typical worker's pay after 1979, so gains can go mostly to the top for decades.",
+   "The share of income going to workers rather than owners has fallen in many countries since the 1980s."
+  ],
+  "src": [
+   "Stansbury & Summers 2018, Productivity and Pay: Is the Link Broken?, NBER",
+   "Karabarbounis & Neiman 2014, The Global Decline of the Labor Share, Quarterly Journal of Economics"
+  ]
+ },
+ {
+  "id": "x-mgmt",
+  "s": "Two factories with the same machines can differ widely in output, and how they are run explains a large part of it. Simple practices matter most: measuring defects, keeping order, setting goals and promoting people on merit. This is good news for anyone who wants to help others, since these habits can be taught, and hospitals and schools benefit too. The number is 90 because randomized trials back it up. The remaining doubt is about how well gains last and whether improvements transfer to every culture and type of work.",
+  "for": [
+   "Bloom and colleagues (2013) gave free management advice to randomly chosen Indian textile plants; productivity rose 17% in the first year.",
+   "A follow-up in 2020 found that about half of the improved practices were still in use eight years later.",
+   "Surveys in more than 30 countries find that management scores go with higher productivity and with lower death rates in hospitals."
+  ],
+  "against": [
+   "Monitoring and targets can backfire when they reward what is easy to count, such as arrests or test scores.",
+   "Firms that agree to take part in trials may be more ready to change than most."
+  ],
+  "src": [
+   "Bloom, Eifert, Mahajan, McKenzie & Roberts 2013, Does Management Matter? Evidence from India, Quarterly Journal of Economics",
+   "Bloom, Mahajan, McKenzie & Roberts 2020, Do Management Interventions Last?, American Economic Journal: Applied Economics",
+   "Bloom & Van Reenen 2007, Measuring and Explaining Management Practices Across Firms and Countries, Quarterly Journal of Economics"
+  ]
+ },
+ {
+  "id": "x-hours",
+  "s": "Hours and output rise together at first, then part ways: tired people work slowly, make mistakes and have accidents. Records from wartime munitions workers show output flattening near 50 hours and barely differing between 56 and 70. The exact point differs between jobs and people. The number is 75 because the best data come from factory work a century ago, because some tasks, such as being on call, depend on presence, and because people who love their work may last longer.",
+  "for": [
+   "Pencavel (2015) reanalyzed British munitions records from World War I: output per hour fell above about 49 hours a week.",
+   "Collewet and Sauermann (2017) found that call center agents became slightly less productive as their hours rose, even in part-time work.",
+   "Long hours are linked with more strokes and heart disease in large WHO and ILO reviews."
+  ],
+  "against": [
+   "For the person concerned, long hours can still pay: pay and promotion in some fields reward them steeply.",
+   "Founders, scientists and artists often report very long weeks, though such reports tend to be exaggerated."
+  ],
+  "src": [
+   "Pencavel 2015, The Productivity of Working Hours, Economic Journal",
+   "Collewet & Sauermann 2017, Working hours and productivity, Labour Economics",
+   "Pega et al. 2021, Global, regional, and national burdens of ischemic heart disease and stroke attributable to long working hours, Environment International"
+  ]
+ },
+ {
+  "id": "x-remote",
+  "s": "Employers and staff have argued about this since 2020. The best evidence separates two cases. Mixed weeks, with two or so days at home, show about equal performance and far fewer people quitting. Fully remote work shows more varied results, with weaker training and contact for new staff. The number is 80 because the largest trial was at one Chinese travel company, some effects on new ideas may take years to show, and 'most office jobs' covers very different work.",
+  "for": [
+   "Bloom, Han and Liang (2024) randomly let about 1,600 staff work from home two days a week: reviews and promotions did not change, and resignations fell by a third.",
+   "In a trial by Choudhury and colleagues, people with about two office days a week were more satisfied and less isolated, with performance ratings no different."
+  ],
+  "against": [
+   "Emanuel, Harrington and Pallais found that software engineers sitting near teammates got 22% more feedback on their code, though senior ones wrote less of it.",
+   "Gibbs, Mengel and Siemroth (2023) found that IT workers sent fully home worked longer hours without producing more."
+  ],
+  "src": [
+   "Bloom, Han & Liang 2024, Hybrid working from home improves retention without damaging performance, Nature",
+   "Gibbs, Mengel & Siemroth 2023, Work from Home and Productivity, Journal of Political Economy Microeconomics",
+   "Emanuel, Harrington & Pallais 2023, The Power of Proximity to Coworkers, NBER",
+   "Choudhury, Khanna, Makridis & Schirmann 2022, Is Hybrid Work the Best of Both Worlds? Evidence from a Field Experiment"
+  ]
+ },
+ {
+  "id": "x-decouple",
+  "s": "Some people argue that saving the climate means ending growth. More than 30 countries have already cut emissions while their economies grew, including when emissions from imported goods are counted. Cleaner power and more efficient machines do most of the work. The claim is not that this is happening fast enough: in most of these countries emissions would need to fall several times faster to meet the Paris goals. That, and doubt about how far other pressures such as land use can be separated from growth, keep the number at 90.",
+  "for": [
+   "The UK economy has grown by about four fifths since 1990 while emissions on its own soil roughly halved.",
+   "Le Quéré and colleagues (2019) found 18 developed countries with a decade of falling emissions, driven by less fossil fuel and lower energy use."
+  ],
+  "against": [
+   "Vogel and Hickel (2023) calculate that at the rates achieved so far, rich countries would take more than 200 years on average to cut emissions by 95%.",
+   "Use of materials overall has been harder to separate from growth than carbon emissions."
+  ],
+  "src": [
+   "Le Quéré et al. 2019, Drivers of declining CO2 emissions in 18 developed economies, Nature Climate Change",
+   "Vogel & Hickel 2023, Is green growth happening?, Lancet Planetary Health",
+   "Our World in Data, CO2 emissions and GDP"
+  ]
+ },
+ {
+  "id": "y-discuss",
+  "s": "We are poor at finding flaws in our own arguments but good at finding them in other people's. Discussion puts that to use: when someone must defend an answer to people who disagree, weak reasons get caught. On logic puzzles, groups do far better than individuals. The number is 80 because it depends on how people talk. Groups do worse when everyone already agrees, when one person dominates, or when people hide doubts to fit in. Writing down your own view before talking avoids much of this.",
+  "for": [
+   "Moshman and Geil (1998): on a hard logic task about 9% of individuals were right, against about 75% of groups.",
+   "Navajas and colleagues (2018): averaging the answers of a few small groups that had talked beat averaging thousands of separate answers.",
+   "Mercier and Sperber (2011) review evidence that people reason best when they argue with others who disagree."
+  ],
+  "against": [
+   "Groups of like-minded people often become more extreme after talking.",
+   "Brainstorming aloud tends to produce fewer ideas than the same people working alone and then sharing."
+  ],
+  "src": [
+   "Moshman & Geil 1998, Collaborative Reasoning: Evidence for Collective Rationality, Thinking & Reasoning",
+   "Mercier & Sperber 2011, Why do humans reason? Arguments for an argumentative theory, Behavioral and Brain Sciences",
+   "Navajas et al. 2018, Aggregated knowledge from a small number of debates outperforms the wisdom of large crowds, Nature Human Behaviour"
+  ]
+ },
+ {
+  "id": "y-persuade",
+  "s": "It is common to hear that facts do not matter and that corrections make people dig in. Large experiments say otherwise: given relevant evidence, people on all sides usually move a little in its direction, and the 'backfire effect' is rare. Changes are often small and fade, and people may accept a fact without changing their vote. The number is 85 because effects in daily life, where people choose what to read, are probably weaker than in experiments.",
+  "for": [
+   "Wood and Porter (2019) tested 52 political claims on over 10,000 people and found no reliable backfire.",
+   "Costello, Pennycook and Rand (2024): a short conversation with an AI giving specific counter-evidence lowered belief in a conspiracy theory by about 20% for at least two months.",
+   "Coppock (2022) shows across many experiments that different groups tend to move in the same direction by similar amounts."
+  ],
+  "against": [
+   "Nyhan and colleagues (2020) found that fact-checks improved what people knew about candidates without changing whom they supported.",
+   "Effects often shrink by half or more within days or weeks."
+  ],
+  "src": [
+   "Wood & Porter 2019, The Elusive Backfire Effect, Political Behavior",
+   "Costello, Pennycook & Rand 2024, Durably reducing conspiracy beliefs through dialogues with AI, Science",
+   "Coppock 2022, Persuasion in Parallel",
+   "Nyhan, Porter, Reifler & Wood 2020, Taking Fact-Checks Literally But Not Seriously?, Political Behavior"
+  ]
+ },
+ {
+  "id": "y-percgap",
+  "s": "Ask supporters of each US party about the other side, and they overestimate how many hold extreme views, how much the other side dislikes them, and how many would accept political violence. Loud voices are the ones we hear, and few people know many opponents well. The practical lesson is that the person in front of you probably holds milder views than you expect. The number is 90 because the finding is repeated across many studies; most are American, and correcting the error does not always change behavior.",
+  "for": [
+   "Ahler and Sood (2018): people wildly misjudged who belongs to the other party, for example thinking that 38% of Republicans earned over $250,000 when about 2% did.",
+   "Mernyk and colleagues (2022): both parties overestimated the other side's support for violence several times over, and correcting this lowered their own support.",
+   "Moore-Berg and colleagues (2020) found that each side thought the other disliked and dehumanized them about twice as much as it did."
+  ],
+  "against": [
+   "Real differences on policy are large too, so better perceptions will not end disagreement.",
+   "Some corrections improve feelings but leave votes and support for democratic rules unchanged."
+  ],
+  "src": [
+   "Ahler & Sood 2018, The Parties in Our Heads, Journal of Politics",
+   "Mernyk, Pink, Druckman & Willer 2022, Correcting inaccurate metaperceptions reduces Americans' support for partisan violence, PNAS",
+   "Moore-Berg, Ankori-Karlinsky, Hameiri & Bruneau 2020, Exaggerated meta-perceptions predict intergroup hostility between American political partisans, PNAS"
+  ]
+ },
+ {
+  "id": "y-peers",
+  "s": "People work harder when good colleagues can see them, and they learn by watching. Effects appear among supermarket cashiers, scientists and farm workers. The size depends on the job: it is larger in simple work where effort is visible, and small on average across a whole economy. That spread is why the number is 75. The effect also runs the other way, since an unpleasant or idle colleague can pull a team down, so choosing who you work with, and being good to work with, both matter.",
+  "for": [
+   "Mas and Moretti (2009): cashiers scanned faster when a fast colleague who could see them came on shift.",
+   "Azoulay, Graff Zivin and Wang (2010): after a star scientist died unexpectedly, their co-authors published 5 to 8% less, lastingly."
+  ],
+  "against": [
+   "Cornelissen, Dustmann and Schönberg (2017) found only small effects on wages across all jobs in Munich, larger in low-skilled ones.",
+   "Waldinger (2012) found no effect on colleagues in the same department when German scientists were dismissed by the Nazis."
+  ],
+  "src": [
+   "Mas & Moretti 2009, Peers at Work, American Economic Review",
+   "Azoulay, Graff Zivin & Wang 2010, Superstar Extinction, Quarterly Journal of Economics",
+   "Cornelissen, Dustmann & Schönberg 2017, Peer Effects in the Workplace, American Economic Review",
+   "Waldinger 2012, Peer Effects in Science, Review of Economic Studies"
+  ]
+ },
+ {
+  "id": "y-switch",
+  "s": "The brain does not do two demanding things at once; it switches, and each switch costs time and leaves part of the attention behind. This is among the most repeated findings in psychology. It covers checking messages during work that needs thought. The number is 93, not higher, because some pairs are fine, such as walking and talking, and because a change of task can refresh people who are bored or stuck.",
+  "for": [
+   "Rubinstein, Meyer and Evans (2001) measured clear time losses with every switch, larger for complicated tasks.",
+   "Leroy (2009) showed that people who leave a task unfinished perform worse on the next one because they keep thinking about it.",
+   "Stothart, Mitchum and Yehnert (2015): just receiving a phone notification hurt performance on an attention task, even when people did not look."
+  ],
+  "against": [
+   "Laboratory tasks switch every few seconds, so losses in ordinary work are harder to measure.",
+   "Setting a hard problem aside for a while can help with creative solutions."
+  ],
+  "src": [
+   "Rubinstein, Meyer & Evans 2001, Executive Control of Cognitive Processes in Task Switching, Journal of Experimental Psychology: Human Perception and Performance",
+   "Leroy 2009, Why is it so hard to do my work?, Organizational Behavior and Human Decision Processes",
+   "Stothart, Mitchum & Yehnert 2015, The attentional cost of receiving a cell phone notification, Journal of Experimental Psychology: Human Perception and Performance"
+  ]
+ },
+ {
+  "id": "v-ideas",
+  "s": "A meal feeds one person, but a recipe can feed millions and is never used up. That makes research, invention, teaching and good explanation ways of helping others, not only ways of earning a living. Examples include vaccines, better crops and the simple mix of salt, sugar and water that treats diarrhea. The number is 85 because few ideas have such reach, it is hard to know beforehand which will, and some ideas do harm. Most people's chance of a huge success is small, yet small improvements that get shared also add up.",
+  "for": [
+   "Oral rehydration therapy, a cheap mixture refined in the 1960s, is credited with saving tens of millions of children's lives.",
+   "High-yield wheat and rice spread from a few research centers and raised harvests across Asia and Latin America.",
+   "Romer (1990) showed why ideas, unlike objects, can keep raising living standards: one person's use does not reduce another's."
+  ],
+  "against": [
+   "For most individuals, giving to proven programs is a surer way to help than hoping for a breakthrough.",
+   "Someone else may have had the same idea soon after, so the credit due to any one inventor is often overstated."
+  ],
+  "src": [
+   "Romer 1990, Endogenous Technological Change, Journal of Political Economy",
+   "Fontaine, Garner & Bhan 2007, Oral rehydration therapy: the simple solution for saving lives, BMJ",
+   "Gollin, Hansen & Wingender 2021, Two Blades of Grass: The Impact of the Green Revolution, Journal of Political Economy"
+  ]
+ },
+ {
+  "id": "v-work",
+  "s": "A career is around 80,000 hours, and jobs differ greatly in what they do for others. Someone who helps control a disease, runs a good school or builds a widely used tool may do far more good at work than through volunteering. As with [[v-charity|charities]], the differences between options may be large. The number is 78 because impact is hard to measure, if you do not take a job someone else often will, and many people have little choice of work. Care for family and neighbors also counts, and rarely shows up in such sums.",
+  "for": [
+   "Working time is the largest block of waking hours that most adults have to direct at anything.",
+   "Lockwood, Nathanson and Weyl (2017) estimate that research and teaching benefit others far beyond their pay, while some high-paid fields may do the opposite."
+  ],
+  "against": [
+   "The gain is the difference between you and the person who would have had the job instead, which may be small.",
+   "Well-paid work with little direct benefit can still help a great deal if part of the pay is given away."
+  ],
+  "src": [
+   "Lockwood, Nathanson & Weyl 2017, Taxation and the Allocation of Talent, Journal of Political Economy",
+   "Todd 2023, 80,000 Hours: Find a fulfilling career that does good",
+   "MacAskill 2015, Doing Good Better"
+  ]
+ },
+ {
+  "id": "p-onevote",
+  "s": "In a large election, one vote decides only if the rest are exactly tied. For US presidential elections the chance averages about 1 in 60 million, and varies enormously between states. This does not settle whether voting is worthwhile: if a better government is worth a lot to millions of people, a tiny chance of helping all of them can still be worth an hour. It does mean that the sense of voting lies in caring about others and in taking part together, and that one vote goes further in small, local elections. See [[a-vote]] and [[a-localvote]].",
+  "for": [
+   "Gelman, Silver and Edlin (2012) put the average chance in the 2008 US presidential election at about 1 in 60 million, and near 1 in 10 million in the closest states.",
+   "Mulligan and Hunter (2003) found one race decided by a single vote among more than 16,000 US congressional elections."
+  ],
+  "against": [
+   "Close calls happen: a 2017 Virginia state seat was tied and settled by drawing a name from a bowl.",
+   "Groups decide elections, and people who vote tend to bring friends and family along, so one person's influence is more than one vote."
+  ],
+  "src": [
+   "Gelman, Silver & Edlin 2012, What Is the Probability Your Vote Will Make a Difference?, Economic Inquiry",
+   "Mulligan & Hunter 2003, The Empirical Frequency of a Pivotal Vote, Public Choice"
+  ]
+ },
+ {
+  "id": "p-campaign",
+  "s": "By election day most voters know which party they prefer, and opposing campaigns cancel out much of each other's effort. Field experiments find that the average effect of campaign contact on whom people choose in general elections is close to zero. Effects are larger in primaries, local races and ballot measures, where people know less, and campaigns can raise turnout. The number is 78 because tiny effects can still decide a close race, and unusually good or one-sided campaigns may do more. Money may matter more through access, as in [[p-money]].",
+  "for": [
+   "Kalla and Broockman (2018) combined 49 field experiments and put the average persuasive effect in general elections at about zero.",
+   "Coppock, Hill and Vavreck (2020) tested 49 presidential ads on 34,000 people and found small effects whatever the ad, the timing or the audience."
+  ],
+  "against": [
+   "Spenkuch and Toniatti (2018) found that an advantage in TV ads changes a party's vote share, mainly by changing who turns out.",
+   "One-sided spending can sway ballot measures, where voters have no party label to go by."
+  ],
+  "src": [
+   "Kalla & Broockman 2018, The Minimal Persuasive Effects of Campaign Contact in General Elections, American Political Science Review",
+   "Coppock, Hill & Vavreck 2020, The small effects of political advertising are small regardless of context, message, sender, or receiver, Science Advances",
+   "Spenkuch & Toniatti 2018, Political Advertising and Election Results, Quarterly Journal of Economics"
+  ]
+ },
+ {
+  "id": "p-deliberate",
+  "s": "Most people know little about policy because they have little reason to study it, not because they cannot. Citizens' assemblies pick people by lottery, let them question experts, and have them discuss in small groups. Participants learn a lot, often change their views, and usually grow less hostile to the other side. Ireland used assemblies before its votes on same-sex marriage and abortion. The number is 80 because 'sensible' is partly a judgment, organizers choose the experts, those who accept the invitation differ from those who refuse, and governments often ignore the advice.",
+  "for": [
+   "Fishkin and colleagues (2021) brought over 500 US voters together for a weekend: the most extreme positions softened on most divisive issues.",
+   "An OECD review (2020) of nearly 300 such processes found workable recommendations on planning, health, climate and more."
+  ],
+  "against": [
+   "France's climate assembly produced 149 proposals, many of which the government weakened or dropped.",
+   "Changes in view among a few hundred participants do not spread by themselves to millions who did not take part."
+  ],
+  "src": [
+   "Fishkin, Siu, Diamond & Bradburn 2021, Is Deliberation an Antidote to Extreme Partisan Polarization?, American Political Science Review",
+   "OECD 2020, Innovative Citizen Participation and New Democratic Institutions",
+   "Dryzek et al. 2019, The crisis of democracy and the science of deliberation, Science"
+  ]
+ },
+ {
+  "id": "p-nonviolent",
+  "s": "The claim covers large campaigns to remove a government, end an occupation or win independence. From 1900 to 2006, nonviolent campaigns reached their goal about twice as often as violent ones, probably because far more people can join and soldiers are more willing to switch sides. The number is 78 because the cases are not random: violent movements may face harsher regimes, it is sometimes unclear how to label a mixed campaign, and success rates of both kinds have fallen since about 2010.",
+  "for": [
+   "Chenoweth and Stephan (2011): 53% of major nonviolent campaigns succeeded, against 26% of violent ones.",
+   "Democracy was more likely to last in countries where the change came through nonviolent movements.",
+   "Wasow (2020) found that nonviolent civil rights protests in the US won support for the cause, while violent ones cost it votes."
+  ],
+  "against": [
+   "Recent nonviolent movements have failed more often as governments have learned to counter them.",
+   "Some historians argue that the threat of violence nearby helped peaceful leaders win concessions."
+  ],
+  "src": [
+   "Chenoweth & Stephan 2011, Why Civil Resistance Works",
+   "Wasow 2020, Agenda Seeding: How 1960s Black Protests Moved Elites, Public Opinion and Voting, American Political Science Review",
+   "Chenoweth 2020, The Future of Nonviolent Resistance, Journal of Democracy"
+  ]
+ },
+ {
+  "id": "f-ai-prod",
+  "s": "In controlled trials, people using AI assistants finished common writing and support tasks faster, often with better results, and the least experienced gained the most. That is different from the forecasts about jobs in [[f-ai-jobs]] or expert-level AI in [[f-agi35]]. The number is 85 because results vary with the task: people do worse when they trust AI on problems it handles badly, and careful experts in code they know well have been slowed down. Gains in single tasks have also been slow to show up in national statistics.",
+  "for": [
+   "Noy and Zhang (2023): professionals using ChatGPT did writing tasks 40% faster, with higher-rated results.",
+   "Brynjolfsson, Li and Raymond (2025): support agents with an AI assistant solved about 15% more issues per hour, and new agents gained the most.",
+   "Cui and colleagues (2026): three trials with nearly 5,000 developers found about 26% more completed tasks with an AI coding assistant."
+  ],
+  "against": [
+   "A 2025 trial by METR found that 16 experienced open-source developers took 19% longer with AI tools while believing they were faster; METR thinks newer tools help more but has no clean measurement.",
+   "Dell'Acqua and colleagues (2023) found that consultants were more often wrong with AI on a task outside its abilities."
+  ],
+  "src": [
+   "Noy & Zhang 2023, Experimental evidence on the productivity effects of generative artificial intelligence, Science",
+   "Brynjolfsson, Li & Raymond 2025, Generative AI at Work, Quarterly Journal of Economics",
+   "Becker, Rush, Barnes & Rein 2025, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, METR",
+   "Dell'Acqua et al. 2023, Navigating the Jagged Technological Frontier, Harvard Business School",
+   "Cui et al. 2026, The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers, Management Science"
+  ]
+ }
+]

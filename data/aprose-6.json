@@ -1,0 +1,370 @@
+[
+ {
+  "id": "a-argue",
+  "s": "Looking for flaws in your own plan is useful ([[a-disconfirm]]), but other people find flaws that you cannot see. [[y-discuss|Groups that trade reasons]] do better than people alone, mainly because someone else checks the weak points. Asking 'what is wrong with this?' works better than 'what do you think?', which invites politeness. The number is 85 because critics can be wrong too, some ideas need time before they can stand up to criticism, and the right person is not always available.",
+  "how": [
+   "Pick someone who knows the subject and has no reason to flatter you.",
+   "Ask for the two biggest problems, then listen without defending yourself.",
+   "Decide beforehand what kind of objection would make you change the plan."
+  ],
+  "for": [
+   "Moshman and Geil (1998): groups solved a hard logic task far more often than individuals, by exchanging reasons.",
+   "Schwenk (1990) reviewed experiments in which someone argues against a plan and found that this often improves decisions."
+  ],
+  "against": [
+   "Harsh criticism too early can kill a promising idea; share rough ideas first with people who want them to work.",
+   "People who are assigned to disagree help less than those who truly disagree."
+  ],
+  "src": [
+   "Moshman & Geil 1998, Collaborative Reasoning: Evidence for Collective Rationality, Thinking & Reasoning",
+   "Schwenk 1990, Effects of devil's advocacy and dialectical inquiry on decision making: A meta-analysis, Organizational Behavior and Human Decision Processes",
+   "Nemeth, Brown & Rogers 2001, Devil's advocate versus authentic dissent, European Journal of Social Psychology"
+  ]
+ },
+ {
+  "id": "a-lookup",
+  "s": "Nearly every problem, from back pain to starting a club, has been met by someone before. An hour spent looking for the best existing answer often saves weeks, and it shows which questions are still open. This is how research works, and it works at home too. The number is 90 rather than higher because it can turn into endless reading, and because an outsider's fresh look sometimes finds what experts missed. Set a limit, then start.",
+  "how": [
+   "Search for a review or guide first, then for what went wrong when others tried.",
+   "Ask one person who has done it: 'What do you wish you had known?'",
+   "Write three lines: what is known, what is disputed, what you will try."
+  ],
+  "for": [
+   "Ideas can be used by any number of people at no extra cost, so reusing them is the cheapest progress there is.",
+   "Lau and colleagues (1992) showed that by 1973 eight trials together already pointed to a drug that lowered deaths after heart attacks, yet 25 more trials followed without adding them up."
+  ],
+  "against": [
+   "Reading can become a way of putting off the work.",
+   "Popular answers online are often wrong; see [[a-sources]]."
+  ],
+  "src": [
+   "Chalmers & Glasziou 2009, Avoidable waste in the production and reporting of research evidence, Lancet",
+   "Lau et al. 1992, Cumulative Meta-Analysis of Therapeutic Trials for Myocardial Infarction, New England Journal of Medicine",
+   "Romer 1990, Endogenous Technological Change, Journal of Political Economy"
+  ]
+ },
+ {
+  "id": "a-experiment",
+  "s": "Opinions about diets, study methods, prices or meetings can often be replaced by a cheap trial. Changing one thing at a time, and choosing the measure before you start, keeps you from seeing what you hoped to see. Businesses that test learn that most of their ideas do not work, which is worth knowing early. The number is 85 because one person's results are noisy, some choices cannot be tried twice, and things that take years to show an effect need other evidence.",
+  "how": [
+   "Choose one change and one measure, and set an end date, usually 2 to 4 weeks.",
+   "Write down what you expect before you start.",
+   "If the result could be luck, repeat it or switch back and compare."
+  ],
+  "for": [
+   "Koning, Hasan and Chatterji (2022): startups that began testing versions of their product did 30 to 100% better after a year, although those that start testing may differ in other ways.",
+   "At large internet companies, only about a third of tested ideas improve what they were meant to improve."
+  ],
+  "against": [
+   "Small personal tests cannot detect small effects, so do not read much into tiny differences.",
+   "Never test on other people without their knowledge where harm is possible."
+  ],
+  "src": [
+   "Koning, Hasan & Chatterji 2022, Experimentation and Start-up Performance: Evidence from A/B Testing, Management Science",
+   "Kohavi & Thomke 2017, The Surprising Power of Online Experiments, Harvard Business Review"
+  ]
+ },
+ {
+  "id": "a-changeminds",
+  "s": "People [[y-persuade|do change their minds]], usually a little at a time and rarely when they feel attacked. Conversations in which canvassers listened without judging and shared personal stories moved views on divisive topics for months, while the usual quick pitch did almost nothing. It also helps to remember that the other person is probably [[y-percgap|less extreme than you think]]. The number is 75 because such talks take time, effects are modest, and you may be the one who is wrong, which is a fine result too.",
+  "how": [
+   "Ask 'How did you come to see it that way?' and listen to the whole answer.",
+   "Say what you agree with before what you do not.",
+   "Offer one specific reason or example, then leave them time."
+  ],
+  "for": [
+   "Kalla and Broockman (2020): careful listening and shared stories changed views on immigration and transgender rights, with effects lasting at least four months.",
+   "Broockman and Kalla (2016): conversations of about ten minutes lowered prejudice for at least three months."
+  ],
+  "against": [
+   "It can become manipulation if you only pretend to listen.",
+   "Some conversations are not worth having, especially with people who enjoy fighting."
+  ],
+  "src": [
+   "Kalla & Broockman 2020, Reducing Exclusionary Attitudes through Interpersonal Conversation, American Political Science Review",
+   "Broockman & Kalla 2016, Durably reducing transphobia: A field experiment on door-to-door canvassing, Science"
+  ]
+ },
+ {
+  "id": "a-localvote",
+  "s": "Mayors, school boards, councils and judges decide on housing, schools, police and taxes, and in many US cities fewer than a quarter of eligible people vote for them. In districts that one party always wins, the primary is the real election. Your vote is far more likely to matter there than in a [[p-onevote|national election]]. The number is 85 because information about local candidates is harder to find, and one person's effect is still small.",
+  "how": [
+   "Look up the dates of local and primary elections for the year and put them in your calendar.",
+   "Read a nonpartisan guide or a local paper on the two or three races that matter most to you.",
+   "Leave a race blank if you truly know nothing about it."
+  ],
+  "for": [
+   "Hajnal and Trounstine (2005) find that low turnout in city elections shifts who wins and who benefits from city spending.",
+   "Anzia (2011): when school boards are elected on separate dates with low turnout, organized groups such as teachers' unions gain more influence."
+  ],
+  "against": [
+   "Finding reliable information takes time, and party labels, a useful shortcut, are often missing.",
+   "Better than many small efforts may be moving local elections to the same day as national ones."
+  ],
+  "src": [
+   "Hajnal & Trounstine 2005, Where Turnout Matters: The Consequences of Uneven Turnout in City Politics, Journal of Politics",
+   "Anzia 2011, Election Timing and the Electoral Influence of Interest Groups, Journal of Politics"
+  ]
+ },
+ {
+  "id": "a-getvote",
+  "s": "A reminder from someone you know raises the chance that a person votes by more than almost anything a campaign does. Asking 'when will you go, and from where?' helps too, as [[y-planning|specific plans]] do in general. This multiplies your own small effect, whichever side people choose. The number is 78 because gains are still a few people in a hundred, people vary in how welcome a reminder is, and more votes are not better if they are cast carelessly.",
+  "how": [
+   "Message three to ten people a few days ahead, personally and not as a group.",
+   "Ask when they plan to go, and offer a ride or help with the rules for voting by mail.",
+   "Encourage voting itself, without pressing anyone about their choice."
+  ],
+  "for": [
+   "Green, McGrath and Aronow (2013) reviewed many field experiments: personal contact at the door raises turnout more than calls or mail.",
+   "Bond and colleagues (2012) tested a Facebook message on 61 million people: seeing that close friends had voted got more people to vote.",
+   "Nickerson and Rogers (2010): helping people make a plan for voting raised turnout by 4 points among those reached, while a plain reminder call did little."
+  ],
+  "against": [
+   "Contact late or repeated too often can annoy people more than it helps.",
+   "Effects are larger in quiet elections than in big ones where everyone is already reminded."
+  ],
+  "src": [
+   "Green, McGrath & Aronow 2013, Field Experiments and the Study of Voter Turnout, Journal of Elections, Public Opinion and Parties",
+   "Bond et al. 2012, A 61-million-person experiment in social influence and political mobilization, Nature",
+   "Nickerson & Rogers 2010, Do You Have a Voting Plan?, Psychological Science"
+  ]
+ },
+ {
+  "id": "a-contact",
+  "s": "Politicians often misjudge what people in their district think, and few people contact them about anything. A short personal message on a specific bill or local plan can inform a decision, above all at state and local level, where a handful of voices may be all they hear. The number is 70 because most contacts change nothing, positions are often fixed on famous issues, and mass copied messages are largely ignored.",
+  "how": [
+   "Name one decision, what you want, and one fact or experience that supports it.",
+   "Choose the level that actually decides: city, county, state or nation.",
+   "Join or start a group if you care about the issue for longer than a month."
+  ],
+  "for": [
+   "Bergan and Cole (2015) randomly chose lawmakers in Michigan to receive calls about a bill: those called were about 12 percentage points more likely to support it.",
+   "Butler and Nickerson (2011): state lawmakers who were given survey results from their own district voted more in line with them."
+  ],
+  "against": [
+   "People who speak at local meetings are often older homeowners who oppose building, so hearing others matters, but one voice may be drowned out.",
+   "On highly partisan votes, contact has little effect."
+  ],
+  "src": [
+   "Bergan & Cole 2015, Call Your Legislator: A Field Experimental Study of the Impact of a Constituency Mobilization Campaign on Legislative Voting, Political Behavior",
+   "Butler & Nickerson 2011, Can Learning Constituency Opinion Affect How Legislators Vote?, Quarterly Journal of Political Science",
+   "Einstein, Palmer & Glick 2019, Who Participates in Local Government?, Perspectives on Politics"
+  ]
+ },
+ {
+  "id": "a-policy",
+  "s": "Words such as 'capitalist', 'socialist', 'conservative' or 'progressive' tell you who likes an idea, not whether it works. Better questions are what happened where it was tried, what people will do in response, what it costs, and who gains and loses. Values still matter: two people can agree on the effects and weigh them differently. The number is 88 because evidence is often thin or from another country, and labels are a fair shortcut when time is short. The Policies section here lists common proposals this way.",
+  "how": [
+   "Ask: where has this been tried, and what happened compared with similar places?",
+   "Name one likely side effect and one group that would lose.",
+   "Imagine that the other party had proposed it, and see if your view changes."
+  ],
+  "for": [
+   "Cohen (2003): people's support for the same welfare plan depended mostly on which party they were told backed it, though they believed they were judging the content.",
+   "Many popular ideas have had no effect or the opposite of the one intended once tested."
+  ],
+  "against": [
+   "Some policies rest on rights or fairness, where effects are only part of the question.",
+   "Past results may not carry over to a new place or a larger scale."
+  ],
+  "src": [
+   "Cohen 2003, Party Over Policy: The Dominating Impact of Group Influence on Political Beliefs, Journal of Personality and Social Psychology",
+   "Banerjee & Duflo 2019, Good Economics for Hard Times"
+  ]
+ },
+ {
+  "id": "a-unblock",
+  "s": "One hour spent clearing an obstacle for five people can be worth more than an hour of your own work. Common obstacles are unclear goals, waiting for an answer or approval, and meetings without a purpose. Anyone can help with these, not only managers. The number is 85 because helping has limits: if you are always available, your own work suffers, so it needs set times and some balance with [[a-focus|focused work]].",
+  "how": [
+   "Ask colleagues, 'What is slowing you down the most?' and fix one answer each week.",
+   "Give each meeting a purpose and an end time, or replace it with a short written note.",
+   "Set times of day when people can interrupt you, and protect the rest."
+  ],
+  "for": [
+   "Studies of management find that clear goals, quick fixing of problems and regular feedback go with much higher output.",
+   "Edmondson (1999): teams in which people feel safe asking for help and admitting errors learn faster and perform better."
+  ],
+  "against": [
+   "Constant helping can wear out the most helpful people, who are often asked the most.",
+   "Some rules that look like waste prevent rare but serious mistakes; ask why they exist first."
+  ],
+  "src": [
+   "Bloom et al. 2013, Does Management Matter? Evidence from India, Quarterly Journal of Economics",
+   "Edmondson 1999, Psychological Safety and Learning Behavior in Work Teams, Administrative Science Quarterly",
+   "Cross, Rebele & Grant 2016, Collaborative Overload, Harvard Business Review"
+  ]
+ },
+ {
+  "id": "a-share",
+  "s": "A clear note, guide, video or answer can help people you will never meet, for years, and it costs you an hour. At work it spares the next person your mistakes. Explaining something also shows you what you have not understood. The number is 85 because much of what gets shared is never used, quality varies, and some knowledge should stay private, such as other people's details or an employer's secrets.",
+  "how": [
+   "After solving a problem that took over an hour, write five lines on what worked.",
+   "Put it where the next person will look: a shared folder, a forum, Wikipedia.",
+   "Teach one person directly; their questions will show you what to add."
+  ],
+  "for": [
+   "Thompson and Hanley (2018) added science articles to Wikipedia at random: ideas and words from them appeared more often in later research papers.",
+   "Fiorella and Mayer (2013): students who prepared to teach and then taught the material understood it better a week later."
+  ],
+  "against": [
+   "Wrong but confident guides spread errors, so say how sure you are.",
+   "Writing for an audience can take time from the work itself."
+  ],
+  "src": [
+   "Thompson & Hanley 2018, Science Is Shaped by Wikipedia: Evidence from a Randomized Control Trial, MIT Sloan",
+   "Fiorella & Mayer 2013, The relative benefits of learning by teaching and teaching expectancy, Contemporary Educational Psychology"
+  ]
+ },
+ {
+  "id": "a-cause",
+  "s": "Most people help with whatever happens to reach them. Comparing problems on purpose can multiply the good that the same effort does, because some large problems get very little attention. A fourth question is how well the problem fits your skills. The number is 75 because the answers are rough guesses, problems that are easy to measure can crowd out those that are not, and caring about a cause keeps people going. This suits the part of your effort that is free to move, not duties to people close to you.",
+  "how": [
+   "List three problems you care about and score each from 1 to 5 on the three questions.",
+   "Look for what is missing: money, people, knowledge or public attention.",
+   "Talk to someone already working on your top choice before you commit."
+  ],
+  "for": [
+   "Cost per healthy year of life saved differs by a factor of hundreds between health programs that have been studied (Jamison and colleagues, 2006).",
+   "Work on neglected problems tends to find the easier gains first, as later efforts bring smaller ones."
+  ],
+  "against": [
+   "Such scores look more exact than they are, and critics say they undervalue justice and political change.",
+   "People may burn out on a cause that they chose only with a calculator."
+  ],
+  "src": [
+   "Ord 2013, The Moral Imperative toward Cost-Effectiveness in Global Health, Center for Global Development",
+   "Jamison et al. 2006, Disease Control Priorities in Developing Countries",
+   "MacAskill 2015, Doing Good Better"
+  ]
+ },
+ {
+  "id": "a-build",
+  "s": "New products, services, clubs and tools are a main way that life improves, and [[x-capture|most of their value goes to others]]. Most new ideas fail, so the sensible way is to find out cheaply: show a sketch, serve ten people by hand, or offer it for sale before it is finished. The number is 68 because success is rare, time and savings can be lost, and not everyone wants or can afford the risk. Keep the part you could lose small, and see [[a-emergency]].",
+  "how": [
+   "Write down who it is for and what they use now.",
+   "Offer the smallest useful version to ten real people this month.",
+   "Set a limit on time and money beforehand, and stop or change course when you reach it."
+  ],
+  "for": [
+   "Camuffo and colleagues (2020) trained Italian founders to test their ideas like scientists: they changed to a different idea more often and performed better than founders with ordinary training.",
+   "Azoulay, Jones, Kim and Miranda (2020): the average founder of the fastest-growing US startups was 45, and experience in the industry helped a lot."
+  ],
+  "against": [
+   "About half of new US businesses close within five years.",
+   "Many founders would have earned more as employees, so treat it as a choice with a cost."
+  ],
+  "src": [
+   "Camuffo, Cordova, Gambardella & Spina 2020, A Scientific Approach to Entrepreneurial Decision Making, Management Science",
+   "Azoulay, Jones, Kim & Miranda 2020, Age and High-Growth Entrepreneurship, American Economic Review: Insights",
+   "US Bureau of Labor Statistics, Business Employment Dynamics"
+  ]
+ },
+ {
+  "id": "a-science",
+  "s": "Science depends on people who are not scientists. Many medical trials end early because too few people join, and volunteers have classified galaxies, counted birds and folded proteins. The cost is often an hour or two, and [[x-research|the results can help everyone]]. The number is 75 because a single person's contribution is small, some studies are badly designed, and trials carry some risk. Read what you are agreeing to.",
+  "how": [
+   "Look for studies that need people like you at a university, a hospital or ClinicalTrials.gov.",
+   "Try a project on Zooniverse or iNaturalist for one evening.",
+   "Before joining a trial, ask about risks, privacy and your right to leave."
+  ],
+  "for": [
+   "Large volunteer projects such as UK Biobank, with 500,000 people, have fed thousands of studies.",
+   "The RECOVERY trial enrolled tens of thousands of UK patients and quickly found that a cheap steroid cut deaths in severe COVID-19."
+  ],
+  "against": [
+   "People who join studies are healthier and better off than average, which can bias results.",
+   "Data shared for research can leak, though serious cases are rare."
+  ],
+  "src": [
+   "RECOVERY Collaborative Group 2021, Dexamethasone in Hospitalized Patients with Covid-19, New England Journal of Medicine",
+   "Sudlow et al. 2015, UK Biobank, PLOS Medicine",
+   "Bonney et al. 2014, Next Steps for Citizen Science, Science"
+  ]
+ },
+ {
+  "id": "a-bottleneck",
+  "s": "In most work a single step sets the pace: a slow approval, too little sleep, a skill you lack, or a task you keep avoiding. Speeding up anything else changes little. Factories and software teams use this idea on purpose, and it works for one person too. The number is 80 because the limiting step can be hard to see, it moves once it is fixed, and evidence for individuals is mostly practical experience and not trials.",
+  "how": [
+   "List the steps from start to finish, and mark where work waits longest.",
+   "Ask, 'If only one thing improved, what would help most?' and work on that this week.",
+   "When it is fixed, look again, as the limit has moved."
+  ],
+  "for": [
+   "It is a matter of arithmetic that output cannot exceed the slowest necessary step.",
+   "Management trials show large gains from tracking where work gets stuck and fixing it."
+  ],
+  "against": [
+   "For creative work, the pace may be set by rest or ideas, which cannot simply be pushed.",
+   "Looking only at speed can hide whether the work is worth doing at all; see [[a-goals]]."
+  ],
+  "src": [
+   "Goldratt & Cox 1984, The Goal",
+   "Little 1961, A Proof for the Queuing Formula: L = λW, Operations Research",
+   "Bloom et al. 2013, Does Management Matter? Evidence from India, Quarterly Journal of Economics"
+  ]
+ },
+ {
+  "id": "a-delegate",
+  "s": "The logic is the same as in trade: both sides gain when each does what they are comparatively best at, even if one is better at everything. At work, this means giving people whole tasks with a clear result, which also helps them grow. At home, it may mean paying for cleaning or trading chores. The number is 75 because it takes money or a team, explaining takes time at first, and freed hours help only if they go to something better.",
+  "how": [
+   "List last week's tasks and mark those that someone else could do at least 80% as well.",
+   "Hand over the result you need and the deadline, not every step.",
+   "Decide beforehand what the freed time is for."
+  ],
+  "for": [
+   "Whillans, Dunn, Smeets, Bekkers and Norton (2017): people who spend money to save time are more satisfied with life, also in an experiment.",
+   "Managers who do not delegate limit how large their organizations can grow, as seen among Indian textile firms."
+  ],
+  "against": [
+   "Passing on only dull tasks breeds resentment; share interesting work too.",
+   "Some chores are restful or keep useful skills alive."
+  ],
+  "src": [
+   "Whillans, Dunn, Smeets, Bekkers & Norton 2017, Buying time promotes happiness, PNAS",
+   "Bloom et al. 2013, Does Management Matter? Evidence from India, Quarterly Journal of Economics"
+  ]
+ },
+ {
+  "id": "a-askfeedback",
+  "s": "People judge their own skill poorly, and practice without feedback can cement mistakes. A question such as 'What is one thing I could do better in this report?' gets a useful answer where 'Any feedback?' does not. The best feedback is about the task, soon after it, from someone who knows. The number is 83 because feedback sometimes hurts: in about a third of studies it lowered performance, mostly when it was about the person and not the work.",
+  "how": [
+   "Ask one person a specific question after each important piece of work.",
+   "Say thank you, ask for an example, and do not argue.",
+   "Pick one change, and later ask the same person whether they see it."
+  ],
+  "for": [
+   "Kluger and DeNisi (1996) combined over 600 comparisons: feedback improved performance on average.",
+   "Wisniewski, Zierer and Hattie (2020) found that detailed feedback helps far more than plain praise or grades."
+  ],
+  "against": [
+   "The same 1996 review found that more than a third of the comparisons showed harm.",
+   "People may be too polite or too afraid to be honest, above all with a boss."
+  ],
+  "src": [
+   "Kluger & DeNisi 1996, The Effects of Feedback Interventions on Performance, Psychological Bulletin",
+   "Wisniewski, Zierer & Hattie 2020, The Power of Feedback Revisited, Frontiers in Psychology"
+  ]
+ },
+ {
+  "id": "a-checklist",
+  "s": "Skilled people forget steps, especially when tired or interrupted, and a list of five to ten lines catches this. Pilots and surgeons use them for that reason. At home they suit travel, moving, taxes and closing up a house. Once a list is stable, it is also the plan for automating the task. The number is 85 because lists help only if people really use them, results in hospitals vary, and long lists get ignored.",
+  "how": [
+   "Write the list right after doing the task, while the steps are fresh.",
+   "Keep it under ten lines, with only the steps that are easy to forget or dangerous to miss.",
+   "Update it each time something goes wrong."
+  ],
+  "for": [
+   "Haynes and colleagues (2009): a 19-item surgical checklist in eight hospitals around the world went with deaths falling from 1.5% to 0.8%.",
+   "Pronovost and colleagues (2006): a five-step checklist, as part of a wider program, nearly eliminated some infections in Michigan intensive care units."
+  ],
+  "against": [
+   "Urbach and colleagues (2014) saw no clear fall in deaths when hospitals in Ontario were required to use surgical checklists.",
+   "A list cannot replace judgment when the situation is new."
+  ],
+  "src": [
+   "Haynes et al. 2009, A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population, New England Journal of Medicine",
+   "Pronovost et al. 2006, An Intervention to Decrease Catheter-Related Bloodstream Infections in the ICU, New England Journal of Medicine",
+   "Urbach et al. 2014, Introduction of Surgical Safety Checklists in Ontario, Canada, New England Journal of Medicine"
+  ]
+ }
+]

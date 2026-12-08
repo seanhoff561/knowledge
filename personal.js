@@ -170,14 +170,14 @@ window.Personal = (function () {
   /* ---------- Beliefs & actions ---------- */
   function dMind() {
     const K = A(); if (!K.B) { main.innerHTML = '<div class="loading">Loading…</div>'; return; }
-    const rb = K.rated('b'), ra = K.rated('a'), bad = K.inconsistencies();
+    const rb = K.rated('b'), ra = K.rated('a'), rq = K.rated('q'), bad = K.inconsistencies();
     const tot = c => c.filter(([t, a, b]) => K.myP(a) != null && K.myP(b) != null).length;
-    const allC = K.CONS.b.concat(K.CONS.a, K.CONS.ab), checked = tot(allC);
+    const allC = Object.values(K.CONS).flat(), checked = tot(allC);
     const row = ([t, a, b]) => `<div class="updrow"><span><a class="bl" href="#${a}">${K.esc(K.B[a].t)}</a> <span class="mut">${K.relText(t)}</span> <a class="bl" href="#${b}">${K.esc(K.B[b].t)}</a></span><span class="chg">you: <b style="color:${K.pc(K.myP(a))}">${K.fmt(K.myP(a))}</b> · <b style="color:${K.pc(K.myP(b))}">${K.fmt(K.myP(b))}</b></span><span class="w">${t === 'imp' ? 'The first should not be more likely than the second.' : t === 'ex' ? 'They cannot both be true, so together they should add up to at most 100%.' : 'Exactly one is true, so they should add up to 100%.'}</span></div>`;
-    const dis = rb.concat(ra).map(id => [id, Math.abs(Math.log(Math.max(.001, K.myP(id) / 100) / Math.max(.001, 1 - K.myP(id) / 100)) - Math.log(Math.max(.001, K.B[id].p / 100) / Math.max(.001, 1 - K.B[id].p / 100)))]).sort((a, b) => b[1] - a[1]).slice(0, 12).filter(x => x[1] > 0.7);
+    const dis = rb.concat(ra, rq).map(id => [id, Math.abs(Math.log(Math.max(.001, K.myP(id) / 100) / Math.max(.001, 1 - K.myP(id) / 100)) - Math.log(Math.max(.001, K.B[id].p / 100) / Math.max(.001, 1 - K.B[id].p / 100)))]).sort((a, b) => b[1] - a[1]).slice(0, 12).filter(x => x[1] > 0.7);
     main.innerHTML = `<h1>Beliefs & actions</h1>
-      <div class="stats" style="margin-top:0"><div class="stat"><b>${rb.length}</b><span>belief estimates</span></div><div class="stat"><b>${ra.length}</b><span>action estimates</span></div><div class="stat${checked && !bad.length ? ' ok' : ''}"><b>${checked ? checked - bad.length + ' / ' + checked : '—'}</b><span>logical links satisfied</span></div></div>
-      <div class="btns"><a class="btn" href="#yours">Give belief numbers</a><a class="btn g" href="#acting-yours">Give action numbers</a></div>
+      <div class="stats" style="margin-top:0"><div class="stat"><b>${rb.length}</b><span>belief estimates</span></div><div class="stat"><b>${ra.length}</b><span>action estimates</span></div>${rq.length ? `<div class="stat"><b>${rq.length}</b><span>policy estimates</span></div>` : ''}<div class="stat${checked && !bad.length ? ' ok' : ''}"><b>${checked ? checked - bad.length + ' / ' + checked : '—'}</b><span>logical links satisfied</span></div></div>
+      <div class="btns"><a class="btn" href="#yours">Give belief numbers</a><a class="btn g" href="#acting-yours">Give action numbers</a><a class="btn g" href="#policies-yours">Give policy numbers</a></div>
       ${bad.length ? `<h2>Where your numbers contradict each other · ${bad.length}</h2><p class="note">Pairs of your own numbers that cannot both be right, whatever the truth is.</p>${bad.map(row).join('')}` : `<div class="okbox" style="margin-top:22px">${checked ? 'None of your numbers contradict each other.' : 'Once you give numbers for linked beliefs or actions, any contradictions between them show up here.'}</div>`}
       ${dis.length ? `<h2>Where you differ most from the site</h2>${dis.map(([id]) => `<div class="updrow"><a class="bl" href="#${id}">${K.esc(K.B[id].t)}</a><span class="chg">you <b style="color:${K.pc(K.myP(id))}">${K.fmt(K.myP(id))}</b> · site <b style="color:${K.pc(K.B[id].p)}">${K.fmt(K.B[id].p)}</b></span></div>`).join('')}` : ''}`;
   }
@@ -571,7 +571,7 @@ window.Personal = (function () {
   /* ---------- first visit ---------- */
   function welcome(force) {
     if (!window.KStore || (!force && KStore.get('welcomed', 0)) || document.querySelector('.wel')) return;
-    const K = A(), nb = K.ORD ? K.ORD.b.length : '', na = K.ORD ? K.ORD.a.length : '';
+    const K = A(), nb = K.ORD ? K.ORD.b.length : '', na = K.ORD ? K.ORD.a.length : '', nq = K.ORD ? K.ORD.q.length : '';
     const d = document.createElement('div'); d.className = 'alarm-pop wel';
     d.innerHTML = `<div class="card" role="dialog" aria-label="Welcome">
       <h2 style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 6px">knowledge</h2>
@@ -580,7 +580,7 @@ window.Personal = (function () {
         <dt>Personal</dt><dd>Your lists, habits, contacts and next steps, with short guides to studying, security, money and more. It keeps your own life in one place.</dd>
         <dt>Learn</dt><dd>A course that starts from nothing: read, do flashcards, take a quiz. Each day it brings back what you are about to forget, so it stays learned.</dd>
         <dt>Explore</dt><dd>The world today on a globe, the universe from its beginning to its end, and how thousands of topics connect. It shows where and when everything happened.</dd>
-        <dt>Predictions</dt><dd>${nb} beliefs and ${na} actions, each with how likely it is and why, plus betting markets. Add your own numbers to see where you disagree, with the site or with yourself.</dd>
+        <dt>Predictions</dt><dd>${nb} beliefs, ${na} actions and ${nq} debated policies, each with how likely it is and why, plus betting markets. Add your own numbers to see where you disagree, with the site or with yourself.</dd>
         <dt>Data</dt><dd>Each month's news with the chance each story is true, market prices, and the world's most influential people. It is what is going on, in numbers.</dd>
       </dl>
       <div class="wnotes"><p>This website is intended to be used with a mouse and keyboard, on a laptop or desktop computer.</p>

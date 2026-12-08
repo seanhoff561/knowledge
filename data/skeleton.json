@@ -2276,38 +2276,6 @@
    ]
   },
   {
-   "id": "x-pricecap",
-   "c": "econ",
-   "k": "empirical",
-   "g": "E",
-   "p": 90,
-   "t": "Binding price ceilings, such as strict rent control, lead to shortages and lower quality over time.",
-   "r": [
-    [
-     "bld",
-     "x-markets"
-    ]
-   ]
-  },
-  {
-   "id": "x-minwage",
-   "c": "econ",
-   "k": "empirical",
-   "g": "C",
-   "p": 65,
-   "t": "Moderate minimum-wage increases cause little or no job loss.",
-   "r": [
-    [
-     "con",
-     "x-pricecap"
-    ],
-    [
-     "bld",
-     "s-replication"
-    ]
-   ]
-  },
-  {
    "id": "x-inflation",
    "c": "econ",
    "k": "empirical",
@@ -2368,20 +2336,6 @@
    ]
   },
   {
-   "id": "x-lvt",
-   "c": "econ",
-   "k": "empirical",
-   "g": "S",
-   "p": 85,
-   "t": "A tax on the value of land is among the least economically damaging ways to raise public revenue.",
-   "r": [
-    [
-     "bld",
-     "x-markets"
-    ]
-   ]
-  },
-  {
    "id": "x-inherit",
    "c": "econ",
    "k": "empirical",
@@ -2406,20 +2360,6 @@
     [
      "bld",
      "v-charity"
-    ]
-   ]
-  },
-  {
-   "id": "x-immigration",
-   "c": "econ",
-   "k": "empirical",
-   "g": "S",
-   "p": 85,
-   "t": "Immigration raises the receiving country's total GDP, with small average effects on native workers' wages.",
-   "r": [
-    [
-     "bld",
-     "x-trade"
     ]
    ]
   },
@@ -2642,20 +2582,6 @@
    ]
   },
   {
-   "id": "p-deterrence",
-   "c": "politics",
-   "k": "empirical",
-   "g": "S",
-   "p": 15,
-   "t": "The death penalty deters murder more effectively than long prison sentences.",
-   "r": [
-    [
-     "bld",
-     "r-science"
-    ]
-   ]
-  },
-  {
    "id": "p-innocent",
    "c": "politics",
    "k": "historical",
@@ -2676,34 +2602,6 @@
    "g": "S",
    "p": 90,
    "t": "Where more people own guns, more people die from guns, especially by suicide.",
-   "r": [
-    [
-     "bld",
-     "r-science"
-    ]
-   ]
-  },
-  {
-   "id": "p-immcrime",
-   "c": "politics",
-   "k": "empirical",
-   "g": "S",
-   "p": 85,
-   "t": "Immigrants in the United States commit crimes at lower rates than native-born citizens.",
-   "r": [
-    [
-     "bld",
-     "r-science"
-    ]
-   ]
-  },
-  {
-   "id": "p-drugs",
-   "c": "politics",
-   "k": "empirical",
-   "g": "C",
-   "p": 60,
-   "t": "Decriminalizing personal drug possession does not substantially increase drug use.",
    "r": [
     [
      "bld",
@@ -2754,6 +2652,70 @@
     [
      "bld",
      "v-future"
+    ]
+   ]
+  },
+  {
+   "id": "p-onevote",
+   "c": "politics",
+   "k": "empirical",
+   "g": "E",
+   "p": 99,
+   "t": "In a national election, the chance that any single vote decides the result is extremely small.",
+   "r": [
+    [
+     "bld",
+     "r-logic"
+    ]
+   ]
+  },
+  {
+   "id": "p-campaign",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 78,
+   "t": "Campaign ads and visits change very few votes in big general elections.",
+   "r": [
+    [
+     "con",
+     "p-money"
+    ],
+    [
+     "bld",
+     "p-polar"
+    ]
+   ]
+  },
+  {
+   "id": "p-deliberate",
+   "c": "politics",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Ordinary citizens given time, balanced information and a fair discussion come up with sensible policy advice.",
+   "r": [
+    [
+     "bld",
+     "y-discuss"
+    ],
+    [
+     "con",
+     "p-voters"
+    ]
+   ]
+  },
+  {
+   "id": "p-nonviolent",
+   "c": "politics",
+   "k": "historical",
+   "g": "S",
+   "p": 78,
+   "t": "Mass movements that stay nonviolent have succeeded more often than violent ones.",
+   "r": [
+    [
+     "bld",
+     "y-cooperate"
     ]
    ]
   },
@@ -3206,6 +3168,20 @@
    ]
   },
   {
+   "id": "f-ai-prod",
+   "c": "future",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Current AI tools already make many people noticeably more productive at writing, customer support and programming.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  },
+  {
    "id": "y-mindread",
    "c": "psych",
    "k": "empirical",
@@ -3388,6 +3364,84 @@
     [
      "bld",
      "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "y-discuss",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "People who discuss a problem and give each other reasons usually reach better answers than they would alone.",
+   "r": [
+    [
+     "con",
+     "y-confirmation"
+    ]
+   ]
+  },
+  {
+   "id": "y-persuade",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Good arguments and facts do change people's minds, even about politics, though usually by a small amount.",
+   "r": [
+    [
+     "con",
+     "y-dogmatism"
+    ],
+    [
+     "con",
+     "y-confirmation"
+    ]
+   ]
+  },
+  {
+   "id": "y-percgap",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "People think their political opponents are more extreme and more hostile than they really are.",
+   "r": [
+    [
+     "bld",
+     "y-mindread"
+    ],
+    [
+     "bld",
+     "p-polar"
+    ]
+   ]
+  },
+  {
+   "id": "y-peers",
+   "c": "psych",
+   "k": "empirical",
+   "g": "S",
+   "p": 75,
+   "t": "Working alongside highly productive people makes you more productive.",
+   "r": [
+    [
+     "bld",
+     "y-reciprocity"
+    ]
+   ]
+  },
+  {
+   "id": "y-switch",
+   "c": "psych",
+   "k": "empirical",
+   "g": "E",
+   "p": 93,
+   "t": "Switching back and forth between tasks makes people slower and more prone to mistakes than doing one at a time.",
+   "r": [
+    [
+     "bld",
+     "m-brain"
     ]
    ]
   },
@@ -3616,6 +3670,252 @@
    ]
   },
   {
+   "id": "x-research",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "Spending on research and development returns several times its cost to society, on average.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ],
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "x-capture",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Inventors and the firms behind new technologies keep only a small share of the value they create; most of it goes to everyone else.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ],
+    [
+     "bld",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "x-harder",
+   "c": "econ",
+   "k": "empirical",
+   "g": "C",
+   "p": 72,
+   "t": "New ideas are getting harder to find: each step forward takes more researchers than it once did.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ],
+    [
+     "con",
+     "x-research"
+    ]
+   ]
+  },
+  {
+   "id": "x-patents",
+   "c": "econ",
+   "k": "empirical",
+   "g": "C",
+   "p": 50,
+   "t": "Outside medicine, today's patents slow innovation about as much as they encourage it.",
+   "r": [
+    [
+     "con",
+     "x-institutions"
+    ],
+    [
+     "bld",
+     "x-capture"
+    ]
+   ]
+  },
+  {
+   "id": "x-marketpoor",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 85,
+   "t": "The spread of markets and private business is one of the main reasons extreme poverty has fallen since 1980.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ],
+    [
+     "bld",
+     "h-poverty"
+    ]
+   ]
+  },
+  {
+   "id": "x-socialism",
+   "c": "econ",
+   "k": "empirical",
+   "g": "C",
+   "p": 10,
+   "t": "Putting most industry under public ownership (socialism in its classic sense) would serve people better than a market economy with a safety net.",
+   "r": [
+    [
+     "con",
+     "x-markets"
+    ],
+    [
+     "ex",
+     "x-laissez"
+    ]
+   ]
+  },
+  {
+   "id": "x-laissez",
+   "c": "econ",
+   "k": "empirical",
+   "g": "C",
+   "p": 10,
+   "t": "A market economy with almost no taxes, regulation or safety net would serve people better than today's mixed economies.",
+   "r": [
+    [
+     "con",
+     "x-institutions"
+    ],
+    [
+     "ex",
+     "x-socialism"
+    ]
+   ]
+  },
+  {
+   "id": "x-welfare",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 88,
+   "t": "A country can have generous public services and still have a rich, productive market economy.",
+   "r": [
+    [
+     "bld",
+     "x-markets"
+    ],
+    [
+     "con",
+     "x-laissez"
+    ]
+   ]
+  },
+  {
+   "id": "x-coops",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 72,
+   "t": "Companies owned by their workers are, on average, about as productive as ordinary companies.",
+   "r": [
+    [
+     "bld",
+     "y-cooperate"
+    ]
+   ]
+  },
+  {
+   "id": "x-monopsony",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 78,
+   "t": "Many employers have enough power over pay to keep wages noticeably below what workers' output is worth.",
+   "r": [
+    [
+     "con",
+     "x-markets"
+    ]
+   ]
+  },
+  {
+   "id": "x-prodpay",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 82,
+   "t": "Over the long run, rising productivity is the main thing that raises ordinary workers' pay.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  },
+  {
+   "id": "x-mgmt",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Better management, such as clear targets, tracking results and fixing problems, makes organizations much more productive.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ]
+   ]
+  },
+  {
+   "id": "x-hours",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 75,
+   "t": "Beyond about 50 hours a week, extra work adds little output for most people.",
+   "r": [
+    [
+     "bld",
+     "l-sleep"
+    ]
+   ]
+  },
+  {
+   "id": "x-remote",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 80,
+   "t": "Working from home a couple of days a week does not lower performance in most office jobs.",
+   "r": [
+    [
+     "bld",
+     "x-mgmt"
+    ]
+   ]
+  },
+  {
+   "id": "x-decouple",
+   "c": "econ",
+   "k": "empirical",
+   "g": "S",
+   "p": 90,
+   "t": "Rich countries can keep growing economically while their greenhouse gas emissions fall.",
+   "r": [
+    [
+     "bld",
+     "x-growth"
+    ],
+    [
+     "bld",
+     "s-human"
+    ]
+   ]
+  },
+  {
    "id": "v-honesty",
    "c": "ethics",
    "k": "moral",
@@ -3672,6 +3972,46 @@
     [
      "bld",
      "v-equal"
+    ],
+    [
+     "bld",
+     "v-charity"
+    ]
+   ]
+  },
+  {
+   "id": "v-ideas",
+   "c": "ethics",
+   "k": "moral",
+   "g": "S",
+   "p": 85,
+   "t": "Creating or spreading a useful idea can help as many people as the most generous giving, because everyone can use an idea at once.",
+   "r": [
+    [
+     "bld",
+     "v-good"
+    ],
+    [
+     "bld",
+     "x-capture"
+    ],
+    [
+     "bld",
+     "v-future"
+    ]
+   ]
+  },
+  {
+   "id": "v-work",
+   "c": "ethics",
+   "k": "moral",
+   "g": "C",
+   "p": 78,
+   "t": "For many people, the choice of what to work on affects others more than anything they do in their free time.",
+   "r": [
+    [
+     "bld",
+     "v-good"
     ],
     [
      "bld",

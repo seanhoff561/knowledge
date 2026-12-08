@@ -237,6 +237,10 @@
     [
      "bld",
      "a-listen"
+    ],
+    [
+     "bld",
+     "y-percgap"
     ]
    ]
   },
@@ -395,6 +399,64 @@
     [
      "bld",
      "y-overconfidence"
+    ]
+   ]
+  },
+  {
+   "id": "a-argue",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Before acting on an important idea, show it to someone likely to disagree and ask them to find what is wrong with it.",
+   "r": [
+    [
+     "bld",
+     "y-discuss"
+    ],
+    [
+     "bld",
+     "y-confirmation"
+    ],
+    [
+     "bld",
+     "a-disconfirm"
+    ]
+   ]
+  },
+  {
+   "id": "a-lookup",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 90,
+   "t": "Before working on a problem, spend a little time finding out what others have already learned or tried.",
+   "r": [
+    [
+     "bld",
+     "v-ideas"
+    ],
+    [
+     "bld",
+     "a-sources"
+    ]
+   ]
+  },
+  {
+   "id": "a-experiment",
+   "c": "a-think",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "When you are not sure what works, run a small test: change one thing, decide how you will judge it, and write down the result.",
+   "r": [
+    [
+     "bld",
+     "r-science"
+    ],
+    [
+     "bld",
+     "a-predict"
     ]
    ]
   },
@@ -1083,6 +1145,28 @@
    ]
   },
   {
+   "id": "a-changeminds",
+   "c": "a-people",
+   "k": "action",
+   "g": "S",
+   "p": 75,
+   "t": "To change someone's mind, ask about their experience and reasons first, then offer one good reason or story instead of a list of arguments.",
+   "r": [
+    [
+     "bld",
+     "y-persuade"
+    ],
+    [
+     "bld",
+     "y-listening"
+    ],
+    [
+     "bld",
+     "y-percgap"
+    ]
+   ]
+  },
+  {
    "id": "a-law",
    "c": "a-public",
    "k": "action",
@@ -1115,6 +1199,10 @@
     [
      "bld",
      "p-voters"
+    ],
+    [
+     "bld",
+     "p-onevote"
     ]
    ]
   },
@@ -1289,6 +1377,104 @@
     [
      "bld",
      "a-reliable"
+    ]
+   ]
+  },
+  {
+   "id": "a-localvote",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Vote in local and primary elections too, where few people take part and each vote counts for more.",
+   "r": [
+    [
+     "bld",
+     "p-onevote"
+    ],
+    [
+     "bld",
+     "a-vote"
+    ]
+   ]
+  },
+  {
+   "id": "a-getvote",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 78,
+   "t": "Before an election, remind friends and family to vote, and help them plan when and how.",
+   "r": [
+    [
+     "bld",
+     "a-vote"
+    ],
+    [
+     "bld",
+     "y-planning"
+    ]
+   ]
+  },
+  {
+   "id": "a-contact",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 70,
+   "t": "When an issue matters to you, tell your representatives: write or call about one specific decision, or speak at a local meeting.",
+   "r": [
+    [
+     "bld",
+     "p-democracy"
+    ],
+    [
+     "bld",
+     "p-voters"
+    ]
+   ]
+  },
+  {
+   "id": "a-policy",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 88,
+   "t": "Judge a policy by what it does, including its side effects and who pays, not by its label or by who proposes it.",
+   "r": [
+    [
+     "bld",
+     "v-conseq"
+    ],
+    [
+     "bld",
+     "a-identity"
+    ],
+    [
+     "bld",
+     "r-science"
+    ]
+   ]
+  },
+  {
+   "id": "a-unblock",
+   "c": "a-public",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Make the people around you more productive: answer quickly when they are stuck, make goals clear, and drop meetings and rules that waste their time.",
+   "r": [
+    [
+     "bld",
+     "x-mgmt"
+    ],
+    [
+     "bld",
+     "a-work"
+    ],
+    [
+     "bld",
+     "y-peers"
     ]
    ]
   },
@@ -1479,6 +1665,86 @@
     [
      "bld",
      "a-give"
+    ]
+   ]
+  },
+  {
+   "id": "a-share",
+   "c": "a-others",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Write down and share what you learn, so that others do not have to work it out again.",
+   "r": [
+    [
+     "bld",
+     "v-ideas"
+    ],
+    [
+     "bld",
+     "a-notes"
+    ]
+   ]
+  },
+  {
+   "id": "a-cause",
+   "c": "a-others",
+   "k": "action",
+   "g": "C",
+   "p": 75,
+   "t": "To choose which problem to work on, ask three questions: how big it is, how neglected it is, and how much can be done about it.",
+   "r": [
+    [
+     "bld",
+     "v-work"
+    ],
+    [
+     "bld",
+     "v-charity"
+    ],
+    [
+     "bld",
+     "v-equal"
+    ]
+   ]
+  },
+  {
+   "id": "a-build",
+   "c": "a-others",
+   "k": "action",
+   "g": "C",
+   "p": 68,
+   "t": "If you have an idea that could help many people, build a small version and see whether anyone uses it, before investing much.",
+   "r": [
+    [
+     "bld",
+     "v-ideas"
+    ],
+    [
+     "bld",
+     "x-capture"
+    ],
+    [
+     "bld",
+     "a-experiment"
+    ]
+   ]
+  },
+  {
+   "id": "a-science",
+   "c": "a-others",
+   "k": "action",
+   "g": "S",
+   "p": 75,
+   "t": "Help research along: join a study, give blood or data, take part in citizen science, or support open projects.",
+   "r": [
+    [
+     "bld",
+     "x-research"
+    ],
+    [
+     "bld",
+     "r-science"
     ]
    ]
   },
@@ -2067,6 +2333,10 @@
     [
      "bld",
      "a-notif"
+    ],
+    [
+     "bld",
+     "y-switch"
     ]
    ]
   },
@@ -2113,6 +2383,10 @@
     [
      "bld",
      "l-purpose"
+    ],
+    [
+     "bld",
+     "v-work"
     ]
    ]
   },
@@ -2127,6 +2401,10 @@
     [
      "bld",
      "y-reciprocity"
+    ],
+    [
+     "bld",
+     "y-peers"
     ]
    ]
   },
@@ -2145,6 +2423,10 @@
     [
      "bld",
      "a-review-week"
+    ],
+    [
+     "bld",
+     "x-hours"
     ]
    ]
   },
@@ -2191,6 +2473,60 @@
     [
      "bld",
      "y-planning"
+    ]
+   ]
+  },
+  {
+   "id": "a-bottleneck",
+   "c": "a-time",
+   "k": "action",
+   "g": "S",
+   "p": 80,
+   "t": "To get more done, find the one step that holds everything else back and improve that first.",
+   "r": [
+    [
+     "bld",
+     "x-mgmt"
+    ],
+    [
+     "bld",
+     "a-review-week"
+    ]
+   ]
+  },
+  {
+   "id": "a-delegate",
+   "c": "a-time",
+   "k": "action",
+   "g": "S",
+   "p": 75,
+   "t": "Hand over or pay for tasks that others can do well, when that frees time for what only you can do.",
+   "r": [
+    [
+     "bld",
+     "x-trade"
+    ],
+    [
+     "bld",
+     "a-experiences"
+    ]
+   ]
+  },
+  {
+   "id": "a-askfeedback",
+   "c": "a-time",
+   "k": "action",
+   "g": "S",
+   "p": 83,
+   "t": "Ask regularly for specific feedback on your work, and change one thing because of it.",
+   "r": [
+    [
+     "bld",
+     "y-overconfidence"
+    ],
+    [
+     "bld",
+     "a-skills"
     ]
    ]
   },
@@ -2291,6 +2627,10 @@
     [
      "bld",
      "a-pct-others"
+    ],
+    [
+     "bld",
+     "f-ai-prod"
     ]
    ]
   },
@@ -2369,6 +2709,24 @@
     [
      "bld",
      "a-backup"
+    ]
+   ]
+  },
+  {
+   "id": "a-checklist",
+   "c": "a-tech",
+   "k": "action",
+   "g": "S",
+   "p": 85,
+   "t": "Use a short checklist for anything you do repeatedly where a missed step would be costly.",
+   "r": [
+    [
+     "bld",
+     "y-offload"
+    ],
+    [
+     "bld",
+     "y-habits"
     ]
    ]
   },
