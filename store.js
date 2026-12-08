@@ -114,6 +114,15 @@
     }).catch(e => { loading = null; setStatus('error'); throw e; });
     return loading;
   }
+  /* the project everyone on this site shares (the chat). It is the one in config.js, also for someone who keeps their own data in another project. */
+  let pub = null;
+  function shared() {
+    const s = window.KNOWLEDGE_CONFIG || {};
+    return client().then(c => {
+      if (!c || !s.supabaseUrl || !s.supabaseKey || s.supabaseUrl.trim() === cfg().url) return c;
+      return pub || (pub = window.supabase.createClient(s.supabaseUrl.trim(), s.supabaseKey.trim(), {auth: {persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'knowledge-chat'}}));
+    });
+  }
   function signIn(email) {
     return client().then(c => {
       if (!c) throw new Error('Sign-in is not set up yet. Add your Supabase address and key below.');
@@ -156,7 +165,7 @@
       setConfig(url, key) { put('knowledge.cfg', JSON.stringify({url, key})); sb = null; loading = null; return client(); },
       config: cfg,
       start: () => client().catch(() => null),
-      signIn, signOut, sync,
+      signIn, signOut, sync, shared,
       user: () => user, problem: () => problem, status: () => status, lastSync: () => lastSync,
       // a saved sign-in on this device (read synchronously, before the sign-in library loads)
       hasSession() { try { for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (/^sb-.+-auth-token$/.test(k) && raw(k)) return true; } } catch (e) {} return false; }

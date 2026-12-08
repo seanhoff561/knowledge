@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="sections.css?v=30">
+<link rel="stylesheet" href="sections.css?v=31">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
@@ -409,7 +409,7 @@ a.gk:hover{border-bottom:1px solid #dcb866}
 
 /* explorer */
 body[data-mode="x"]{--top:52px;overflow:hidden}
-body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub{display:none!important}
+body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub,body[data-mode="c"] .sub{display:none!important}
 #v-explore.on{position:fixed;top:var(--top);left:0;right:0;bottom:0;overflow:hidden;background:#0b0b0c}
 #v-explore{--xb:124px}
 #xgl{position:absolute;inset:0;display:block;visibility:hidden}
@@ -559,7 +559,7 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub{displ
 }
 @media (max-width:760px){
   :root,body[data-mode="a"],body[data-mode="b"],body[data-mode="q"],body[data-mode="e"],body[data-mode="n"],body[data-mode="k"],body[data-mode="p"]{--top:93px}
-  body[data-mode="x"],body[data-mode="m"],body[data-mode="l"]{--top:52px}
+  body[data-mode="x"],body[data-mode="m"],body[data-mode="l"],body[data-mode="c"]{--top:52px}
   .seg{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
   .seg::-webkit-scrollbar{display:none}
   .seg a{white-space:nowrap}
@@ -609,7 +609,7 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub{displ
 <div class="hdr">
   <header class="top">
     <a class="brand" href="#explore" id="brand" title="What is this app?">knowledge</a>
-    <div class="seg" id="seg"><a href="#personal" data-m="m">Personal</a><a href="#learn" data-m="l">Learn</a><a href="#explore" data-m="x">Explore</a><a href="#yours" data-m="b">Predictions</a><a href="#news" data-m="n">Data</a></div>
+    <div class="seg" id="seg"><a href="#personal" data-m="m">Personal</a><a href="#learn" data-m="l">Learn</a><a href="#explore" data-m="x">Explore</a><a href="#yours" data-m="b">Predictions</a><a href="#news" data-m="n">Data</a><a href="#chat" data-m="c" hidden>Chat</a></div>
     <nav class="navr" id="nav"></nav>
     <div class="gs" id="gs"><input id="gq" type="search" placeholder="Search everything" autocomplete="off" aria-label="Search beliefs, actions, moments in time and topics"><div class="gres" id="gres" hidden></div></div>
   </header>
@@ -675,14 +675,15 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub{displ
   <section id="v-learn" class="view"></section>
   <section id="v-markets" class="view"></section>
   <section id="v-bets" class="view"></section>
+  <section id="v-chat" class="view"></section>
 </main>
 
 <aside id="panel" aria-label="Article"></aside>
 <div id="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="config.js?v=1"></script>
-<script src="store.js?v=5"></script>
+<script src="config.js?v=2"></script>
+<script src="store.js?v=6"></script>
 <script src="terr.js?v=1"></script>
 <script src="eras.js?v=1"></script>
 <script src="species.js?v=2"></script>
@@ -699,8 +700,9 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub{displ
 <script src="quest.js?v=4"></script>
 <script src="study.js?v=4"></script>
 <script src="learn.js?v=6"></script>
-<script src="personal.js?v=21"></script>
+<script src="personal.js?v=22"></script>
 <script src="markets.js?v=10"></script>
+<script src="chat.js?v=1"></script>
 <script src="lookup.js?v=1" defer></script>
 <script>
 {
@@ -1022,8 +1024,8 @@ const ROUTES = {
   metacognition: ['a', 'sec'], behavior: ['a', 'sec'], organization: ['a', 'sec'], schedule: ['a', 'sec'], places: ['a', 'sec']
 };
 const hashOf = (m, v) => m === 'x' ? 'explore' : m === 'b' ? v : (m === 'q' ? 'policies' : 'acting') + (v === 'intro' ? '' : '-' + v);
-const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec', 'news', 'people', 'personal', 'learn', 'markets', 'bets'];
-const SECT = {news: ['n', 'news'], people: ['p', 'people'], personal: ['m', 'personal'], learn: ['l', 'learn'], markets: ['k', 'markets'], bets: ['e', 'bets']};
+const VIEWS = ['explore', 'intro', 'index', 'graph', 'line', 'yours', 'sec', 'news', 'people', 'personal', 'learn', 'markets', 'bets', 'chat'];
+const SECT = {news: ['n', 'news'], people: ['p', 'people'], personal: ['m', 'personal'], learn: ['l', 'learn'], markets: ['k', 'markets'], bets: ['e', 'bets'], chat: ['c', 'chat']};
 let subPath = '';
 let mode = null, view = null, secId = null, curHash = 'explore', stopHash = null, openId = null, pendingFocus = null, pendingScroll = null;
 function route() {
@@ -1062,6 +1064,7 @@ function doScroll() {
 }
 function renderNav() {
   document.body.dataset.mode = mode;
+  $('.seg a[data-m="c"]').hidden = !KStore.account.configured();   // the chat needs the project in config.js
   $$('.seg a').forEach(a => a.classList.toggle('on', a.dataset.m === mode || (a.dataset.m === 'b' && 'aqe'.includes(mode)) || (a.dataset.m === 'n' && (mode === 'k' || mode === 'p'))));
   const on1 = $('.seg a.on'); if (on1 && innerWidth <= 760) on1.scrollIntoView({block: 'nearest', inline: 'center'});
   const SUBS = [['yours', 'Yours'], ['index', 'Index'], ['line', 'Line'], ['graph', 'Graph'], ['intro', 'Info']];
@@ -1080,6 +1083,7 @@ function showView() {
   renderNav();
   for (const x of VIEWS) $('#v-' + x).classList.toggle('on', x === view);
   if (!openId) window.scrollTo(0, 0);
+  if (view !== 'chat') Chat.hide();
   if (view !== 'explore') refreshView();
 }
 function refreshView(force) {
@@ -1089,6 +1093,7 @@ function refreshView(force) {
   if (view === 'learn') Learn.render($('#v-learn'), subPath, force);
   if (view === 'markets') Markets.render($('#v-markets'), subPath, force);
   if (view === 'bets') Bets.render($('#v-bets'), subPath, force);
+  if (view === 'chat') Chat.render($('#v-chat'));
   if (view === 'intro') { $('#v-intro').innerHTML = INTRO[mode]; initPct(); }
   if (view === 'index') { syncFilters(); renderList(); }
   if (view === 'graph') { showGraph(); if (pendingFocus && G[mode]) { G[mode].focus(pendingFocus); pendingFocus = null; } }

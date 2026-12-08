@@ -17,6 +17,7 @@ A free, minimal everything app: the world now, all of time, what is likely true,
   - **Current events**: a short briefing every day, and each month's most important stories as checkable claims with a chance of being true, sources and related markets.
   - **Markets**: indices, bonds, currencies, commodities, crypto, the largest companies and US sectors, with 1-day to 1-year changes.
   - **Public figures**: about 290 of the most influential people alive.
+- **Chat**: a public room like the chat beside a livestream. Pick a name and write (shown once it is [switched on](#chat-accounts-and-sync)).
 
 The welcome pop-up says what each section is for; click **knowledge** at the top left to see it again.
 
@@ -26,16 +27,23 @@ Double-click any word for its definition and a translation; hover a gold link fo
 
 Everything you save (your numbers, contacts, lists, flashcards, quizzes, your own subjects, tracking, profile, pins) is kept on your device first, so it works offline and without an account. **Personal → Account & app** downloads it all as one backup file and restores it on another device.
 
-### Accounts and sync
+### Chat, accounts and sync
 
-Sign-in is by email link (no password), through a free [Supabase](https://supabase.com) project that you own. To switch it on:
+The chat and the accounts both use one free [Supabase](https://supabase.com) project that you own. Until it is set up, the Chat tab stays hidden. To switch them on:
 
 1. Create a free account and a new project at supabase.com.
-2. In the project, open **SQL Editor → New query**, paste [`tools/supabase.sql`](tools/supabase.sql) and click **Run**. It makes one table where each person can read and write only their own row.
-3. In **Authentication → URL Configuration**, change the Site URL from `http://localhost:3000` to `https://seanryanhoffman.github.io/knowledge/`, save, and add the same address under Redirect URLs. If a sign-in email leads to `localhost:3000`, this step is missing: do it, then ask for a new email, because links that were already sent keep the old address.
-4. In **Project Settings → API**, copy the Project URL and the `anon` `public` key into [`config.js`](config.js), then commit and push. (Or paste them into Personal → Account & app on one device only.)
+2. In the project, open **SQL Editor → New query**, paste all of [`tools/supabase.sql`](tools/supabase.sql) and click **Run**. Running it again later is safe.
+3. In **Project Settings**, find the Project URL (under **Data API**) and the publishable key (under **API Keys**; it starts with `sb_publishable_`). Paste both between the quotes in [`config.js`](https://github.com/seanryanhoffman/knowledge/edit/main/config.js) and commit. Never use a secret or `service_role` key there. The Chat tab appears within about ten minutes (refresh the page).
+4. For accounts: in **Authentication → URL Configuration**, change the Site URL from `http://localhost:3000` to `https://seanryanhoffman.github.io/knowledge/`, save, and add the same address under Redirect URLs. If a sign-in email leads to `localhost:3000`, this step is missing: do it, then ask for a new email, because links that were already sent keep the old address.
+5. To be the chat's host, who can delete any message and block people: sign in once on the site (Personal → Account & app), then run this in the SQL editor with your own address:
 
-The anon key is meant to be public; row-level security keeps each person's data private to them. Data is stored unencrypted in your Supabase project, so do not keep card numbers, ID numbers or passwords in the app. When two devices change the same thing, the newer change wins.
+   ```sql
+   insert into private.chat_hosts select id from auth.users where email = 'you@example.com';
+   ```
+
+**Chat.** One public room. People pick a name and write, with no account. A name stays with the device that uses it until it has gone unused for 30 days. Messages have up to 300 characters, at most 10 a minute per person, and the newest 1,000 are kept. Everyone can delete their own messages and hide other people for themselves. The database keeps devices and internet addresses only as salted hashes, the address for one day (longer for someone who was blocked). To lift every block, run `truncate private.chat_blocked;`. Free Supabase projects are paused after about a week without use; if the chat stops connecting, restore the project in the Supabase dashboard.
+
+**Accounts.** Sign-in is by email link (no password). The publishable key is meant to be public; row-level security keeps each person's data private to them. Data is stored unencrypted in your Supabase project, so do not keep card numbers, ID numbers or passwords in the app. When two devices change the same thing, the newer change wins.
 
 ### The app
 
@@ -70,7 +78,8 @@ Remove every connector (mail, calendar and so on) from both tasks: this reposito
 - `data/prose-*.json` — summaries, evidence and sources for each belief
 - `data/aprose-*.json` — summaries, how-to steps, evidence and sources for each action
 - `data/glossary.json` — terms linked to Grokipedia: page title `g`, the words that link to it `m`, and `i: 1` to ignore case
-- `store.js` — saving on the device, backup files, and sync with Supabase; `config.js` — the Supabase project to sync with
+- `store.js` — saving on the device, backup files, and sync with Supabase; `config.js` — the Supabase project for sync and the chat
+- `chat.js` — the Chat section; its table, limits and host tools are in `tools/supabase.sql`
 - `people.js`, `data/people.json` — the People section and its starting list, built by `python tools/build_people.py` from Wikipedia and Wikidata
 - `news.js`, `data/news/YYYY-MM.json`, `data/news/index.json` — Current events: one file per month (format in `prompts/monthly-update.md`), and the list of months that `build.py` writes after checking each one
 - `personal.js` — the Personal section; `sections.css` — styles for every section except Beliefs and Acting
