@@ -312,7 +312,7 @@ svg .nl.dim{display:none}
 .reveal{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink2)}
 .reveal b{font-weight:500}
 .rsite{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 0 10px;color:var(--ink2)}.rsite b{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}.rsite span{font-size:13px;color:var(--mut)}
-.rwhy a.bl{color:#8cc3ee}.rwhy{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink2)}
+.rwhy a.bl,.lede a.bl,.li small a.bl,.ymain .mut a.bl{color:#8cc3ee}.li small a.bl{font-size:inherit}.rwhy{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink2)}
 .rfoot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.rfoot label{display:flex;align-items:center;gap:6px;cursor:pointer;margin-left:auto}.rfoot button,.ymg button{background:none;border:0;padding:0;color:#dcb866;font:inherit;cursor:pointer}.rfoot button:hover,.ymg button:hover{text-decoration:underline}
 .yh{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:40px 0 10px}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);align-items:center}
@@ -698,7 +698,7 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub{displ
 <script src="quest.js?v=4"></script>
 <script src="study.js?v=4"></script>
 <script src="learn.js?v=6"></script>
-<script src="personal.js?v=19"></script>
+<script src="personal.js?v=20"></script>
 <script src="markets.js?v=10"></script>
 <script src="lookup.js?v=1" defer></script>
 <script>
@@ -863,14 +863,14 @@ function tipFor(id, more) {
 }
 document.addEventListener('pointerover', e => {
   if (e.pointerType !== 'mouse') return;
-  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a, a.ap');
+  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a, a.ap, .li .t a');
   if (!a) return;
   const id = (a.getAttribute('href') || '').slice(1);
   if (B[id]) showTip(e, tipFor(id, true));
 });
 document.addEventListener('pointermove', e => { if (!tip.hidden) moveTip(e); });
 document.addEventListener('pointerout', e => {
-  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a, .sd, a.ap');
+  const a = e.target.closest && e.target.closest('a.bl, a.cx, .thread a, .sd, a.ap, .li .t a');
   if (a && !a.contains(e.relatedTarget)) hideTip();
 });
 
@@ -1635,6 +1635,7 @@ function renderYours() {
   $('#yo').innerHTML = `<div class="ywrap"><details class="ymenu" id="ymenu"${innerWidth > 900 || R.menuOpen ? ' open' : ''}><summary>Choose ${many}</summary>${menu}</details><div class="ymain"><div class="vh"><h1>Yours</h1>
     ${rated.length ? '' : `<p>${mode === 'a' ? 'How likely you think each action is to help. Agree with the site’s number, or set your own.' : 'How likely you think each belief is to be true. Agree with the site’s number, or set your own. Pairs that cannot both be right are flagged.'}</p>`}</div>
     ${card()}
+    ${left.length ? `<p class="mut" style="margin:14px 0 0;font-size:14px">No need to finish these first: <a class="bl" href="#personal/recs">your next steps</a> are ready now and get better with each number.</p>` : ''}
     <div class="stats">
       <div class="stat"><b>${rated.length}</b><span>estimates given</span></div>
       <div class="stat"><b>${dis.length}</b><span>clear disagreements</span></div>

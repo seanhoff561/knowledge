@@ -42,7 +42,7 @@ window.Personal = (function () {
     const known = TABS.some(g => g[1].some(x => x[0] === t));
     const nt = known ? t : 'today', r = (sub || '').split('/').slice(1).join('/');
     if (el.dataset.tab === nt && rest === r && main && el.contains(main)) {
-      if (!force) { renderNav(); return; }
+      if (!force) { if (nt === 'recs' || nt === 'mind') draw(); else renderNav(); return; }   // these two follow the numbers given in Predictions
       if (nt === 'study' || main.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;      // something was saved: do not take the page away while you type
     }
     tab = nt; rest = r; el.dataset.tab = nt;
@@ -384,10 +384,11 @@ window.Personal = (function () {
   }
   if (window.KStore) KStore.onChange(w => { if (w === 'status' && tab === 'account' && main && el && el.contains(main) && document.getElementById('v-personal').classList.contains('on')) dAccount(); });
 
-  /* ---------- Next steps: from your own beliefs, actions and finished subjects; nothing until you have given a number ---------- */
+  /* ---------- Next steps: from your own beliefs, actions and finished subjects, filled up with what helps most people ---------- */
+  const START = ['a-sleep', 'a-passwords', 'a-move', 'a-emergency', 'a-backup', 'a-listen', 'a-debt', 'a-calendar', 'a-vax', 'a-learn', 'a-docs', 'a-autopay', 'a-ruminate', 'a-update'];   // easy to begin with, from different parts of life
   const TIE = [[/^(hist|timeline)-/, ['history']], [/^body-/, ['health', 'a-body', 'life']], [/^(life|earth)-/, ['earth']], [/^(phys|chem|space)-/, ['cosmos']], [/^math-stats/, ['reality', 'a-think']], [/^think-/, ['psych', 'reality', 'a-think']], [/^tech-/, ['future', 'a-tech']], [/^civics-/, ['politics', 'a-public']], [/^(econ|money)-/, ['econ', 'a-money']], [/^religions/, ['religion']], [/^philosophy/, ['mind', 'ethics', 'reality']]];
   function recs() {
-    const K = A(), out = []; if (!K.ORD || !K.rated().length) return out;
+    const K = A(), out = []; if (!K.ORD) return out;
     const R = Object.assign({done: {}, no: {}}, S('recs', {})), used = new Set(), off = id => R.done[id] || R.no[id] || used.has(id), add = o => { if (o.id) used.add(o.id); out.push(o); };
     const bad = K.inconsistencies().length;
     if (bad) add({g: 'Your numbers', k: 'They cannot all be right, whatever the truth is', t: `Resolve ${bad} contradiction${bad === 1 ? '' : 's'} in your numbers`, href: '#personal/mind'});
@@ -403,9 +404,14 @@ window.Personal = (function () {
       const id = K.ORD.b.concat(K.ORD.a).find(x => tie[1].includes(K.B[x].c) && K.myP(x) == null && !off('r:' + x));
       if (id) add({g: 'Now that you have learned about it', r: 1, id: 'r:' + id, k: `You finished ${s.n}. How likely is this?`, t: K.B[id].t, href: '#' + id});
     });
+    // no numbers needed: what the site thinks helps most people, less of it the more your own numbers suggest
+    const rest = K.ORD.a.filter(id => K.B[id].c !== 'a-place' && K.B[id].p >= 80).sort((x, y) => K.B[y].p - K.B[x].p);
+    [...new Set(START.concat(rest))].filter(id => K.B[id] && K.myP(id) == null && !off('a:' + id)).slice(0, Math.max(3, 6 - out.length))
+      .forEach(id => add({g: 'Good for most people', id: 'a:' + id, k: `The site gives it ${K.fmt(K.B[id].p)} to help`, t: K.B[id].t, href: '#' + id}));
     return out;
   }
-  const recRow = r => `<div class="li"><span class="t"><a href="${r.href}">${esc(r.t)}</a><small>${esc(r.k)}</small></span>${r.r ? `<a class="ic" href="${r.href}">Give a number</a>` : r.id ? `<button class="ic" data-rec="done" data-id="${esc(r.id)}">Doing it</button>` : ''}${r.id ? `<button class="x-btn" data-rec="no" data-id="${esc(r.id)}" title="Not for me" aria-label="Dismiss">×</button>` : ''}</div>`;
+  const why = href => `<a class="bl" href="${href}" aria-label="Why? Read the reasoning">Why?</a>`;   // hover for the tooltip, click for the article
+  const recRow = r => `<div class="li"><span class="t"><a href="${r.href}">${esc(r.t)}</a><small>${esc(r.k)}${r.id ? ' · ' + why(r.href) : ''}</small></span>${r.r ? `<a class="ic" href="${r.href}">Give a number</a>` : r.id ? `<button class="ic" data-rec="done" data-id="${esc(r.id)}">Doing it</button>` : ''}${r.id ? `<button class="x-btn" data-rec="no" data-id="${esc(r.id)}" title="Not for me" aria-label="Dismiss">×</button>` : ''}</div>`;
   function markRec(id, how) { const R = Object.assign({done: {}, no: {}}, S('recs', {})); R[how][id] = Date.now(); W('recs', R); }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-rec]'); if (!b || !main || !main.contains(b)) return;
@@ -415,10 +421,10 @@ window.Personal = (function () {
     const all = recs(), R = Object.assign({done: {}, no: {}}, S('recs', {})), K = A();
     const doing = Object.keys(R.done).filter(id => id.startsWith('a:') && K.B && K.B[id.slice(2)]);
     if (!K.ORD) { main.innerHTML = '<h1>Next steps</h1><div class="loading">Loading…</div>'; return; }
-    if (!K.rated().length && !doing.length) { main.innerHTML = '<h1>Next steps</h1><p class="lede">This page fills in from your own beliefs and actions. Say how likely you think a few of them are, and it suggests what to do next.</p><div class="btns"><a class="btn" href="#yours">Give belief numbers</a><a class="btn g" href="#acting-yours">Give action numbers</a></div>'; return; }
-    main.innerHTML = `<h1>Next steps</h1><p class="lede">From the numbers you gave and the subjects you finished.</p>
+    const given = K.rated().length;
+    main.innerHTML = `<h1>Next steps</h1><p class="lede">${given ? 'From the numbers you gave, the subjects you finished, and what helps most people.' : 'Start with any of these now.'} You do not need to finish your predictions: each number you give makes this list more your own. <a class="bl" href="#acting-yours">Give ${given ? 'more' : 'a few'} numbers</a></p>
       ${[...new Set(all.map(r => r.g))].map(g => `<h2>${g}</h2>${all.filter(r => r.g === g).map(recRow).join('')}`).join('') || '<div class="empty">Nothing new. Give more numbers in Predictions, or finish another subject in Learn.</div>'}
-      ${doing.length ? `<h2>Doing · ${doing.length}</h2>${doing.map(id => `<div class="li"><span class="t"><a href="#${id.slice(2)}">${esc(K.B[id.slice(2)].t)}</a></span><button class="x-btn" data-undo="${esc(id)}" aria-label="Remove">×</button></div>`).join('')}` : ''}
+      ${doing.length ? `<h2>Doing · ${doing.length}</h2>${doing.map(id => `<div class="li"><span class="t"><a href="#${id.slice(2)}">${esc(K.B[id.slice(2)].t)}</a><small>${why('#' + id.slice(2))}</small></span><button class="x-btn" data-undo="${esc(id)}" aria-label="Remove">×</button></div>`).join('')}` : ''}
       ${Object.keys(R.no).length ? `<div class="btns"><button class="ic" data-act="reset">Show the ${Object.keys(R.no).length} dismissed again</button></div>` : ''}`;
     on('click', e => {
       const u = e.target.closest('[data-undo]'); if (u) { const R2 = Object.assign({done: {}, no: {}}, S('recs', {})); delete R2.done[u.dataset.undo]; W('recs', R2); draw(); }
