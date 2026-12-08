@@ -389,12 +389,13 @@ window.Current = (function () {
       k = fly.k0 * Math.pow(fly.k1 / fly.k0, e);
       if (t >= 1) fly = null; else more = true; dirty = true;
     }
-    if (spin && now > spinEnd) spin = false;   // a slow turn for the first 40 seconds, then still, to save battery
-    if (spin && !fly && !drag && !sel) { rot[0] += 0.04; dirty = true; more = true; }
+    // a slow turn until you touch the globe, at the same speed on every screen; not while this page is out of sight
+    if (spin && shown && !fly && !drag && !sel) { rot[0] = (rot[0] + 2.4 * Math.min(0.1, (now - spinAt) / 1000)) % 360; dirty = true; more = true; }
+    spinAt = now;
     if (dirty) { dirty = false; draw(); }
     if (more) raf = requestAnimationFrame(frame);
   }
-  let spin = !matchMedia('(prefers-reduced-motion: reduce)').matches, spinEnd = performance.now() + 40e3;
+  let spin = !matchMedia('(prefers-reduced-motion: reduce)').matches, spinAt = 0;
   function flyTo(ll, k1, ms) {
     const c0 = [-rot[0], -rot[1]];
     fly = {i: d3.geoInterpolate(c0, ll), k0: k, k1: Math.max(0.6, Math.min(40, k1)), t0: performance.now(), ms: ms || 1100};
