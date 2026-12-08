@@ -685,7 +685,9 @@ details.info[open]>summary{margin-bottom:10px}
 .lpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .lpick .larea{text-align:left;font:inherit;cursor:pointer;background:var(--bg3)}.lpick .larea:hover{border-color:var(--mut2)}.lpick .note{margin:0;order:-1}
 .lels summary{cursor:pointer;font-size:13.5px;color:var(--mut)}.lels summary:hover{color:var(--ink)}.lels[open] summary{margin-bottom:10px}.lels .ic{margin-top:10px}
-.llv{margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--mut)}
+.llv{margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--mut)}.llv small{font-weight:400;color:var(--mut2);margin-left:6px}
+.lpath{margin:22px 0 0}.lpath p{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 4px;max-width:none;font-size:14px}.lpath p a{color:var(--ink2)}.lpath p a:hover{color:var(--ink)}.lpath p a.done{color:var(--mut)}
+.lwhy{margin:0 0 26px;padding:2px 0 2px 16px;border-left:2px solid var(--line2)}.lwhy p{margin:0 0 6px;font-size:16px;line-height:1.7;max-width:none}
 .lsteps{display:flex;gap:4px;border-bottom:1px solid var(--line2);margin:0 0 22px}
 .lsteps a{padding:9px 14px;font-size:14.5px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}.lsteps a:hover{color:var(--ink)}.lsteps a.on{color:var(--ink);border-color:var(--ink);font-weight:500}
 .lsteps i{font-style:normal;color:var(--green);margin-right:5px}

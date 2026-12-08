@@ -1,4 +1,5 @@
-/* Learn: one course, from knowing nothing to expert, in an order where each subject builds on earlier ones.
+/* Learn: one path from counting to the world today (math, physics, chemistry, the universe, Earth, life, mind,
+   geography, history), in an order where each subject builds on earlier ones.
    Every day: do the review, then learn as long as you like. A subject has a summary, flashcards and a quiz.
    Starting one adds all its cards to your review; finishing the quiz brings its questions back there too,
    on the schedule FSRS gives (the scheduler Anki uses). Globe and 3D quizzes (quest.js, models.js) belong to
@@ -178,12 +179,11 @@ window.Learn = (function () {
     };
     const memo = {}; return id => memo[id] || (memo[id] = of(id));
   }
-  /* what to offer next: what builds on the subject just finished, then the earliest others, on different things */
+  /* what to offer next: the next subject of the path, then others you are ready for, on different things */
   function options(P) {
-    const last = CO.s.filter(s => P(s.id).done).sort((a, b) => P(b.id).at - P(a.id).at)[0];
-    const L = CO.s.filter(s => !P(s.id).on && !P(s.id).done && s.need.every(x => P(x).done)).sort((a, b) => a.lv - b.lv);
+    const L = CO.s.filter(s => !P(s.id).on && !P(s.id).done && s.need.every(x => P(x).done));
     const out = [], kind = s => s.id.split('-')[0], add = s => { if (s && !out.includes(s)) out.push(s); };
-    add(last && L.find(s => s.need.includes(last.id)));
+    add(L[0]);
     L.forEach(s => { if (!out.some(o => kind(o) === kind(s))) add(s); }); L.forEach(add);
     return out;
   }
@@ -241,7 +241,7 @@ window.Learn = (function () {
   function choices(P) {
     const L = options(P); if (!L.length) return '';
     const pick = L.length <= 3 ? L : [0, 1, 2].map(i => L[(skip + i) % L.length]);
-    return `<div class="lpick">${pick.map(s => `<button class="larea" data-start="${esc(s.id)}"><span class="note">${lvl(s)}</span><b>${esc(s.n)}</b><small>${esc(s.sum.slice(0, 3).map(x => x[0]).join(' · '))}</small></button>`).join('')}</div>${L.length > 3 ? '<button class="ic" data-more="1">Show others</button>' : ''}`;
+    return `<div class="lpick">${pick.map(s => `<button class="larea" data-start="${esc(s.id)}"><span class="note">${lvl(s)}${s === L[0] && L.length > 1 ? ' · next on the path' : ''}</span><b>${esc(s.n)}</b><small>${esc(s.sum.slice(0, 3).map(x => x[0]).join(' · '))}</small></button>`).join('')}</div>${L.length > 3 ? '<button class="ic" data-more="1">Show others</button>' : ''}`;
   }
   function onChoice(e, again) {
     const b = e.target.closest('[data-start]'), m = e.target.closest('[data-more]');
@@ -254,12 +254,13 @@ window.Learn = (function () {
     const P = progress(), n = due(), mine = own(), G = going(P), cur = G[0], done = CO.s.filter(s => P(s.id).done);
     const next = cur && step(P(cur.id)), first = !G.length && !done.length, opt = choices(P);
     main.innerHTML = `<h1>Learn</h1>
-      ${first ? '<p class="lede">Start at the beginning and work up. Each subject has a short summary, flashcards and a quiz. What you learn comes back in a daily review, so you keep it.</p>' : ''}
+      ${first ? '<p class="lede">One path from counting to the world today. Each subject builds on the ones before it, and has a summary, flashcards and a quiz. What you learn comes back in a daily review, so you keep it.</p>' : ''}
       <section class="card lstep"><div><h3>1. Review</h3><p>${n ? (n === 1 ? 'One card or question is' : n + ' cards and questions are') + ' due today.' : first ? 'Nothing yet. What you learn turns up here from tomorrow.' : 'Nothing due right now.'}</p></div>${n ? '<a class="btn" href="#learn/review">Start the review</a>' : ''}</section>
       <section class="card lstep col"><h3>2. Learn</h3>
         ${cur ? `<div class="lcur"><div><span class="note">${lvl(cur)}</span><b>${esc(cur.n)}</b></div><a class="btn${n ? ' g' : ''}" href="${path(cur.id, next[0])}">${next[1]}</a></div>${opt ? `<details class="lels"><summary>Start another subject</summary>${opt}</details>` : ''}`
-        : opt ? `<p>${first ? 'Everyone starts here.' : 'Choose what to learn next.'}</p>${opt}` : '<p>You have finished the whole course. Keep reviewing, or make a subject of your own.</p>'}</section>
+        : opt ? `<p>${first ? 'The path starts here.' : 'Choose what to learn next.'}</p>${opt}` : '<p>You have finished the whole course. Keep reviewing, or make a subject of your own.</p>'}</section>
       ${done.length || G.some(s => s.lv && s !== cur) ? `<h2>What you have learned · ${done.length} of ${CO.s.length}</h2>${CO.levels.map((l, i) => { const L = CO.s.filter(s => s.lv === i + 1 && (P(s.id).done || (P(s.id).on && s !== cur))); return L.length ? `<h3 class="llv">${l}</h3><div class="ldecks">${L.map(s => rowOf(s, P(s.id))).join('')}</div>` : ''; }).join('')}` : ''}
+      <details class="lels lpath"><summary>See the whole path</summary>${CO.levels.map((l, i) => { const L = CO.s.filter(s => s.lv === i + 1); return `<h3 class="llv">${i + 1}. ${esc(l)} <small>${L.filter(s => P(s.id).done).length} of ${L.length}</small></h3><p>${L.map(s => `<a href="${path(s.id)}"${P(s.id).done ? ' class="done"' : ''}>${P(s.id).done ? '✓ ' : ''}${esc(s.n)}</a>`).join('')}</p>`; }).join('')}</details>
       <h2>Your own subjects</h2>${mine.length ? `<div class="ldecks">${mine.map(s => rowOf(s, P(s.id))).join('')}</div>` : ''}
       <div class="btns"><a class="ic" href="#learn/make">Make a subject</a><a class="ic" href="#personal/study">How to study</a></div>`;
     on('click', e => onChoice(e, () => { const was = !!main.querySelector('.lels'); dHome(); if (was) main.querySelector('.lels').open = true; }));
@@ -282,10 +283,19 @@ window.Learn = (function () {
   const body = h => { main.querySelector('#lbody').innerHTML = h; };
   const gkA = (g, t) => `<a href="${gk(g)}" target="_blank" rel="noopener">${t || 'Read more on Grokipedia'} ↗</a>`;
   const secHTML = ([h, g, t]) => `<section class="lsec"><div>${h ? `<h3>${esc(h)}</h3>` : ''}<p>${esc(t)}</p>${g ? gkA(g) : ''}</div>${g ? `<a class="lim" data-g="${esc(g)}" href="${gk(g)}" target="_blank" rel="noopener" tabindex="-1" hidden></a>` : ''}</section>`;
+  const namesOf = L => L.map(x => `<a href="${path(x.id)}">${esc(x.n)}</a>`).join(', ');
+  /* how it follows from earlier subjects; and where it is in the rest of the app: 3D models and moments of the Universe */
+  const whyHTML = s => s.why ? `<section class="lwhy"><p>${esc(s.why)}</p>${s.need.length ? `<div class="note">Builds on ${namesOf(s.need.map(sub).filter(Boolean))}</div>` : ''}</section>` : '';
+  function seeHTML(s) {
+    const z = q3(s.id), M = near(s.id).filter(m => m.scene).concat(z && z.scene ? [z] : []), G = s.go || [];
+    const uni = G.length && G.every(g => /^(t-|universe|species|technology)/.test(g[0]));
+    return (M.length ? `<h2>See it in 3D</h2><div class="chips">${M.map(m => `<a class="chip" href="#learn/3d/${m.id}">${esc(m.n)}</a>`).join('')}</div>` : '')
+      + (G.length ? `<h2>${uni ? 'Explore it in Universe' : 'Explore it in the app'}</h2><div class="chips">${G.map(g => `<a class="chip" href="#${esc(g[0])}">${esc(g[1])}</a>`).join('')}</div>` : '');
+  }
   function tSum(s) {
-    const L = s.sum || s.s || [], z = q3(s.id), M = near(s.id).filter(m => m.scene).concat(z && z.scene ? [z] : []);
-    body(`${L.map(secHTML).join('') || '<p class="tx">This subject has no summary.</p>'}
-      ${M.length ? `<h2>See it in 3D</h2><div class="chips">${M.map(m => `<a class="chip" href="#learn/3d/${m.id}">${esc(m.n)}</a>`).join('')}</div>` : ''}
+    const L = s.sum || s.s || [], then = CO.s.filter(x => (x.need || []).includes(s.id));
+    body(`${whyHTML(s)}${L.map(secHTML).join('') || '<p class="tx">This subject has no summary.</p>'}
+      ${seeHTML(s)}${then.length ? `<p class="note">You will need this for ${namesOf(then)}.</p>` : ''}
       <div class="btns lgo"><a class="btn" href="${path(s.id, 'cards')}" data-read="1">Next: flashcards</a></div>${isOwn(s.id) ? mineBar(s) : ''}`);
     pictures(L.map(x => x[1]).filter(Boolean));
     on('click', e => { if (e.target.closest('[data-read]')) note(s.id, {read: Date.now()}); if (isOwn(s.id)) mineAct(e, s); });
@@ -313,16 +323,23 @@ window.Learn = (function () {
     });
   }
   function tQuiz(s, D) {
-    const p = progress()(s.id), z = q3(s.id), M = near(s.id), where = z && (z.scene ? 'in 3D' : 'on the globe');
+    const p0 = progress(), p = p0(s.id), z = q3(s.id), M = near(s.id), where = z && (z.scene ? 'in 3D' : 'on the globe');
     const pool = D.cards.some(c => c.mc) ? D.cards.filter(c => c.mc) : D.cards, n = Math.min(20, pool.length), can = pool.some(c => optsOf(c, D).length > 1);
-    body(`<section class="card lstep col"><h3>${p.done ? `Finished${p.best != null ? ` · best ${p.best}%` : ''}` : 'Quiz'}</h3><p><b>Answer from memory: no notes, no searching, no AI.</b> Having to remember is what makes it stick. Questions you miss come round again until you get them right. When you finish, they join your daily review.</p>
+    body(`<section class="card lstep col"><h3>${p.done ? `Finished${p.best != null ? ` · best ${p.best}%` : ''}` : 'Quiz'}</h3><p><b>Answer from memory: no notes, no searching, no AI.</b> Having to remember is what makes it stick. Questions you miss come round again until you get them right. When you finish, they join your daily review.${(s.need || []).some(x => p0(x).done) ? ' A few questions come from what it builds on.' : ''}</p>
       <div class="btns" style="margin:0">${z ? `<a class="btn" href="#learn/3d/${z.id}">Take the quiz ${where}</a>` : ''}${can ? `<button class="${z ? 'ic' : 'btn'}" data-act="go">${z ? 'Multiple choice instead' : 'Start: ' + plural(n, 'question')}</button>` : ''}</div></section>${can || z ? '' : '<p class="note">A quiz needs at least two cards.</p>'}
       ${M.length ? `<h2>More on this, ${M.some(m => m.scene) ? 'in 3D' : 'on the globe'}</h2><div class="ldecks">${M.map(m => Quest.row(m, Quest.best())).join('')}</div>` : ''}`);
     on('click', e => {
       if (!e.target.closest('[data-act="go"]')) return;
-      const T = twins(CD(), s.id);
-      run = {kind: 'quiz', s, i: 0, right: 0, missed: [], pick: null, items: qPick(pool, n, c => { const x = T[key(c)]; return x && x.z ? x : null; }).map(c => ({c, opts: optsOf(c, D)})).filter(x => x.opts.length > 1)};
-      run.of = run.items.length; dQuiz();
+      const b = e.target.closest('[data-act="go"]'), me = at; b.disabled = true;
+      const ask = (id, D, L, n) => { const T = twins(CD(), id); return qPick(L, n, c => { const x = T[key(c)]; return x && x.z ? x : null; }).map(c => ({c, id, opts: optsOf(c, D)})).filter(x => x.opts.length > 1); };
+      const P = progress(), past = (s.need || []).filter(x => P(x).done && P(x).all);
+      Promise.all(past.map(x => deck(x).then(d => d ? shuffle(ask(x, d, d.cards.filter(c => !c.img), 4)) : []))).then(old => {
+        if (at !== me || run) return;
+        run = {kind: 'quiz', s, i: 0, right: 0, missed: [], pick: null, items: ask(s.id, D, pool, n)};
+        const extra = []; for (let i = 0; i < 4; i++) old.forEach(L => { if (L[i] && extra.length < 4) extra.push(L[i]); });
+        extra.forEach((x, i) => run.items.splice(Math.min(run.items.length, 3 + i * 5), 0, x));
+        run.of = run.items.length; dQuiz();
+      });
     });
   }
   function twins(C, id) { const dk = C.decks.find(d => d.src === id), m = {}; if (dk) C.cards.forEach(c => { if (c.deck === dk.id) m[key(c)] = mig(c); }); return m; }
@@ -340,7 +357,7 @@ window.Learn = (function () {
   function dQuiz() {
     const Z = run, it = Z.items[Z.i];
     if (!it) { run = null; finish(Z.s.id, Math.round(Z.right / Z.of * 100)); return dEnd(Z.s, `${Z.right} of ${Z.of} right first time`, missedHTML(Z.missed)); }
-    main.innerHTML = `<div class="crumb"><a href="${path(Z.s.id, 'quiz')}" data-act="quit">${esc(Z.s.n)}</a> · ${Z.items.length - Z.i} left${it.again ? ' · once more' : ''}</div>` + qHTML(it.c, it.opts, Z.pick, Z.back);
+    main.innerHTML = `<div class="crumb"><a href="${path(Z.s.id, 'quiz')}" data-act="quit">${esc(Z.s.n)}</a> · ${Z.items.length - Z.i} left${it.again ? ' · once more' : ''}</div>` + qHTML(it.c, it.opts, Z.pick, Z.back, it.id !== Z.s.id ? 'From ' + (sub(it.id) || {}).n : '');
     on('click', e => { const o = e.target.closest('[data-o]'), b = e.target.closest('[data-act]'); if (o) choose(+o.dataset.o); else if (b && b.dataset.act === 'next') next(); else if (b) quit(e); });
   }
   const countNew = C => { const t = today(); C.newDay = {d: t, n: (C.newDay && C.newDay.d === t ? C.newDay.n : 0) + 1}; };
@@ -351,8 +368,8 @@ window.Learn = (function () {
     const it = R.kind === 'quiz' ? R.items[R.i] : R.q; if (!it || it.opts[i] == null) return;
     R.pick = it.opts[i]; R.back = ''; const ok = R.pick === it.c.a;
     if (R.kind === 'quiz') {
-      if (!it.again) { const x = twins(CD(), R.s.id)[key(it.c)]; if (x) R.back = markCard(x.id, ok); if (ok) R.right++; else R.missed.push(it.c); }
-      if (!ok) R.items.push({c: it.c, opts: shuffle(it.opts), again: true});
+      if (!it.again) { const x = twins(CD(), it.id)[key(it.c)]; if (x) R.back = markCard(x.id, ok); if (ok) R.right++; else R.missed.push(it.c); }
+      if (!ok) R.items.push({c: it.c, id: it.id, opts: shuffle(it.opts), again: true});
       return dQuiz();
     }
     if (R.more) { R.again.shift(); if (!ok) R.again.push(R.card.id); }        // a missed question, once more: its schedule is already set
@@ -371,7 +388,7 @@ window.Learn = (function () {
     const draw = () => {
       const P = progress(), opt = choices(P), n = due();
       main.innerHTML = `<div class="crumb"><a href="#learn">Learn</a> / <a href="${path(s.id)}">${esc(s.n)}</a></div><h1>${esc(s.n)}: finished</h1><p class="lede">${score}. It is in your daily review now, so it comes back before you forget it.</p>
-        ${n ? `<div class="btns"><a class="btn" href="#learn/review">Review the ${n} due</a></div>` : ''}${opt ? `<h2>What next?</h2>${opt}` : '<div class="btns"><a class="btn" href="#learn">Done</a></div>'}${extra || ''}`;
+        ${n ? `<div class="btns"><a class="btn" href="#learn/review">Review the ${n} due</a></div>` : ''}${seeHTML(s)}${opt ? `<h2>What next?</h2>${opt}` : '<div class="btns"><a class="btn" href="#learn">Done</a></div>'}${extra || ''}`;
       on('click', e => onChoice(e, draw));
     };
     draw(); window.scrollTo(0, 0);

@@ -373,9 +373,9 @@ ${x.s.n}: ${at}`}, steps: [
   /* where and when something was invented, as a closing question for a 3D model */
   function origin(o) {
     const iso = isoNear(o.ll), near = cityDots(iso).slice(0, 6);
-    const s = slack(o.y);
-    return {last: true, scene: 'globe', q: o.q, g: o.g, short: o.n, card: {f: o.q + ' When, and where?', b: `${o.y}, ${o.n}, ${cn(iso)}`}, steps: [
-      {t: 'type', label: 'Time', ask: 'When? Type a period, century or year.', list: PER.map(p => p[0]).concat(['20th century', '19th century', '18th century']), ans: String(o.y), soft: v => !when(v, PER),
+    const s = slack(o.y), yr = o.y < 0 ? showY(o.y) : String(o.y);
+    return {last: true, scene: 'globe', q: o.q, g: o.g, short: o.n, card: {f: o.q + ' When, and where?', b: `${yr}, ${o.n}, ${cn(iso)}`}, steps: [
+      {t: 'type', label: 'Time', ask: 'When? Type a period, century or year.', list: PER.map(p => p[0]).concat(['20th century', '19th century', '18th century']), ans: yr, soft: v => !when(v, PER),
         test: v => { const r = when(v, PER); return !r ? 'Type a period, a century such as 19th century, or a year.' : (r[0] - s <= o.y && o.y <= r[1] + s) || (r[0] > o.y ? 'It was earlier than that.' : 'It was later than that.'); }},
       countryStep(iso, 'Which country is that place in today?', 'Country today'), spotStep(iso, o.ll, o.n, near, 'this place')],
       after: () => { const near2 = G.pins.filter(p => !p.deep && pinIso(p)).sort((a, b) => Math.abs(a.y - o.y) - Math.abs(b.y - o.y)).filter((p, i, a) => a.findIndex(z => z.s === p.s) === i).slice(0, 3);

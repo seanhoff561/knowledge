@@ -279,14 +279,14 @@ window.Models = (function () {
   }
   function madeItems(d) {
     const names = d.parts.map(p => p.n), pre = d.kinds ? p => ({t: 'type', label: d.kindLabel, ask: d.kindAsk(p), list: Object.values(d.kinds), ans: d.kinds[p.kind], test: v => Quest.same(v, [d.kinds[p.kind]].concat(p.kindAlso || [], (d.kindAlso || {})[p.kind] || []), Object.values(d.kinds))})
-      : p => ({t: 'type', label: 'Part', ask: 'Which part does this? Type its name.', list: names, ans: p.n, test: v => Quest.same(v, [p.n].concat(p.also || []), names)});
-    const items = d.parts.filter(p => p.job || d.kinds).map(p => ({q: d.kinds ? p.n : p.job, short: p.n, g: p.g, card: d.kinds ? {f: d.kindAsk(p), b: d.kinds[p.kind] + '\n\n' + p.d} : {f: `${d.n}: which part does this? ${p.job}`, b: p.n + '\n\n' + p.d}, steps: [pre(p),
+      : p => ({t: 'type', label: 'Part', ask: d.ask || 'Which part does this? Type its name.', list: names, ans: p.n, test: v => Quest.same(v, [p.n].concat(p.also || []), names)});
+    const items = d.parts.filter(p => p.job || d.kinds).map(p => ({q: d.kinds ? p.n : p.job, short: p.n, g: p.g, card: d.kinds ? {f: d.kindAsk(p), b: d.kinds[p.kind] + '\n\n' + p.d} : {f: `${d.n}: ${d.ask ? low(d.ask.split('?')[0]) : 'which part does this'}? ${p.job}`, b: p.n + '\n\n' + p.d}, steps: [pre(p),
       {t: 'tap', label: d.kinds ? d.tapLabel || 'Find it' : 'Find it', ask: `Now tap ${d.say ? d.say(p) : 'the ' + low(p.n)}.`, ans: p.n, ready: h => !!h.id, test: h => h.id === p.id || `That is ${d.say ? d.say(h) : 'the ' + low(h.n)}.`,
         show: (V, h, ok) => { const m = {}; if (h && !ok) m[h.id] = BAD; m[p.id] = GOOD; V.paint(m); V.label((h && !ok ? [{id: h.id, n: h.n, c: '#e07a5f'}] : []).concat({id: p.id, n: p.n, c: '#7cc99a'})); if (!ok) V.reveal([p.id]); }}],
       after: () => `<p><b>${esc(p.n)}</b>. ${esc(p.d)}</p>${d.world ? `<div class="q3c"><h4>In the world</h4><p>${d.world}</p></div>` : ''}`}));
     return d.origin ? Quest.geo().then(() => items.concat([].concat(d.origin).map(o => Quest.origin(o)))) : items;
   }
-  /* shapes for machines.js; everything is in the model's own units */
+  /* shapes for machines.js and ideas.js; everything is in the model's own units */
   function kit(T) {
     const lin = c => new T.Color(c).convertSRGBToLinear();
     const mat = (c, o) => new T.MeshPhongMaterial(Object.assign({color: lin(c), specular: 0x2a2a2a, shininess: 35}, o));
