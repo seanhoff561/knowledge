@@ -1,9 +1,9 @@
-/* Sun, Earth and Moon, at the bottom of Today: where the Earth is on its orbit and the Moon on its own, with the solstices,
+/* The sky, at the bottom of Today, in three views that share a place and a day. Earth and Moon (here): where the Earth is on its orbit and the Moon on its own, with the solstices,
    equinoxes, perihelion and aphelion marked, and the sunrise, noon, sunset and midnight of a place.
    Everything is worked out here, on the device, with the formulas of Jean Meeus, Astronomical Algorithms (chapters 12, 13, 22,
    25, 27, 47). Good to a minute or two, and half an hour for perihelion and aphelion; tools/check_sky.js compares them with published times.
    The place is kept on this device only (store.js, LOCAL_ONLY). Cities and time zones: data/cities.json (tools/build_cities.py).
-   Sky.mount(element) draws it once it is nearly on screen. */
+   The planets and tonight's sky are in stars.js. Sky.mount(element) draws it once it is nearly on screen. */
 window.Sky = (function () {
   const R = Math.PI / 180, DAY = 864e5, HR = 36e5, MIN = 6e4, AU = 149597870.7, TT = 69.2 / 86400;      // TT: clock time to dynamical time, in days
   const sin = x => Math.sin(x * R), cos = x => Math.cos(x * R), mod = (x, n) => ((x % n) + n) % n, turn = x => mod(x + 180, 360) - 180;
@@ -137,12 +137,12 @@ window.Sky = (function () {
   }
   const phaseName = f => f.hit != null ? {0: 'New moon', 90: 'First quarter', 180: 'Full moon', 270: 'Last quarter'}[f.hit] : f.elong < 90 ? 'Waxing crescent' : f.elong < 180 ? 'Waxing gibbous' : f.elong < 270 ? 'Waning gibbous' : 'Waning crescent';
 
-  const calc = {sun, moon, elong, height, quarter, apsis, phaseAt, nodeAt, apsisAt, solarEclipse, lunarEclipse, covered, facts, phaseName, clock, season, EV, nextEv};
+  const calc = {equator, sidereal, cross, sun, moon, elong, height, quarter, apsis, phaseAt, nodeAt, apsisAt, solarEclipse, lunarEclipse, covered, facts, phaseName, clock, season, EV, nextEv};
   if (typeof document === 'undefined') return {calc};
 
   /* ---------- the place ---------- */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  let CI = null, ciP = null, box = null, away = 0, timer = null, msg = '', ecl = null;
+  let CI = null, ciP = null, box = null, away = 0, show = 'earth', timer = null, msg = '', ecl = null;
   const here = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   const cities = () => ciP || (ciP = fetch('data/cities.json').then(r => r.json()).then(j => (CI = j)).catch(() => { ciP = null; return null; }));
   const saved = () => KStore.get('place', null);
@@ -168,7 +168,7 @@ window.Sky = (function () {
 
   /* ---------- words ---------- */
   const miles = /^en-(US|GB|LR)|^my/.test(navigator.language || '');
-  const dist = km => miles ? (km > 1e6 ? (km / 1.609344e6).toFixed(1) + ' million miles' : Math.round(km / 1.609344).toLocaleString('en-US') + ' miles') : km > 1e6 ? (km / 1e6).toFixed(1) + ' million km' : Math.round(km).toLocaleString('en-US') + ' km';
+  const dist = km => { const x = miles ? km / 1.609344 : km, u = miles ? 'miles' : 'km'; return x >= 1e9 ? (x / 1e9).toFixed(2) + ' billion ' + u : x >= 1e6 ? (x / 1e6).toFixed(1) + ' million ' + u : Math.round(x).toLocaleString('en-US') + ' ' + u; };
   const deg = (x, a, b) => Math.abs(x).toFixed(1) + '° ' + (x < 0 ? b : a), span = ms => { const m = Math.round(ms / MIN); return Math.floor(m / 60) + ' h ' + m % 60 + ' min'; };
 
   /* ---------- pictures ---------- */
@@ -219,9 +219,10 @@ window.Sky = (function () {
   /* ---------- the section ---------- */
   function draw() {
     if (!box || !box.isConnected) return;
-    const typing = box.querySelector('.skc') && !box.querySelector('.skc').hidden, at = place(), z = at.tz, now = Date.now(), t = now + away * DAY, f = facts(t, at), south = at.lat < 0, tod = dayNo(now, z);
+    const typing = box.querySelector('.skc') && !box.querySelector('.skc').hidden, at = place(), z = at.tz, now = Date.now(), t = now + away * DAY, f = facts(t, at), south = at.lat < 0;
     const H = x => dtf(z, {hour: 'numeric', minute: '2-digit', lc: undefined}).format(x + 30000), D = x => dtf(z, {month: 'short', day: 'numeric'}).format(x), DY = x => dtf(z, {month: 'short', day: 'numeric', year: 'numeric'}).format(x), DH = x => D(x) + ', ' + H(x);
     const inD = x => { const n = dayNo(x, z) - dayNo(t, z); return n === 0 ? (away ? 'that day' : 'today') : n === 1 ? (away ? 'the next day' : 'tomorrow') : 'in ' + n + ' days'; };
+    const more = () => {
     if (!ecl || t < ecl.from || [ecl.s, ecl.l].some(x => x && x.t < t)) ecl = {from: t, s: solarEclipse(t, at), l: lunarEclipse(t, at)};
     const se = f.season, SN = ['Spring', 'Summer', 'Fall', 'Winter'], sn = i => SN[(i + (south ? 2 : 0)) % 4], yd = dayNo(t, z) - Date.UTC(f.p.year, 0, 1) / DAY + 1, yl = (Date.UTC(f.p.year + 1, 0, 1) - Date.UTC(f.p.year, 0, 1)) / DAY;
     const ch = Math.round(f.change / 1000), row = (k, v, s) => `<div><dt>${k}</dt><dd>${v}${s ? `<small>${s}</small>` : ''}</dd></div>`;
@@ -231,16 +232,24 @@ window.Sky = (function () {
     const up = EV.map(v => ({t: nextEv(v, t), n: v.n, x: v.x, r: v.rough})).concat([{t: phaseAt(t, 0), n: 'New moon'}, {t: phaseAt(t, 180), n: 'Full moon'}]).sort((a, b) => a.t - b.t).slice(0, 5)
       .concat(ecl.l ? {t: ecl.l.t, y: 1, n: (ecl.l.mag >= 1 ? 'Total' : 'Partial') + ' lunar eclipse', x: 'The next one you can see from here, at its deepest.'} : [], ecl.s ? {t: ecl.s.t, y: 1, n: 'Solar eclipse', x: `The next one you can see from here: about ${Math.max(1, Math.min(100, Math.round(ecl.s.c * 100)))}% of the Sun is covered. Never look at it without eclipse glasses.`} : []);
     const zn = (dtf(z, {timeZoneName: 'short'}).formatToParts(t).find(x => x.type === 'timeZoneName') || {}).value || z;
+    return {se, sn, yd, yl, ch, row, later, no, node, up, zn};
+    };
     const old = box.querySelector('#skr'), drag = old && document.activeElement === old;
-    const top = `<h2>Sun, Earth and Moon</h2><div class="skp"><span><b>${esc(at.n)}</b> · ${deg(at.lat, 'N', 'S')}, ${deg(at.lon, 'E', 'W')}${at.guess ? ` · <i>${at.guess === 1 ? 'guessed from your time zone' : 'no location yet'}</i>` : ''}</span><button class="ic" data-sk="me">Use my location</button><button class="ic" data-sk="city">Choose a city</button></div>
+    const top = `<h2>The sky</h2><div class="chips skv">${[['earth', 'Earth and Moon'], ['planets', 'Planets'], ['tonight', 'Tonight\'s sky']].map(([k, n]) => `<button class="chip${show === k ? ' on' : ''}" data-view="${k}" aria-pressed="${show === k}">${n}</button>`).join('')}</div><div class="skp"><span><b>${esc(at.n)}</b> · ${deg(at.lat, 'N', 'S')}, ${deg(at.lon, 'E', 'W')}${at.guess ? ` · <i>${at.guess === 1 ? 'guessed from your time zone' : 'no location yet'}</i>` : ''}</span><button class="ic" data-sk="me">Use my location</button><button class="ic" data-sk="city">Choose a city</button></div>
       <div class="skc" hidden><input class="in" id="skq" aria-label="City" placeholder="Type a city" autocomplete="off"><div id="skl"></div></div>${msg ? `<p class="note">${esc(msg)}</p>` : ''}`;
     const when = `<b>${dtf(z, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'}).format(t)}</b>${away ? '' : `, ${H(t - 30000)}`}`;
-    if (!box.querySelector('.skg')) box.innerHTML = `<div id="skt"></div><div class="skw"><span id="skx"></span><input type="range" id="skr" min="-183" max="366" step="1" aria-label="Day to show"><button class="ic" data-sk="now">Back to today</button></div><div class="skg"><figure><div id="sko"></div><figcaption class="note">The Earth's orbit, seen from above the North Pole. It goes counterclockwise. Tap a label to go to that day. The shape of the orbit is real; the Sun, Earth and Moon are drawn far too big.</figcaption></figure><figure><div id="skn"></div><figcaption class="note" id="skk"></figcaption></figure></div><div id="skf"></div>`;
+    if (!box.querySelector('.skg')) box.innerHTML = `<div id="skt"></div><div class="skw"><span id="skx"></span><input type="range" id="skr" min="-183" max="366" step="1" aria-label="Day to show"><button class="ic" data-sk="now">Back to today</button></div><div id="skve"><div class="skg"><figure><div id="sko"></div><figcaption class="note">The Earth's orbit, seen from above the North Pole. It goes counterclockwise. Tap a label to go to that day. The shape of the orbit is real; the Sun, Earth and Moon are drawn far too big.</figcaption></figure><figure><div id="skn"></div><figcaption class="note" id="skk"></figcaption></figure></div><div id="skf"></div></div><div id="skvp"></div><div id="skvt"></div>`;
     if (!typing || msg) box.querySelector('#skt').innerHTML = top;
     const $ = s => box.querySelector(s), w = e => Math.max(240, Math.floor(e.clientWidth));
+    $('#skx').innerHTML = when; if (!drag) $('#skr').value = away; $('[data-sk="now"]').style.visibility = away ? '' : 'hidden';
+    [['earth', '#skve'], ['planets', '#skvp'], ['tonight', '#skvt']].forEach(x => { $(x[1]).hidden = show !== x[0]; });
+    if (show !== 'earth') {
+      const early = !away && t < (f.rise || f.noon - 6 * HR);      // before sunrise it is still last night
+      return Stars[show]($(show === 'planets' ? '#skvp' : '#skvt'), {t, at, away, H, D, DY, dist, noon: f.noon - (early ? DAY : 0), night: away ? 'The night of ' + D(t) : 'Tonight', phase: phaseName(f), lit: f.lit, moonFace: face(f, south)});
+    }
+    const {se, sn, yd, yl, ch, row, later, no, node, up, zn} = more();
     $('#sko').innerHTML = orbit(Math.max(343, Math.min(600, w($('#sko')))), f, z, D); $('#skn').innerHTML = lunar(Math.min(340, w($('#skn'))), f, D);
     $('#skk').innerHTML = `The Moon's orbit, seen the same way. The yellow dot is the direction of the Sun. Solid: north of the Earth's orbital plane. Dashed: south of it.<span class="sky1"><span><b>☊</b> Ascending node, ${D(f.asc)}</span><span><b>☋</b> Descending node, ${D(f.desc)}</span><span><b>P</b> Perigee, closest, ${D(f.near)}</span><span><b>A</b> Apogee, farthest, ${D(f.farAt)}</span></span>`;
-    $('#skx').innerHTML = when; if (!drag) $('#skr').value = away; $('[data-sk="now"]').style.visibility = away ? '' : 'hidden';
     $('#skf').innerHTML = `<div class="skfs"><section><h3>The day <small>local time, ${esc(zn)}</small></h3>${strip(f, at, H)}<dl>
         ${row('Sunrise', f.rise ? H(f.rise) : no, f.civil.a ? 'First light ' + H(f.civil.a) : '')}${row('Noon', H(f.noon), `Sun at its highest, ${f.high.toFixed(0)}° ${f.high < 0 ? '(below the horizon)' : 'up'}`)}${row('Sunset', f.set ? H(f.set) : no, [f.set && later(f.set), f.civil.b ? 'Last light ' + H(f.civil.b) : ''].filter(Boolean).join(' · '))}${row('Midnight', H(f.midnight), ['Sun at its lowest', later(f.midnight)].filter(Boolean).join(' · '))}
         ${row('Daylight', span(f.light), Math.abs(ch) < 1 ? 'Same as the day before' : `${Math.abs(ch) >= 60 ? Math.floor(Math.abs(ch) / 60) + ' min ' : ''}${Math.abs(ch) % 60} s ${ch > 0 ? 'longer' : 'shorter'} than the day before`)}</dl></section>
@@ -255,12 +264,15 @@ window.Sky = (function () {
       const b = e.target.closest('[data-sk]'), ev = e.target.closest('[data-ev]'), c = e.target.closest('[data-city]');
       if (ev) { const z = place().tz, v = EV.find(x => x.k === ev.dataset.ev), t = nextEv(v, clock(z, ...(p => [p.year, p.month, p.day])(parts(Date.now() + away * DAY, z)))); away = Math.max(-183, Math.min(366, dayNo(t, z) - dayNo(Date.now(), z))); return draw(); }
       if (c) { const x = CI.c[+c.dataset.city]; box.querySelector('.skc').hidden = true; return choose({n: x[0] + ', ' + x[1], lat: x[2], lon: x[3], tz: CI.zones[x[4]][0]}); }
+      const v = e.target.closest('[data-view]'); if (v) { show = v.dataset.view; return draw(); }
+      if (window.Stars && Stars.act(e)) return draw();
       if (!b) return;
       if (b.dataset.sk === 'now') { away = 0; draw(); }
       if (b.dataset.sk === 'me') locate(b);
       if (b.dataset.sk === 'city') { const c = box.querySelector('.skc'); c.hidden = !c.hidden; if (!c.hidden) c.querySelector('input').focus(); }
     });
     box.addEventListener('input', e => {
+      if (window.Stars && Stars.act(e)) return soon();
       if (e.target.id === 'skr') { away = +e.target.value; soon(); }
       if (e.target.id === 'skq') { const L = find(e.target.value); box.querySelector('#skl').innerHTML = L.map(([c, i]) => `<button data-city="${i}">${esc(c[0])} <small>${esc(c[1])}</small></button>`).join('') || (e.target.value.trim() ? '<p class="note">Not in the list. Try the nearest big city, or use your location.</p>' : ''); }
     });
