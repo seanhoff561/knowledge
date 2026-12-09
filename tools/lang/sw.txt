@@ -1,0 +1,106 @@
+# Swahili travel phrases. Format: tools/lang/HOW.txt
+name: Swahili
+native: Kiswahili
+speech: sw-KE
+speakers: 80 million
+where: Kenya, Tanzania and Uganda, and as a common language across East Africa as far as eastern Congo
+variety: Standard Swahili as used in Kenya and Tanzania, polite and everyday. Tanzanians tend to use fuller, more formal greetings; Nairobi street slang (Sheng) is quite different.
+
+- Spelling | Swahili_language | Swahili uses Latin letters and is spelled as it sounds. The five vowels are always the same: a (ah), e (eh), i (ee), o (oh), u (oo), and every one is said, even at the end of a word. Two vowels together are both said: saa (hour) is SAH-ah.
+- Sounds | Swahili_phonology | Most sounds are English ones. ny is the ny of canyon; ng' (with an apostrophe) is the ng of singer, even at the start of a word; dh is th in this and th is th in thin; gh is a gargled sound like a French r; r is tapped. An m or n before another consonant at the start of a word is its own little hummed syllable: mbili (two) is m-BEE-lee, nne (four) is N-neh.
+- Stress | Stress_(linguistics) | Stress is almost always on the second-to-last syllable: ka-RI-bu, a-SAN-te, ta-fa-DHA-li. Get that right and you will sound natural.
+- Greetings | Swahili_culture | Greet before you ask anything; it is rude to skip it. Jambo is the easy hello used with tourists; locals say Habari? (what news?), answered Nzuri (good), or the more proper Hujambo?, answered Sijambo. Young people casually say Mambo?, answered Poa (cool). To an older person, especially in Tanzania, say Shikamoo (a greeting of respect); they answer Marahaba.
+- Politeness | Swahili_grammar | Swahili has no gendered words and the same "you" for everyone, but words change for "you all": karibu becomes karibuni, asante becomes asanteni. Tafadhali (please) is used less than in English; a greeting, a friendly tone and naomba (I ask for) do the work. Call an older man mzee and a woman mama, as a mark of respect.
+- Pole and pole pole | Swahili_language | Pole (POH-leh) is the sorry of sympathy, said when someone is hurt, tired or has bad luck. Pole pole means slowly, gently, and is said often: there is no rush.
+
+hello | Habari | - | hah-BAH-ree | Answer: Nzuri. Jambo is used with tourists; the proper form is Hujambo? (answer Sijambo). To an elder say Shikamoo (answer Marahaba).
+goodbye | Kwa heri | - | kwah HEH-ree | To several people: kwa herini.
+please | Tafadhali | - | tah-fah-DHAH-lee | To ask for something, naomba (I ask for) is more natural: naomba maji (water, please).
+thanks | Asante | - | ah-SAHN-teh | Asante sana is "thank you very much". To several people: asanteni.
+welcome | Karibu | - | kah-REE-boo | Karibu also means "welcome" and "come in".
+yes | Ndiyo | - | n-DEE-yo | -
+no | Hapana | - | hah-PAH-nah | -
+excuse | Samahani | - | sah-mah-HAH-nee | Also means "sorry".
+sorry | Samahani | - | sah-mah-HAH-nee | For sympathy (someone is hurt or tired), say pole (POH-leh).
+ok | Sawa | - | SAH-wah | -
+english | Unazungumza Kiingereza? | - | oo-nah-zoon-GOOM-zah kee-een-geh-REH-zah? | Kenyans also say Unaongea Kiingereza?
+dont-understand | Sielewi | - | see-eh-LEH-wee | -
+slowly | Tafadhali sema polepole | - | tah-fah-DHAH-lee SEH-mah po-leh-POH-leh | -
+again | Unaweza kurudia? | - | oo-nah-WEH-zah koo-roo-DEE-ah? | Or simply: Rudia, tafadhali.
+good-morning | Habari za asubuhi | - | hah-BAH-ree zah ah-soo-BOO-hee | Answer: Nzuri. Literally "news of the morning?".
+good-evening | Habari za jioni | - | hah-BAH-ree zah jee-OH-nee | Answer: Nzuri.
+name-ask | Jina lako nani? | - | JEE-nah LAH-ko NAH-nee? | Also: Unaitwa nani? (what are you called?).
+name-is | Jina langu ni … | - | JEE-nah LAHN-goo nee … | Or: Naitwa … (I am called …).
+nice | Nimefurahi kukutana nawe | - | nee-meh-foo-RAH-hee koo-koo-TAH-nah NAH-weh | To several people: nanyi instead of nawe.
+how-are-you | Habari yako? | - | hah-BAH-ree YAH-ko? | Answer: Nzuri. Casual: Mambo? (answer Poa).
+fine | Nzuri, asante | - | n-ZOO-ree, ah-SAHN-teh | Nzuri is the polite answer even on a bad day.
+from | Ninatoka Marekani | - | nee-nah-TOH-kah mah-reh-KAH-nee | Marekani is America. Also: Mimi ni Mmarekani (I'm American).
+where | … iko wapi? | - | … EE-ko WAH-pee? | Iko changes with the word (choo kiko wapi?), but iko wapi is always understood.
+toilet | Choo kiko wapi? | - | CHOH-oh KEE-ko WAH-pee? | -
+station | kituo cha treni | - | kee-TOO-oh chah TREH-nee | Also stesheni ya treni. A train is also called gari la moshi.
+airport | uwanja wa ndege | - | oo-WAHN-jah wah n-DEH-geh | -
+bus | kituo cha basi | - | kee-TOO-oh chah BAH-see | Minibuses are matatu in Kenya and daladala in Tanzania.
+hotel | hoteli | - | ho-TEH-lee | Hoteli often means a small restaurant; for a place to sleep, also ask for nyumba ya wageni (guesthouse) or loji.
+hospital | hospitali | - | hos-pee-TAH-lee | -
+left | kushoto | - | koo-SHOH-toh | -
+right | kulia | - | koo-LEE-ah | -
+straight | moja kwa moja | - | MOH-jah kwah MOH-jah | -
+far | Ni mbali? | - | nee m-BAH-lee? | -
+lost | Nimepotea | - | nee-meh-po-TEH-ah | -
+ticket | Tiketi moja kwenda …, tafadhali | - | tee-KEH-tee MOH-jah KWEN-dah …, tah-fah-DHAH-lee | -
+taxi | Teksi! | - | TEK-see! | A boda boda is a motorbike taxi; a bajaji (Tanzania) or tuk-tuk (Kenya) is a three-wheeler.
+here | Hapa, tafadhali | - | HAH-pah, tah-fah-DHAH-lee | Or: Simama hapa (stop here).
+map | Unaweza kunionyesha kwenye ramani? | - | oo-nah-WEH-zah koo-nee-oh-NYEH-shah KWEH-nyeh rah-MAH-nee? | -
+reservation | Nimehifadhi chumba | - | nee-meh-hee-FAH-dhee CHOOM-bah | Literally "I have reserved a room". In Kenya many simply say Nina booking.
+room | Kuna chumba? | - | KOO-nah CHOOM-bah? | Literally "is there a room?".
+night | Kwa usiku mmoja | - | kwah oo-SEE-koo m-MOH-jah | -
+wifi | Nenosiri la Wi-Fi ni nini? | - | neh-no-SEE-ree lah WYE-fye nee NEE-nee? | Many simply say password ya Wi-Fi.
+breakfast | Ni pamoja na kifungua kinywa? | - | nee pah-MOH-jah nah kee-foon-GOO-ah KEE-nywah? | Literally "is it together with breakfast?".
+table | Meza ya watu wawili, tafadhali | - | MEH-zah yah WAH-too wah-WEE-lee, tah-fah-DHAH-lee | -
+menu | Naomba menyu | - | nah-OHM-bah MEH-nyoo | Naomba (I ask for) is the polite way to ask for anything.
+water | Naomba maji | - | nah-OHM-bah MAH-jee | Bottled water is maji ya chupa.
+coffee | Kahawa moja, tafadhali | - | kah-HAH-wah MOH-jah, tah-fah-DHAH-lee | -
+tea | Chai, tafadhali | - | CHAI, tah-fah-DHAH-lee | Chai usually comes with milk and sugar.
+beer | Bia moja, tafadhali | - | BEE-ah MOH-jah, tah-fah-DHAH-lee | Beer may be served warm; ask for baridi (cold).
+vegetarian | Mimi sili nyama | - | MEE-mee SEE-lee NYAH-mah | Literally "I don't eat meat", which is how people say it.
+no-meat | Bila nyama, tafadhali | - | BEE-lah NYAH-mah, tah-fah-DHAH-lee | -
+allergic | Nina mzio wa karanga | - | NEE-nah m-ZEE-oh wah kah-RAHN-gah | Karanga are peanuts. Many people also say aleji for allergy.
+spicy | Bila pilipili, tafadhali | - | BEE-lah pee-lee-PEE-lee, tah-fah-DHAH-lee | Pilipili is hot pepper.
+delicious | Kitamu sana! | - | kee-TAH-moo SAH-nah! | About food (chakula): chakula ni kitamu.
+check | Naomba bili | - | nah-OHM-bah BEE-lee | -
+how-much | Bei gani? | - | BAY GAH-nee? | Also: Ni shilingi ngapi? (how many shillings?).
+expensive | Ni ghali sana | - | nee GHAH-lee SAH-nah | -
+cheaper | Unaweza kupunguza bei? | - | oo-nah-WEH-zah koo-poon-GOO-zah BAY? | Haggling is normal at markets: punguza kidogo (lower it a little).
+card | Naweza kulipa kwa kadi? | - | nah-WEH-zah koo-LEE-pah kwah KAH-dee? | Mobile money (such as M-Pesa) is used more than cards.
+cash | Pesa taslimu | - | PEH-sah tahs-LEE-moo | Pesa alone means money. Many also say keshi.
+take | Nitachukua | - | nee-tah-choo-KOO-ah | -
+just-looking | Naangalia tu | - | nah-ahn-gah-LEE-ah TOO | -
+one | moja | - | MOH-jah | -
+two | mbili | - | m-BEE-lee | -
+three | tatu | - | TAH-too | -
+four | nne | - | N-neh | -
+five | tano | - | TAH-no | -
+six | sita | - | SEE-tah | -
+seven | saba | - | SAH-bah | -
+eight | nane | - | NAH-neh | -
+nine | tisa | - | TEE-sah | -
+ten | kumi | - | KOO-mee | -
+twenty | ishirini | - | ee-shee-REE-nee | -
+hundred | mia moja | - | MEE-ah MOH-jah | -
+thousand | elfu moja | - | EL-foo MOH-jah | -
+today | leo | - | LEH-oh | -
+tomorrow | kesho | - | KEH-sho | -
+yesterday | jana | - | JAH-nah | -
+now | sasa | - | SAH-sah | Sasa hivi is "right now", though it can mean "soon".
+what-time | Saa ngapi? | - | SAH-ah n-GAH-pee? | Swahili time counts from about 6 a.m.: saa moja asubuhi (hour one) is 7 a.m. Add or subtract six hours.
+open | wazi | - | WAH-zee | Is it open? Iko wazi?
+closed | imefungwa | - | ee-meh-FOON-gwah | -
+help | Msaada! | - | m-sah-AH-dah! | Or: Nisaidieni! (help me, everyone).
+police | Ita polisi! | - | EE-tah po-LEE-see! | To several people: Iteni polisi! Emergency numbers: 999 or 112 in Kenya, 112 in Tanzania.
+doctor | Nahitaji daktari | - | nah-hee-TAH-jee dahk-TAH-ree | -
+ambulance | Ita ambulensi! | - | EE-tah ahm-boo-LEN-see! | To several people: Iteni ambulensi!
+pharmacy | Duka la dawa liko wapi? | - | DOO-kah lah DAH-wah LEE-ko WAH-pee? | Kenyans often say chemist.
+hurts | Inauma hapa | - | ee-nah-OO-mah HAH-pah | -
+passport | Nimepoteza pasipoti yangu | - | nee-meh-po-TEH-zah pah-see-POH-tee YAHN-goo | -
+stop | Acha! Niache! | - | AH-chah! nee-AH-cheh! | Acha is "stop it"; niache is "leave me alone".
+embassy | Ubalozi wa Marekani uko wapi? | - | oo-bah-LOH-zee wah mah-reh-KAH-nee OO-ko WAH-pee? | -

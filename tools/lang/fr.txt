@@ -1,0 +1,107 @@
+# French phrasebook for Learn > Languages. Format: tools/lang/HOW.txt. Phrases: tools/lang/phrases.txt.
+
+name: French
+native: Français
+speech: fr-FR
+speakers: 310 million
+where: France, Belgium, Switzerland, Canada (Quebec), and much of West and Central Africa
+variety: Everyday French of France, using vous (the polite "you") with strangers. Quebec and other French-speaking places differ in accent and some words.
+
+- Spelling | French_orthography | French uses the English alphabet with accents, and its spelling looks harder than it is: a handful of patterns cover most words, so they are worth a few minutes. Ou is oo, oi is wah, au and eau are oh, ch is sh, j is zh, é is ay (short, without the "ee" glide at the end), and è or ê is eh.
+- Silent endings | Elision_(French) | Most consonants at the end of a word are not said: Paris is pah-REE, vous is VOO, petit is puh-TEE. A final e is silent too, and so is the verb ending -ent. Little words like le, la, je and de drop their vowel before another vowel and join on: l'eau (LOH), j'ai (ZHAY).
+- Nasal vowels | French_phonology | When a vowel is followed by n or m in the same syllable, the vowel is pushed through the nose and the n is not really said: don't touch the roof of your mouth with your tongue. Here they are written with an n: ahn as in vent (VAHN), ohn as in bon (BOHN), and an, like the a in "cat" said through the nose, as in vin (VAN), pain (PAN) and un (AN).
+- Liaison | Liaison_(French) | A silent final consonant comes back to life when the next word starts with a vowel, and joins onto it: vous is VOO, but vous avez is voo-zah-VAY, and les États-Unis is lay-zay-tah-zew-NEE. S and x come back as z. You'll be understood without it, but it is why spoken French runs together.
+- Sounds English lacks | French_phonology | The French r is made at the back of the throat, a soft gargle close to the kh in "loch" (written r here). The u in tu or rue is an ee said with lips rounded as for oo (written ew here); eu, as in deux, is like uh with rounded lips. French gives every syllable nearly equal weight, with a slight lift on the last syllable of a phrase; the capitals mark that.
+- Being polite | T–V_distinction | Use vous with anyone you don't know; tu is for friends, family and children. Always start with bonjour (bonsoir in the evening) when you enter a shop or before you ask anyone anything: skipping it comes across as rude. Adding madame or monsieur after it is even more polite.
+
+hello | Bonjour | - | bohn-ZHOOR | Say it every time you walk into a shop or start talking to someone.
+goodbye | Au revoir | - | oh ruh-VWAHR | -
+please | S'il vous plaît | - | seel voo PLEH | -
+thanks | Merci | - | mehr-SEE | Thank you very much: merci beaucoup (boh-KOO).
+welcome | De rien | - | duh RYAN | In shops and restaurants you will often hear je vous en prie (zhuh voo-zahn PREE).
+yes | Oui | - | WEE | -
+no | Non | - | NOHN | -
+excuse | Excusez-moi | - | ehk-skew-zay-MWAH | To get past someone in a crowd, pardon (pahr-DOHN) is enough.
+sorry | Pardon | - | pahr-DOHN | For something more serious: je suis désolé (zhuh swee day-zoh-LAY). A woman writes désolée; it sounds the same.
+ok | D'accord | - | dah-KOHR | -
+english | Vous parlez anglais ? | - | voo pahr-lay ahn-GLEH | -
+dont-understand | Je ne comprends pas | - | zhuh nuh kohn-prahn PAH | -
+slowly | Plus lentement, s'il vous plaît | - | plew lahnt-MAHN, seel voo PLEH | -
+again | Vous pouvez répéter, s'il vous plaît ? | - | voo poo-vay ray-pay-TAY, seel voo PLEH | -
+good-morning | Bonjour | - | bohn-ZHOOR | French has no separate everyday "good morning": bonjour is used from morning until evening.
+good-evening | Bonsoir | - | bohn-SWAHR | From about 6 p.m. When leaving in the evening: bonne soirée (bun swah-RAY).
+name-ask | Comment vous appelez-vous ? | - | koh-mahn voo-zah-play-VOO | -
+name-is | Je m'appelle … | - | zhuh mah-PEHL … | -
+nice | Enchanté | - | ahn-shahn-TAY | A woman writes enchantée; it sounds the same.
+how-are-you | Comment allez-vous ? | - | koh-mahn-tah-lay-VOO | -
+fine | Très bien, merci | - | treh BYAN, mehr-SEE | Polite to add et vous ? (ay VOO), "and you?"
+from | Je viens des États-Unis | - | zhuh vyan day-zay-tah-zew-NEE | Or: je suis américain (a man, zhuh swee-zah-may-ree-KAN), je suis américaine (a woman, …-KEHN).
+where | Où est … ? | - | oo EH … | -
+toilet | Où sont les toilettes ? | - | oo sohn lay twah-LEHT | Always plural in French.
+station | la gare | - | lah GAHR | -
+airport | l'aéroport | - | lah-ay-roh-POHR | -
+bus | l'arrêt de bus | - | lah-reh duh BEWS | -
+hotel | un hôtel | - | an-noh-TEHL | The h is silent, so un joins onto it.
+hospital | un hôpital | - | an-noh-pee-TAHL | -
+left | à gauche | - | ah GOHSH | -
+right | à droite | - | ah DRWAHT | -
+straight | tout droit | - | too DRWAH | -
+far | C'est loin ? | - | seh LWAN | -
+lost | Je suis perdu | - | zhuh swee pehr-DEW | A woman writes perdue; it sounds the same.
+ticket | Un billet pour …, s'il vous plaît | - | an bee-YEH poor …, seel voo PLEH | One way is un aller simple, a round trip un aller-retour.
+taxi | Taxi ! | - | tahk-SEE | -
+here | Ici, s'il vous plaît | - | ee-SEE, seel voo PLEH | -
+map | Vous pouvez me le montrer sur la carte ? | - | voo poo-vay muh luh mohn-tray sewr lah KAHRT | A city street map is also called un plan (PLAHN).
+reservation | J'ai une réservation | - | zhay ewn ray-zehr-vah-SYOHN | -
+room | Vous avez une chambre libre ? | - | voo-zah-vay ewn shahn-bruh LEE-bruh | -
+night | Pour une nuit | - | poo-rewn NWEE | -
+wifi | Quel est le mot de passe du wifi ? | - | kehl eh luh moh duh pahs dew wee-FEE | -
+breakfast | Le petit-déjeuner est compris ? | - | luh puh-tee day-zhuh-nay eh kohn-PREE | -
+table | Une table pour deux, s'il vous plaît | - | ewn tah-bluh poor DUH, seel voo PLEH | -
+menu | La carte, s'il vous plaît | - | lah KAHRT, seel voo PLEH | Le menu means a fixed-price set meal.
+water | De l'eau, s'il vous plaît | - | duh LOH, seel voo PLEH | Free tap water in a restaurant: une carafe d'eau (ewn kah-rahf DOH).
+coffee | Un café, s'il vous plaît | - | an kah-FAY, seel voo PLEH | Un café is a small espresso; with milk, ask for un café crème.
+tea | Un thé, s'il vous plaît | - | an TAY, seel voo PLEH | -
+beer | Une bière, s'il vous plaît | - | ewn BYEHR, seel voo PLEH | A glass of draft beer is un demi (duh-MEE).
+vegetarian | Je suis végétarien | - | zhuh swee vay-zhay-tah-RYAN | A man says végétarien, a woman says végétarienne (vay-zhay-tah-RYEHN).
+no-meat | Sans viande, s'il vous plaît | - | sahn VYAHND, seel voo PLEH | -
+allergic | Je suis allergique aux noix | - | zhuh swee-zah-lehr-ZHEEK oh NWAH | Peanuts: cacahuètes (kah-kah-WEHT).
+spicy | Pas épicé, s'il vous plaît | - | pah ay-pee-SAY, seel voo PLEH | Chili-hot is also piquant (pee-KAHN). French food is rarely hot.
+delicious | C'est délicieux ! | - | seh day-lee-SYUH | -
+check | L'addition, s'il vous plaît | - | lah-dee-SYOHN, seel voo PLEH | Service is included in French prices; a tip is a small extra, not expected.
+how-much | C'est combien ? | - | seh kohn-BYAN | -
+expensive | C'est trop cher | - | seh troh SHEHR | -
+cheaper | Vous pouvez me faire un prix ? | - | voo poo-vay muh fehr an PREE | Bargaining is only normal at flea markets and some street markets.
+card | Je peux payer par carte ? | - | zhuh puh peh-yay pahr KAHRT | -
+cash | En espèces | - | ahn-nehs-PEHS | In everyday speech also en liquide (ahn lee-KEED).
+take | Je le prends | - | zhuh luh PRAHN | For a feminine thing (la robe), je la prends.
+just-looking | Je regarde, merci | - | zhuh ruh-GAHRD, mehr-SEE | -
+one | un | - | AN | Before a feminine noun: une (EWN).
+two | deux | - | DUH | -
+three | trois | - | TRWAH | -
+four | quatre | - | KAH-truh | -
+five | cinq | - | SANK | -
+six | six | - | SEES | -
+seven | sept | - | SEHT | -
+eight | huit | - | WEET | -
+nine | neuf | - | NUHF | -
+ten | dix | - | DEES | -
+twenty | vingt | - | VAN | -
+hundred | cent | - | SAHN | -
+thousand | mille | - | MEEL | -
+today | aujourd'hui | - | oh-zhoor-DWEE | -
+tomorrow | demain | - | duh-MAN | -
+yesterday | hier | - | YEHR | -
+now | maintenant | - | mant-NAHN | -
+what-time | Quelle heure est-il ? | - | keh-luhr eh-TEEL | -
+open | ouvert | - | oo-VEHR | -
+closed | fermé | - | fehr-MAY | -
+help | Au secours ! | - | oh suh-KOOR | -
+police | Appelez la police ! | - | ah-play lah poh-LEES | Emergency number: 112 anywhere in Europe; 17 for police in France.
+doctor | J'ai besoin d'un médecin | - | zhay buh-zwan dan mayd-SAN | -
+ambulance | Appelez une ambulance ! | - | ah-play ewn ahn-bew-LAHNS | Medical emergencies in France: 15, or 112.
+pharmacy | Où est la pharmacie ? | - | oo eh lah fahr-mah-SEE | Look for a green cross.
+hurts | J'ai mal ici | - | zhay mahl ee-SEE | Point to the spot.
+passport | J'ai perdu mon passeport | - | zhay pehr-dew mohn pahs-POHR | -
+stop | Arrêtez ! Laissez-moi tranquille ! | - | ah-reh-TAY. leh-say-mwah trahn-KEEL | -
+embassy | Où est l'ambassade des États-Unis ? | - | oo eh lahn-bah-sahd day-zay-tah-zew-NEE | -

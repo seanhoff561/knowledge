@@ -1,0 +1,106 @@
+# Turkish travel phrases. Format: tools/lang/HOW.txt
+name: Turkish
+native: Türkçe
+speech: tr-TR
+speakers: 90 million
+where: Turkey and Northern Cyprus, and Turkish communities in Germany and the Balkans
+variety: Standard Turkish as spoken in Istanbul, with the polite siz for "you", the way you speak to strangers.
+
+- Alphabet | Turkish_alphabet | Turkish uses Latin letters and is spelled exactly as it sounds, so a few minutes with the alphabet pays off. c is the j in jam, ç is ch, ş is sh, j is the s in measure (zh), and r is tapped. Every letter is pronounced, including h.
+- The dotless ı | Dotless_I | ı (no dot) is a vowel English lacks: say "uh" with your lips spread and relaxed, like the a in "sofa"; we write it uh. i with a dot is a short ee. The two are different letters even in capitals (I and İ): İstanbul, ılık (lukewarm).
+- The soft g, ğ | Ğ | ğ (yumuşak ge, "soft g") is never said as a g. After a, ı, o or u it just makes the vowel before it longer (dağ, mountain, is "daah"); between e or i sounds it is a light y. No word starts with ğ.
+- ö, ü and stress | Turkish_phonology | ö is the e of bed said with rounded lips (we write eu), and ü is ee said with rounded lips (we write ew), as in German. Stress is light and usually on the last syllable, but many words and place names are stressed earlier (MER-hah-bah, LEWT-fen); capitals show it.
+- Vowel harmony | Vowel_harmony | Endings change their vowel to match the word: ev-ler (houses) but otel-ler and oda-lar (rooms), and the question word mi appears as mı, mi, mu or mü. You do not need to master it for a trip; the phrases are already correct, and people understand small mistakes.
+- Politeness | Turkish_grammar | Use siz (the polite "you") with strangers; the phrases use it, which is why many verbs end in -siniz or -iniz. Turkish has no he or she and no gendered words. Useful courtesies: kolay gelsin (may it go easy) to anyone working, and afiyet olsun (enjoy your meal).
+
+hello | Merhaba | - | MER-hah-bah | Casual: selam. In shops you will hear iyi günler (good day).
+goodbye | Hoşça kalın | - | HOSH-chah kah-luhn | Said by the one leaving; the one staying says güle güle (gew-LEH gew-LEH).
+please | Lütfen | - | LEWT-fen | -
+thanks | Teşekkür ederim | - | teh-shek-KEWR eh-deh-reem | Also teşekkürler, or casual sağ olun (SAH oh-loon).
+welcome | Rica ederim | - | ree-JAH eh-deh-reem | Also bir şey değil (it's nothing).
+yes | Evet | - | eh-VET | -
+no | Hayır | - | HAH-yuhr | Often shown by tipping the head back with raised eyebrows and a "tsk"; that means no.
+excuse | Affedersiniz | - | ahf-feh-DEHR-see-neez | To get past: pardon. To call a waiter: bakar mısınız? (bah-KAHR muh-suh-nuhz).
+sorry | Özür dilerim | - | eu-ZEWR dee-leh-reem | -
+ok | Tamam | - | tah-MAHM | -
+english | İngilizce biliyor musunuz? | - | een-gee-LEEZ-jeh bee-lee-YOR moo-soo-nooz? | -
+dont-understand | Anlamıyorum | - | ahn-LAH-muh-yo-room | -
+slowly | Daha yavaş konuşur musunuz, lütfen? | - | DAH-hah yah-VAHSH ko-noo-SHOOR moo-soo-nooz, LEWT-fen? | -
+again | Tekrar eder misiniz? | - | tek-RAHR eh-DEHR mee-see-neez? | -
+good-morning | Günaydın | - | gew-nye-DUHN | -
+good-evening | İyi akşamlar | - | ee-YEE ahk-shahm-LAHR | Also said when leaving in the evening.
+name-ask | Adınız ne? | - | ah-duh-NUHZ NEH? | -
+name-is | Benim adım … | - | beh-NEEM ah-DUHM … | Or simply: Ben … (I'm …).
+nice | Memnun oldum | - | mem-NOON ol-DOOM | -
+how-are-you | Nasılsınız? | - | NAH-suhl-suh-nuhz? | -
+fine | İyiyim, teşekkür ederim | - | ee-YEE-yeem, teh-shek-KEWR eh-deh-reem | -
+from | Amerikalıyım | - | ah-meh-ree-kah-LUH-yuhm | Literally "I'm American". The formal name is Amerika Birleşik Devletleri (ABD), but everyone says Amerika.
+where | … nerede? | - | … NEH-reh-deh? | Often said quickly as nerde.
+toilet | Tuvalet nerede? | - | too-vah-LET NEH-reh-deh? | Signs say WC, Bay (men) and Bayan (women). Some public toilets charge a small fee.
+station | tren istasyonu | - | TREN ees-TAHS-yo-noo | Big city stations are called gar (gahr).
+airport | havalimanı | - | hah-VAH-lee-mah-nuh | Also havaalanı.
+bus | otobüs durağı | - | o-to-BEWS doo-rah-uh | -
+hotel | otel | - | o-TEL | -
+hospital | hastane | - | hahs-tah-NEH | -
+left | sol | - | SOL | To the left: sola.
+right | sağ | - | SAAH | To the right: sağa (sah-AH).
+straight | düz | - | DEWZ | Düz gidin: go straight on. You will also hear dümdüz or doğru (doh-ROO).
+far | Uzak mı? | - | oo-ZAHK muh? | -
+lost | Kayboldum | - | kye-bol-DOOM | -
+ticket | … için bir bilet, lütfen | - | … ee-CHEEN beer bee-LET, LEWT-fen | Literally "one ticket for …".
+taxi | Taksi! | - | tahk-SEE! | -
+here | Burada durun, lütfen | - | BOO-rah-dah doo-ROON, LEWT-fen | In a dolmuş (shared minibus) say müsait bir yerde (at a convenient spot).
+map | Haritada gösterebilir misiniz? | - | hah-ree-tah-DAH geus-teh-reh-bee-LEER mee-see-neez? | -
+reservation | Rezervasyonum var | - | reh-zer-vahs-yo-NOOM VAHR | -
+room | Boş odanız var mı? | - | BOSH o-dah-NUHZ VAHR muh? | -
+night | Bir gece için | - | BEER geh-JEH ee-CHEEN | -
+wifi | Wi-Fi şifresi ne? | - | WYE-fye sheef-reh-SEE NEH? | Many people say it vay-fay.
+breakfast | Kahvaltı dahil mi? | - | kah-vahl-TUH dah-HEEL mee? | -
+table | İki kişilik bir masa, lütfen | - | ee-KEE kee-shee-LEEK beer mah-SAH, LEWT-fen | -
+menu | Menü, lütfen | - | meh-NEW, LEWT-fen | -
+water | Su, lütfen | - | SOO, LEWT-fen | Most people drink bottled water.
+coffee | Bir kahve, lütfen | - | beer kah-VEH, LEWT-fen | For Turkish coffee (Türk kahvesi) say sade (plain), orta (medium sweet) or şekerli (sweet).
+tea | Çay, lütfen | - | CHAI, LEWT-fen | Served black in small tulip-shaped glasses.
+beer | Bir bira, lütfen | - | beer BEE-rah, LEWT-fen | -
+vegetarian | Vejetaryenim | - | veh-zheh-tahr-yeh-NEEM | Food without meat is etsiz yemek.
+no-meat | Etsiz olsun, lütfen | - | et-SEEZ ol-SOON, LEWT-fen | Soups and rice are often made with meat broth (et suyu); ask about it.
+allergic | Kuruyemişe alerjim var | - | koo-roo-yeh-mee-SHEH ah-ler-ZHEEM VAHR | Kuruyemiş means nuts. Fındık is hazelnut, fıstık is pistachio, yer fıstığı is peanut.
+spicy | Acı olmasın, lütfen | - | ah-JUH OL-mah-suhn, LEWT-fen | -
+delicious | Çok lezzetli! | - | CHOK lez-zet-LEE! | To thank the cook: ellerinize sağlık (health to your hands).
+check | Hesap, lütfen | - | heh-SAHP, LEWT-fen | A tip of about 10 percent is usual in restaurants.
+how-much | Bu ne kadar? | - | BOO NEH kah-dahr? | -
+expensive | Çok pahalı | - | CHOK pah-hah-LUH | -
+cheaper | İndirim yapar mısınız? | - | een-dee-REEM yah-PAHR muh-suh-nuhz? | Literally "will you give a discount?". Haggling is normal in bazaars, not in ordinary shops.
+card | Kartla ödeyebilir miyim? | - | KAHRT-lah eu-deh-yeh-bee-LEER mee-yeem? | -
+cash | Nakit | - | nah-KEET | -
+take | Bunu alıyorum | - | boo-NOO ah-luh-YO-room | -
+just-looking | Sadece bakıyorum | - | SAH-deh-jeh bah-kuh-YO-room | -
+one | bir | - | BEER | -
+two | iki | - | ee-KEE | -
+three | üç | - | EWCH | -
+four | dört | - | DEURT | -
+five | beş | - | BESH | -
+six | altı | - | ahl-TUH | -
+seven | yedi | - | yeh-DEE | -
+eight | sekiz | - | seh-KEEZ | -
+nine | dokuz | - | do-KOOZ | -
+ten | on | - | ON | -
+twenty | yirmi | - | yeer-MEE | -
+hundred | yüz | - | YEWZ | -
+thousand | bin | - | BEEN | Turkish writes 1.000 with a dot and uses a comma for decimals.
+today | bugün | - | BOO-gewn | -
+tomorrow | yarın | - | YAH-ruhn | -
+yesterday | dün | - | DEWN | -
+now | şimdi | - | SHEEM-dee | -
+what-time | Saat kaç? | - | sah-AHT KAHCH? | -
+open | açık | - | ah-CHUHK | -
+closed | kapalı | - | kah-pah-LUH | -
+help | İmdat! | - | eem-DAHT! | -
+police | Polis çağırın! | - | po-LEES chah-uh-RUHN! | The emergency number in Turkey is 112.
+doctor | Bir doktora ihtiyacım var | - | beer dok-to-RAH eeh-tee-yah-JUHM VAHR | -
+ambulance | Ambulans çağırın! | - | ahm-boo-LAHNS chah-uh-RUHN! | The emergency number in Turkey is 112.
+pharmacy | Eczane nerede? | - | ej-zah-NEH NEH-reh-deh? | At night, look for the nöbetçi eczane (duty pharmacy), listed in every pharmacy window.
+hurts | Burası acıyor | - | BOO-rah-suh ah-juh-YOR | -
+passport | Pasaportumu kaybettim | - | pah-sah-por-too-MOO kye-bet-TEEM | -
+stop | Durun! Beni rahat bırakın! | - | doo-ROON! beh-NEE rah-HAHT buh-rah-KUHN! | -
+embassy | Amerikan Büyükelçiliği nerede? | - | ah-meh-ree-KAHN bew-yewk-el-chee-lee-EE NEH-reh-deh? | The embassy is in Ankara; Istanbul has a consulate, the Amerikan Başkonsolosluğu.

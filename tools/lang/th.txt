@@ -1,0 +1,106 @@
+# Thai travel phrases. Format: see HOW.txt.
+name: Thai
+native: ภาษาไทย
+speech: th-TH
+speakers: 61 million
+where: Thailand
+variety: Standard Central Thai as spoken in Bangkok, in the everyday polite register with the particles khráp and khâ. The romanization is Paiboon style with tone marks, using kh, ph and th for the breathy sounds.
+
+- Script | Thai_script | Thai has its own alphabet of 44 consonants, with vowel signs written above, below, before or after them, and no spaces between words. It is worth learning to spot a few signs, but not needed for a trip. Street signs use a different official romanization without tones (for example "Khao San"), so the spellings here will not always match them.
+- Five tones | Thai_phonology | Every syllable has one of five tones, and a wrong tone can change the word. No mark: mid, flat in your normal voice. à: low, flat and a bit lower. â: falling, starting high and dropping, like a firm "No!". á: high, pitched up and slightly tense. ǎ: rising, dipping and then going up, like a doubtful "Yeah?". The say-it-like has no capitals; read the tone from the marks in the romanization.
+- Sounds | Thai_phonology | kh, ph and th are said with a puff of air like English k, p, t; ph is never f and th is never the th in thin. g, bp and dt are the same sounds without the puff, halfway between g and k, b and p, d and t. Doubled vowels (aa, ii, uu, ee, oo) are held longer; ae is like a in cat, aw like aw in law, ue like oo said with lips spread in a smile, and oe like uh. Final k, p and t are stopped but not released.
+- Polite particles | Thai_honorifics | End almost every sentence to a stranger with a polite particle: men say khráp (high tone, often said kháp), women say khâ (falling tone), and in questions women say khá (high tone) instead. The phrases show both as "khráp/khâ", or "khráp/khá" for questions. Said alone, khráp or khâ also means yes, I see.
+- Men and women | Thai_honorifics | "I" also depends on who speaks: men say phǒm, women say chǎn (or the more formal dì-chǎn), shown as phǒm/chǎn. Call anyone khun (you) and use the person's first name after it. Greet with a wai, palms together at chest height and a slight bow, especially to older people.
+- Tips | Thai_grammar | Verbs never change form; mâi before a word makes it negative and mǎi at the end makes a question. Keep your voice calm and smiling; showing anger causes loss of face and rarely helps. mâi bpen rai (never mind) is the national attitude.
+
+hello | สวัสดีครับ/ค่ะ | sà-wàt-dii khráp/khâ | sah-waht-dee krahp/kah | Used at any time of day, with a wai to anyone older.
+goodbye | สวัสดีครับ/ค่ะ | sà-wàt-dii khráp/khâ | sah-waht-dee krahp/kah | The same word as hello; "láew joe gan" (see you later) is also common among friends.
+please | กรุณา | gà-rú-naa | gah-roo-nah | Formal, mostly on signs; in speech, start a request with khǎw (may I have) and end with khráp or khâ.
+thanks | ขอบคุณครับ/ค่ะ | khàwp-khun khráp/khâ | kawp-koon krahp/kah | -
+welcome | ไม่เป็นไรครับ/ค่ะ | mâi bpen rai khráp/khâ | mai bpen rai krahp/kah | Means "it's nothing, never mind"; also the reply to sorry.
+yes | ใช่ครับ/ค่ะ | châi khráp/khâ | chai krahp/kah | Often just "khráp" or "khâ" alone means yes.
+no | ไม่ใช่ครับ/ค่ะ | mâi châi khráp/khâ | mai chai krahp/kah | Means "that's not right"; to turn something down, say "mâi ao khráp/khâ" (I don't want it).
+excuse | ขอโทษครับ/ค่ะ | khǎw-thôht khráp/khâ | kaw-toht krahp/kah | The same words mean sorry; to call staff, "khun khráp/khá" works.
+sorry | ขอโทษครับ/ค่ะ | khǎw-thôht khráp/khâ | kaw-toht krahp/kah | The same words as excuse me.
+ok | ได้ครับ/ค่ะ | dâi khráp/khâ | dai krahp/kah | Literally "can do"; "oo-khee" (OK) is also used.
+english | พูดภาษาอังกฤษได้ไหมครับ/คะ | phûut phaa-sǎa ang-grìt dâi mǎi khráp/khá | poot pah-sah ahng-grit dai mai krahp/kah | In questions women say khá (high tone).
+dont-understand | ไม่เข้าใจครับ/ค่ะ | mâi khâo-jai khráp/khâ | mai kow-jai krahp/kah | -
+slowly | พูดช้า ๆ หน่อยได้ไหมครับ/คะ | phûut cháa cháa nàwy dâi mǎi khráp/khá | poot chah chah noy dai mai krahp/kah | The sign ๆ means say the word twice.
+again | พูดอีกทีได้ไหมครับ/คะ | phûut ìik thii dâi mǎi khráp/khá | poot eek tee dai mai krahp/kah | Literally "Can you say it one more time?"
+good-morning | อรุณสวัสดิ์ครับ/ค่ะ | à-run sà-wàt khráp/khâ | ah-roon sah-waht krahp/kah | Formal; in daily life sà-wàt-dii is used at any hour.
+good-evening | สวัสดีตอนเย็นครับ/ค่ะ | sà-wàt-dii dtawn yen khráp/khâ | sah-waht-dee dtawn yen krahp/kah | Rare in speech; Thais just say sà-wàt-dii.
+name-ask | คุณชื่ออะไรครับ/คะ | khun chûe à-rai khráp/khá | koon choo ah-rai krahp/kah | -
+name-is | ผม/ฉันชื่อ … ครับ/ค่ะ | phǒm/chǎn chûe … khráp/khâ | pohm/chahn choo … krahp/kah | A man says "phǒm chûe …", a woman says "chǎn chûe …".
+nice | ยินดีที่ได้รู้จักครับ/ค่ะ | yin-dii thîi dâi rúu-jàk khráp/khâ | yin-dee tee dai roo-jahk krahp/kah | -
+how-are-you | สบายดีไหมครับ/คะ | sà-baai-dii mǎi khráp/khá | sah-bai-dee mai krahp/kah | Literally "Are you well?"
+fine | สบายดี ขอบคุณครับ/ค่ะ | sà-baai-dii, khàwp-khun khráp/khâ | sah-bai-dee, kawp-koon krahp/kah | -
+from | ผม/ฉันมาจากอเมริกาครับ/ค่ะ | phǒm/chǎn maa jàak à-mee-rí-gaa khráp/khâ | pohm/chahn mah jahk ah-may-ree-gah krahp/kah | A man says phǒm, a woman says chǎn.
+where | … อยู่ที่ไหนครับ/คะ | … yùu thîi-nǎi khráp/khá | … yoo tee-nai krahp/kah | The place name comes first.
+toilet | ห้องน้ำอยู่ที่ไหนครับ/คะ | hâwng-náam yùu thîi-nǎi khráp/khá | hawng-nahm yoo tee-nai krahp/kah | Hâwng-náam is literally "water room".
+station | สถานีรถไฟ | sà-thǎa-nii rót-fai | sah-tah-nee rote-fai | Rót-fai is literally "fire vehicle".
+airport | สนามบิน | sà-nǎam-bin | sah-nahm-bin | Literally "flying field".
+bus | ป้ายรถเมล์ | bpâai rót-mee | bpai rote-may | Rót-mee is a city bus; long-distance buses leave from a bus terminal, "khǒn-sòng".
+hotel | โรงแรม | roong-raem | rohng-ram | -
+hospital | โรงพยาบาล | roong-phá-yaa-baan | rohng-pah-yah-bahn | -
+left | ซ้าย | sáai | sai | "Líao sáai" means turn left.
+right | ขวา | khwǎa | kwah | "Líao khwǎa" means turn right.
+straight | ตรงไป | dtrong bpai | dtrohng bpai | Literally "go straight".
+far | ไกลไหมครับ/คะ | glai mǎi khráp/khá | glai mai krahp/kah | -
+lost | ผม/ฉันหลงทางครับ/ค่ะ | phǒm/chǎn lǒng thaang khráp/khâ | pohm/chahn lohng tahng krahp/kah | A man says phǒm, a woman says chǎn.
+ticket | ขอตั๋วไป … หนึ่งใบครับ/ค่ะ | khǎw dtǔa bpai … nùeng bai khráp/khâ | kaw dtoo-uh bpai … noong bai krahp/kah | Literally "May I have a ticket to … , one piece".
+taxi | แท็กซี่ | tháek-sîi | tack-see | Ask the driver to use the meter; ride-hailing apps are also common.
+here | จอดตรงนี้ครับ/ค่ะ | jàwt dtrong níi khráp/khâ | jawt dtrohng nee krahp/kah | Means "stop right here".
+map | ช่วยชี้ในแผนที่ให้หน่อยได้ไหมครับ/คะ | chûay chíi nai phǎen-thîi hâi nàwy dâi mǎi khráp/khá | choo-ay chee nai pan-tee hai noy dai mai krahp/kah | Literally "Could you point it out on the map for me?"
+reservation | ผม/ฉันจองไว้แล้วครับ/ค่ะ | phǒm/chǎn jawng wái láew khráp/khâ | pohm/chahn jawng wai lay-oh krahp/kah | Literally "I have already booked"; a man says phǒm, a woman says chǎn.
+room | มีห้องว่างไหมครับ/คะ | mii hâwng wâang mǎi khráp/khá | mee hawng wahng mai krahp/kah | Literally "Is there a free room?"
+night | หนึ่งคืนครับ/ค่ะ | nùeng khuen khráp/khâ | noong koon krahp/kah | -
+wifi | รหัสไวไฟคืออะไรครับ/คะ | rá-hàt wai-fai khue à-rai khráp/khá | rah-haht wai-fai koo ah-rai krahp/kah | -
+breakfast | รวมอาหารเช้าไหมครับ/คะ | ruam aa-hǎan cháo mǎi khráp/khá | roo-um ah-hahn chow mai krahp/kah | -
+table | ขอโต๊ะสองคนครับ/ค่ะ | khǎw dtó sǎwng khon khráp/khâ | kaw dtoh sawng kohn krahp/kah | Often just "sǎwng khon" (two people) with two fingers held up.
+menu | ขอเมนูหน่อยครับ/ค่ะ | khǎw mee-nuu nàwy khráp/khâ | kaw may-noo noy krahp/kah | -
+water | ขอน้ำเปล่าครับ/ค่ะ | khǎw náam bplàao khráp/khâ | kaw nahm bplow krahp/kah | Náam bplàao is plain water; drink bottled, not tap.
+coffee | ขอกาแฟหนึ่งแก้วครับ/ค่ะ | khǎw gaa-fae nùeng gâew khráp/khâ | kaw gah-fay noong gay-oh krahp/kah | Thai coffee is usually very sweet; "mâi wǎan" means not sweet.
+tea | ขอชาครับ/ค่ะ | khǎw chaa khráp/khâ | kaw chah krahp/kah | "Chaa yen" is sweet orange iced tea with milk.
+beer | ขอเบียร์หนึ่งขวดครับ/ค่ะ | khǎw bia nùeng khùat khráp/khâ | kaw bee-ah noong koo-at krahp/kah | Literally "a bottle of beer".
+vegetarian | ผม/ฉันกินมังสวิรัติครับ/ค่ะ | phǒm/chǎn gin mang-sà-wí-rát khráp/khâ | pohm/chahn gin mahng-sah-wih-raht krahp/kah | A man says phǒm, a woman says chǎn; "jee" (เจ), food without meat or strong herbs, is also widely served.
+no-meat | ไม่ใส่เนื้อสัตว์ครับ/ค่ะ | mâi sài núea-sàt khráp/khâ | mai sai noo-uh-saht krahp/kah | Literally "don't put in meat"; fish sauce is in almost everything.
+allergic | ผม/ฉันแพ้ถั่วครับ/ค่ะ | phǒm/chǎn pháe thùa khráp/khâ | pohm/chahn pa too-uh krahp/kah | Thùa covers nuts and beans; peanuts are "thùa lí-sǒng". A man says phǒm, a woman says chǎn.
+spicy | ไม่เผ็ดครับ/ค่ะ | mâi phèt khráp/khâ | mai pet krahp/kah | "Phèt nít nàwy" means a little spicy.
+delicious | อร่อย! | à-ròi | ah-roy | "À-ròi mâak" means very delicious.
+check | เช็กบิลครับ/ค่ะ | chék bin khráp/khâ | check bin krahp/kah | -
+how-much | เท่าไหร่ครับ/คะ | thâo-rài khráp/khá | tow-rai krahp/kah | -
+expensive | แพงไปครับ/ค่ะ | phaeng bpai khráp/khâ | pang bpai krahp/kah | Literally "too expensive".
+cheaper | ลดได้ไหมครับ/คะ | lót dâi mǎi khráp/khá | lote dai mai krahp/kah | Literally "Can you lower it?"; haggle at markets with a smile, not in malls.
+card | จ่ายด้วยบัตรได้ไหมครับ/คะ | jàai dûay bàt dâi mǎi khráp/khá | jai doo-ay baht dai mai krahp/kah | Many small places take only cash or a QR-code payment.
+cash | เงินสด | ngoen sòt | nguhn soht | -
+take | เอาอันนี้ครับ/ค่ะ | ao an níi khráp/khâ | ow ahn nee krahp/kah | Literally "I'll take this one".
+just-looking | ดูเฉย ๆ ครับ/ค่ะ | duu chǒei chǒei khráp/khâ | doo choey choey krahp/kah | -
+one | หนึ่ง | nùeng | noong | Thai numeral ๑; everyday digits are 1, 2, 3.
+two | สอง | sǎwng | sawng | ๒
+three | สาม | sǎam | sahm | ๓
+four | สี่ | sìi | see | ๔
+five | ห้า | hâa | hah | ๕
+six | หก | hòk | hohk | ๖
+seven | เจ็ด | jèt | jet | ๗
+eight | แปด | bpàet | bpat | ๘
+nine | เก้า | gâo | gow | ๙
+ten | สิบ | sìp | sip | ๑๐
+twenty | ยี่สิบ | yîi-sìp | yee-sip | ๒๐; twenty has its own word, not "two-ten".
+hundred | หนึ่งร้อย | nùeng ráwy | noong roy | ๑๐๐
+thousand | หนึ่งพัน | nùeng phan | noong pahn | ๑,๐๐๐
+today | วันนี้ | wan-níi | wahn-nee | -
+tomorrow | พรุ่งนี้ | phrûng-níi | proong-nee | -
+yesterday | เมื่อวาน | mûea-waan | moo-uh-wahn | -
+now | ตอนนี้ | dtawn-níi | dtawn-nee | -
+what-time | กี่โมงแล้วครับ/คะ | gìi moong láew khráp/khá | gee mohng lay-oh krahp/kah | Thais count hours in blocks of six, so the answer may sound unfamiliar.
+open | เปิด | bpòet | bpuht | -
+closed | ปิด | bpìt | bpit | -
+help | ช่วยด้วย! | chûay dûay! | choo-ay doo-ay | -
+police | เรียกตำรวจด้วย! | rîak dtam-rùat dûay! | ree-uk dtahm-roo-ut doo-ay | The tourist police number is 1155; police 191.
+doctor | ผม/ฉันต้องไปหาหมอครับ/ค่ะ | phǒm/chǎn dtâwng bpai hǎa mǎw khráp/khâ | pohm/chahn dtawng bpai hah maw krahp/kah | Literally "I must go see a doctor"; a man says phǒm, a woman says chǎn.
+ambulance | เรียกรถพยาบาลด้วย! | rîak rót phá-yaa-baan dûay! | ree-uk rote pah-yah-bahn doo-ay | The emergency medical number is 1669.
+pharmacy | ร้านขายยาอยู่ที่ไหนครับ/คะ | ráan khǎai yaa yùu thîi-nǎi khráp/khá | rahn kai yah yoo tee-nai krahp/kah | Literally "Where is the shop that sells medicine?"
+hurts | เจ็บตรงนี้ครับ/ค่ะ | jèp dtrong níi khráp/khâ | jep dtrohng nee krahp/kah | Point to the spot.
+passport | ผม/ฉันทำหนังสือเดินทางหายครับ/ค่ะ | phǒm/chǎn tham nǎng-sǔe-doen-thaang hǎai khráp/khâ | pohm/chahn tahm nahng-soo-duhn-tahng hai krahp/kah | Literally "I made my passport go missing"; the English word passport is also understood.
+stop | หยุด! อย่ามายุ่ง! | yùt! yàa maa yûng! | yoot! yah mah yoong | No polite particle here; say it loudly and firmly.
+embassy | สถานทูตอเมริกาอยู่ที่ไหนครับ/คะ | sà-thǎan-thûut à-mee-rí-gaa yùu thîi-nǎi khráp/khá | sah-tahn-toot ah-may-ree-gah yoo tee-nai krahp/kah | The US embassy is in Bangkok; there is a US consulate in Chiang Mai.

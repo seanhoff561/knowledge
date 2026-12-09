@@ -1,0 +1,106 @@
+# Vietnamese travel phrases. Format: see HOW.txt.
+name: Vietnamese
+native: Tiếng Việt
+speech: vi-VN
+speakers: 86 million
+where: Vietnam, and Vietnamese communities abroad, including in the United States
+variety: Northern Vietnamese as spoken in Hanoi, the standard of news and schools, in the polite everyday register. The south (Ho Chi Minh City) differs in some sounds and words, noted where it matters.
+
+- Writing | Vietnamese_alphabet | Vietnamese uses the Latin alphabet with extra marks, so you can read signs from day one. Some marks change the vowel (ă, â, ê, ô, ơ, ư) and five more show the tone; they are not decoration, since ma, má, mà, mả, mã and mạ are six different words. đ is a plain d, while plain d and gi sound like z in Hanoi and like y in the south.
+- Six tones | Vietnamese_phonology | No mark: level and in the middle of your voice. à: low and falling gently, relaxed. á: rising high and sharp, like a surprised "huh?". ả: dips low and comes back up, like a doubtful "well?"; ã: rises with a catch or break in the throat halfway, though the south says it like ả. ạ: low, short and cut off sharply. The say-it-like has no capitals; read the tone from the marks on the Vietnamese words.
+- Sounds | Vietnamese_phonology | ư is like oo said with lips spread in a smile, and ơ and â are like uh. ng can begin a word, as in "sing" without the si-; nh is like ny in canyon; kh is like the Scottish loch; th is a t with a puff of air, never the English th. In Hanoi tr and ch both sound like ch, x and s both like s, and r like z; the south says r and tr more like English.
+- Pronouns | Vietnamese_pronouns | Vietnamese has no neutral "you": you use family words chosen by age and sex. To a man about your age or a little older say anh (older brother), to such a woman chị (older sister), to anyone clearly younger em, to an older man ông (grandfather), to an older woman bà (grandmother). For "I" with strangers, tôi is neutral and safe. In these phrases anh/chị means say anh to a man and chị to a woman, or swap in ông, bà or em as fits.
+- Politeness | Vietnamese_language | Adding ạ at the end of a sentence adds respect, especially to older people: "Cảm ơn bà ạ." Starting an answer with dạ is a polite yes or "I hear you". To call a waiter or shop assistant, say "em ơi" (younger person) or "anh ơi" / "chị ơi".
+- Tips | Vietnamese_language | Words do not change form: no plurals, no verb endings, so short phrases go a long way. Speak each syllable clearly and evenly; Vietnamese is said syllable by syllable. "Cho tôi …" (give me …) is the easiest way to order anything.
+
+hello | Xin chào | - | sin chow | "Chào anh" (to a man) or "chào chị" (to a woman) is warmer and more everyday.
+goodbye | Tạm biệt | - | tahm byet | "Chào anh/chị" also means goodbye.
+please | Làm ơn | - | lahm uhn | Used before a request, as in "làm ơn cho tôi …"; in everyday speech people more often add ạ or nhé at the end.
+thanks | Cảm ơn | - | kahm uhn | "Cảm ơn anh" to a man or "cảm ơn chị" to a woman sounds warmer; add ạ for extra respect.
+welcome | Không có gì | - | khohng kaw zee | Literally "it's nothing"; the south says "yee" for gì.
+yes | Vâng | - | vuhng | "Dạ" (zah in the north, yah in the south) is a polite yes everywhere and the usual one in the south.
+no | Không | - | khohng | Add ạ to soften it: "không ạ".
+excuse | Xin lỗi | - | sin loy | The same words mean sorry; to call someone, say "anh ơi" (to a man) or "chị ơi" (to a woman).
+sorry | Xin lỗi | - | sin loy | The same words as excuse me.
+ok | Được rồi | - | doo-uhk zoy | "OK" is also widely used; the south says "roy" for rồi.
+english | Anh/chị có nói tiếng Anh không? | - | ayng/chee kaw noy tyeng ayng khohng | Anh means both "you" (to a man) and "English".
+dont-understand | Tôi không hiểu | - | toy khohng hyew | -
+slowly | Anh/chị nói chậm một chút được không? | - | ayng/chee noy chuhm moht choot doo-uhk khohng | Literally "Can you speak a little slower?"
+again | Anh/chị nói lại được không? | - | ayng/chee noy lie doo-uhk khohng | Literally "Can you say it again?"
+good-morning | Chào buổi sáng | - | chow bwoy sahng | Sounds like a textbook; people just say "chào anh/chị" at any time of day.
+good-evening | Chào buổi tối | - | chow bwoy toy | Sounds like a textbook; people just say "chào anh/chị".
+name-ask | Anh/chị tên là gì? | - | ayng/chee ten lah zee | The south says "yee" for gì.
+name-is | Tôi tên là … | - | toy ten lah … | -
+nice | Rất vui được gặp anh/chị | - | zuht vooy doo-uhk gahp ayng/chee | The south says "ruht" for rất.
+how-are-you | Anh/chị có khỏe không? | - | ayng/chee kaw khweh khohng | Literally "Are you well?"
+fine | Tôi khỏe, cảm ơn | - | toy khweh, kahm uhn | -
+from | Tôi đến từ Mỹ | - | toy den too mee | Mỹ means America; "người Mỹ" means an American.
+where | … ở đâu? | - | … uh dow | The place name comes first.
+toilet | Nhà vệ sinh ở đâu? | - | nyah veh sing uh dow | Literally "Where is the hygiene room?"; "toa-lét" is also understood.
+station | Ga tàu | - | gah tow | Ga comes from the French "gare".
+airport | Sân bay | - | suhn bye | Literally "flying yard".
+bus | Trạm xe buýt | - | chahm seh bweet | "Bến xe" is a bus station for long-distance buses.
+hotel | Khách sạn | - | khaik sahn | Smaller guesthouses are "nhà nghỉ".
+hospital | Bệnh viện | - | bayng vyen | -
+left | Bên trái | - | ben chye | "Rẽ trái" means turn left; the south says "quẹo trái".
+right | Bên phải | - | ben fye | "Rẽ phải" means turn right; the south says "quẹo phải".
+straight | Đi thẳng | - | dee tahng | Literally "go straight".
+far | Có xa không? | - | kaw sah khohng | -
+lost | Tôi bị lạc đường | - | toy bee lahk doo-uhng | -
+ticket | Cho tôi một vé đi … | - | chaw toy moht veh dee … | Literally "Give me one ticket going to …".
+taxi | Tắc xi! | - | tahk see | Ride-hailing apps such as Grab are widely used, for cars and motorbikes.
+here | Cho tôi xuống đây | - | chaw toy swohng day | Literally "Let me get off here"; works in taxis and on motorbike taxis.
+map | Anh/chị chỉ trên bản đồ giúp tôi được không? | - | ayng/chee chee chen bahn doh zoop toy doo-uhk khohng | Literally "Can you point it out on the map for me?"
+reservation | Tôi đã đặt phòng | - | toy dah daht fong | Literally "I have booked a room".
+room | Còn phòng không? | - | kon fong khohng | Literally "Are there rooms left?"
+night | Một đêm | - | moht dem | -
+wifi | Mật khẩu wifi là gì? | - | muht khoh wai-fai lah zee | -
+breakfast | Có bao gồm bữa sáng không? | - | kaw bow gohm boo-uh sahng khohng | -
+table | Cho tôi bàn hai người | - | chaw toy bahn hai ngoo-ee | Literally "Give me a table for two people".
+menu | Cho tôi xem thực đơn | - | chaw toy sem took duhn | Literally "Let me see the menu"; "menu" is also understood.
+water | Cho tôi nước lọc | - | chaw toy noo-uhk lawk | "Nước lọc" is plain drinking water; do not drink tap water.
+coffee | Cho tôi một cà phê | - | chaw toy moht kah feh | Vietnamese coffee is strong; "cà phê sữa đá" is iced with sweet condensed milk.
+tea | Cho tôi trà | - | chaw toy chah | In the north "chè" can also mean tea, but everywhere "chè" is also a sweet dessert.
+beer | Cho tôi một chai bia | - | chaw toy moht chai bee-uh | Literally "a bottle of beer"; "bia hơi" is cheap fresh draft beer in Hanoi.
+vegetarian | Tôi ăn chay | - | toy ahn chai | Literally "I eat vegetarian"; Buddhist vegetarian restaurants ("quán chay") are common.
+no-meat | Không cho thịt nhé | - | khohng chaw tit nyeh | Nhé softens the request; fish sauce (nước mắm) is in almost everything.
+allergic | Tôi bị dị ứng các loại hạt | - | toy bee zee oong kahk lwai haht | Peanuts are "lạc" in the north and "đậu phộng" in the south.
+spicy | Không cay nhé | - | khohng kai nyeh | -
+delicious | Ngon quá! | - | ngawn kwah | -
+check | Cho tôi thanh toán | - | chaw toy tayn twahn | The south usually says "tính tiền".
+how-much | Bao nhiêu tiền? | - | bow nyew tyen | -
+expensive | Đắt quá! | - | daht kwah | The south says "mắc quá".
+cheaper | Bớt cho tôi được không? | - | buht chaw toy doo-uhk khohng | Literally "Can you knock some off for me?"; haggle at markets, not in shops with fixed prices.
+card | Tôi trả bằng thẻ được không? | - | toy chah bahng teh doo-uhk khohng | Many small places take only cash or a QR-code bank transfer.
+cash | Tiền mặt | - | tyen maht | -
+take | Tôi lấy cái này | - | toy lay kai nay | Literally "I'll take this one".
+just-looking | Tôi chỉ xem thôi | - | toy chee sem toy | -
+one | Một | - | moht | -
+two | Hai | - | hai | -
+three | Ba | - | bah | -
+four | Bốn | - | bohn | -
+five | Năm | - | nahm | After ten it becomes "lăm": mười lăm is 15.
+six | Sáu | - | sow | -
+seven | Bảy | - | bye | -
+eight | Tám | - | tahm | -
+nine | Chín | - | cheen | -
+ten | Mười | - | moo-ee | -
+twenty | Hai mươi | - | hai moo-ee | Mươi here has the level tone, unlike mười (ten).
+hundred | Một trăm | - | moht chahm | -
+thousand | Một nghìn | - | moht ngeen | The south says "một ngàn".
+today | Hôm nay | - | hohm nai | -
+tomorrow | Ngày mai | - | ngai mai | -
+yesterday | Hôm qua | - | hohm kwah | -
+now | Bây giờ | - | bay zuh | The south says "bay yuh".
+what-time | Mấy giờ rồi? | - | may zuh zoy | Literally "How many hours already?"
+open | Mở cửa | - | muh koo-uh | Literally "open door".
+closed | Đóng cửa | - | dawng koo-uh | Literally "closed door".
+help | Cứu tôi với! | - | kew toy vuh-ee | Literally "Save me!"
+police | Gọi công an! | - | goy kohng ahn | The police number is 113.
+doctor | Tôi cần bác sĩ | - | toy kuhn bahk see | -
+ambulance | Gọi xe cấp cứu! | - | goy seh kuhp kew | The ambulance number is 115.
+pharmacy | Hiệu thuốc ở đâu? | - | hyew twohk uh dow | The south says "nhà thuốc".
+hurts | Tôi đau ở đây | - | toy dow uh day | Point to the spot.
+passport | Tôi bị mất hộ chiếu | - | toy bee muht hoh chyew | -
+stop | Dừng lại! Để tôi yên! | - | zoong lie! deh toy een | The south says "yoong" for dừng.
+embassy | Đại sứ quán Mỹ ở đâu? | - | die soo kwahn mee uh dow | The US embassy is in Hanoi; Ho Chi Minh City has a US consulate.

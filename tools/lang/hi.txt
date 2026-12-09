@@ -1,0 +1,107 @@
+# Hindi phrasebook for Learn > Languages. Format: see HOW.txt.
+
+name: Hindi
+native: हिन्दी
+speech: hi-IN
+speakers: 610 million
+where: India, mainly the north and center, and Indian communities worldwide
+variety: Everyday spoken Hindi of north Indian cities such as Delhi, with the English words people really use (ticket, station, hotel). Polite आप (āp) forms throughout.
+
+- Writing | Devanagari | Hindi is written in Devanagari, left to right, with a line along the top joining the letters. Each consonant carries a built-in "uh" sound that vowel signs change. Station names and many city signs are also in English, so for a short trip you can skip learning it.
+- Sounds | Hindustani_phonology | Hindi has two kinds of t and d: one with the tongue on the teeth, one with the tongue tip curled back (ṭ and ḍ in the romanization). Letters written with an h, such as kh, th, bh, are said with a puff of air: th is a breathy t, never the th of "thin", so the say-it-like shows just t or k. The r is a quick tap, like the tt in American "butter".
+- Vowels and stress | Nasal_vowel | Vowels marked with a dot or moon sign above (ं, ँ) are nasal: hān (hahn), yes; nahīn (nuh-HEEN), no. The n after the vowel means say it through your nose and barely touch the n. Long vowels ā, ī, ū are held a little longer; stress is light, so lean only gently on the capital syllable. है is said "heh", हैं "hen".
+- Politeness | Hindustani_grammar | Use आप (āp) for anyone you do not know, with verbs ending in -iye: dījiye, please give; boliye, please speak. Adding जी (jī) makes a word politer: hān jī, yes. People call a man भैया (bhaiyā, brother) and a woman दीदी (dīdī, sister) or madam.
+- Gender | Grammatical_gender | Some verbs change with the speaker's gender: a man says "bhūl gayā hūn" (I'm lost), a woman "bhūl gaī hūn". Some change with the listener's: "kaise hain?" to a man, "kaisī hain?" to a woman. The notes give both forms.
+- Tips | Hinglish | City Hindi is full of English words, so ticket, bill, OK and sorry work as they are. A gentle side-to-side tilt of the head usually means yes or OK. Greet with folded palms and नमस्ते.
+
+hello | नमस्ते | namaste | nuh-muh-STAY | Said with palms pressed together; works at any hour. Hello is used on the phone.
+goodbye | नमस्ते | namaste | nuh-muh-STAY | The same word as hello. Friends say फिर मिलेंगे (phir milenge), see you again, or just bye.
+please | कृपया | kṛpayā | KRIP-yah | Formal. In speech the polite verb ending -iye does the work, and English please is common.
+thanks | धन्यवाद | dhanyavād | DHUN-yuh-vahd | शुक्रिया (shukriyā) is just as common; city people often say thank you in English.
+welcome | कोई बात नहीं | koī bāt nahīn | KOH-ee baht nuh-HEEN | Literally "it's nothing".
+yes | हाँ | hān | HAHN | हाँ जी (hān jī) is politer.
+no | नहीं | nahīn | nuh-HEEN | जी नहीं (jī nahīn) is politer.
+excuse | सुनिए | suniye | SOO-nee-yay | Literally "please listen", to get attention. To get past, people say excuse me in English.
+sorry | माफ़ कीजिए | māf kījiye | MAHF KEE-jee-yay | English sorry is very common too.
+ok | ठीक है | ṭhīk hai | TEEK heh | OK in English works as well.
+english | क्या आप अंग्रेज़ी बोलते हैं? | kyā āp angrezī bolte hain? | kyah ahp ung-RAY-zee BOHL-tay hen? | To a man. To a woman say बोलती (boltī, BOHL-tee) for बोलते.
+dont-understand | मुझे समझ नहीं आया | mujhe samajh nahīn āyā | moo-JAY suh-MUJ nuh-HEEN AH-yah | Same for men and women.
+slowly | थोड़ा धीरे बोलिए | thoṛā dhīre boliye | TOH-rah DHEE-ray BOH-lee-yay | -
+again | फिर से बोलिए? | phir se boliye? | fihr say BOH-lee-yay? | Or just जी? (jī?) with a rising voice, meaning "pardon?".
+good-morning | गुड मॉर्निंग | guḍ morning | good MOR-ning | Hindi has no everyday morning greeting besides नमस्ते; सुप्रभात (suprabhāt) is formal and written.
+good-evening | गुड ईवनिंग | guḍ īvning | good EEV-ning | Or simply नमस्ते; शुभ संध्या (shubh sandhyā) is formal and written.
+name-ask | आपका नाम क्या है? | āpkā nām kyā hai? | AHP-kah nahm kyah heh? | -
+name-is | मेरा नाम … है | merā nām … hai | MAY-rah nahm … heh | -
+nice | आपसे मिलकर अच्छा लगा | āpse milkar achchhā lagā | AHP-say MIL-kur UCH-chah luh-GAH | Same for men and women.
+how-are-you | आप कैसे हैं? | āp kaise hain? | ahp KEH-say hen? | To a man. To a woman say कैसी (kaisī, KEH-see) for कैसे.
+fine | मैं ठीक हूँ, शुक्रिया | main ṭhīk hūn, shukriyā | men TEEK hoon, SHOOK-ree-yah | Same for men and women. If you say मैं अच्छा हूँ (main achchhā hūn), a woman says अच्छी (achchhī).
+from | मैं अमेरिका से हूँ | main amerikā se hūn | men uh-MAY-ree-kah say hoon | People say America for the United States.
+where | … कहाँ है? | … kahān hai? | … kuh-HAHN heh? | The place comes first: स्टेशन कहाँ है? (sṭeshan kahān hai?)
+toilet | टॉयलेट कहाँ है? | ṭoyleṭ kahān hai? | TOY-let kuh-HAHN heh? | Also वॉशरूम (washroom). Signs may say शौचालय (shauchālay).
+station | रेलवे स्टेशन | relve sṭeshan | RAYL-way STAY-shun | Often just स्टेशन.
+airport | एयरपोर्ट | eyarporṭ | AIR-port | हवाई अड्डा (havāī aḍḍā) is the Hindi word, also understood.
+bus | बस स्टॉप | bas sṭop | BUS stop | A bus station is a बस अड्डा (bas aḍḍā).
+hotel | होटल | hoṭal | HOH-tul | In many places होटल also means a restaurant.
+hospital | अस्पताल | aspatāl | us-puh-TAHL | हॉस्पिटल (hospital) is widely understood too.
+left | बाएँ | bāen | BAH-en | Or लेफ़्ट (left). बाएँ मुड़िए (bāen muṛiye), turn left.
+right | दाएँ | dāen | DAH-en | Or राइट (right). दाएँ मुड़िए (dāen muṛiye), turn right.
+straight | सीधे | sīdhe | SEE-dhay | सीधे जाइए (sīdhe jāiye), go straight.
+far | यहाँ से दूर है? | yahān se dūr hai? | yuh-HAHN say DOOR heh? | Literally "is it far from here?"
+lost | मैं रास्ता भूल गया हूँ | main rāstā bhūl gayā hūn | men RAHS-tah bhool guh-YAH hoon | A man says गया (gayā); a woman says मैं रास्ता भूल गई हूँ (bhūl gaī hūn, guh-EE hoon).
+ticket | … का एक टिकट दीजिए | … kā ek ṭikaṭ dījiye | … kah AYK TIK-ut DEE-jee-yay | The place comes first: दिल्ली का एक टिकट दीजिए, one ticket to Delhi.
+taxi | टैक्सी! | ṭaiksī | TECK-see | Auto-rickshaws (ऑटो, auto) and ride apps are often easier to find.
+here | यहीं रोकिए | yahīn rokiye | yuh-HEEN ROH-kee-yay | Start with भैया (bhaiyā), brother, to a driver.
+map | ज़रा मैप पर दिखा दीजिए | zarā maip par dikhā dījiye | zuh-RAH MEP pur dih-KAH DEE-jee-yay | Literally "please show me on the map". नक्शा (naqshā) is the Hindi word for map.
+reservation | मेरी बुकिंग है | merī buking hai | MAY-ree BOO-king heh | Indians usually say booking; रिज़र्वेशन (reservation) is used for trains.
+room | क्या कोई कमरा ख़ाली है? | kyā koī kamrā khālī hai? | kyah KOH-ee KUM-rah KHAH-lee heh? | Literally "is any room free?" रूम (room) is also used.
+night | एक रात के लिए | ek rāt ke liye | AYK raht kay LEE-yay | -
+wifi | वाई-फ़ाई का पासवर्ड क्या है? | vāī-fāī kā pāsvarḍ kyā hai? | WHY-fye kah PAHS-ward kyah heh? | -
+breakfast | क्या नाश्ता शामिल है? | kyā nāshtā shāmil hai? | kyah NAHSH-tah SHAH-mil heh? | Hotels often say breakfast and complimentary in English.
+table | दो लोगों के लिए एक टेबल चाहिए | do logon ke liye ek ṭebal chāhiye | DOH LOH-gohn kay LEE-yay AYK TAY-bul CHAH-hee-yay | Literally "we need a table for two people".
+menu | मेनू दीजिए | menū dījiye | MAY-noo DEE-jee-yay | Also मेनू कार्ड (menu card).
+water | पानी दीजिए | pānī dījiye | PAH-nee DEE-jee-yay | Drink sealed bottled water: ask for मिनरल वॉटर (mineral water).
+coffee | एक कॉफ़ी दीजिए | ek kofī dījiye | AYK KAW-fee DEE-jee-yay | -
+tea | चाय दीजिए | chāy dījiye | CHAI DEE-jee-yay | चाय comes sweet and milky, often spiced. For tea without milk ask for ब्लैक टी (black tea).
+beer | एक बीयर दीजिए | ek bīyar dījiye | AYK BEE-yur DEE-jee-yay | Many restaurants serve no alcohol, and some states, such as Gujarat and Bihar, ban it.
+vegetarian | मैं शाकाहारी हूँ | main shākāhārī hūn | men SHAH-kah-HAH-ree hoon | Same for men and women. Also वेज (veg); eggs count as non-veg in India.
+no-meat | बिना मीट के दीजिए | binā mīṭ ke dījiye | bih-NAH MEET kay DEE-jee-yay | To rule out eggs too: अंडा भी नहीं (anḍā bhī nahīn).
+allergic | मुझे नट्स से एलर्जी है | mujhe naṭs se elarjī hai | moo-JAY NUTS say AY-lur-jee heh | Peanuts are मूँगफली (mūngphalī) and cashews काजू (kājū); both are common in Indian cooking.
+spicy | तीखा मत बनाइए | tīkhā mat banāiye | TEE-kah mut buh-NAH-ee-yay | Or कम मिर्च (kam mirch), less chili. Even mild food can be hot.
+delicious | बहुत स्वादिष्ट है! | bahut svādiṣṭ hai! | buh-HOOT SWAH-disht heh! | People also say बहुत टेस्टी है! (very tasty).
+check | बिल दीजिए | bil dījiye | BILL DEE-jee-yay | -
+how-much | यह कितने का है? | yah kitne kā hai? | yeh KIT-nay kah heh? | For a total or a fare: कितना हुआ? (kitnā huā?)
+expensive | यह बहुत महँगा है | yah bahut mahangā hai | yeh buh-HOOT MEHNG-gah heh | -
+cheaper | थोड़ा कम कीजिए | thoṛā kam kījiye | TOH-rah KUM KEE-jee-yay | Bargaining is normal in markets and with auto-rickshaws, not in malls or fixed-price shops.
+card | कार्ड चलेगा? | kārḍ chalegā? | KAHRD chuh-LAY-gah? | Literally "will a card do?" Phone payments (UPI) are everywhere; small shops may want cash.
+cash | कैश | kaish | KESH | The Hindi word is नक़द (naqad).
+take | यह ले लूँगा | yah le lūngā | yeh lay LOON-gah | A man says लूँगा (lūngā); a woman says यह ले लूँगी (le lūngī, LOON-gee).
+just-looking | बस देख रहा हूँ | bas dekh rahā hūn | BUS dayk ruh-HAH hoon | A man says रहा (rahā); a woman says बस देख रही हूँ (rahī, ruh-HEE).
+one | एक | ek | AYK | Hindi digit १; most prices and signs use 1.
+two | दो | do | DOH | Hindi digit २.
+three | तीन | tīn | TEEN | Hindi digit ३.
+four | चार | chār | CHAHR | Hindi digit ४.
+five | पाँच | pānch | PAHNCH | Hindi digit ५.
+six | छह | chhah | CHEH | Hindi digit ६.
+seven | सात | sāt | SAHT | Hindi digit ७.
+eight | आठ | āṭh | AHT | Hindi digit ८.
+nine | नौ | nau | NAW | Hindi digit ९.
+ten | दस | das | DUS | Hindi digit १०.
+twenty | बीस | bīs | BEES | Hindi digit २०.
+hundred | सौ | sau | SAW | Hindi digit १००. Also एक सौ (ek sau).
+thousand | हज़ार | hazār | huh-ZAHR | Hindi digits १,०००. Big numbers go by लाख (lākh), 1,00,000, and करोड़ (karoṛ), 1,00,00,000.
+today | आज | āj | AHJ | -
+tomorrow | कल | kal | KUL | कल means both tomorrow and yesterday; the verb or context tells which.
+yesterday | कल | kal | KUL | The same word as tomorrow; the verb or context tells which.
+now | अभी | abhī | uh-BHEE | -
+what-time | कितने बजे हैं? | kitne baje hain? | KIT-nay BUH-jay hen? | Or टाइम क्या हुआ है? (ṭāim kyā huā hai?)
+open | खुला | khulā | koo-LAH | खुला है? (khulā hai?), is it open?
+closed | बंद | band | BUND | बंद है (band hai), it's closed.
+help | बचाओ! | bachāo! | buh-CHOW! | Or मदद कीजिए! (madad kījiye!), please help!
+police | पुलिस को बुलाइए! | pulis ko bulāiye! | POO-lis koh boo-LAH-ee-yay! | The emergency number in India is 112.
+doctor | मुझे डॉक्टर चाहिए | mujhe ḍokṭar chāhiye | moo-JAY DAWK-tur CHAH-hee-yay | -
+ambulance | एम्बुलेंस बुलाइए! | embulens bulāiye! | EM-boo-lens boo-LAH-ee-yay! | Dial 112, or 108 for an ambulance.
+pharmacy | केमिस्ट की दुकान कहाँ है? | kemisṭ kī dukān kahān hai? | KEM-ist kee doo-KAHN kuh-HAHN heh? | Indians say chemist or मेडिकल स्टोर (medical store).
+hurts | यहाँ दर्द हो रहा है | yahān dard ho rahā hai | yuh-HAHN DURD hoh ruh-HAH heh | Same for men and women.
+passport | मेरा पासपोर्ट खो गया है | merā pāsporṭ kho gayā hai | MAY-rah PAHS-port KOH guh-YAH heh | Same for men and women.
+stop | रुको! मुझे परेशान मत करो! | ruko! mujhe pareshān mat karo! | ROO-koh! moo-JAY puh-ray-SHAHN mut kuh-ROH! | Uses the blunt तुम (tum) form on purpose, which sounds firmer. जाओ यहाँ से! (jāo yahān se!), go away!, also works.
+embassy | अमेरिकी दूतावास कहाँ है? | amerikī dūtāvās kahān hai? | uh-MAY-ree-kee DOO-tah-vahs kuh-HAHN heh? | Many say American embassy. It is in New Delhi; there are US consulates in several big cities, such as Mumbai, Kolkata and Chennai.

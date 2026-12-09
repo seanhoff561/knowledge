@@ -1,0 +1,106 @@
+# Telugu travel phrases. Format: see HOW.txt.
+name: Telugu
+native: తెలుగు
+speech: te-IN
+speakers: 96 million
+where: Andhra Pradesh and Telangana in southern India, and Telugu communities abroad, including in the United States
+variety: Everyday spoken Telugu as heard in Hyderabad and coastal Andhra, using the polite mīru (you) and -aṇḍi forms. Written Telugu is more formal; these are the forms people actually say.
+
+- Script | Telugu_script | Telugu has its own rounded script, written left to right, in which each letter is a syllable and vowel signs hook onto the consonants. You do not need it for a trip; city signs often have English too. The romanization marks long vowels with a line (ā, ī, ū, ē, ō) and the curled-tongue sounds with a dot (ṭ, ḍ, ṇ, ḷ).
+- Sounds | Telugu_phonology | Telugu has two sets of t, d and n: plain ones with the tongue touching the back of the teeth, and dotted ones (ṭ, ḍ, ṇ) said with the tongue tip curled back. Letters followed by h (kh, th, dh, bh) are said with a puff of breath; th is never the English th in thin. Almost every word ends in a vowel, which gives Telugu its flowing sound.
+- Stress and length | Telugu_language | Stress is light and falls on the first syllable, shown in capitals in the say-it-like. Vowel length matters more: hold ā, ē, ō about twice as long as a, e, o. A short a sounds like uh, as in NUH-muh-skah-rum.
+- Politeness | Telugu_grammar | Say mīru (MEE-roo) for you to any stranger; nuvvu is only for friends and children. Adding -aṇḍi (UN-dee) to a word or request makes it polite, so avunu (yes) becomes avunaṇḍi. Call a man "sār" (sir) and a woman "mēḍam" or "ammā".
+- Men and women | Telugu_grammar | Telugu verbs change for he and she, but not for I or you, so every phrase here is the same whether a man or a woman says it. People mix in English words all the time (ṭikeṭ, bas, hōṭal, ḍākṭar), and that is natural, not lazy.
+- Tips | Telugu_language | The verb comes last: "nāku artham kālēdu" is literally "to me meaning did not happen". A sideways tilt of the head means yes or OK, not no. Many Telugu speakers in cities understand English, but they will be delighted by namaskāram.
+
+hello | నమస్కారం | namaskāram | NUH-muh-skah-rum | Said with palms pressed together; namastē (నమస్తే) is also common.
+goodbye | వెళ్ళొస్తానండి | veḷḷostānaṇḍi | VEL-loh-stah-nun-dee | Literally "I'll go and come back"; saying only "I'm going" sounds abrupt. "Bye" is also widely used.
+please | దయచేసి | dayachēsi | DUH-yuh-chay-see | Formal; in everyday speech people add -aṇḍi to the request instead, as in "ivvaṇḍi" (please give).
+thanks | ధన్యవాదాలు | dhanyavādālu | DHUN-yuh-vah-dah-loo | Many people simply say "thanks" in English.
+welcome | పర్వాలేదండి | parvālēdaṇḍi | PUR-vah-lay-dun-dee | Means "no problem"; Telugu has no fixed reply to thank you.
+yes | అవునండి | avunaṇḍi | UH-voo-nun-dee | A sideways tilt of the head also means yes or OK.
+no | కాదండి | kādaṇḍi | KAH-dun-dee | Means "it is not"; to turn something down, say "vaddaṇḍi" (వద్దండి, I don't want it).
+excuse | ఏమండీ | ēmaṇḍī | AY-mun-dee | Calls a stranger's attention politely; English "excuse me" is also understood.
+sorry | క్షమించండి | kshaminchaṇḍi | KSHUH-min-chun-dee | "Sorry" in English is also very common.
+ok | సరే | sarē | SUH-ray | Add -aṇḍi (sarēnaṇḍi) to be extra polite; "OK" is also used.
+english | మీకు ఇంగ్లీష్ వచ్చా? | mīku inglīsh vachchā? | MEE-koo ING-leesh VUCH-chah | Literally "Does English come to you?"
+dont-understand | నాకు అర్థం కాలేదు | nāku artham kālēdu | NAH-koo UR-tum KAH-lay-doo | Literally "to me the meaning did not happen".
+slowly | కొంచెం నెమ్మదిగా మాట్లాడండి | konchem nemmadigā māṭlāḍaṇḍi | KON-chem NEM-muh-dee-gah MAHT-lah-dun-dee | -
+again | మళ్ళీ చెప్తారా? | maḷḷī cheptārā? | MULL-lee CHEP-tah-rah | Literally "Will you say it again?"
+good-morning | శుభోదయం | shubhōdayam | SHOO-boh-duh-yum | Formal; most people just say "good morning" in English or namaskāram.
+good-evening | శుభ సాయంత్రం | shubha sāyantram | SHOO-buh SAH-yun-trum | Formal and rare in speech; people say namaskāram or "good evening" in English.
+name-ask | మీ పేరు ఏమిటి? | mī pēru ēmiṭi? | MEE PAY-roo AY-mih-tee | -
+name-is | నా పేరు … | nā pēru … | NAH PAY-roo … | Telugu needs no word for "is" here.
+nice | మిమ్మల్ని కలవడం సంతోషంగా ఉంది | mimmalni kalavaḍam santōshangā undi | MIM-mul-nee KUH-luh-vudd-um SUN-toh-shun-gah OON-dee | -
+how-are-you | మీరు ఎలా ఉన్నారు? | mīru elā unnāru? | MEE-roo EH-lah OON-nah-roo | "Bāgunnārā?" (బాగున్నారా?, are you well?) is just as common.
+fine | బాగున్నాను, ధన్యవాదాలు | bāgunnānu, dhanyavādālu | BAH-goon-nah-noo, DHUN-yuh-vah-dah-loo | The same for a man or a woman.
+from | నేను అమెరికా నుండి వచ్చాను | nēnu amerikā nuṇḍi vachchānu | NAY-noo UH-meh-ree-kah NOON-dee VUCH-chah-noo | Literally "I came from America"; Indians usually call the United States America.
+where | … ఎక్కడ ఉంది? | … ekkaḍa undi? | … EK-kuh-duh OON-dee | The place name comes first.
+toilet | టాయిలెట్ ఎక్కడ ఉంది? | ṭāyileṭ ekkaḍa undi? | TAH-yih-let EK-kuh-duh OON-dee | "Bāthrūm" is also understood.
+station | రైల్వే స్టేషన్ | railvē sṭēshan | RAIL-vay STAY-shun | -
+airport | ఎయిర్‌పోర్ట్ | eyirpōrṭ | AIR-port | The formal word on signs is vimānāshrayam (విమానాశ్రయం).
+bus | బస్ స్టాప్ | bas sṭāp | BUS-stahp | -
+hotel | హోటల్ | hōṭal | HOH-tul | In Telugu "hōṭal" often means a restaurant; for a place to sleep, "lāḍj" (lodge) or "rūm" is clearer.
+hospital | ఆసుపత్రి | āsupatri | AH-soo-puh-tree | "Hāspiṭal" is also used.
+left | ఎడమ | eḍama | EH-duh-muh | "Left" in English is widely understood.
+right | కుడి | kuḍi | KOO-dee | "Right" in English is widely understood.
+straight | నేరుగా | nērugā | NAY-roo-gah | "Sṭrēṭ" (straight) is also used.
+far | దూరమా? | dūramā? | DOO-ruh-mah | -
+lost | నేను దారి తప్పిపోయాను | nēnu dāri tappipōyānu | NAY-noo DAH-ree TUP-pih-poh-yah-noo | Literally "I have lost the way"; the same for a man or a woman.
+ticket | … కి ఒక టికెట్ ఇవ్వండి | … ki oka ṭikeṭ ivvaṇḍi | … kee OH-kuh TIH-ket IV-vun-dee | The ending -ki or -ku joins the place name, depending on its last sound.
+taxi | టాక్సీ | ṭāksī | TAHK-see | Auto-rickshaws ("āṭō") are more common for short trips; agree on the fare first.
+here | ఇక్కడ ఆపండి | ikkaḍa āpaṇḍi | IK-kuh-duh AH-pun-dee | Means "stop here".
+map | మ్యాప్‌లో చూపిస్తారా? | myāplō chūpistārā? | MYAHP-loh CHOO-pih-stah-rah | Literally "Will you show me on the map?"
+reservation | నాకు రిజర్వేషన్ ఉంది | nāku rizarvēshan undi | NAH-koo RIH-zur-vay-shun OON-dee | "Booking" is also common.
+room | రూమ్ ఖాళీ ఉందా? | rūm khāḷī undā? | ROOM KAH-lee OON-dah | Literally "Is a room free?"
+night | ఒక రాత్రికి | oka rātriki | OH-kuh RAH-trih-kee | -
+wifi | వైఫై పాస్‌వర్డ్ ఏమిటి? | vaifai pāswarḍ ēmiṭi? | VY-fy PAHS-ward AY-mih-tee | -
+breakfast | బ్రేక్‌ఫాస్ట్ కూడా ఉంటుందా? | brēkfāsṭ kūḍā uṇṭundā? | BRAYK-fahst KOO-dah OON-toon-dah | Literally "Will there be breakfast too?"; breakfast is often called "ṭiphin".
+table | ఇద్దరికి టేబుల్ కావాలి | iddariki ṭēbul kāvāli | ID-duh-rih-kee TAY-bul KAH-vah-lee | Literally "A table for two is needed".
+menu | మెనూ ఇవ్వండి | menū ivvaṇḍi | MEH-noo IV-vun-dee | -
+water | మంచినీళ్ళు ఇవ్వండి | manchinīḷḷu ivvaṇḍi | MUN-chee-neel-loo IV-vun-dee | Manchinīḷḷu ("good water") means drinking water; drink bottled.
+coffee | ఒక కాఫీ ఇవ్వండి | oka kāphī ivvaṇḍi | OH-kuh KAH-fee IV-vun-dee | South Indian filter coffee comes with milk and sugar.
+tea | టీ ఇవ్వండి | ṭī ivvaṇḍi | TEE IV-vun-dee | Tea, also called "chāy", usually comes milky and sweet.
+beer | ఒక బీర్ ఇవ్వండి | oka bīr ivvaṇḍi | OH-kuh BEER IV-vun-dee | Served in bars and some restaurants, not everywhere.
+vegetarian | నేను శాకాహారిని | nēnu shākāhārini | NAY-noo SHAH-kah-hah-rih-nee | The same for a man or a woman; "veg" is the everyday word and many restaurants are all veg.
+no-meat | మాంసం వద్దండి | māmsam vaddaṇḍi | MAHM-sum VUD-dun-dee | To rule out fish and eggs too, say "non-veg vaddaṇḍi".
+allergic | నాకు నట్స్ అలర్జీ | nāku naṭs alarjī | NAH-koo NUTS UH-lur-jee | The English words are best understood; peanuts are "pallīlu" or "verusenagalu".
+spicy | కారం వద్దండి | kāram vaddaṇḍi | KAH-rum VUD-dun-dee | Means "no chili heat"; "kāram takkuva" asks for less.
+delicious | చాలా బాగుంది! | chālā bāgundi! | CHAH-lah BAH-goon-dee | Literally "very good".
+check | బిల్ ఇవ్వండి | bil ivvaṇḍi | BILL IV-vun-dee | -
+how-much | ఇది ఎంత? | idi enta? | IH-dee EN-tuh | -
+expensive | చాలా ఎక్కువ | chālā ekkuva | CHAH-lah EK-koo-vuh | Literally "too much".
+cheaper | కొంచెం తగ్గించండి | konchem tagginchaṇḍi | KON-chem TUG-gin-chun-dee | Literally "Lower it a little"; haggle at markets and with auto drivers, not in shops with fixed prices.
+card | కార్డ్ తీసుకుంటారా? | kārḍ tīsukuṇṭārā? | KARD TEE-soo-koon-tah-rah | Literally "Do you take card?"; paying by phone with a UPI QR code is everywhere.
+cash | క్యాష్ | kyāsh | KYAHSH | The formal word is "nagadu" (నగదు).
+take | ఇది తీసుకుంటాను | idi tīsukuṇṭānu | IH-dee TEE-soo-koon-tah-noo | The same for a man or a woman.
+just-looking | ఊరికే చూస్తున్నాను | ūrikē chūstunnānu | OO-rih-kay CHOO-stoon-nah-noo | -
+one | ఒకటి | okaṭi | OH-kuh-tee | Telugu numeral ౧; everyday digits are 1, 2, 3.
+two | రెండు | reṇḍu | REN-doo | ౨
+three | మూడు | mūḍu | MOO-doo | ౩
+four | నాలుగు | nālugu | NAH-loo-goo | ౪
+five | ఐదు | aidu | EYE-doo | ౫
+six | ఆరు | āru | AH-roo | ౬
+seven | ఏడు | ēḍu | AY-doo | ౭
+eight | ఎనిమిది | enimidi | EH-nih-mih-dee | ౮
+nine | తొమ్మిది | tommidi | TOM-mih-dee | ౯
+ten | పది | padi | PUH-dee | ౧౦
+twenty | ఇరవై | iravai | IH-ruh-vy | ౨౦
+hundred | వంద | vanda | VUN-duh | ౧౦౦; "nūru" (నూరు) is also used.
+thousand | వెయ్యి | veyyi | VAY-yee | ౧౦౦౦
+today | ఈరోజు | īrōju | EE-roh-joo | -
+tomorrow | రేపు | rēpu | RAY-poo | -
+yesterday | నిన్న | ninna | NIN-nuh | -
+now | ఇప్పుడు | ippuḍu | IP-poo-doo | -
+what-time | టైం ఎంత అయింది? | ṭaim enta ayindi? | TIME EN-tuh UH-yin-dee | Literally "How much time has it become?"
+open | తెరిచి ఉంది | terichi undi | TEH-rih-chee OON-dee | People also say "open" in English.
+closed | మూసి ఉంది | mūsi undi | MOO-see OON-dee | People also say "close" in English.
+help | కాపాడండి! | kāpāḍaṇḍi! | KAH-pah-dun-dee | Means "save me!"; the emergency number in India is 112.
+police | పోలీసులను పిలవండి! | pōlīsulanu pilavaṇḍi! | POH-lee-soo-luh-noo PIH-luh-vun-dee | Emergency number 112; police 100.
+doctor | నాకు డాక్టర్ కావాలి | nāku ḍākṭar kāvāli | NAH-koo DAHK-tur KAH-vah-lee | -
+ambulance | అంబులెన్స్ పిలవండి! | ambulens pilavaṇḍi! | UM-boo-lens PIH-luh-vun-dee | The ambulance number in India is 108.
+pharmacy | మెడికల్ షాప్ ఎక్కడ ఉంది? | meḍikal shāp ekkaḍa undi? | MEH-dih-kul SHAHP EK-kuh-duh OON-dee | In India a pharmacy is called a "medical shop".
+hurts | ఇక్కడ నొప్పిగా ఉంది | ikkaḍa noppigā undi | IK-kuh-duh NOP-pih-gah OON-dee | Point to the spot.
+passport | నా పాస్‌పోర్ట్ పోయింది | nā pāspōrṭ pōyindi | NAH PAHS-port POH-yin-dee | Literally "My passport has gone".
+stop | ఆపండి! నన్ను వదిలేయండి! | āpaṇḍi! nannu vadilēyaṇḍi! | AH-pun-dee! NUN-noo VUH-dih-lay-yun-dee | Say it loudly so people nearby notice.
+embassy | అమెరికన్ ఎంబసీ ఎక్కడ ఉంది? | amerikan embasī ekkaḍa undi? | UH-meh-rih-kun EM-buh-see EK-kuh-duh OON-dee | The US embassy is in New Delhi; there is a US consulate in Hyderabad.

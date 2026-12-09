@@ -1,0 +1,107 @@
+# Tagalog (Filipino) phrasebook for Learn > Languages. Format: tools/lang/HOW.txt
+name: Tagalog
+native: Filipino
+speech: fil-PH
+speakers: 83 million
+where: The Philippines, where Filipino, the national language, is based on Tagalog and understood almost everywhere; also Filipino communities abroad
+variety: Everyday Tagalog of Manila, made polite with po and opo, and with the English words people really mix in (Taglish). English is an official language too, so most people in Manila understand it.
+
+- Spelling | Filipino_orthography | Tagalog uses the English alphabet and is spelled as it is said, so you can read it right away. The vowels are ah, eh, ee, oh, oo, and o and u (like e and i) are often swapped in speech. Ng is the ng of sing, even at the start of a word (ngayon is ngah-YOHN); the little word ng is said nahng, and mga (plural) is said mah-NGAH.
+- Stress matters | Tagalog_phonology | Stress, shown in CAPITALS, can change the meaning: BOO-kahs means tomorrow and boo-KAHS means open, both spelled bukas. It falls on the last or the second-to-last syllable, and the spelling does not show which, so copy the say-it-like.
+- The glottal stop | Glottal_stop | Many words have a short catch in the throat, like the middle of uh-oh, that the spelling does not show. It is written ' in the say-it-like, as in saan (sah-'AHN) and hindi (hin-DEE'). At the end of a word it is light and often disappears when another word follows.
+- Po and opo | Filipino_styles_and_honorifics | Filipinos add po to sentences to show respect to strangers, older people, staff and customers: Salamat po. Opo is the respectful yes. Leaving po out with a stranger can sound rude, so when in doubt add it; it goes after the first word or two of a sentence and becomes pong before some words.
+- Taglish | Taglish | Manila speech mixes Tagalog and English freely, so words like reservation, password, bill and card are normal and expected, and English grammar words slip in too. Speaking English is fine, but a few Tagalog words with po win smiles.
+- Numbers, three ways | Spanish_language_in_the_Philippines | There are Tagalog numbers (isa, dalawa, tatlo), but prices and clock times are very often said in English or in numbers borrowed from Spanish: alas-tres is three o'clock, and a seller may say a price as singkuwenta (50) or fifty. The notes give the Spanish-derived numbers.
+- Getting by | Tagalog_language | To call a waiter or shop clerk, people say Kuya (KOO-yah, "big brother") to a man and Ate (AH-teh, "big sister") to a woman, even strangers. Raised eyebrows can mean yes, and people point with their lips. To get off a jeepney, call Para po!
+
+hello | Magandang araw po | - | mah-gahn-DAHNG AH-row poh | "Good day". Many people simply say Hello po or Hi po; by time of day, see good morning and good evening.
+goodbye | Paalam po | - | pah-'AH-lahm poh | Paalam is a bit formal. In daily life people say Sige po (SEE-geh poh) or Bye po.
+please | Pakiusap po | - | pah-kee-OO-sahp poh | Most requests use paki- on the verb instead (Pakiulit po, "please repeat") or just po. Please in English is also used.
+thanks | Salamat po | - | sah-LAH-maht poh | Thank you very much: Maraming salamat po (mah-RAH-ming).
+welcome | Walang anuman po | - | wah-LAHNG ah-noo-MAHN poh | Often just Sige po or Welcome po.
+yes | Opo | - | OH-poh | Opo is the polite yes to strangers and elders; oo (OH-'oh) is for friends.
+no | Hindi po | - | hin-DEE' poh | -
+excuse | Excuse me po | - | ex-KYOOZ mee poh | This English form is what people say. To get past someone: Makikiraan po (mah-kee-kee-rah-'AHN poh) or Padaan po.
+sorry | Pasensya na po | - | pah-SEN-shah nah poh | Sorry po is just as common. Formal: Paumanhin po.
+ok | Sige po | - | SEE-geh poh | Okay po is just as common.
+english | Marunong po ba kayong mag-Ingles? | - | mah-ROO-nong poh bah KAH-yong mahg-ING-gles | Most people in Manila understand English.
+dont-understand | Hindi ko po naiintindihan | - | hin-DEE koh poh nah-ee-in-tin-DEE-hahn | -
+slowly | Pakibagalan lang po | - | pah-kee-bah-gah-LAHN lahng poh | Literally "please slow down a little". Many say Slowly lang po.
+again | Pakiulit po | - | pah-kee-OO-lit poh | Also Ano po ulit? (ah-NOH poh OO-lit), "what was that again?"
+good-morning | Magandang umaga po | - | mah-gahn-DAHNG oo-MAH-gah poh | Good afternoon: Magandang hapon po (HAH-pon). Good morning in English is common too.
+good-evening | Magandang gabi po | - | mah-gahn-DAHNG gah-BEE poh | -
+name-ask | Ano po ang pangalan ninyo? | - | ah-NOH poh ahng pah-NGAH-lahn nin-YOH | -
+name-is | Ako po si … | - | ah-KOH poh see … | Also … po ang pangalan ko.
+nice | Nice to meet you po | - | nice too MEET yoo poh | This English form is what people say. The Tagalog Ikinagagalak ko pong makilala kayo is very formal.
+how-are-you | Kumusta po kayo? | - | koo-MOOS-tah poh KAH-yoh | -
+fine | Mabuti naman po, salamat | - | mah-BOO-tee nah-MAHN poh sah-LAH-maht | Okay lang po is just as common.
+from | Taga-Amerika po ako | - | TAH-gah ah-MEH-ree-kah poh ah-KOH | People say Amerika or the States.
+where | Saan po ang …? | - | sah-'AHN poh ahng … | Nasaan po ang …? (nah-sah-'AHN) is the more careful form.
+toilet | Saan po ang CR? | - | sah-'AHN poh ahng see-AHR | CR, for comfort room, is the everyday word for a restroom. Banyo (BAHN-yoh) also works. Carry tissues.
+station | istasyon ng tren | - | ees-tahs-YOHN nahng TREN | For the city lines people say the LRT or MRT station.
+airport | airport | - | AIR-port | This English word is what people say. The Tagalog paliparan is formal.
+bus | sakayan ng bus | - | sah-KAH-yahn nahng BUHS | Bus stop is also said. Jeepneys stop wherever someone calls Para po.
+hotel | hotel | - | hoh-TEL | -
+hospital | ospital | - | ohs-pee-TAHL | -
+left | kaliwa | - | kah-lee-WAH' | -
+right | kanan | - | KAH-nahn | -
+straight | diretso | - | dee-RET-soh | -
+far | Malayo po ba? | - | mah-LAH-yoh poh bah | -
+lost | Naliligaw po ako | - | nah-lee-LEE-gow poh ah-KOH | The same for men and women.
+ticket | Isang tiket po papuntang … | - | ee-SAHNG TEE-ket poh pah-poon-TAHNG … | Often shortened to Isa pong … and the place.
+taxi | Taxi! | - | TAHK-see | Most people book through a ride app; insist on the meter in a street taxi.
+here | Dito na lang po | - | DEE-toh nah lahng poh | In a jeepney or bus, call Para po! (PAH-rah poh).
+map | Puwede po bang ipakita sa mapa? | - | PWEH-deh poh bahng ee-pah-KEE-tah sah MAH-pah | -
+reservation | May reservation po ako | - | my reh-ser-VAY-shun poh ah-KOH | This Taglish form is what people say.
+room | May kuwarto pa po ba kayo? | - | my KWAHR-toh pah poh bah KAH-yoh | Literally "do you still have a room?"
+night | Isang gabi lang po | - | ee-SAHNG gah-BEE lahng poh | Literally "just one night".
+wifi | Ano po ang password ng Wi-Fi? | - | ah-NOH poh ahng PAHS-word nahng WYE-fye | -
+breakfast | Kasama po ba ang almusal? | - | kah-SAH-mah poh bah ahng ahl-moo-SAHL | Breakfast in English is common too.
+table | Para sa dalawa po | - | PAH-rah sah dah-lah-WAH poh | Staff usually ask Ilan po? (ee-LAHN poh, how many?); answer Dalawa po. Table for two is understood.
+menu | Pahingi po ng menu | - | pah-hee-NGEE poh nahng MEH-noo | Pahingi po ng … is the polite "may I have …".
+water | Pahingi po ng tubig | - | pah-hee-NGEE poh nahng too-BEEG | Drink bottled or filtered water.
+coffee | Isang kape po | - | ee-SAHNG kah-PEH poh | -
+tea | Tsaa po | - | chah-'AH poh | -
+beer | Isang beer po | - | ee-SAHNG BEER poh | -
+vegetarian | Vegetarian po ako | - | veh-jeh-TEH-ree-yahn poh ah-KOH | Also Hindi po ako kumakain ng karne (koo-mah-KAH-'in nahng KAHR-neh), I don't eat meat.
+no-meat | Walang karne po | - | wah-LAHNG KAHR-neh poh | Karne usually means pork or beef; add walang manok (MAH-nok, chicken). Many dishes use fish sauce or shrimp paste.
+allergic | Allergic po ako sa mani | - | ah-LER-jik poh ah-KOH sah mah-NEE | Mani means peanuts; for other nuts say nuts.
+spicy | Huwag pong maanghang | - | HWAHG pohng mah-'ahng-HAHNG | Most Filipino food is mild anyway.
+delicious | Ang sarap! | - | ahng sah-RAHP | -
+check | Bill po | - | BIL poh | People also draw a small rectangle in the air to ask for the bill.
+how-much | Magkano po? | - | mahg-KAH-noh poh | -
+expensive | Ang mahal naman po | - | ahng mah-HAHL nah-MAHN poh | Literally "how expensive".
+cheaper | Puwede pong tawad? | - | PWEH-deh pohng TAH-wahd | Tawad is the bargaining discount. Normal at markets, not in malls.
+card | Tumatanggap po ba kayo ng card? | - | too-mah-TAHNG-gahp poh bah KAH-yoh nahng KARD | Small shops and markets take cash only.
+cash | cash | - | KESH | This English word is what people say; pera (PEH-rah) is money in general.
+take | Kukunin ko na po | - | koo-KOO-nin koh nah poh | -
+just-looking | Tumitingin lang po | - | too-mee-tee-NGIN lahng poh | -
+one | isa | - | ee-SAH | Before a noun, isang. For prices and times English (one) and Spanish-derived numbers are common; Spanish-derived: uno.
+two | dalawa | - | dah-lah-WAH | Spanish-derived: dos.
+three | tatlo | - | taht-LOH | Spanish-derived: tres. Alas-tres is three o'clock.
+four | apat | - | AH-paht | Spanish-derived: kuwatro.
+five | lima | - | lee-MAH | Spanish-derived: singko.
+six | anim | - | AH-nim | Spanish-derived: sais.
+seven | pito | - | pee-TOH | Spanish-derived: siyete.
+eight | walo | - | wah-LOH | Spanish-derived: otso.
+nine | siyam | - | see-YAHM | Spanish-derived: nuwebe.
+ten | sampu | - | sahm-POO' | Spanish-derived: diyes.
+twenty | dalawampu | - | dah-lah-wahm-POO' | Spanish-derived: bente, very common for prices.
+hundred | isang daan | - | ee-SAHNG dah-'AHN | Also sandaan. Prices are usually said in English: one hundred.
+thousand | isang libo | - | ee-SAHNG LEE-boh | Also sanlibo. Spanish-derived: mil.
+today | ngayong araw | - | ngah-YOHNG AH-row | Ngayon alone (now) is often used for today too.
+tomorrow | bukas | - | BOO-kahs | With the stress at the end, bukas means open.
+yesterday | kahapon | - | kah-HAH-pon | -
+now | ngayon | - | ngah-YOHN | -
+what-time | Anong oras na po? | - | ah-NOHNG OH-rahs nah poh | The answer often comes in English or in Spanish-derived numbers: alas-dos, two o'clock.
+open | bukas | - | boo-KAHS | Signs usually say Open.
+closed | sarado | - | sah-RAH-doh | Signs usually say Closed.
+help | Tulong! | - | TOO-long | Saklolo! (sahk-LOH-loh) is also a cry for help.
+police | Tumawag kayo ng pulis! | - | too-MAH-wahg KAH-yoh nahng POO-lees | The emergency number is 911.
+doctor | Kailangan ko po ng doktor | - | kah-ee-LAH-ngahn koh poh nahng dok-TOR | -
+ambulance | Tumawag kayo ng ambulansya! | - | too-MAH-wahg KAH-yoh nahng ahm-boo-LAHN-shah | The emergency number is 911.
+pharmacy | Saan po ang botika? | - | sah-'AHN poh ahng boh-TEE-kah | Drugstore and pharmacy are just as common.
+hurts | Masakit po dito | - | mah-sah-KIT poh DEE-toh | -
+passport | Nawala po ang passport ko | - | nah-wah-LAH poh ahng PAHS-port koh | The same for men and women. The Tagalog word pasaporte is formal.
+stop | Tama na! Layuan mo ako! | - | TAH-mah' nah lah-yoo-AHN moh ah-KOH | No po here: you are telling someone off.
+embassy | Saan po ang embahada ng Amerika? | - | sah-'AHN poh ahng em-bah-HAH-dah nahng ah-MEH-ree-kah | Most people just say the US Embassy.

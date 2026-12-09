@@ -1,0 +1,106 @@
+# Cantonese phrasebook for Learn > Languages. Format: see HOW.txt.
+name: Cantonese
+native: 廣東話
+speech: zh-HK
+speakers: 86 million
+where: Hong Kong, Macau, Guangdong in southern China, and Chinese communities overseas
+variety: Cantonese as spoken in Hong Kong, written in traditional characters with the colloquial forms people use for speech, such as 唔該, 係 and 唔係. Romanized in Jyutping.
+
+- Characters | Written_Cantonese | Hong Kong writes in traditional Chinese characters. Formal writing follows standard Chinese, but speech, ads and text messages use extra characters such as 唔 (not), 係 (is) and 嘅. Signs to know: 入口 (entrance), 出口 (exit), 洗手間 (toilet). Signs in Hong Kong are nearly always in English too, so the script is not needed for a trip.
+- Tones | Cantonese_phonology | Cantonese has six tones, written as a number after each syllable in Jyutping. 1 is high and level, like holding a high note; 2 rises from middle to high, like a question; 3 is level in the middle; 4 falls low; 5 rises a little from low; 6 is level and low. The say-it-like column has no capitals: follow the numbers.
+- Jyutping | Jyutping | Jyutping j is English y (jat1 = yut), z is between j and dz, c is ch, aa is a long "ah" and a is a short "uh". yu is "ee" said with rounded lips, like French u, written ü in the say-it-like column. eo and oe are like the French eu, an "eh" with rounded lips, written eu in the say-it-like column.
+- Sounds English lacks | Hong_Kong_Cantonese | A final p, t or k is not released: close the mouth or tongue and stop, without letting air out. 唔 (m4) is just a hummed "m" and 五 (ng5) a hummed "ng". Many younger speakers drop the ng at the start of words, so 我 (ngo5, I) is often said "aw".
+- Politeness | Cantonese_grammar | 唔該 (m4 goi1) is the most useful word: it is "please", "excuse me" and "thanks" for a service. 多謝 (do1 ze6) is "thank you" for a gift, a compliment or a favor. "You" (你, nei5) has no polite form, and nothing changes with the speaker's sex; politeness comes from 唔該 and 請問 (cing2 man6, may I ask).
+- Tips | Hong_Kong_English | Most people in Hong Kong understand some English, and everyday Cantonese is full of English words: OK, sorry, bye-bye, taxi. Mandarin is widely understood but not everyone likes to use it, so a little Cantonese or plain English is friendlier. Sentence-final particles like 呀 (aa3) soften a question; leaving them out can sound curt.
+
+hello | 你好 | nei5 hou2 | nay hoh | Among friends, 哈囉 (haa1 lou2) or just "hi".
+goodbye | 再見 | zoi3 gin3 | joy geen | In everyday life, "bye-bye" (拜拜) is heard even more.
+please | 唔該 | m4 goi1 | m goy | Put it before or after a request.
+thanks | 多謝 | do1 ze6 | daw jeh | For a gift or a favor. For a service, like a waiter bringing food or someone holding a door, say 唔該 (m4 goi1).
+welcome | 唔使客氣 | m4 sai2 haak3 hei3 | m sigh hahk-hay | Or simply 唔使 (m4 sai2, no need).
+yes | 係 | hai6 | hye | Means "it is"; people often repeat the verb instead. 啱 (ngaam1) means "right".
+no | 唔係 | m4 hai6 | m hye | Means "it isn't". To refuse something offered, say 唔要 (m4 jiu3, don't want).
+excuse | 唔好意思 | m4 hou2 ji3 si3 | m hoh yee-see | To squeeze past, 唔該借借 (m4 goi1 ze3 ze3). To call a waiter, 唔該 (m4 goi1).
+sorry | 對唔住 | deoi3 m4 zyu6 | deui m jü | For small things, 唔好意思 (m4 hou2 ji3 si3) or the English "sorry".
+ok | 好呀 | hou2 aa3 | hoh ah | The English "OK" is very common too; 冇問題 (mou5 man6 tai4) means "no problem".
+english | 你識唔識講英文呀？ | nei5 sik1 m4 sik1 gong2 jing1 man2 aa3? | nay sik m sik gawng ying-mun ah | Literally "Do you know how to speak English or not?", the normal way to ask.
+dont-understand | 我唔明 | ngo5 m4 ming4 | ngaw m ming | -
+slowly | 唔該講慢啲 | m4 goi1 gong2 maan6 di1 | m goy gawng mahn dee | -
+again | 唔該講多一次 | m4 goi1 gong2 do1 jat1 ci3 | m goy gawng daw yut chee | -
+good-morning | 早晨 | zou2 san4 | joh-sun | Said until about 11 in the morning.
+good-evening | 你好 | nei5 hou2 | nay hoh | Cantonese has no everyday "good evening"; 你好 works at any hour. 晚安 (maan5 on1) means "good night", at bedtime.
+name-ask | 請問你叫咩名呀？ | cing2 man6 nei5 giu3 me1 meng2 aa3? | ching-mun nay gyew meh meng ah | More formal: 請問點稱呼？ (cing2 man6 dim2 cing1 fu1?, how should I address you?).
+name-is | 我叫… | ngo5 giu3 … | ngaw gyew … | -
+nice | 好高興認識你 | hou2 gou1 hing3 jing6 sik1 nei5 | hoh goh-hing ying-sik nay | -
+how-are-you | 你好嗎？ | nei5 hou2 maa3? | nay hoh mah | A textbook phrase. People who know each other say 最近點呀？ (zeoi3 gan6 dim2 aa3?, how have you been?).
+fine | 我幾好，多謝 | ngo5 gei2 hou2, do1 ze6 | ngaw gay hoh, daw jeh | Literally "I'm quite well".
+from | 我係美國人 | ngo5 hai6 mei5 gwok3 jan4 | ngaw hye may-gwawk yun | Literally "I am an American", the usual way to say it.
+where | …喺邊度呀？ | … hai2 bin1 dou6 aa3? | … hye been-doh ah | -
+toilet | 洗手間喺邊度呀？ | sai2 sau2 gaan1 hai2 bin1 dou6 aa3? | sigh-sow-gahn hye been-doh ah | Signs may also say 廁所 (ci3 so2).
+station | 火車站 | fo2 ce1 zaam6 | faw-cheh-jahm | In Hong Kong most trains are the MTR; a station there is 港鐵站 (gong2 tit3 zaam6).
+airport | 機場 | gei1 coeng4 | gay-cheung | -
+bus | 巴士站 | baa1 si2 zaam6 | bah-see-jahm | -
+hotel | 酒店 | zau2 dim3 | jow-deem | -
+hospital | 醫院 | ji1 jyun2 | yee-yün | -
+left | 左邊 | zo2 bin1 | jaw-been | -
+right | 右邊 | jau6 bin1 | yow-been | -
+straight | 直行 | zik6 haang4 | jik-hahng | -
+far | 遠唔遠呀？ | jyun5 m4 jyun5 aa3? | yün m yün ah | -
+lost | 我蕩失路呀 | ngo5 dong6 sat1 lou6 aa3 | ngaw dawng-sut-loh ah | -
+ticket | 唔該，一張去…嘅飛 | m4 goi1, jat1 zoeng1 heoi3 … ge3 fei1 | m goy, yut jeung heui … geh fay | 飛 (fei1), from English "fare", is the everyday word for ticket. On the MTR most people tap an Octopus card (八達通, baat3 daat6 tung1).
+taxi | 的士 | dik1 si2 | dik-see | -
+here | 唔該，呢度落車 | m4 goi1, ni1 dou6 lok6 ce1 | m goy, nee-doh lawk-cheh | Literally "here, get off", what people say to taxi and minibus drivers.
+map | 唔該喺地圖度指俾我睇 | m4 goi1 hai2 dei6 tou4 dou6 zi2 bei2 ngo5 tai2 | m goy hye day-toh doh jee bay ngaw tye | Literally "please point it out to me on the map".
+reservation | 我有訂房 | ngo5 jau5 deng6 fong2 | ngaw yow deng-fawng | -
+room | 有冇房呀？ | jau5 mou5 fong2 aa3? | yow moh fawng ah | -
+night | 住一晚 | zyu6 jat1 maan5 | jü yut mahn | -
+wifi | Wi-Fi密碼係咩呀？ | Wi-Fi mat6 maa5 hai6 me1 aa3? | wye-fye mut-mah hye meh ah | -
+breakfast | 包唔包早餐呀？ | baau1 m4 baau1 zou2 caan1 aa3? | bow m bow joh-chahn ah | -
+table | 兩位，唔該 | loeng5 wai2, m4 goi1 | leung wye, m goy | Staff ask 幾位？ (gei2 wai2?, how many?); answer this, or hold up two fingers.
+menu | 唔該俾個餐牌我 | m4 goi1 bei2 go3 caan1 paai2 ngo5 | m goy bay gaw chahn-pye ngaw | -
+water | 唔該，一杯水 | m4 goi1, jat1 bui1 seoi2 | m goy, yut booey seui | Restaurants usually serve tea; ice water is 凍水 (dung3 seoi2).
+coffee | 唔該，一杯咖啡 | m4 goi1, jat1 bui1 gaa3 fe1 | m goy, yut booey gah-feh | -
+tea | 唔該，一杯茶 | m4 goi1, jat1 bui1 caa4 | m goy, yut booey chah | Hong Kong milk tea is 奶茶 (naai5 caa4). At dim sum, tea comes by the pot.
+beer | 唔該，一支啤酒 | m4 goi1, jat1 zi1 be1 zau2 | m goy, yut jee beh-jow | Literally "a bottle of beer".
+vegetarian | 我食齋 | ngo5 sik6 zaai1 | ngaw sik jye | -
+no-meat | 唔該唔好落肉 | m4 goi1 m4 hou2 lok6 juk6 | m goy m hoh lawk yook | Literally "please don't put in meat".
+allergic | 我對果仁敏感 | ngo5 deoi3 gwo2 jan4 man5 gam2 | ngaw deui gwaw-yun mun-gum | Peanuts are 花生 (faa1 sang1).
+spicy | 唔該唔好辣 | m4 goi1 m4 hou2 laat6 | m goy m hoh laht | -
+delicious | 好好食！ | hou2 hou2 sik6! | hoh hoh sik | -
+check | 唔該埋單 | m4 goi1 maai4 daan1 | m goy my-dahn | A 10% service charge is usually added; tipping beyond that is optional.
+how-much | 幾多錢呀？ | gei2 do1 cin2 aa3? | gay-daw cheen ah | -
+expensive | 太貴喇 | taai3 gwai3 laa3 | tye gwye lah | -
+cheaper | 平啲得唔得呀？ | peng4 di1 dak1 m4 dak1 aa3? | peng dee duk m duk ah | 平 (peng4) means cheap. Bargain at street markets, not in shops with marked prices.
+card | 可唔可以碌卡呀？ | ho2 m4 ho2 ji5 luk1 kaat1 aa3? | haw m haw-yee look-kaht ah | 碌卡 means "swipe a card". Many small shops take the Octopus card instead.
+cash | 現金 | jin6 gam1 | yeen-gum | -
+take | 我要呢個 | ngo5 jiu3 ni1 go3 | ngaw yew nee-gaw | Literally "I want this one".
+just-looking | 我睇吓啫 | ngo5 tai2 haa5 ze1 | ngaw tye-hah jeh | -
+one | 一 | jat1 | yut | -
+two | 二 | ji6 | yee | Before a thing being counted, 2 is 兩 (loeng5): 兩個 (two of them).
+three | 三 | saam1 | sahm | -
+four | 四 | sei3 | say | Sounds like the word for death (死), so it is avoided in floor and phone numbers.
+five | 五 | ng5 | ng | Just a hummed "ng".
+six | 六 | luk6 | look | -
+seven | 七 | cat1 | chut | -
+eight | 八 | baat3 | baht | A lucky number: it sounds like 發 (faat3, to prosper).
+nine | 九 | gau2 | gow | -
+ten | 十 | sap6 | sup | -
+twenty | 二十 | ji6 sap6 | yee-sup | In speech often shortened to 廿 (jaa6).
+hundred | 一百 | jat1 baak3 | yut-bahk | -
+thousand | 一千 | jat1 cin1 | yut-cheen | -
+today | 今日 | gam1 jat6 | gum-yut | -
+tomorrow | 聽日 | ting1 jat6 | ting-yut | -
+yesterday | 琴日 | kam4 jat6 | kum-yut | -
+now | 而家 | ji4 gaa1 | yee-gah | -
+what-time | 而家幾點呀？ | ji4 gaa1 gei2 dim2 aa3? | yee-gah gay-deem ah | -
+open | 開門 | hoi1 mun4 | hoy-moon | -
+closed | 閂門 | saan1 mun4 | sahn-moon | -
+help | 救命呀！ | gau3 meng6 aa3! | gow-meng ah | Emergency number in Hong Kong: 999.
+police | 快啲報警呀！ | faai3 di1 bou3 ging2 aa3! | fye dee boh-ging ah | Literally "quick, report it to the police!". Call 999.
+doctor | 我要睇醫生 | ngo5 jiu3 tai2 ji1 sang1 | ngaw yew tye yee-sung | -
+ambulance | 快啲叫白車！ | faai3 di1 giu3 baak6 ce1! | fye dee gyew bahk-cheh | 白車 (white car) is the everyday Hong Kong word for an ambulance. Call 999.
+pharmacy | 藥房喺邊度呀？ | joek6 fong4 hai2 bin1 dou6 aa3? | yeuk-fawng hye been-doh ah | -
+hurts | 呢度痛 | ni1 dou6 tung3 | nee-doh toong | Point to the spot.
+passport | 我唔見咗本護照 | ngo5 m4 gin3 zo2 bun2 wu6 ziu3 | ngaw m geen jaw boon woo-jew | 唔見咗 means "has gone missing".
+stop | 唔好搞我！走開！ | m4 hou2 gaau2 ngo5! zau2 hoi1! | m hoh gow ngaw! jow-hoy | Literally "Don't bother me! Go away!". Shout it loudly so people around notice.
+embassy | 美國領事館喺邊度呀？ | mei5 gwok3 ling5 si6 gun2 hai2 bin1 dou6 aa3? | may-gwawk ling-see-goon hye been-doh ah | Hong Kong has a US Consulate General (領事館), not an embassy; the embassy is in Beijing.

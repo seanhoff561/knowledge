@@ -1,0 +1,107 @@
+# Italian phrasebook for Learn > Languages. Format: tools/lang/HOW.txt. Phrases: tools/lang/phrases.txt.
+
+name: Italian
+native: Italiano
+speech: it-IT
+speakers: 68 million
+where: Italy, San Marino, Vatican City and southern Switzerland
+variety: Standard Italian, using Lei (the polite "you") with strangers. Accents vary a lot from region to region, but this is understood everywhere.
+
+- Spelling | Italian_orthography | Italian uses the English alphabet and is spelled almost exactly as it sounds, so it is well worth learning to read. C and g are soft before e and i (ciao is CHOW, gelato is jeh-LAH-toh) and hard before a, o, u or when an h follows (che is KEH, spaghetti is spah-GEHT-tee). Gli is like the lli in "million", gn is ny as in "canyon", and sc before e or i is sh.
+- Vowels | Italian_phonology | The five vowels are pure and short: a is ah, e is eh or ay, i is ee, o is oh, u is oo. Every vowel is said, including a final e: nome (name) is NOH-meh, never "nohm". Don't let vowels glide the way English does.
+- Double consonants | Gemination | A double consonant is held a moment longer, as in English "bookcase" or "night-time", and it changes meaning: pena is "pity", penna is "pen"; sete is "thirst", sette is "seven". Here a doubled sound is split across the hyphen (sette is SEHT-teh): hold it, then release. A double rr is rolled, while a single r is a quick tap, like the tt in American "butter".
+- Stress | Italian_phonology | Most words are stressed on the next-to-last syllable (ah-MEE-koh). When the stress falls on the last syllable it is written with an accent, as in città or caffè, but many words stressed earlier carry no mark at all, so follow the capitals in these phrases.
+- Being polite | T–V_distinction | Use Lei with strangers, staff and older people; it is grammatically "she", so polite questions look like talking about someone: Parla inglese? is literally "Does she speak English?". Tu is for friends, family and children. Some words change with the speaker: a man says perso (lost), a woman says persa; the notes show where.
+- Greetings | Ciao | Ciao (CHOW) is for friends and family, both hello and goodbye. With strangers say buongiorno until early afternoon and buonasera after that, and arrivederci when you leave. A neutral salve (SAHL-veh) works any time of day. Greet when you enter a shop or a bar; it is expected.
+
+hello | Buongiorno | - | bwohn-JOHR-noh | Neutral at any hour: salve (SAHL-veh). Ciao is only for friends.
+goodbye | Arrivederci | - | ahr-ree-veh-DEHR-chee | -
+please | Per favore | - | pehr fah-VOH-reh | -
+thanks | Grazie | - | GRAHT-tsyeh | Thank you very much: grazie mille (MEEL-leh).
+welcome | Prego | - | PREH-goh | Also means "go ahead" or "come in".
+yes | Sì | - | SEE | -
+no | No | - | NOH | -
+excuse | Scusi | - | SKOO-zee | To get past someone in a crowd: permesso (pehr-MEHS-soh).
+sorry | Mi scusi | - | mee SKOO-zee | For something more serious: mi dispiace (mee dees-PYAH-cheh).
+ok | Va bene | - | vah BEH-neh | Also: d'accordo (dahk-KOHR-doh).
+english | Parla inglese? | - | PAHR-lah een-GLEH-zeh | -
+dont-understand | Non capisco | - | nohn kah-PEES-koh | -
+slowly | Può parlare più lentamente, per favore? | - | PWOH pahr-LAH-reh PYOO lehn-tah-MEHN-teh, pehr fah-VOH-reh | -
+again | Può ripetere, per favore? | - | PWOH ree-PEH-teh-reh, pehr fah-VOH-reh | -
+good-morning | Buongiorno | - | bwohn-JOHR-noh | The same word as hello; used until early afternoon.
+good-evening | Buonasera | - | bwoh-nah-SEH-rah | Used from mid-afternoon on, as hello and as goodbye. Buonanotte is only for bedtime.
+name-ask | Come si chiama? | - | KOH-meh see KYAH-mah | -
+name-is | Mi chiamo … | - | mee KYAH-moh … | -
+nice | Piacere | - | pyah-CHEH-reh | Also: molto piacere (MOHL-toh), "very nice".
+how-are-you | Come sta? | - | KOH-meh STAH | -
+fine | Bene, grazie | - | BEH-neh, GRAHT-tsyeh | Polite to add e Lei? (eh LAY), "and you?"
+from | Sono degli Stati Uniti | - | SOH-noh DEHL-lyee STAH-tee oo-NEE-tee | Or: sono americano (a man) or sono americana (a woman).
+where | Dov'è …? | - | doh-VEH … | -
+toilet | Dov'è il bagno? | - | doh-VEH eel BAH-nyoh | On doors, Signori is men and Signore is women: watch the last letter.
+station | la stazione | - | lah staht-TSYOH-neh | -
+airport | l'aeroporto | - | lah-eh-roh-POHR-toh | -
+bus | la fermata dell'autobus | - | lah fehr-MAH-tah dehl-LOW-toh-boos | Buy city bus tickets before you board, at a tabaccheria or newsstand.
+hotel | un hotel | - | oon oh-TEHL | The h is silent. Also: un albergo (ahl-BEHR-goh).
+hospital | un ospedale | - | oo-nohs-peh-DAH-leh | -
+left | a sinistra | - | ah see-NEES-trah | -
+right | a destra | - | ah DEHS-trah | -
+straight | sempre dritto | - | SEHM-preh DREET-toh | -
+far | È lontano? | - | EH lohn-TAH-noh | -
+lost | Mi sono perso | - | mee SOH-noh PEHR-soh | A man says perso, a woman says persa (PEHR-sah).
+ticket | Un biglietto per …, per favore | - | oon beel-LYEHT-toh pehr …, pehr fah-VOH-reh | One way is solo andata, a round trip andata e ritorno.
+taxi | Taxi! | - | TAHK-see | In most cities you can't hail a taxi on the street; go to a taxi stand or call one.
+here | Qui, per favore | - | KWEE, pehr fah-VOH-reh | Or: si fermi qui (see FEHR-mee KWEE), "stop here".
+map | Me lo può indicare sulla cartina? | - | meh loh PWOH een-dee-KAH-reh SOOL-lah kahr-TEE-nah | -
+reservation | Ho una prenotazione | - | OH OO-nah preh-noh-taht-TSYOH-neh | The h of ho is silent.
+room | Avete una camera libera? | - | ah-VEH-teh OO-nah KAH-meh-rah LEE-beh-rah | -
+night | Per una notte | - | pehr OO-nah NOHT-teh | -
+wifi | Qual è la password del wi-fi? | - | kwah-LEH lah PAHS-wohrd dehl wy-FY | Italians say wi-fi and password the English way.
+breakfast | La colazione è inclusa? | - | lah koh-laht-TSYOH-neh EH een-KLOO-zah | -
+table | Un tavolo per due, per favore | - | oon TAH-voh-loh pehr DOO-eh, pehr fah-VOH-reh | -
+menu | Il menù, per favore | - | eel meh-NOO, pehr fah-VOH-reh | -
+water | Dell'acqua, per favore | - | dehl-LAHK-kwah, pehr fah-VOH-reh | You will be asked naturale (still) o frizzante (sparkling)?
+coffee | Un caffè, per favore | - | oon kahf-FEH, pehr fah-VOH-reh | Un caffè is an espresso. Cappuccino is mostly a morning drink.
+tea | Un tè, per favore | - | oon TEH, pehr fah-VOH-reh | -
+beer | Una birra, per favore | - | OO-nah BEER-rah, pehr fah-VOH-reh | Draft beer is alla spina (AHL-lah SPEE-nah).
+vegetarian | Sono vegetariano | - | SOH-noh veh-jeh-tah-RYAH-noh | A man says vegetariano, a woman says vegetariana (veh-jeh-tah-RYAH-nah).
+no-meat | Senza carne, per favore | - | SEHN-tsah KAHR-neh, pehr fah-VOH-reh | -
+allergic | Sono allergico alla frutta secca | - | SOH-noh ahl-LEHR-jee-koh AHL-lah FROOT-tah SEHK-kah | A woman says allergica. Frutta secca means nuts; peanuts are arachidi (ah-RAH-kee-dee).
+spicy | Non piccante, per favore | - | nohn peek-KAHN-teh, pehr fah-VOH-reh | -
+delicious | Buonissimo! | - | bwoh-NEES-see-moh | -
+check | Il conto, per favore | - | eel KOHN-toh, pehr fah-VOH-reh | Coperto on the bill is a normal cover charge, not a tip.
+how-much | Quanto costa? | - | KWAHN-toh KOHS-tah | -
+expensive | È troppo caro | - | EH TROHP-poh KAH-roh | -
+cheaper | Mi può fare uno sconto? | - | mee PWOH FAH-reh OO-noh SKOHN-toh | Bargaining is normal only at flea markets and some street stalls.
+card | Posso pagare con la carta? | - | POHS-soh pah-GAH-reh kohn lah KAHR-tah | -
+cash | Contanti | - | kohn-TAHN-tee | To pay in cash: in contanti.
+take | Lo prendo | - | loh PREHN-doh | For a feminine thing (la borsa), la prendo.
+just-looking | Sto solo guardando, grazie | - | stoh SOH-loh gwahr-DAHN-doh, GRAHT-tsyeh | -
+one | uno | - | OO-noh | Before a noun it becomes un or una: un caffè, una birra.
+two | due | - | DOO-eh | -
+three | tre | - | TREH | -
+four | quattro | - | KWAHT-troh | -
+five | cinque | - | CHEEN-kweh | -
+six | sei | - | SAY | -
+seven | sette | - | SEHT-teh | -
+eight | otto | - | OHT-toh | -
+nine | nove | - | NOH-veh | -
+ten | dieci | - | DYEH-chee | -
+twenty | venti | - | VEHN-tee | -
+hundred | cento | - | CHEHN-toh | -
+thousand | mille | - | MEEL-leh | -
+today | oggi | - | OHJ-jee | -
+tomorrow | domani | - | doh-MAH-nee | -
+yesterday | ieri | - | YEH-ree | -
+now | adesso | - | ah-DEHS-soh | Also: ora (OH-rah).
+what-time | Che ore sono? | - | keh OH-reh SOH-noh | -
+open | aperto | - | ah-PEHR-toh | Many small shops close for a few hours after lunch.
+closed | chiuso | - | KYOO-zoh | On a shop door, chiuso per ferie means closed for the holidays.
+help | Aiuto! | - | eye-YOO-toh | -
+police | Chiami la polizia! | - | KYAH-mee lah poh-leet-TSEE-ah | Emergency number: 112.
+doctor | Ho bisogno di un medico | - | OH bee-ZOH-nyoh dee oon MEH-dee-koh | -
+ambulance | Chiami un'ambulanza! | - | KYAH-mee oo-nahm-boo-LAHN-tsah | Emergency number: 112.
+pharmacy | Dov'è la farmacia? | - | doh-VEH lah fahr-mah-CHEE-ah | Look for a green cross.
+hurts | Mi fa male qui | - | mee fah MAH-leh KWEE | Point to the spot.
+passport | Ho perso il passaporto | - | OH PEHR-soh eel pahs-sah-POHR-toh | -
+stop | Basta! Mi lasci in pace! | - | BAHS-tah. mee LAH-shee een PAH-cheh | -
+embassy | Dov'è l'ambasciata americana? | - | doh-VEH lahm-bah-SHAH-tah ah-meh-ree-KAH-nah | -

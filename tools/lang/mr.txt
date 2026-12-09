@@ -1,0 +1,107 @@
+# Marathi phrasebook for Learn > Languages. Format: see HOW.txt.
+
+name: Marathi
+native: मराठी
+speech: mr-IN
+speakers: 99 million
+where: Maharashtra in western India, including Mumbai and Pune, and neighboring Goa
+variety: Standard spoken Marathi as in Pune and Mumbai, with polite तुम्ही (tumhī) forms and the English words people really use.
+
+- Writing | Devanagari | Marathi uses Devanagari, the same script as Hindi, written left to right with a line along the top; it adds ळ (a curled-back l) and ॲ (the a of "cat"). Each consonant carries a built-in "uh" sound that vowel signs change. For a short trip you can skip it; many city signs also use English.
+- Sounds | Marathi_phonology | च (ch), ज (j) and झ (jh) usually sound like ts, dz and dz before a, o or u: चहा (chahā), tea, is "tsuh-HAH", and आज (āj), today, is "AHDZ". Before i and e they are plain ch and j. Letters with an h, such as th, kh, bh, are said with a puff of air, never the th of "thin", so the say-it-like shows just t or k. There are two kinds of t and d, one with the tongue on the teeth and one curled back (ṭ and ḍ).
+- Vowels and stress | Marathi_language | Long vowels ā, ī, ū are held a little longer. A word ending in ं, as in माझं (mājhã), my, ends in a short nasal "uh", written un in the say-it-like. Stress is light, so lean only gently on the capital syllable. आहे (āhe), is, comes at the end of many sentences: "AH-hay".
+- Politeness | Marathi_grammar | Use तुम्ही (tumhī) for anyone you do not know; polite requests end in -ā: द्या (dyā), please give; बोला (bolā), please speak. अहो (aho) is the polite way to call someone. People call a man दादा (dādā, brother) and a woman ताई (tāī, sister), or काका (kākā) and मावशी (māvshī), uncle and aunt, if older.
+- Gender | Grammatical_gender | Many verbs change with the speaker's gender: a man says "chuklo āhe" (I'm lost) and "gheto" (I'll take), a woman "chukle āhe" and "ghete". Some change with the listener's: "kase āhāt?" to a man, "kashā āhāt?" to a woman. The notes give both forms.
+- Tips | Mumbai | Hindi is widely understood in Mumbai and Pune, and English words such as ticket, bill and sorry are everyday. When leaving, Marathi speakers say "I'll come (back)", येतो or येते, rather than "I'm going". Greet with folded palms and नमस्कार.
+
+hello | नमस्कार | namaskār | nuh-muss-KAHR | Said with palms pressed together; works at any hour. Hello is used on the phone.
+goodbye | येतो | yeto | YAY-toh | Literally "I'll come (back)", the polite way to leave. A man says येतो (yeto); a woman says येते (yete, YAY-tay).
+please | कृपया | krupayā | KROO-puh-yah | Formal. In speech the polite verb does the work, and English please is common.
+thanks | धन्यवाद | dhanyavād | DHUN-yuh-vahd | English thank you is very common in cities.
+welcome | काही नाही | kāhī nāhī | KAH-hee NAH-hee | Literally "it's nothing".
+yes | हो | ho | HOH | Also होय (hoy).
+no | नाही | nāhī | NAH-hee | -
+excuse | अहो, जरा ऐका | aho, jarā aikā | uh-HOH, dzuh-RAH EYE-kah | Literally "hello, please listen", to get attention. To get past, people say excuse me in English.
+sorry | माफ करा | māf karā | MAHF kuh-RAH | English sorry is very common too.
+ok | ठीक आहे | ṭhīk āhe | TEEK AH-hay | Also बरं (barã), all right.
+english | तुम्हाला इंग्रजी येतं का? | tumhālā ingrajī yetã kā? | toom-HAH-lah ing-ruh-JEE YAY-tun kah? | Literally "does English come to you?", the usual way to ask.
+dont-understand | मला समजलं नाही | malā samajlã nāhī | muh-LAH suh-MUDZ-lun NAH-hee | Same for men and women.
+slowly | जरा हळू बोला | jarā haḷū bolā | dzuh-RAH huh-LOO BOH-lah | -
+again | पुन्हा सांगता का? | punhā sāngtā kā? | POON-hah SAHNG-tah kah? | Literally "will you say it again?"
+good-morning | गुड मॉर्निंग | guḍ morning | good MOR-ning | Everyday Marathi greets with नमस्कार at any hour; सुप्रभात (suprabhāt) is formal and written.
+good-evening | गुड इव्हनिंग | guḍ ivhaning | good EEV-ning | Or simply नमस्कार.
+name-ask | तुमचं नाव काय आहे? | tumchã nāv kāy āhe? | TOOM-tsun NAHV KYE AH-hay? | -
+name-is | माझं नाव … आहे | mājhã nāv … āhe | MAHDZ-un NAHV … AH-hay | -
+nice | तुम्हाला भेटून आनंद झाला | tumhālā bheṭūn ānand jhālā | toom-HAH-lah BHAY-toon AH-nund DZAH-lah | Literally "meeting you was a joy". Same for men and women.
+how-are-you | तुम्ही कसे आहात? | tumhī kase āhāt? | TOOM-hee KUH-say AH-haht? | To a man. To a woman say कशा (kashā, KUH-shah) for कसे.
+fine | मी ठीक आहे, धन्यवाद | mī ṭhīk āhe, dhanyavād | mee TEEK AH-hay, DHUN-yuh-vahd | Same for men and women.
+from | मी अमेरिकेहून आलो आहे | mī amerikehūn ālo āhe | mee uh-may-ree-KAY-hoon AH-loh AH-hay | Literally "I have come from America". A man says आलो (ālo); a woman says आले (āle, AH-lay).
+where | … कुठे आहे? | … kuṭhe āhe? | … KOO-tay AH-hay? | The place comes first: स्टेशन कुठे आहे? (sṭeshan kuṭhe āhe?)
+toilet | टॉयलेट कुठे आहे? | ṭoyleṭ kuṭhe āhe? | TOY-let KOO-tay AH-hay? | Also बाथरूम (bathroom). Signs often say शौचालय (shauchālay).
+station | रेल्वे स्टेशन | relve sṭeshan | RAYL-way STAY-shun | Often just स्टेशन.
+airport | विमानतळ | vimāntaḷ | vih-MAHN-tull | Also एअरपोर्ट (airport).
+bus | बस स्टॉप | bas sṭop | BUS stop | Also बस थांबा (bas thāmbā). A bus station is a बस स्थानक (bas sthānak).
+hotel | हॉटेल | hoṭel | HOH-tel | In Maharashtra हॉटेल often means a restaurant; ask for a रूम (room) to stay the night.
+hospital | हॉस्पिटल | hospiṭal | HOS-pih-tul | Signs say रुग्णालय (rugṇālay). A दवाखाना (davākhānā) is a clinic.
+left | डावीकडे | ḍāvīkaḍe | DAH-vee-kuh-day | Means "to the left".
+right | उजवीकडे | ujvīkaḍe | OODZ-vee-kuh-day | Means "to the right".
+straight | सरळ | saraḷ | suh-RULL | सरळ जा (saraḷ jā), go straight.
+far | इथून लांब आहे का? | ithūn lāmb āhe kā? | IT-oon LAHMB AH-hay kah? | Literally "is it far from here?"
+lost | मी रस्ता चुकलो आहे | mī rastā chuklo āhe | mee RUSS-tah TSOOK-loh AH-hay | A man says चुकलो (chuklo); a woman says मी रस्ता चुकले आहे (chukle, TSOOK-lay).
+ticket | …चं एक तिकीट द्या | …chã ek tikīṭ dyā | …tsun AYK tih-KEET DYAH | The place takes -चं: पुण्याचं एक तिकीट द्या (puṇyāchã), one ticket to Pune.
+taxi | टॅक्सी! | ṭæksī | TAK-see | Mumbai has black-and-yellow taxis; elsewhere take an auto-rickshaw (रिक्षा, rikshā) or a ride app.
+here | इथे थांबवा | ithe thāmbvā | IT-ay TAHMB-vah | Literally "stop it here".
+map | मॅपवर दाखवाल का? | mæpvar dākhvāl kā? | MAP-vur DAHK-vahl kah? | Literally "will you show me on the map?" नकाशा (nakāshā) is the Marathi word for map.
+reservation | माझं बुकिंग आहे | mājhã buking āhe | MAHDZ-un BOO-king AH-hay | People usually say booking.
+room | खोली मिळेल का? | kholī miḷel kā? | KOH-lee mih-LAYL kah? | Literally "can I get a room?" रूम (room) is also used.
+night | एका रात्रीसाठी | ekā rātrīsāṭhī | AY-kah RAH-tree-sah-tee | -
+wifi | वाय-फायचा पासवर्ड काय आहे? | vāy-phāychā pāsvarḍ kāy āhe? | WHY-fye-tsah PAHS-ward KYE AH-hay? | -
+breakfast | यात नाश्ता पण आहे का? | yāt nāshtā paṇ āhe kā? | YAHT NAHSH-tah pun AH-hay kah? | Literally "is breakfast in this too?"
+table | दोघांसाठी टेबल मिळेल का? | doghānsāṭhī ṭebal miḷel kā? | DOH-gahn-sah-tee TAY-bul mih-LAYL kah? | Literally "can we get a table for two?"
+menu | मेनू द्या | menū dyā | MAY-noo DYAH | Also मेनू कार्ड (menu card).
+water | पाणी द्या | pāṇī dyā | PAH-nee DYAH | Drink sealed bottled water: ask for मिनरल वॉटर (mineral water).
+coffee | एक कॉफी द्या | ek kofī dyā | AYK KAW-fee DYAH | -
+tea | चहा द्या | chahā dyā | tsuh-HAH DYAH | Comes sweet and milky. In Mumbai a कटिंग (kaṭing, cutting) is a small half glass.
+beer | एक बिअर द्या | ek biar dyā | AYK BEE-ur DYAH | -
+vegetarian | मी शाकाहारी आहे | mī shākāhārī āhe | mee SHAH-kah-HAH-ree AH-hay | Same for men and women. Also व्हेज (veg); eggs count as non-veg in India.
+no-meat | मांस नको | māns nako | MAHNS nuh-KOH | Many say नॉन-व्हेज नको (non-veg nako). To rule out eggs too: अंडं पण नको (anḍã paṇ nako).
+allergic | मला नट्सची ॲलर्जी आहे | malā naṭschī ælarjī āhe | muh-LAH NUTS-chee AL-ur-jee AH-hay | Peanuts, शेंगदाणे (shengdāṇe), are common in Marathi food; cashews are काजू (kājū).
+spicy | तिखट नको | tikhaṭ nako | TIK-ut nuh-KOH | Or कमी तिखट (kamī tikhaṭ), less hot. Even mild food can be hot.
+delicious | खूप छान आहे! | khūp chhān āhe! | KOOP CHAHN AH-hay! | Literally "it's very nice!" People also say मस्त! (mast!), great!
+check | बिल द्या | bil dyā | BILL DYAH | -
+how-much | हे कितीला आहे? | he kitīlā āhe? | HAY kih-TEE-lah AH-hay? | For a total or a fare: किती झाले? (kitī jhāle?)
+expensive | हे खूप महाग आहे | he khūp mahāg āhe | HAY KOOP muh-HAHG AH-hay | -
+cheaper | थोडं कमी करा | thoḍã kamī karā | TOH-dun kuh-MEE kuh-RAH | Bargaining is normal in markets and with auto-rickshaws, not in malls or fixed-price shops.
+card | कार्ड चालेल का? | kārḍ chālel kā? | KAHRD TSAH-layl kah? | Literally "will a card do?" Phone payments (UPI) are everywhere; small shops may want cash.
+cash | रोख | rokh | ROHK | Also कॅश (cash).
+take | हे घेतो | he gheto | HAY GAY-toh | A man says घेतो (gheto); a woman says हे घेते (ghete, GAY-tay).
+just-looking | फक्त बघतोय | phakta baghtoy | FUK-tuh BUG-toy | A man says बघतोय (baghtoy); a woman says फक्त बघतेय (baghtey, BUG-tay).
+one | एक | ek | AYK | Marathi digit १; most prices and signs use 1.
+two | दोन | don | DOHN | Marathi digit २.
+three | तीन | tīn | TEEN | Marathi digit ३.
+four | चार | chār | TSAHR | Marathi digit ४.
+five | पाच | pāch | PAHTS | Marathi digit ५.
+six | सहा | sahā | suh-HAH | Marathi digit ६.
+seven | सात | sāt | SAHT | Marathi digit ७.
+eight | आठ | āṭh | AHT | Marathi digit ८.
+nine | नऊ | naū | nuh-OO | Marathi digit ९.
+ten | दहा | dahā | duh-HAH | Marathi digits १०.
+twenty | वीस | vīs | VEES | Marathi digits २०.
+hundred | शंभर | shambhar | SHUM-bhur | Marathi digits १००.
+thousand | हजार | hajār | huh-DZAHR | Marathi digits १,०००. Also एक हजार (ek hajār). Big numbers go by लाख (lākh), 1,00,000.
+today | आज | āj | AHDZ | -
+tomorrow | उद्या | udyā | OOD-yah | -
+yesterday | काल | kāl | KAHL | -
+now | आता | ātā | AH-tah | -
+what-time | किती वाजले? | kitī vājle? | kih-TEE VAHDZ-lay? | -
+open | उघडं | ughaḍã | OOG-uh-dun | उघडं आहे का? (ughaḍã āhe kā?), is it open? Signs may say चालू (chālū), on.
+closed | बंद | band | BUND | बंद आहे (band āhe), it's closed.
+help | वाचवा! | vāchvā! | VAHTS-vah! | Or मदत करा! (madat karā!), please help!
+police | पोलिसांना बोलवा! | polisānnā bolvā! | poh-LEE-sahn-nah BOHL-vah! | The emergency number in India is 112.
+doctor | मला डॉक्टर पाहिजे | malā ḍokṭar pāhije | muh-LAH DAWK-tur PAH-hee-jay | -
+ambulance | ॲम्ब्युलन्स बोलवा! | æmbyulans bolvā! | AM-byoo-luns BOHL-vah! | Dial 112, or 108 for an ambulance.
+pharmacy | मेडिकल कुठे आहे? | meḍikal kuṭhe āhe? | MAY-dih-kul KOO-tay AH-hay? | A pharmacy is called a मेडिकल (medical) or केमिस्ट (chemist).
+hurts | इथे दुखत आहे | ithe dukhat āhe | IT-ay DOO-kut AH-hay | Same for men and women.
+passport | माझा पासपोर्ट हरवला | mājhā pāsporṭ haravlā | MAH-dzah PAHS-port huh-RUV-lah | Same for men and women.
+stop | थांबा! मला त्रास देऊ नका! | thāmbā! malā trās deū nakā! | TAHM-bah! muh-LAH TRAHS DAY-oo nuh-KAH! | -
+embassy | अमेरिकन दूतावास कुठे आहे? | amerikan dūtāvās kuṭhe āhe? | uh-MAY-ree-kun DOO-tah-vahs KOO-tay AH-hay? | The embassy is in New Delhi; there is a US consulate in Mumbai.

@@ -1,0 +1,106 @@
+# Korean phrasebook for Learn > Languages. Format: see HOW.txt.
+name: Korean
+native: 한국어
+speech: ko-KR
+speakers: 82 million
+where: South Korea and North Korea, and Korean communities in China, Japan and the United States
+variety: Seoul Korean as spoken in South Korea, in the polite 해요 style used with strangers, with the more formal 합니다 style where it is the norm, as in 감사합니다 (thank you). North Korea uses some different words.
+
+- Hangul | Hangul | Korean is written in Hangul, an alphabet of 24 letters grouped into square syllable blocks: 한 is ㅎ h + ㅏ a + ㄴ n. It can be learned in an afternoon and is worth it, since menus and signs are in Hangul and many words are English: 커피 (keopi) is coffee, 택시 (taeksi) is taxi.
+- Consonants | Korean_phonology | Korean has three kinds of consonant. Plain ones (g, d, b, j) are soft and sound halfway to k, t, p, ch. Aspirated ones (k, t, p, ch) come with a strong puff of air. Tense ones (kk, tt, pp, ss, jj) are said tightly with no puff, like the k in "skip"; they are written double in the say-it-like column. ㄹ is a quick tap between vowels (rr in the say-it-like column) and an l elsewhere.
+- Vowels | Revised_Romanization_of_Korean | In the romanization, eo is an open "uh", like the u in "but" with the jaw dropped, written uh in the say-it-like column. eu is "oo" said with the lips spread flat, also close to "uh". ae and e both sound like "eh", oe and wae like "weh", and ui like "uee". The romanization follows the sound, so 합니다 is hamnida.
+- Rhythm | Korean_language | Korean has no strong stress. Give every syllable about the same weight, so the say-it-like column has no capitals. Questions rise at the end; the same sentence said flat is a statement.
+- Politeness | Korean_speech_levels | Verbs change with politeness. Ending a sentence in -yo (요) is the safe polite style for strangers; -mnida and -mnikka (합니다, 합니까) are more formal, used in thanks, apologies and by staff. Koreans avoid the word "you" with strangers and just leave it out. A small bow goes with greetings and thanks. Nothing changes with the speaker's sex in these phrases.
+- Numbers | Korean_numerals | Korean has two sets of numbers. The Chinese-based ones below (il, i, sam) are for money, minutes, dates, phone and room numbers. Native Korean numbers (hana, dul, set) are for counting things, people and hours; they are given in the notes.
+
+hello | 안녕하세요 | annyeonghaseyo | ahn-nyuhng-hah-seh-yoh | Works at any hour, with a small bow.
+goodbye | 안녕히 가세요 | annyeonghi gaseyo | ahn-nyuhng-hee gah-seh-yoh | Said to someone who is leaving. If you are leaving and they stay, say 안녕히 계세요 (annyeonghi gyeseyo).
+please | 주세요 | juseyo | joo-seh-yoh | Means "please give me"; put it after what you want: 물 주세요 (water, please).
+thanks | 감사합니다 | gamsahamnida | gahm-sah-hahm-nee-dah | Also 고맙습니다 (gomapseumnida), a little warmer.
+welcome | 천만에요 | cheonmaneyo | chuhn-mah-neh-yoh | In everyday life people more often say 아니에요 (anieyo, not at all).
+yes | 네 | ne | neh | Also 예 (ye), more formal.
+no | 아니요 | aniyo | ah-nee-yoh | -
+excuse | 저기요 | jeogiyo | juh-gee-yoh | To call a waiter or stop a stranger. To get past, 잠시만요 (jamsimanyo).
+sorry | 죄송합니다 | joesonghamnida | jweh-sohng-hahm-nee-dah | For small things, 미안합니다 (mianhamnida).
+ok | 좋아요 | joayo | joh-ah-yoh | To say "understood", 네, 알겠습니다 (ne, algetseumnida).
+english | 영어 할 줄 아세요? | Yeongeo hal jul aseyo? | yuhng-uh hahl jool ah-seh-yoh | -
+dont-understand | 이해가 안 돼요 | ihaega an dwaeyo | ee-heh-gah ahn dweh-yoh | If you just didn't catch it, 잘 못 알아들었어요 (jal mot aradeureosseoyo).
+slowly | 천천히 말해 주세요 | cheoncheonhi malhae juseyo | chuhn-chuhn-hee mahl-heh joo-seh-yoh | -
+again | 다시 한번 말해 주시겠어요? | Dasi hanbeon malhae jusigesseoyo? | dah-shee hahn-buhn mahl-heh joo-shee-geh-ssuh-yoh | -
+good-morning | 좋은 아침이에요 | joeun achimieyo | joh-uhn ah-chee-mee-eh-yoh | Heard in offices and from friends; 안녕하세요 is the usual morning greeting.
+good-evening | 안녕하세요 | annyeonghaseyo | ahn-nyuhng-hah-seh-yoh | Korean has no everyday "good evening"; 안녕하세요 works at any hour.
+name-ask | 성함이 어떻게 되세요? | Seonghami eotteoke doeseyo? | suhng-hah-mee uh-ttuh-keh dweh-seh-yoh | Very polite. Less formal: 이름이 뭐예요? (ireumi mwoyeyo?).
+name-is | 저는 …입니다 | jeoneun … imnida | juh-nuhn … eem-nee-dah | -
+nice | 만나서 반갑습니다 | mannaseo bangapseumnida | mahn-nah-suh bahn-gahp-ssuhm-nee-dah | -
+how-are-you | 잘 지내세요? | Jal jinaeseyo? | jahl jee-neh-seh-yoh | Asked of people you know. With strangers, 안녕하세요 already does this job.
+fine | 네, 잘 지내요. 감사합니다 | ne, jal jinaeyo. gamsahamnida | neh, jahl jee-neh-yoh. gahm-sah-hahm-nee-dah | -
+from | 미국에서 왔어요 | migugeseo wasseoyo | mee-goo-geh-suh wah-ssuh-yoh | Or 미국 사람이에요 (miguk saramieyo, I'm American).
+where | … 어디예요? | … eodiyeyo? | … uh-dee-yeh-yoh | -
+toilet | 화장실이 어디예요? | Hwajangsiri eodiyeyo? | hwah-jahng-shee-rree uh-dee-yeh-yoh | Subway stations have free, clean toilets.
+station | 기차역 | gichayeok | gee-chah-yuhk | A subway station is 지하철역 (jihacheollyeok).
+airport | 공항 | gonghang | gohng-hahng | -
+bus | 버스 정류장 | beoseu jeongnyujang | buh-suh juhng-nyoo-jahng | -
+hotel | 호텔 | hotel | hoh-tel | -
+hospital | 병원 | byeongwon | byuhng-won | -
+left | 왼쪽 | oenjjok | wehn-jjohk | -
+right | 오른쪽 | oreunjjok | oh-rruhn-jjohk | -
+straight | 쭉 가세요 | jjuk gaseyo | jjook gah-seh-yoh | "Go straight on", what you will hear when asking the way. To a taxi driver, 직진 (jikjin, straight ahead).
+far | 멀어요? | Meoreoyo? | muh-rruh-yoh | -
+lost | 길을 잃었어요 | gireul ireosseoyo | gee-rruhl ee-rruh-ssuh-yoh | -
+ticket | …까지 표 한 장 주세요 | … kkaji pyo han jang juseyo | … kkah-jee pyoh hahn jahng joo-seh-yoh | On the subway and buses most people tap a T-money card.
+taxi | 택시 | taeksi | tehk-shee | -
+here | 여기서 세워 주세요 | yeogiseo sewo juseyo | yuh-gee-suh seh-wuh joo-seh-yoh | -
+map | 지도에서 보여 주실 수 있어요? | Jidoeseo boyeo jusil su isseoyo? | jee-doh-eh-suh boh-yuh joo-sheel soo ee-ssuh-yoh | -
+reservation | 예약했어요 | yeyakaesseoyo | yeh-yah-keh-ssuh-yoh | Then give your name.
+room | 방 있어요? | Bang isseoyo? | bahng ee-ssuh-yoh | -
+night | 하룻밤이요 | harutbamiyo | hah-rroot-ppah-mee-yoh | At hotels you will also hear 1박 (il-bak, one night).
+wifi | 와이파이 비밀번호가 뭐예요? | Waipai bimilbeonhoga mwoyeyo? | wye-pye bee-meel-buhn-hoh-gah mwuh-yeh-yoh | -
+breakfast | 조식 포함인가요? | Josik pohamingayo? | joh-sheek poh-hah-meen-gah-yoh | -
+table | 두 명이요 | du myeongiyo | doo myuhng-ee-yoh | Staff ask 몇 분이세요? (myeot buniseyo?, how many?); answer this and hold up two fingers.
+menu | 메뉴판 주세요 | menyupan juseyo | meh-nyoo-pahn joo-seh-yoh | -
+water | 물 주세요 | mul juseyo | mool joo-seh-yoh | Water is free in restaurants and often self-service, from a cooler by the wall.
+coffee | 커피 한 잔 주세요 | keopi han jan juseyo | kuh-pee hahn jahn joo-seh-yoh | -
+tea | 차 주세요 | cha juseyo | chah joo-seh-yoh | Name the tea if you can: 녹차 (nokcha) is green tea.
+beer | 맥주 한 병 주세요 | maekju han byeong juseyo | mehk-jjoo hahn byuhng joo-seh-yoh | Literally "a bottle of beer". Pour for others and let them pour for you.
+vegetarian | 저는 채식주의자예요 | jeoneun chaesikjuuijayeyo | juh-nuhn cheh-sheek-joo-ee-jah-yeh-yoh | Many dishes use meat or fish broth, and kimchi often has fish sauce.
+no-meat | 고기 빼 주세요 | gogi ppae juseyo | goh-gee ppeh joo-seh-yoh | Literally "please leave out the meat".
+allergic | 견과류 알레르기가 있어요 | gyeongwaryu allereugiga isseoyo | gyuhn-gwah-ryoo ahl-leh-rruh-gee-gah ee-ssuh-yoh | Peanuts are 땅콩 (ttangkong).
+spicy | 안 맵게 해 주세요 | an maepge hae juseyo | ahn mehp-kkeh heh joo-seh-yoh | Some dishes are spicy by nature and cannot be made mild.
+delicious | 맛있어요! | Masisseoyo! | mah-shee-ssuh-yoh | -
+check | 계산해 주세요 | gyesanhae juseyo | gyeh-sahn-heh joo-seh-yoh | Usually you take the bill to the counter by the door. No tipping.
+how-much | 얼마예요? | Eolmayeyo? | uhl-mah-yeh-yoh | -
+expensive | 너무 비싸요 | neomu bissayo | nuh-moo bee-ssah-yoh | -
+cheaper | 좀 깎아 주세요 | jom kkakka juseyo | johm kkahk-kah joo-seh-yoh | Bargain only at traditional markets and street stalls.
+card | 카드 돼요? | Kadeu dwaeyo? | kah-duh dweh-yoh | Literally "Does card work?". Cards are taken almost everywhere.
+cash | 현금 | hyeongeum | hyuhn-guhm | -
+take | 이걸로 할게요 | igeollo halgeyo | ee-guhl-loh hahl-kkeh-yoh | -
+just-looking | 그냥 구경하는 거예요 | geunyang gugyeonghaneun geoyeyo | guh-nyahng goo-gyuhng-hah-nuhn guh-yeh-yoh | -
+one | 일 | il | eel | Native Korean: 하나 (hana).
+two | 이 | i | ee | Native Korean: 둘 (dul).
+three | 삼 | sam | sahm | Native Korean: 셋 (set).
+four | 사 | sa | sah | Native Korean: 넷 (net). Sa sounds like the word for death, so some buildings mark floor 4 as F.
+five | 오 | o | oh | Native Korean: 다섯 (daseot).
+six | 육 | yuk | yook | Native Korean: 여섯 (yeoseot).
+seven | 칠 | chil | cheel | Native Korean: 일곱 (ilgop).
+eight | 팔 | pal | pahl | Native Korean: 여덟 (yeodeol).
+nine | 구 | gu | goo | Native Korean: 아홉 (ahop).
+ten | 십 | sip | sheep | Native Korean: 열 (yeol).
+twenty | 이십 | isip | ee-sheep | Native Korean: 스물 (seumul).
+hundred | 백 | baek | behk | -
+thousand | 천 | cheon | chuhn | Prices are in won, often in thousands: 오천 원 (ocheon won) is 5,000 won.
+today | 오늘 | oneul | oh-nuhl | -
+tomorrow | 내일 | naeil | neh-eel | -
+yesterday | 어제 | eoje | uh-jeh | -
+now | 지금 | jigeum | jee-guhm | -
+what-time | 지금 몇 시예요? | Jigeum myeot siyeyo? | jee-guhm myuht shee-yeh-yoh | -
+open | 문 열었어요 | mun yeoreosseoyo | moon yuh-rruh-ssuh-yoh | "It's open". The sign on shop doors is 영업 중 (yeongeop jung).
+closed | 문 닫았어요 | mun dadasseoyo | moon dah-dah-ssuh-yoh | "It's closed". Signs may say 휴무 (hyumu, closed today) or 준비 중 (junbi jung, getting ready).
+help | 도와주세요! | Dowajuseyo! | doh-wah-joo-seh-yoh | -
+police | 경찰 불러 주세요! | Gyeongchal bulleo juseyo! | gyuhng-chahl bool-luh joo-seh-yoh | Police: 112.
+doctor | 의사가 필요해요 | uisaga piryohaeyo | uee-sah-gah pee-rryoh-heh-yoh | -
+ambulance | 구급차 불러 주세요! | Gugeupcha bulleo juseyo! | goo-guhp-chah bool-luh joo-seh-yoh | Ambulance and fire: 119.
+pharmacy | 약국이 어디예요? | Yakgugi eodiyeyo? | yahk-kkoo-gee uh-dee-yeh-yoh | Look for the sign 약 (yak, medicine).
+hurts | 여기가 아파요 | yeogiga apayo | yuh-gee-gah ah-pah-yoh | Point to the spot.
+passport | 여권을 잃어버렸어요 | yeogwoneul ireobeoryeosseoyo | yuh-gwuh-nuhl ee-rruh-buh-rryuh-ssuh-yoh | -
+stop | 하지 마세요! 저리 가세요! | Haji maseyo! Jeori gaseyo! | hah-jee mah-seh-yoh! juh-rree gah-seh-yoh | Literally "Don't do that! Go away!". Shout it loudly so people around notice.
+embassy | 미국 대사관이 어디예요? | Miguk daesagwani eodiyeyo? | mee-gook deh-sah-gwah-nee uh-dee-yeh-yoh | The embassy is in central Seoul, near Gwanghwamun.

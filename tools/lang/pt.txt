@@ -1,0 +1,107 @@
+# Portuguese phrasebook for Learn > Languages. Format: tools/lang/HOW.txt. Phrases: tools/lang/phrases.txt.
+
+name: Portuguese
+native: Português
+speech: pt-BR
+speakers: 265 million
+where: Brazil, Portugal, Angola, Mozambique and a few other countries in Africa and Asia
+variety: Brazilian Portuguese as spoken in Rio de Janeiro and São Paulo, polite but relaxed, as Brazilians speak to strangers. Portugal sounds quite different and uses some other words, noted where it matters.
+
+- Spelling | Portuguese_orthography | Portuguese uses the English alphabet with accents, and spelling follows clear rules, so a few minutes learning to read it pays off. Lh is ly as in "million", nh is ny as in "canyon", ç is s, ch is sh, and j is zh as in "measure". An accent (á, é, ô) marks the stressed syllable; words without one are usually stressed on the next-to-last syllable, and the capitals here show the stress.
+- Nasal vowels and ão | Portuguese_phonology | A vowel with a tilde (ã, õ), or one followed by m or n in the same syllable, is said through the nose, and the n is barely there: don't touch the roof of your mouth with your tongue. They are written with an n here: sim (yes) is SEEN, bem (well) is BAYN. The famous ão, as in não (no), is the "ow" of "cow" said through the nose; it is written OWN here, which rhymes with "clown", never with "grown".
+- Brazilian vowels and t, d | Brazilian_Portuguese | At the end of a word, an unstressed o sounds like oo and an unstressed e like ee: obrigado is oh-bree-GAH-doo, noite is NOY-chee. A t or d before that ee sound turns into ch or j, so dia is JEE-ah and de is jee. An l at the end of a syllable sounds like w: Brasil is brah-ZEEW.
+- The r | Guttural_R | An r at the start of a word, a double rr, and in most of Brazil an r before a consonant, sounds like an English h: Rio is HEE-oo, carro (car) is KAH-hoo. A single r between vowels is a quick tap, like the tt in American "butter", written r here. An r at the very end of a word is a light h or almost silent.
+- Being polite | Personal_pronouns_in_Portuguese | In Brazil, você is the normal polite "you", even with strangers; for an older person, o senhor (to a man) or a senhora (to a woman) is more respectful. Obrigado (thank you) agrees with the speaker: a man says obrigado, a woman says obrigada. Brazilians are warm and informal, and a friendly tudo bem? goes a long way.
+- Portugal | European_Portuguese | In Portugal unstressed vowels are swallowed and s at the end of a syllable sounds like sh, so it can be hard to follow even for Brazilians; t and d stay t and d. Many everyday words differ: a train is a trem in Brazil but a comboio in Portugal, a bus is an ônibus but an autocarro, the bathroom is the banheiro but the casa de banho, and breakfast is café da manhã but pequeno-almoço. In Portugal você can sound blunt, so people often leave the "you" out.
+
+hello | Olá | - | oh-LAH | Brazilians most often say oi (OY), even to strangers.
+goodbye | Tchau | - | CHOW | A little more formal: até logo (ah-TEH LOH-goo).
+please | Por favor | - | poor fah-VOHR | -
+thanks | Obrigado | - | oh-bree-GAH-doo | A man says obrigado, a woman says obrigada (oh-bree-GAH-dah).
+welcome | De nada | - | jee NAH-dah | Also common in Brazil: imagina (ee-mah-ZHEE-nah).
+yes | Sim | - | SEEN | -
+no | Não | - | NOWN | -
+excuse | Com licença | - | kohn lee-SEHN-sah | Used both to get past and to get someone's attention.
+sorry | Desculpe | - | jees-KOOW-pee | -
+ok | Tá bom | - | tah BOHN | Short for está bom. Portugal: está bem (shtah BAYN).
+english | Você fala inglês? | - | voh-SEH FAH-lah een-GLEHS | To an older person: o senhor fala inglês? (to a man) or a senhora fala inglês? (to a woman).
+dont-understand | Não entendo | - | nown ehn-TEHN-doo | Brazilians also say não entendi, "I didn't understand".
+slowly | Pode falar mais devagar, por favor? | - | POH-jee fah-LAHR MIGHS deh-vah-GAHR, poor fah-VOHR | -
+again | Pode repetir, por favor? | - | POH-jee heh-peh-CHEER, poor fah-VOHR | -
+good-morning | Bom dia | - | bohn JEE-ah | Until about noon; then boa tarde (BOH-ah TAHR-jee). Portugal: bohn DEE-ah.
+good-evening | Boa noite | - | BOH-ah NOY-chee | Used after dark, as hello and as goodbye. Portugal: BOH-ah NOYT.
+name-ask | Qual é o seu nome? | - | KWAHL EH oo SEH-oo NOH-mee | Also: como você se chama?
+name-is | Meu nome é … | - | MEH-oo NOH-mee EH … | Also: me chamo … (mee SHAH-moo …).
+nice | Muito prazer | - | MOOYN-too prah-ZEHR | Or just prazer. Muito has a hidden nasal: MOOYN-too.
+how-are-you | Como vai? | - | KOH-moo VYE | The everyday one is tudo bem? (TOO-doo BAYN), answered tudo bem.
+fine | Bem, obrigado | - | BAYN, oh-bree-GAH-doo | A woman says obrigada. Polite to add e você? (ee voh-SEH), "and you?"
+from | Sou dos Estados Unidos | - | SOH doo-zees-TAH-doos oo-NEE-doos | Or: sou americano (a man) or sou americana (a woman).
+where | Onde fica …? | - | OHN-jee FEE-kah … | -
+toilet | Onde fica o banheiro? | - | OHN-jee FEE-kah oo bah-NYAY-roo | Portugal: a casa de banho.
+station | a estação de trem | - | ah ees-tah-SOWN jee TRAYN | Brazil has few long-distance trains; the long-distance bus station is the rodoviária. Portugal: a estação de comboios.
+airport | o aeroporto | - | oo ah-eh-roh-POHR-too | -
+bus | o ponto de ônibus | - | oo POHN-too jee OH-nee-boos | Portugal: a paragem de autocarro.
+hotel | um hotel | - | oon oh-TEHW | The h is silent.
+hospital | um hospital | - | oon ohs-pee-TAHW | -
+left | à esquerda | - | ah ees-KEHR-dah | -
+right | à direita | - | ah jee-RAY-tah | -
+straight | em frente | - | ayn FREHN-chee | Brazilians also say reto (HEH-too).
+far | É longe? | - | EH LOHN-zhee | -
+lost | Estou perdido | - | ees-TOH pehr-JEE-doo | A man says perdido, a woman says perdida (pehr-JEE-dah).
+ticket | Uma passagem para …, por favor | - | OO-mah pah-SAH-zhayn PAH-rah …, poor fah-VOHR | Passagem is for buses and planes; for the metro it is um bilhete. Portugal: um bilhete para …
+taxi | Táxi! | - | TAHK-see | -
+here | Aqui, por favor | - | ah-KEE, poor fah-VOHR | Or: pode parar aqui (POH-jee pah-RAHR ah-KEE), "you can stop here".
+map | Pode me mostrar no mapa? | - | POH-jee mee mohs-TRAHR noo MAH-pah | Portugal: pode mostrar-me no mapa?
+reservation | Tenho uma reserva | - | TEH-nyoo OO-mah heh-ZEHR-vah | -
+room | Tem quarto disponível? | - | TAYN KWAHR-too jees-poh-NEE-vehw | -
+night | Para uma noite | - | PAH-rah OO-mah NOY-chee | -
+wifi | Qual é a senha do wi-fi? | - | KWAHL EH ah SEH-nyah doo wy-FY | Brazilians say wi-fi the English way.
+breakfast | O café da manhã está incluído? | - | oo kah-FEH dah mah-NYAHN ees-TAH een-kloo-EE-doo | Portugal: o pequeno-almoço.
+table | Uma mesa para dois, por favor | - | OO-mah MAY-zah PAH-rah DOYS, poor fah-VOHR | -
+menu | O cardápio, por favor | - | oo kahr-DAH-pyoo, poor fah-VOHR | Many places also say o menu. Portugal: a ementa.
+water | Água, por favor | - | AH-gwah, poor fah-VOHR | Still is sem gás (sayn GAHS), sparkling com gás (kohn GAHS).
+coffee | Um café, por favor | - | oon kah-FEH, poor fah-VOHR | A cafezinho is a small, strong black coffee.
+tea | Um chá, por favor | - | oon SHAH, poor fah-VOHR | -
+beer | Uma cerveja, por favor | - | OO-mah sehr-VAY-zhah, poor fah-VOHR | A draft beer is um chope (SHOH-pee).
+vegetarian | Sou vegetariano | - | SOH veh-zheh-tah-ree-AH-noo | A man says vegetariano, a woman says vegetariana (…-AH-nah).
+no-meat | Sem carne, por favor | - | sayn KAHR-nee, poor fah-VOHR | Chicken (frango) and ham (presunto) may not count as carne; mention them too.
+allergic | Tenho alergia a nozes e castanhas | - | TEH-nyoo ah-lehr-ZHEE-ah ah NOH-zees ee kahs-TAH-nyahs | Nozes are walnuts and similar nuts, castanhas cashews and Brazil nuts. Peanuts: amendoim (ah-mehn-doh-EEN).
+spicy | Sem pimenta, por favor | - | sayn pee-MEHN-tah, poor fah-VOHR | Brazilian food is rarely hot; pepper sauce usually comes on the side.
+delicious | Que delícia! | - | kee deh-LEE-syah | -
+check | A conta, por favor | - | ah KOHN-tah, poor fah-VOHR | In Brazil a 10% service charge is usually already on the bill.
+how-much | Quanto custa? | - | KWAHN-too KOOS-tah | -
+expensive | Está muito caro | - | ees-TAH MOOYN-too KAH-roo | -
+cheaper | Pode fazer um desconto? | - | POH-jee fah-ZEHR oon jees-KOHN-too | Bargaining is normal at street markets (feiras), less so in shops. Paying cash can get a discount.
+card | Posso pagar com cartão? | - | POH-soo pah-GAHR kohn kahr-TOWN | You will be asked crédito ou débito? (credit or debit?).
+cash | Dinheiro | - | jee-NYAY-roo | To pay in cash: em dinheiro.
+take | Vou levar | - | VOH leh-VAHR | -
+just-looking | Só estou olhando | - | SOH ees-TOH oh-LYAHN-doo | Portugal: só estou a ver.
+one | um | - | OON | Before a feminine noun: uma (OO-mah).
+two | dois | - | DOYS | Before a feminine noun: duas (DOO-ahs).
+three | três | - | TREHS | -
+four | quatro | - | KWAH-troo | -
+five | cinco | - | SEEN-koo | -
+six | seis | - | SAYS | In phone and room numbers Brazilians often say meia (MAY-ah), from meia dúzia, "half a dozen".
+seven | sete | - | SEH-chee | -
+eight | oito | - | OY-too | -
+nine | nove | - | NOH-vee | -
+ten | dez | - | DEHS | -
+twenty | vinte | - | VEEN-chee | -
+hundred | cem | - | SAYN | Before smaller numbers it becomes cento: cento e um, 101.
+thousand | mil | - | MEEW | -
+today | hoje | - | OH-zhee | -
+tomorrow | amanhã | - | ah-mah-NYAHN | -
+yesterday | ontem | - | OHN-tayn | -
+now | agora | - | ah-GOH-rah | -
+what-time | Que horas são? | - | kee OH-rahs SOWN | -
+open | aberto | - | ah-BEHR-too | -
+closed | fechado | - | feh-SHAH-doo | -
+help | Socorro! | - | soh-KOH-hoo | -
+police | Chame a polícia! | - | SHAH-mee ah poh-LEE-syah | Police: 190 in Brazil, 112 in Portugal.
+doctor | Preciso de um médico | - | preh-SEE-zoo jee oon MEH-jee-koo | -
+ambulance | Chame uma ambulância! | - | SHAH-mee OO-mah ahn-boo-LAHN-syah | Ambulance: 192 in Brazil, 112 in Portugal.
+pharmacy | Onde fica a farmácia? | - | OHN-jee FEE-kah ah fahr-MAH-syah | -
+hurts | Dói aqui | - | DOY ah-KEE | Point to the spot.
+passport | Perdi meu passaporte | - | pehr-JEE MEH-oo pah-sah-POHR-chee | -
+stop | Pare! Me deixe em paz! | - | PAH-ree. mee DAY-shee ayn PAHS | Portugal: deixe-me em paz!
+embassy | Onde fica a embaixada americana? | - | OHN-jee FEE-kah ah ayn-bye-SHAH-dah ah-meh-ree-KAH-nah | -

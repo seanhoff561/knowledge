@@ -1,0 +1,106 @@
+# Arabic travel phrases. Format: tools/lang/HOW.txt
+name: Arabic
+native: العربية
+speech: ar-SA
+speakers: 400 million
+where: The Middle East and North Africa, from Morocco to Iraq and the Gulf
+variety: Modern Standard Arabic, the shared language of school, news and signs, with the simple everyday words people really use (shukran, min fadlak). Spoken Arabic differs by country, so the notes give the Egyptian or Levantine word where it is very different.
+
+- Writing | Arabic_alphabet | Arabic is written right to left in joined letters, and the short vowels are usually left out, so read the transliteration. For a trip you can skip the script, but learn the Eastern Arabic digits used on prices and buses in the Middle East: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ (0 to 9). Morocco, Algeria and Tunisia use 0 to 9 as in English.
+- Dialects | Varieties_of_Arabic | Everyday speech differs a lot by region: Egyptian, Levantine (Syria, Lebanon, Jordan, Palestine), Gulf, Iraqi and Maghrebi (Morocco, Algeria, Tunisia). The phrases here are the standard language that everyone learns at school and hears on TV, so they are understood everywhere, even if they sound a little careful. The notes give the Egyptian or Levantine word when a traveler will hear something quite different.
+- Sounds | Arabic_phonology | kh is the rough sound in Scottish loch, and gh is the same sound with the voice on, like a French r. ḥ is a strong, breathy h from deep in the throat; a firm h will do. ʿ (ʿayn) is a tight squeeze in the throat and ' is a catch like the middle of uh-oh; both are shown as ' in the say-it-like column. q is a k made far back in the throat, dh is th in this, th is th in thin, and r is tapped (rr).
+- Reading the transliteration | Romanization_of_Arabic | A line over a vowel (ā, ī, ū) means hold it longer; Arabic a is between the a of father and the a of cat. Double letters (sitta, ḥammām) are held a moment longer. The stressed syllable is in capitals: usually a long vowel near the end, or the second-to-last syllable.
+- Man or woman | Arabic_grammar | Arabic has one "you" for a man and another for a woman: min fadlak to a man, min fadlik to a woman. The phrases give the form for a man and the notes give the form for a woman. When you talk about yourself, a few words change if you are a woman (sorry, lost, vegetarian); the notes show them too. There is no separate formal "you": politeness comes from min fadlak, law samaḥt and greetings.
+- Greetings and custom | As-salamu_alaykum | as-salāmu ʿalaykum (peace be upon you) is the greeting for anyone, answered wa ʿalaykum as-salām. You will hear in shā' allāh (God willing) about anything in the future and al-ḥamdu lillāh (praise God) after "how are you"; using them yourself is welcome. Give, take and eat with your right hand.
+
+hello | السلام عليكم | as-salāmu ʿalaykum | ahs-sah-LAH-moo 'ah-LAY-koom | The reply is wa ʿalaykum as-salām. Also common: marḥaba (Levant), ahlan (everywhere).
+goodbye | مع السلامة | maʿa s-salāma | MAH-'ahs sah-LAH-mah | The other person may answer allāh yisallimak (God keep you safe).
+please | من فضلك | min fadlak | min FAD-lahk | To a man; to a woman min fadlik (من فضلكِ). Law samaḥt works everywhere too.
+thanks | شكراً | shukran | SHOOK-rahn | Shukran jazīlan is "thank you very much". Many in the Levant and North Africa also say merci.
+welcome | عفواً | ʿafwan | 'AHF-wahn | Egypt also says il-ʿafw; the Levant says ahlan or tikram.
+yes | نعم | naʿam | NAH-'ahm | Everyday speech: aywa (AY-wah) in Egypt and the Gulf, ē (eh) or aywa in the Levant.
+no | لا | lā | LAH | -
+excuse | لو سمحت | law samaḥt | lahw sah-MAHHT | To a man; to a woman law samaḥti (لو سمحتِ). Also used for "please".
+sorry | آسف | āsif | AH-sif | A man says āsif, a woman says āsifa (آسفة, AH-sih-fah).
+ok | تمام | tamām | tah-MAHM | Also tayyib (all right) everywhere, and māshī in Egypt.
+english | هل تتكلم الإنجليزية؟ | hal tatakallam al-injilīziyya? | hahl tah-tah-KAHL-lahm ahl-in-jee-lee-ZEE-yah? | To a woman: hal tatakallamīn. Egypt: bititkallim ingilīzi? Levant: btiḥki inglīzi?
+dont-understand | لا أفهم | lā afham | LAH AHF-hahm | Egypt: mish fāhim (a woman says mish fahma). Levant: mā fhimt.
+slowly | تكلم ببطء من فضلك | takallam bi-but', min fadlak | tah-KAHL-lahm bih-BOOT', min FAD-lahk | To a woman: takallamī bi-but', min fadlik. Everyone also understands shwayya shwayya (SHWAY-yah SHWAY-yah), "slowly, slowly".
+again | ممكن تعيد من فضلك؟ | mumkin tuʿīd, min fadlak? | MOOM-kin too-'EED, min FAD-lahk? | To a woman: mumkin tuʿīdī, min fadlik? Egypt: mumkin tiʿīd tāni?
+good-morning | صباح الخير | sabāḥ al-khayr | sah-BAHH ahl-KHAYR | The reply is sabāḥ an-nūr (morning of light).
+good-evening | مساء الخير | masā' al-khayr | mah-SAH' ahl-KHAYR | The reply is masā' an-nūr.
+name-ask | ما اسمك؟ | mā ismuk? | mah IS-mook? | Said the same to a man or a woman in quick speech. Egypt: ismak ēh? (to a woman ismik ēh?). Levant: shū ismak? (to a woman shū ismik?).
+name-is | اسمي … | ismī … | IS-mee … | -
+nice | تشرفنا | tasharrafnā | tah-shahr-RAHF-nah | Also fursa saʿīda (a happy chance), common in Egypt.
+how-are-you | كيف حالك؟ | kayfa ḥāluk? | KAY-fah HAH-look? | Said the same to a man or a woman in quick speech. Levant: kīfak? (to a woman kīfik?). Egypt: izzayyak? (to a woman izzayyik?).
+fine | بخير، شكراً | bi-khayr, shukran | bih-KHAYR, SHOOK-rahn | People usually add al-ḥamdu lillāh (praise God). Egypt: kwayyis (a woman kwayyisa); Levant: mnīḥ (a woman mnīḥa).
+from | أنا من أمريكا | anā min amrīkā | AH-nah min ahm-REE-kah | The formal name is al-wilāyāt al-muttaḥida, but everyone says amrīkā.
+where | أين …؟ | ayna …? | AY-nah …? | Everyday speech: wēn …? in the Levant and Gulf, fēn …? in Egypt.
+toilet | أين الحمام؟ | ayna l-ḥammām? | AY-nahl hahm-MAHM? | Signs often say دورة المياه or WC. Levant: wēn il-ḥammām? Egypt: fēn il-ḥammām?
+station | محطة القطار | maḥattat al-qitār | mah-HAHT-taht ahl-kih-TAHR | Egypt: maḥattit il-'atr.
+airport | المطار | al-matār | ahl-mah-TAHR | -
+bus | موقف الباص | mawqif al-bās | MOW-kif ahl-BAHS | Egypt: maw'af il-otobīs. Signs may use the formal word ḥāfila (bus).
+hotel | فندق | funduq | FOON-dook | Egypt says fundu'.
+hospital | مستشفى | mustashfā | moos-TAHSH-fah | -
+left | يسار | yasār | yah-SAHR | In everyday speech in Egypt, the Levant and the Gulf: shimāl (shih-MAHL).
+right | يمين | yamīn | yah-MEEN | -
+straight | على طول | ʿala tūl | 'AH-lah TOOL | The everyday phrase everywhere; formal: ilā l-amām. The Levant also says dughri.
+far | هل هو بعيد؟ | hal huwa baʿīd? | hahl HOO-wah bah-'EED? | Everyday speech just asks baʿīd? with a rising voice.
+lost | أنا تائه | anā tā'ih | AH-nah TAH-'ih | A woman says anā tā'iha. Egypt: ana tāyih; Levant: ana dāyiʿ.
+ticket | تذكرة واحدة إلى …، من فضلك | tadhkira wāḥida ilā …, min fadlak | TAHDH-kih-rah WAH-hih-dah IH-lah …, min FAD-lahk | To a woman min fadlik. Egypt says tazkara for ticket.
+taxi | تاكسي! | tāksī! | TAHK-see! | Understood everywhere; the formal word is sayyārat ujra.
+here | هنا، من فضلك | hunā, min fadlak | HOO-nah, min FAD-lahk | Egypt: hina, law samaḥt. Levant: hōn, law samaḥt.
+map | ممكن تريني على الخريطة؟ | mumkin turīnī ʿala l-kharīta? | MOOM-kin too-REE-nee 'AH-lahl khah-REE-tah? | Said the same to a man or a woman. Egypt: mumkin tiwarrīni ʿal-kharīta? Levant: fīk tfarjīni ʿal-kharīta? (to a woman fīki tfarjīni)
+reservation | عندي حجز | ʿindī ḥajz | 'IN-dee HAHJZ | Egypt: ʿandi ḥagz.
+room | هل عندكم غرفة؟ | hal ʿindakum ghurfa? | hahl 'IN-dah-koom GHOOR-fah? | Egypt: ʿandukum ōda? Levant: fī ghurfe?
+night | لليلة واحدة | li-layla wāḥida | lih-LAY-lah WAH-hih-dah | -
+wifi | ما كلمة السر للواي فاي؟ | mā kalimat as-sirr lil-wāy fāy? | mah KAH-lih-maht ahs-SIRR lil-WYE-fye? | Many people simply ask: il-bāswōrd?
+breakfast | هل الفطور مشمول؟ | hal al-futūr mashmūl? | hahl ahl-foo-TOOR mahsh-MOOL? | Egypt says fitār for breakfast.
+table | طاولة لشخصين، من فضلك | tāwila li-shakhsayn, min fadlak | TAH-wih-lah lih-shahkh-SAYN, min FAD-lahk | To a woman min fadlik. Egypt says tarabēza for table.
+menu | المنيو، من فضلك | al-minyū, min fadlak | ahl-MIN-yoo, min FAD-lahk | The word menu is used everywhere; the formal word is qā'imat at-taʿām.
+water | ماء، من فضلك | mā', min fadlak | MAH', min FAD-lahk | Everyday speech: mayya (Egypt) or mayy (Levant, Gulf). Bottled water is mayya maʿdaniyya.
+coffee | قهوة، من فضلك | qahwa, min fadlak | KAHH-wah, min FAD-lahk | Egypt says 'ahwa, the Gulf gahwa.
+tea | شاي، من فضلك | shāy, min fadlak | SHY, min FAD-lahk | Often served sweet; mint tea is shāy bi-naʿnāʿ.
+beer | بيرة، من فضلك | bīra, min fadlak | BEE-rah, min FAD-lahk | Alcohol is banned in Saudi Arabia and Kuwait and sold only in licensed hotels and bars in many other countries.
+vegetarian | أنا نباتي | anā nabātī | AH-nah nah-BAH-tee | A woman says anā nabātiyya (نباتية).
+no-meat | بدون لحم، من فضلك | bidūn laḥm, min fadlak | bih-DOON LAHHM, min FAD-lahk | Chicken may not count as laḥm; add wa lā dajāj (and no chicken).
+allergic | عندي حساسية من المكسرات | ʿindī ḥasāsiyya min al-mukassarāt | 'IN-dee hah-sah-SEE-yah min ahl-moo-kahs-sah-RAHT | Peanuts are fūl sūdānī.
+spicy | بدون فلفل حار، من فضلك | bidūn filfil ḥārr, min fadlak | bih-DOON FIL-fil HAHRR, min FAD-lahk | Egypt: min ghēr shatta (without hot sauce).
+delicious | لذيذ! | ladhīdh! | lah-DHEEDH! | Most people say it lazīz. To praise the cook: tislam īdak (bless your hand; to a woman tislam īdik).
+check | الحساب، من فضلك | al-ḥisāb, min fadlak | ahl-hih-SAHB, min FAD-lahk | -
+how-much | بكم هذا؟ | bi-kam hādhā? | BIH-kahm HAH-dhah? | Egypt: bi-kām da? Levant: addēsh?
+expensive | غالي جداً | ghālī jiddan | GHAH-lee JID-dahn | Egypt: ghāli awi. Levant: ghāli ktīr.
+cheaper | ممكن أرخص؟ | mumkin arkhas? | MOOM-kin AHR-khahs? | Haggling is expected in markets (the sūq), not in shops with marked prices.
+card | ممكن أدفع بالبطاقة؟ | mumkin adfaʿ bil-bitāqa? | MOOM-kin AHD-fah' bil-bih-TAH-kah? | Many people say bil-kart or bil-fīza.
+cash | كاش | kāsh | KAHSH | Understood everywhere; the formal word is naqdan (نقداً, in cash).
+take | سآخذه | sa-ākhudhuh | sah-AH-khoo-dhooh | Egypt: hākhdu. Levant: bākhdu.
+just-looking | أتفرج فقط | atafarraj faqat | ah-tah-FAHR-rahj FAH-kaht | Egypt: batfarrag bass. Levant: ʿam bitfarraj bass.
+one | واحد | wāḥid | WAH-hid | ١
+two | اثنان | ithnān | ith-NAHN | ٢. Everyday: itnēn (Egypt), tnēn (Levant).
+three | ثلاثة | thalātha | thah-LAH-thah | ٣. Everyday: talāta (Egypt), tlāte (Levant).
+four | أربعة | arbaʿa | AHR-bah-'ah | ٤
+five | خمسة | khamsa | KHAHM-sah | ٥
+six | ستة | sitta | SIT-tah | ٦
+seven | سبعة | sabʿa | SAHB-'ah | ٧
+eight | ثمانية | thamāniya | thah-MAH-nih-yah | ٨. Everyday: tamanya (Egypt).
+nine | تسعة | tisʿa | TIS-'ah | ٩
+ten | عشرة | ʿashara | 'AH-shah-rah | ١٠
+twenty | عشرون | ʿishrūn | 'ish-ROON | ٢٠. Everyday: ʿishrīn.
+hundred | مئة | mi'a | MIH-'ah | ١٠٠. Everyday: miyya. Also spelled مائة.
+thousand | ألف | alf | AHLF | ١٠٠٠
+today | اليوم | al-yawm | ahl-YOWM | Egypt: innahārda. Levant: il-yōm.
+tomorrow | غداً | ghadan | GHAH-dahn | Everyday speech everywhere: bukra.
+yesterday | أمس | ams | AHMS | Everyday: imbāriḥ (Egypt), mbāriḥ (Levant).
+now | الآن | al-ān | ahl-AHN | Everyday: dilwa'ti (Egypt), halla' (Levant), al-ḥīn (Gulf).
+what-time | كم الساعة؟ | kam as-sāʿa? | kahm ahs-SAH-'ah? | Egypt: is-sāʿa kām? Levant: addēsh is-sāʿa?
+open | مفتوح | maftūḥ | mahf-TOOHH | -
+closed | مغلق | mughlaq | MOOGH-lahk | Signs say مغلق; people say ma'fūl (Egypt) or msakkar (Levant).
+help | ساعدوني! | sāʿidūnī! | sah-'ih-DOO-nee! | "Help me!" to everyone around. An-najda! (rescue!) is also used.
+police | اتصلوا بالشرطة! | ittasilū bish-shurta! | it-tah-SIH-loo bish-SHOOR-tah! | Said to everyone around. The everyday word for police is il-bulīs.
+doctor | أحتاج إلى طبيب | aḥtāj ilā tabīb | ahh-TAHJ IH-lah tah-BEEB | The everyday word for doctor is duktūr. Egypt: miḥtāg duktūr (a woman says miḥtāga); Levant: biddi duktūr.
+ambulance | اتصلوا بالإسعاف! | ittasilū bil-isʿāf! | it-tah-SIH-loo bil-is-'AHF! | Said to everyone around.
+pharmacy | أين الصيدلية؟ | ayna s-saydaliyya? | AY-nahs say-dah-LEE-yah? | Egypt: fēn il-agzakhāna?
+hurts | عندي ألم هنا | ʿindī alam hunā | 'IN-dee AH-lahm HOO-nah | "I have pain here"; point to the spot. Egypt: biyewgaʿni hina. Levant: byūjaʿni hōn.
+passport | أضعت جواز سفري | adaʿtu jawāz safarī | ah-DAH'-too jah-WAHZ SAH-fah-ree | Egypt says gawāz for passport.
+stop | كفى! اتركني وشأني! | kafā! utruknī wa-sha'nī! | KAH-fah! oot-ROOK-nee wah-SHAH'-nee! | To a woman: utrukīnī. Everyday: bass! (enough!); Egypt: sībni fi ḥāli; Levant: trukni b-ḥāli.
+embassy | أين السفارة الأمريكية؟ | ayna s-sifāra l-amrīkiyya? | AY-nahs sih-FAH-rahl ahm-ree-KEE-yah? | -

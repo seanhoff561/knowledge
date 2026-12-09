@@ -1,0 +1,106 @@
+# Japanese phrasebook for Learn > Languages. Format: see HOW.txt.
+name: Japanese
+native: 日本語
+speech: ja-JP
+speakers: 123 million
+where: Japan
+variety: Standard Japanese as spoken in Tokyo, in the polite desu/masu style used with strangers, shop staff and hotel staff.
+
+- Writing | Japanese_writing_system | Japanese mixes three scripts: kanji (Chinese characters, for meanings), hiragana (for grammar endings) and katakana (for foreign words). Katakana is worth learning for a trip: menus and signs are full of English words in it, like コーヒー (kōhī, coffee). In cities, station and street signs also use English.
+- Vowels and sounds | Japanese_phonology | The five vowels are always pure: a (ah), i (ee), u (oo, with relaxed lips), e (eh), o (oh). The u is often almost silent between or after hard consonants, so desu sounds like "dess" and shimasu like "shee-mahss". The r is a quick tap of the tongue, between r, l and d, written rr in the say-it-like column. Fu is said by blowing gently through the lips, not with the teeth.
+- Long sounds | Hepburn_romanization | A line over a vowel (ō, ū) means hold it twice as long: kūkō (airport) is "koo-koh" with both vowels drawn out. A double consonant (tt, kk, pp) means a tiny pause before it, as in kitte (stamp). Getting length right matters more than anything else: obasan is "aunt", obāsan is "grandmother".
+- Even syllables | Japanese_pitch_accent | Japanese has no strong stress. Give every syllable the same length and weight, with only small rises and falls in pitch, so the say-it-like column has no capitals. Questions end in ka, said with a slight rise.
+- Politeness | Japanese_honorifics | The polite style ends verbs in -masu and other sentences in desu; use it with anyone you don't know. People rarely say "you" or "I"; they leave it out. Add -san after other people's names, never your own. A small bow goes with greetings, thanks and apologies. Nothing changes with the speaker's sex in these phrases.
+- Tips | Japanese_etiquette | Sumimasen is the most useful word: it means "excuse me", "sorry" and "thank you for your trouble". Pointing at a menu picture and saying "kore, onegai shimasu" (this, please) works anywhere. There is no tipping, and staff will not take it.
+
+hello | こんにちは | konnichiwa | kohn-nee-chee-wah | Used from late morning to early evening, with a small bow.
+goodbye | さようなら | sayōnara | sah-yoh-nah-rrah | Sounds final, as for a long parting. Leaving a shop or office, people say 失礼します (shitsurei shimasu); friends say またね (mata ne, see you).
+please | お願いします | onegai shimasu | oh-neh-gye shee-mahss | Put it after what you want: コーヒー、お願いします (coffee, please). When asking someone to do something, put ください (kudasai) after the verb.
+thanks | ありがとうございます | arigatō gozaimasu | ah-rree-gah-toh goh-zye-mahss | -
+welcome | どういたしまして | dō itashimashite | doh ee-tah-shee-mahsh-teh | In everyday life people more often say いいえ (iie, not at all).
+yes | はい | hai | hye | Also means "I'm listening", not always agreement.
+no | いいえ | iie | ee-eh | A flat no is avoided; people say ちょっと… (chotto, "that's a bit…") or wave a hand in front of the face.
+excuse | すみません | sumimasen | soo-mee-mah-sen | Also gets a waiter's attention in a restaurant.
+sorry | すみません | sumimasen | soo-mee-mah-sen | The everyday apology to strangers. ごめんなさい (gomen nasai) is for friends and family; 申し訳ありません (mōshiwake arimasen) is for something serious.
+ok | いいですよ | ii desu yo | ee dess yoh | To say "understood", はい、わかりました (hai, wakarimashita).
+english | 英語を話せますか？ | Eigo o hanasemasu ka? | ay-goh oh hah-nah-seh-mahss kah | -
+dont-understand | わかりません | wakarimasen | wah-kah-rree-mah-sen | -
+slowly | ゆっくり話してください | yukkuri hanashite kudasai | yook-koo-rree hah-nahsh-teh koo-dah-sye | -
+again | もう一度お願いします | mō ichido onegai shimasu | moh ee-chee-doh oh-neh-gye shee-mahss | Literally "once more, please".
+good-morning | おはようございます | ohayō gozaimasu | oh-hah-yoh goh-zye-mahss | Until about 10 or 11 in the morning.
+good-evening | こんばんは | konbanwa | kohm-bahn-wah | -
+name-ask | お名前は何ですか？ | Onamae wa nan desu ka? | oh-nah-mah-eh wah nahn dess kah | Staff often just ask お名前は？ (onamae wa?).
+name-is | …です | … desu | … dess | Say your name and add desu. More formal: …と申します (… to mōshimasu).
+nice | はじめまして | hajimemashite | hah-jee-meh-mahsh-teh | Said at a first meeting, often followed by よろしくお願いします (yoroshiku onegai shimasu), with a bow.
+how-are-you | お元気ですか？ | Ogenki desu ka? | oh-gen-kee dess kah | Asked of someone you have not seen in a while, not of strangers; with strangers, a greeting is enough.
+fine | はい、元気です。ありがとうございます | hai, genki desu. arigatō gozaimasu | hye, gen-kee dess. ah-rree-gah-toh goh-zye-mahss | -
+from | アメリカから来ました | Amerika kara kimashita | ah-meh-rree-kah kah-rrah kee-mahsh-tah | Or アメリカ人です (Amerikajin desu, I'm American).
+where | …はどこですか？ | … wa doko desu ka? | … wah doh-koh dess kah | -
+toilet | トイレはどこですか？ | Toire wa doko desu ka? | toy-rreh wah doh-koh dess kah | お手洗い (otearai) is more polite. Signs often say 化粧室.
+station | 駅 | eki | eh-kee | -
+airport | 空港 | kūkō | koo-koh | Hold both long vowels.
+bus | バス停 | basutei | bahs-tay | -
+hotel | ホテル | hoteru | hoh-teh-rroo | A traditional inn is a 旅館 (ryokan).
+hospital | 病院 | byōin | byoh-een | Hold the ō: 美容院 (biyōin) is a hair salon.
+left | 左 | hidari | hee-dah-rree | -
+right | 右 | migi | mee-gee | -
+straight | まっすぐ | massugu | mahs-soo-goo | -
+far | 遠いですか？ | Tōi desu ka? | toh-ee dess kah | -
+lost | 道に迷いました | michi ni mayoimashita | mee-chee nee mah-yoy-mahsh-tah | -
+ticket | …まで一枚お願いします | … made ichimai onegai shimasu | … mah-deh ee-chee-mye oh-neh-gye shee-mahss | Most tickets come from machines, and IC cards such as Suica work on trains and buses.
+taxi | タクシー | takushī | tahk-shee | Taxi doors open and close by themselves; let the driver work them.
+here | ここでお願いします | koko de onegai shimasu | koh-koh deh oh-neh-gye shee-mahss | -
+map | 地図で教えてもらえますか？ | Chizu de oshiete moraemasu ka? | chee-zoo deh oh-shee-eh-teh moh-rrah-eh-mahss kah | -
+reservation | 予約しています | yoyaku shite imasu | yoh-yah-koo shteh ee-mahss | Then give your name: …です (… desu).
+room | 空いている部屋はありますか？ | Aite iru heya wa arimasu ka? | eye-teh ee-rroo heh-yah wah ah-rree-mahss kah | -
+night | 一泊です | ippaku desu | eep-pah-koo dess | -
+wifi | Wi-Fiのパスワードは何ですか？ | Waifai no pasuwādo wa nan desu ka? | wye-fye noh pahs-wah-doh wah nahn dess kah | -
+breakfast | 朝食は付いていますか？ | Chōshoku wa tsuite imasu ka? | choh-shoh-koo wah tswee-teh ee-mahss kah | -
+table | 二人です | futari desu | foo-tah-rree dess | Staff ask 何名様ですか？ (nanmei-sama desu ka?, how many?); answer this and hold up two fingers.
+menu | メニューをお願いします | menyū o onegai shimasu | meh-nyoo oh oh-neh-gye shee-mahss | -
+water | お水をお願いします | omizu o onegai shimasu | oh-mee-zoo oh oh-neh-gye shee-mahss | Water or tea is usually brought free.
+coffee | コーヒーをお願いします | kōhī o onegai shimasu | koh-hee oh oh-neh-gye shee-mahss | -
+tea | お茶をお願いします | ocha o onegai shimasu | oh-chah oh oh-neh-gye shee-mahss | お茶 is green tea; black tea is 紅茶 (kōcha).
+beer | ビールをお願いします | bīru o onegai shimasu | bee-rroo oh oh-neh-gye shee-mahss | -
+vegetarian | ベジタリアンです | bejitarian desu | beh-jee-tah-rree-ahn dess | Fish stock (dashi) is in many dishes, even ones without meat.
+no-meat | 肉抜きでお願いします | nikunuki de onegai shimasu | nee-koo-noo-kee deh oh-neh-gye shee-mahss | Literally "without meat, please".
+allergic | ナッツアレルギーがあります | nattsu arerugī ga arimasu | naht-tsoo ah-rreh-rroo-gee gah ah-rree-mahss | Literally "I have a nut allergy". Peanuts are ピーナッツ (pīnattsu).
+spicy | 辛くしないでください | karaku shinaide kudasai | kah-rrah-koo shee-nye-deh koo-dah-sye | -
+delicious | おいしい！ | Oishii! | oy-shee | -
+check | お会計お願いします | okaikei onegai shimasu | oh-kye-kay oh-neh-gye shee-mahss | Often you pay at the register by the door. No tipping.
+how-much | いくらですか？ | Ikura desu ka? | ee-koo-rrah dess kah | -
+expensive | ちょっと高いですね | chotto takai desu ne | choht-toh tah-kye dess neh | The polite way, literally "that's a bit expensive". 高すぎます (takasugimasu, too expensive) is blunter.
+cheaper | 少し安くなりませんか？ | Sukoshi yasuku narimasen ka? | skoh-shee yahs-koo nah-rree-mah-sen kah | Bargaining is not usual in Japan, except at flea markets and some electronics shops.
+card | カードで払えますか？ | Kādo de haraemasu ka? | kah-doh deh hah-rrah-eh-mahss kah | Small shops and restaurants may take cash only.
+cash | 現金 | genkin | gen-keen | -
+take | これをください | kore o kudasai | koh-rreh oh koo-dah-sye | Literally "this one, please". これにします (kore ni shimasu) is also common.
+just-looking | 見ているだけです | mite iru dake desu | mee-teh ee-rroo dah-keh dess | -
+one | 一 | ichi | ee-chee | -
+two | 二 | ni | nee | -
+three | 三 | san | sahn | -
+four | 四 | yon | yohn | Also shi, but that sounds like the word for death, so yon is preferred.
+five | 五 | go | goh | -
+six | 六 | roku | rroh-koo | -
+seven | 七 | nana | nah-nah | Also shichi.
+eight | 八 | hachi | hah-chee | -
+nine | 九 | kyū | kyoo | Also ku, which sounds like the word for suffering.
+ten | 十 | jū | joo | -
+twenty | 二十 | nijū | nee-joo | -
+hundred | 百 | hyaku | hyah-koo | -
+thousand | 千 | sen | sen | -
+today | 今日 | kyō | kyoh | -
+tomorrow | 明日 | ashita | ahsh-tah | -
+yesterday | 昨日 | kinō | kee-noh | -
+now | 今 | ima | ee-mah | -
+what-time | 今何時ですか？ | Ima nanji desu ka? | ee-mah nahn-jee dess kah | -
+open | 開いています | aite imasu | eye-teh ee-mahss | "It's open". The sign on shop doors is 営業中 (eigyōchū).
+closed | 閉まっています | shimatte imasu | shee-maht-teh ee-mahss | "It's closed". Signs say 準備中 (junbichū, getting ready) between lunch and dinner, or 定休日 (teikyūbi, regular day off).
+help | 助けて！ | Tasukete! | tahs-keh-teh | -
+police | 警察を呼んでください！ | Keisatsu o yonde kudasai! | kay-sah-tsoo oh yohn-deh koo-dah-sye | Police: 110. Small police boxes, 交番 (kōban), are on many street corners.
+doctor | 医者に診てもらいたいです | isha ni mite moraitai desu | ee-shah nee mee-teh moh-rrye-tye dess | Literally "I want a doctor to see me".
+ambulance | 救急車を呼んでください！ | Kyūkyūsha o yonde kudasai! | kyoo-kyoo-shah oh yohn-deh koo-dah-sye | Ambulance and fire: 119.
+pharmacy | 薬局はどこですか？ | Yakkyoku wa doko desu ka? | yahk-kyoh-koo wah doh-koh dess kah | Drugstores, ドラッグストア (doraggusutoa), sell everyday medicines.
+hurts | ここが痛いです | koko ga itai desu | koh-koh gah ee-tye dess | Point to the spot.
+passport | パスポートをなくしました | pasupōto o nakushimashita | pahs-poh-toh oh nah-koo-shee-mahsh-tah | -
+stop | やめてください！ほっといてください！ | Yamete kudasai! Hottoite kudasai! | yah-meh-teh koo-dah-sye! hoht-toy-teh koo-dah-sye | In real danger, shout 助けて！ (tasukete!) and call 110.
+embassy | アメリカ大使館はどこですか？ | Amerika taishikan wa doko desu ka? | ah-meh-rree-kah tye-shee-kahn wah doh-koh dess kah | The embassy is in Tokyo; there are consulates in Osaka, Nagoya, Fukuoka, Sapporo and Naha.

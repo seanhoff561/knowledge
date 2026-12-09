@@ -1,0 +1,107 @@
+# Bengali phrasebook for Learn > Languages. Format: see HOW.txt.
+
+name: Bengali
+native: বাংলা
+speech: bn-BD
+speakers: 285 million
+where: Bangladesh, and the Indian states of West Bengal, Tripura and southern Assam
+variety: Standard colloquial Bengali, understood across Bangladesh and West Bengal, with polite আপনি (apni) forms. Where Dhaka and Kolkata say things differently, the note gives both.
+
+- Writing | Bengali_alphabet | Bengali has its own script, written left to right with a line along the top joining the letters. Each consonant carries a built-in "o" sound that vowel signs change. It is worth learning only for a long stay; many city signs also use English.
+- Sounds | Bengali_phonology | Most s letters sound like sh: সোজা (shoja), straight. Letters with an h, such as th, dh, bh, are said with a puff of air, never the th of "thin", so the say-it-like shows just t or k. There are two kinds of t and d, one with the tongue on the teeth and one curled back (ṭ and ḍ in the romanization). The r is a quick tap.
+- Vowels and stress | Bengali_language | The romanization's æ is the a of "cat"; the say-it-like writes it as a short a before a consonant, as in AK (one) and TAK-see (taxi), while ah is the a of "father". A ~ marks a nasal vowel, as in hyã (hyan), yes: say it through your nose. Stress falls lightly on the first syllable of a word.
+- Politeness | Bengali_grammar | Use আপনি (apni) for anyone you do not know; polite requests end in -un or -en: bolun, please speak; din, please give. Verbs never change for the speaker's or listener's gender. In Kolkata people call a man দাদা (dada) and a woman দিদি (didi); in Dhaka ভাই (bhai) and আপা (apa).
+- Dhaka and Kolkata | Bengali_dialects | The standard language is the same, but some everyday words differ: water is পানি (pani) in Bangladesh and জল (jol) in Kolkata, and the greeting is usually আসসালামু আলাইকুম in Bangladesh and নমস্কার in Kolkata. Either is understood on both sides.
+- Tips | Head_bobble | A gentle side-to-side tilt of the head usually means yes or OK. English words such as ticket, bill, hotel and sorry are widely used. Give and take things with the right hand.
+
+hello | আসসালামু আলাইকুম | assalamu alaikum | us-suh-LAH-moo uh-LAY-koom | The usual greeting in Bangladesh. In Kolkata, and to Hindus, say নমস্কার (nomoshkar, NOH-mohsh-kar), palms together.
+goodbye | আল্লাহ হাফেজ | allah hafez | AHL-lah HAH-fez | Usual in Bangladesh. In Kolkata people say আসি (ashi), literally "I'll come (back)", when leaving.
+please | দয়া করে | doya kore | DOH-yah KOH-ray | Often left out: the polite verb ending does the work, and English please is common.
+thanks | ধন্যবাদ | dhonnobad | DHOHN-noh-bahd | Bengalis thank less for small things than Americans do; a smile also works.
+welcome | কোনো ব্যাপার না | kono bæpar na | KOH-noh BAP-ar nah | Literally "it's no matter".
+yes | হ্যাঁ | hyã | HYAN | In Bangladesh জি (ji) is a politer yes.
+no | না | na | NAH | In Bangladesh জি না (ji na) is politer.
+excuse | শুনছেন? | shunchhen? | SHOON-chen? | Literally "are you listening?", to get attention. To get past, people say excuse me in English.
+sorry | দুঃখিত | dukkhito | DOOK-kee-toh | In Bangladesh also মাফ করবেন (maf korben); English sorry is common everywhere.
+ok | ঠিক আছে | ṭhik achhe | TEEK ah-chay | -
+english | আপনি কি ইংরেজি বলতে পারেন? | apni ki ingreji bolte paren? | AHP-nee kee ING-ray-jee BOHL-tay PAH-ren? | -
+dont-understand | আমি বুঝতে পারছি না | ami bujhte parchhi na | AH-mee BOOJ-tay PAR-chee nah | -
+slowly | একটু আস্তে বলুন | ekṭu aste bolun | AYK-too AHS-tay BOH-loon | -
+again | আবার বলবেন? | abar bolben? | AH-bar BOHL-ben? | Literally "will you say it again?"
+good-morning | শুভ সকাল | shubho shokal | SHOO-bhoh SHOH-kahl | Used, but most people just give the everyday greeting at any hour.
+good-evening | শুভ সন্ধ্যা | shubho shondhya | SHOO-bhoh SHOHN-dhah | Used, but most people just give the everyday greeting at any hour.
+name-ask | আপনার নাম কী? | apnar nam ki? | AHP-nar nahm kee? | -
+name-is | আমার নাম … | amar nam … | AH-mar nahm … | Bengali needs no word for "is" here.
+nice | আপনার সাথে পরিচিত হয়ে ভালো লাগলো | apnar shathe porichito hoye bhalo laglo | AHP-nar SHAH-tay POH-ree-chee-toh HOH-yay BHAH-loh LAHG-loh | In Kolkata সঙ্গে (shonge) is more usual than সাথে (shathe).
+how-are-you | আপনি কেমন আছেন? | apni kæmon achhen? | AHP-nee KAM-ohn AH-chen? | -
+fine | আমি ভালো আছি, ধন্যবাদ | ami bhalo achhi, dhonnobad | AH-mee BHAH-loh AH-chee, DHOHN-noh-bahd | Same for men and women.
+from | আমি আমেরিকা থেকে এসেছি | ami amerika theke eshechhi | AH-mee AH-may-ree-kah TAY-kay AY-shay-chee | Literally "I have come from America", the usual way to say it.
+where | … কোথায়? | … kothay? | … KOH-tie? | The place comes first: স্টেশন কোথায়? (sṭeshon kothay?)
+toilet | টয়লেট কোথায়? | ṭoyleṭ kothay? | TOY-let KOH-tie? | Also বাথরুম (bathroom).
+station | রেলস্টেশন | relsṭeshon | RAYL-stay-shohn | Often just স্টেশন (sṭeshon).
+airport | বিমানবন্দর | bimanbondor | BEE-mahn-bohn-dohr | Also এয়ারপোর্ট (airport).
+bus | বাস স্টপ | bas sṭop | BAHS stop | A bus station is a বাস স্ট্যান্ড (bas sṭænḍ), or in Bangladesh a বাস টার্মিনাল (bus terminal).
+hotel | হোটেল | hoṭel | HOH-tel | হোটেল can also mean a simple eatery.
+hospital | হাসপাতাল | haspatal | HAHS-pah-tahl | -
+left | বাঁ দিকে | bã dike | BAHN dee-kay | Means "to the left". In Bangladesh also বাম দিকে (bam dike).
+right | ডান দিকে | ḍan dike | DAHN dee-kay | Means "to the right".
+straight | সোজা | shoja | SHOH-jah | সোজা যান (shoja jan), go straight.
+far | এখান থেকে কি অনেক দূর? | ekhan theke ki onek dur? | AY-kahn TAY-kay kee OH-nek DOOR? | Literally "is it far from here?"
+lost | আমি রাস্তা হারিয়ে ফেলেছি | ami rasta hariye phelechhi | AH-mee RAHS-tah HAH-ree-yay FAY-lay-chee | Same for men and women.
+ticket | …-এর একটা টিকেট দিন | …-er ækṭa ṭikeṭ din | …-ayr AK-tah TEE-kayt deen | After a vowel এর becomes র: ঢাকার একটা টিকেট দিন, one ticket to Dhaka. Kolkata says টিকিট (ṭikiṭ).
+taxi | ট্যাক্সি! | ṭæksi | TAK-see | Kolkata has yellow taxis; in Dhaka, ride apps and green CNG auto-rickshaws (সিএনজি) are more usual.
+here | এখানে থামুন | ekhane thamun | AY-kah-nay TAH-moon | To a driver add মামা (mama) in Dhaka or দাদা (dada) in Kolkata.
+map | ম্যাপে একটু দেখাবেন? | mæpe ekṭu dækhaben? | MAP-ay AYK-too DAK-hah-ben? | Literally "will you show me on the map a little?"
+reservation | আমার একটা বুকিং আছে | amar ækṭa buking achhe | AH-mar AK-tah BOO-king AH-chay | People usually say booking.
+room | কোনো রুম খালি আছে? | kono rum khali achhe? | KOH-noh ROOM KAH-lee AH-chay? | Literally "is any room free?" ঘর (ghor) is the Bengali word for room.
+night | এক রাতের জন্য | æk rater jonno | AK RAH-tayr JOHN-noh | -
+wifi | ওয়াই-ফাইয়ের পাসওয়ার্ড কী? | wai-faier paswarḍ ki? | WHY-fye-ayr PAHS-ward kee? | -
+breakfast | দামের মধ্যে কি নাশতা আছে? | damer moddhe ki nashta achhe? | DAH-mayr MOHD-day kee NAHSH-tah AH-chay? | Literally "is breakfast in the price?" Kolkata says জলখাবার (jolkhabar) or breakfast.
+table | দুজনের জন্য একটা টেবিল দিন | dujoner jonno ækṭa ṭebil din | DOO-joh-nayr JOHN-noh AK-tah TAY-bil deen | -
+menu | মেনুটা দিন | menuṭa din | MAY-noo-tah deen | -
+water | একটু পানি দিন | ekṭu pani din | AYK-too PAH-nee deen | Bangladesh says পানি (pani); Kolkata says জল (jol): একটু জল দিন. Drink sealed bottled water.
+coffee | একটা কফি দিন | ækṭa kofi din | AK-tah KOH-fee deen | -
+tea | এক কাপ চা দিন | æk kap cha din | AK kahp CHAH deen | Comes sweet and milky. For tea without milk: রং চা (rong cha) in Bangladesh, লিকার চা (likar cha) in Kolkata.
+beer | একটা বিয়ার দিন | ækṭa biyar din | AK-tah BEE-yar deen | In Bangladesh alcohol is sold only in some hotels and licensed bars; in Kolkata bars are common.
+vegetarian | আমি নিরামিষ খাই | ami niramish khai | AH-mee NEE-rah-mish kye | Literally "I eat vegetarian food". Fish is everyday food in Bengal, so add মাছও না (machh-o na), no fish either.
+no-meat | মাংস ছাড়া দিন | mangsho chhaṛa din | MAHNG-shoh CHAH-rah deen | Fish and egg may still go in; say মাছ-ডিম ছাড়া (machh-ḍim chhaṛa), without fish or egg, too.
+allergic | আমার বাদামে অ্যালার্জি আছে | amar badame ælarji achhe | AH-mar BAH-dah-may AL-lar-jee AH-chay | বাদাম (badam) means nuts and often peanuts; cashews are কাজুবাদাম (kajubadam).
+spicy | ঝাল দেবেন না | jhal deben na | JAHL DAY-ben nah | ঝাল (jhal) is chili heat. ঝাল কম (jhal kom), less hot, is also handy.
+delicious | খুব মজা হয়েছে! | khub moja hoyechhe! | KOOB MOH-jah HOH-yay-chay! | Usual in Bangladesh. In Kolkata say খুব ভালো হয়েছে! (khub bhalo hoyechhe!), it's turned out very good.
+check | বিলটা দিন | bilṭa din | BIL-tah deen | -
+how-much | এটার দাম কত? | eṭar dam koto? | AY-tar dahm KOH-toh? | For a total or a fare: কত হলো? (koto holo?)
+expensive | দাম অনেক বেশি | dam onek beshi | DAHM OH-nek BAY-shee | Literally "the price is too high".
+cheaper | একটু কম করুন | ekṭu kom korun | AYK-too KOHM KOH-roon | Bargaining is normal in markets and with rickshaws; agree on the fare before you ride.
+card | কার্ডে দেওয়া যাবে? | karḍe deoa jabe? | KAR-day DAY-wah JAH-bay? | Many small shops take only cash or phone payments (bKash in Bangladesh, UPI in India).
+cash | নগদ | nogod | NOH-gohd | Also ক্যাশ (cash).
+take | এটা নেব | eṭa nebo | AY-tah NAY-boh | Same for men and women.
+just-looking | শুধু দেখছি | shudhu dekhchhi | SHOO-dhoo DAYK-chee | Same for men and women.
+one | এক | æk | AK | Bengali digit ১; prices often use 1 too.
+two | দুই | dui | DOO-ee | Bengali digit ২.
+three | তিন | tin | TEEN | Bengali digit ৩.
+four | চার | char | CHAHR | Bengali digit ৪.
+five | পাঁচ | pãch | PAHNCH | Bengali digit ৫.
+six | ছয় | chhoy | CHOY | Bengali digit ৬.
+seven | সাত | shat | SHAHT | Bengali digit ৭.
+eight | আট | aṭ | AHT | Bengali digit ৮.
+nine | নয় | noy | NOY | Bengali digit ৯.
+ten | দশ | dosh | DOHSH | Bengali digits ১০.
+twenty | বিশ | bish | BEESH | Bengali digits ২০.
+hundred | একশো | æksho | AK-shoh | Bengali digits ১০০.
+thousand | এক হাজার | æk hajar | AK HAH-jar | Bengali digits ১,০০০. Big numbers go by লাখ (lakh), 1,00,000, and কোটি (koṭi), 1,00,00,000.
+today | আজ | aj | AHJ | -
+tomorrow | আগামীকাল | agamikal | AH-gah-mee-kahl | Often just কাল (kal), which can also mean yesterday.
+yesterday | গতকাল | gotokal | GOH-toh-kahl | Often just কাল (kal), which can also mean tomorrow.
+now | এখন | ækhon | AK-hohn | -
+what-time | কয়টা বাজে? | koyṭa baje? | KOY-tah BAH-jay? | Kolkata says কটা বাজে? (koṭa baje?)
+open | খোলা | khola | KOH-lah | খোলা আছে? (khola achhe?), is it open?
+closed | বন্ধ | bondho | BOHN-dhoh | -
+help | বাঁচাও! | bãchao! | BAHN-chow! | Or সাহায্য করুন! (shahajjo korun!), please help!
+police | পুলিশ ডাকুন! | pulish ḍakun! | POO-leesh DAH-koon! | Emergency number: 999 in Bangladesh, 112 in India.
+doctor | আমার একজন ডাক্তার দরকার | amar ækjon ḍaktar dorkar | AH-mar AK-john DAHK-tar DOHR-kar | -
+ambulance | অ্যাম্বুলেন্স ডাকুন! | æmbulens ḍakun! | AM-boo-lens DAH-koon! | Emergency number: 999 in Bangladesh, 112 in India.
+pharmacy | ফার্মেসি কোথায়? | pharmesi kothay? | FAR-may-see KOH-tie? | Kolkata often says ওষুধের দোকান (oshudher dokan), medicine shop.
+hurts | এখানে ব্যথা করছে | ekhane bætha korchhe | AY-kah-nay BAT-hah KOHR-chay | -
+passport | আমার পাসপোর্ট হারিয়ে গেছে | amar pasporṭ hariye gechhe | AH-mar PAHS-port HAH-ree-yay GAY-chay | -
+stop | থামুন! আমাকে বিরক্ত করবেন না! | thamun! amake birokto korben na! | TAH-moon! AH-mah-kay BEE-rohk-toh KOHR-ben nah! | -
+embassy | আমেরিকান দূতাবাস কোথায়? | amerikan dutabash kothay? | AH-may-ree-kahn DOO-tah-bahsh KOH-tie? | The US embassy is in Dhaka. In India it is in New Delhi, with a consulate in Kolkata.

@@ -1,0 +1,95 @@
+# The phrases every language in Learn > Languages has, in this order. tools/build_languages.py reads this and tools/lang/<code>.txt.
+# id | topic | English | what is meant, for whoever translates it
+# Topics: basics, people, around (getting around), stay (where you sleep), food, shop (shopping and money), numbers, time, help (health and emergencies)
+
+hello | basics | Hello | the everyday greeting, polite enough for a stranger
+goodbye | basics | Goodbye | the everyday one, polite enough for a stranger
+please | basics | Please | when asking for something
+thanks | basics | Thank you | polite, to a stranger
+welcome | basics | You're welcome | the reply to thank you
+yes | basics | Yes |
+no | basics | No |
+excuse | basics | Excuse me | to get a stranger's attention or get past
+sorry | basics | Sorry | to apologize
+ok | basics | OK, all right | agreeing
+english | basics | Do you speak English? |
+dont-understand | basics | I don't understand |
+slowly | basics | Please speak slowly |
+again | basics | Could you say that again? |
+good-morning | basics | Good morning |
+good-evening | basics | Good evening |
+name-ask | people | What is your name? | polite, to a stranger
+name-is | people | My name is … | keep … where the name goes
+nice | people | Nice to meet you |
+how-are-you | people | How are you? | polite
+fine | people | I'm fine, thank you |
+from | people | I'm from the United States |
+where | around | Where is …? | keep … where the place goes
+toilet | around | Where is the toilet? | a public restroom
+station | around | the train station |
+airport | around | the airport |
+bus | around | the bus stop |
+hotel | around | a hotel |
+hospital | around | a hospital |
+left | around | left | the direction
+right | around | right | the direction, not "correct"
+straight | around | straight ahead |
+far | around | Is it far? |
+lost | around | I'm lost | a traveler who does not know the way
+ticket | around | One ticket to …, please | keep … where the place goes
+taxi | around | Taxi! | or the word for taxi
+here | around | Here, please | to a driver: stop here
+map | around | Can you show me on the map? |
+reservation | stay | I have a reservation |
+room | stay | Do you have a room? |
+night | stay | For one night |
+wifi | stay | What is the Wi-Fi password? |
+breakfast | stay | Is breakfast included? |
+table | food | A table for two, please |
+menu | food | The menu, please |
+water | food | Water, please | drinking water
+coffee | food | A coffee, please |
+tea | food | Tea, please |
+beer | food | A beer, please | where alcohol is not usual, still translate it
+vegetarian | food | I'm vegetarian |
+no-meat | food | No meat, please |
+allergic | food | I'm allergic to nuts |
+spicy | food | Not spicy, please |
+delicious | food | Delicious! |
+check | food | The check, please | the bill in a restaurant
+how-much | shop | How much is it? |
+expensive | shop | That's too expensive |
+cheaper | shop | Can you make it cheaper? | when haggling is normal
+card | shop | Can I pay by card? |
+cash | shop | Cash | paper money and coins
+take | shop | I'll take it |
+just-looking | shop | I'm just looking |
+one | numbers | 1 |
+two | numbers | 2 |
+three | numbers | 3 |
+four | numbers | 4 |
+five | numbers | 5 |
+six | numbers | 6 |
+seven | numbers | 7 |
+eight | numbers | 8 |
+nine | numbers | 9 |
+ten | numbers | 10 |
+twenty | numbers | 20 |
+hundred | numbers | 100 |
+thousand | numbers | 1,000 |
+today | time | today |
+tomorrow | time | tomorrow |
+yesterday | time | yesterday |
+now | time | now |
+what-time | time | What time is it? |
+open | time | open | a shop or museum is open
+closed | time | closed |
+help | help | Help! | a call in an emergency
+police | help | Call the police! |
+doctor | help | I need a doctor |
+ambulance | help | Call an ambulance! |
+pharmacy | help | Where is the pharmacy? | a drugstore
+hurts | help | It hurts here |
+passport | help | I lost my passport |
+stop | help | Stop! Leave me alone! | to someone bothering you
+embassy | help | Where is the American embassy? |

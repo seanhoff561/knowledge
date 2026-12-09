@@ -1,0 +1,107 @@
+# Russian phrasebook for Learn > Languages. Format: tools/lang/HOW.txt
+name: Russian
+native: Русский
+speech: ru-RU
+speakers: 255 million
+where: Russia, Belarus, Kazakhstan and Kyrgyzstan, and widely understood across the countries of the former Soviet Union
+variety: Standard Russian as spoken in Moscow, using the polite вы (vih) for strangers. Stress is not marked in the Russian script, so follow the CAPITALS in the say-it-like.
+
+- The Cyrillic alphabet | Russian_alphabet | Russian is written in Cyrillic, and it is worth an evening to learn it: signs, metro maps and menus become readable, and several letters look like English ones but sound different (Р is r, С is s, Н is n, В is v). The letters are mostly said as written, once you know the stress. Ё is said yo; Russians often print it without the dots, as Е.
+- Stress and weak vowels | Vowel_reduction_in_Russian | Every word has one stressed syllable, shown in CAPITALS in the say-it-like, and the place can't be guessed from the spelling. An o that is not stressed is said ah, so хорошо is khah-rah-SHOH, and an unstressed е or я sounds like ee or ih. Getting the stress right matters more than any single sound.
+- Soft consonants | Palatalization_(phonetics) | Most consonants come hard or soft. A soft one is said with the tongue raised toward the roof of the mouth, as if a light y followed: нет is NYET, not "net". The soft sign ь, which has no sound of its own, softens the consonant before it, as at the end of пять (PYAHT, with a soft t).
+- Sounds English lacks | Yery | Ы is between ee and ih, said with the tongue pulled back; it is written ih in the say-it-like. Х is kh, like the end of Scottish loch. Р is a rolled or tapped r. Ж is zh as in measure, and Щ is a long, soft sh.
+- Voiced and voiceless sounds | Russian_phonology | At the end of a word, and before sounds like t, s and k, the letters б, в, г, д, ж, з turn into p, f, k, t, sh, s: автобус is ahf-TOH-boos. Before б, д, г, з the reverse happens: вокзал is vahg-ZAHL. The letter г in the endings -ого and -его is said v, as in сегодня (see-VOHD-nyah).
+- Polite you and gender | T–V_distinction | Russian has two words for you: вы for strangers, elders and anyone in a shop or office, and ты for friends, family and children. All phrases here use вы. Past-tense verbs and some words change with the speaker's gender, so a man says я потерял (I lost) and a woman says я потеряла; both forms are in the notes.
+- Getting by | Russian_grammar | Russian nouns change their endings in sentences, but saying a place name in its plain form is understood. Russians rarely smile at strangers, which is not unfriendliness. Пожалуйста (please, you're welcome, here you are) and спасибо will get you a long way.
+
+hello | Здравствуйте | zdravstvuyte | ZDRAHST-vooy-tyeh | The first в is silent. Привет (pree-VYET) is only for friends.
+goodbye | До свидания | do svidaniya | dah svee-DAH-nee-yah | Among friends: пока (pah-KAH).
+please | Пожалуйста | pozhaluysta | pah-ZHAHL-stah | Written with four syllables but usually said with three.
+thanks | Спасибо | spasibo | spah-SEE-bah | Большое спасибо (bahl-SHOH-yeh spah-SEE-bah) is thank you very much.
+welcome | Пожалуйста | pozhaluysta | pah-ZHAHL-stah | The same word as please. Не за что (NYEH-zah-shtah) is also common.
+yes | Да | da | DAH | -
+no | Нет | net | NYET | -
+excuse | Извините | izvinite | eez-vee-NEE-tyeh | To get past someone in a crowd: Разрешите (rahz-ree-SHEE-tyeh).
+sorry | Простите | prostite | prah-STEE-tyeh | Извините (eez-vee-NEE-tyeh) works just as well.
+ok | Хорошо | khorosho | khah-rah-SHOH | Ладно (LAHD-nah) and окей are common too.
+english | Вы говорите по-английски? | vy govorite po-angliyski? | vih gah-vah-REE-tyeh pah-ahn-GLEE-skee | -
+dont-understand | Я не понимаю | ya ne ponimayu | yah nyeh pah-nee-MAH-yoo | -
+slowly | Говорите, пожалуйста, помедленнее | govorite, pozhaluysta, pomedlenneye | gah-vah-REE-tyeh pah-ZHAHL-stah pah-MYED-lyen-nee-yeh | -
+again | Повторите, пожалуйста | povtorite, pozhaluysta | pahf-tah-REE-tyeh pah-ZHAHL-stah | -
+good-morning | Доброе утро | dobroye utro | DOH-brah-yeh OO-trah | -
+good-evening | Добрый вечер | dobryy vecher | DOH-brih VYEH-cheer | -
+name-ask | Как вас зовут? | kak vas zovut? | KAHK vahs zah-VOOT | -
+name-is | Меня зовут … | menya zovut … | mee-NYAH zah-VOOT … | -
+nice | Очень приятно | ochen priyatno | OH-cheen pree-YAHT-nah | -
+how-are-you | Как у вас дела? | kak u vas dela? | KAHK oo vahs dee-LAH | Russians may answer honestly and at length; it is a real question, not just a greeting.
+fine | Хорошо, спасибо | khorosho, spasibo | khah-rah-SHOH spah-SEE-bah | -
+from | Я из Америки | ya iz Ameriki | yah eez ah-MYEH-ree-kee | Literally "I'm from America", which is what people say. The official name of the country is США (seh-shah-AH).
+where | Где …? | gde …? | GDYEH … | -
+toilet | Где туалет? | gde tualet? | GDYEH twah-LYET | Signs show М for men and Ж for women.
+station | вокзал | vokzal | vahg-ZAHL | A railway station for long-distance trains. A metro station is станция метро (STAHN-tsee-yah mee-TROH).
+airport | аэропорт | aeroport | ah-eh-rah-PORT | -
+bus | автобусная остановка | avtobusnaya ostanovka | ahf-TOH-boos-nah-yah ah-stah-NOHF-kah | People usually just say остановка.
+hotel | гостиница | gostinitsa | gah-STEE-nee-tsah | Отель (ah-TEL) is also used, mostly for newer hotels.
+hospital | больница | bolnitsa | bahl-NEE-tsah | -
+left | налево | nalevo | nah-LYEH-vah | Means to the left; on the left is слева (SLYEH-vah).
+right | направо | napravo | nah-PRAH-vah | Means to the right; on the right is справа (SPRAH-vah).
+straight | прямо | pryamo | PRYAH-mah | -
+far | Это далеко? | eto daleko? | EH-tah dah-lee-KOH | -
+lost | Я заблудился | ya zabludilsya | yah zah-bloo-DEEL-syah | A man says заблудился, a woman says заблудилась (zah-bloo-DEE-lahs).
+ticket | Один билет до …, пожалуйста | odin bilet do …, pozhaluysta | ah-DEEN bee-LYET dah … pah-ZHAHL-stah | After до the place name takes an ending (до Москвы), but the plain name is understood.
+taxi | Такси! | taksi | tahk-SEE | Most people order a taxi through an app rather than wave one down.
+here | Остановите здесь, пожалуйста | ostanovite zdes, pozhaluysta | ah-stah-nah-VEE-tyeh ZDYES pah-ZHAHL-stah | -
+map | Покажите мне на карте, пожалуйста | pokazhite mne na karte, pozhaluysta | pah-kah-ZHEE-tyeh mnyeh nah KAHR-tyeh pah-ZHAHL-stah | -
+reservation | У меня забронирован номер | u menya zabronirovan nomer | oo mee-NYAH zah-brah-NEE-rah-vahn NOH-meer | Literally "I have a room booked". In a hotel, номер means a room.
+room | У вас есть свободный номер? | u vas yest svobodnyy nomer? | oo vahs YEST svah-BOHD-nih NOH-meer | -
+night | На одну ночь | na odnu noch | nah ahd-NOO NOHCH | -
+wifi | Какой пароль от вайфая? | kakoy parol ot vayfaya? | kah-KOY pah-ROHL aht vigh-FAH-yah | Wi-Fi is said вайфай (vigh-FIGH).
+breakfast | Завтрак включён? | zavtrak vklyuchyon? | ZAHF-trahk fklyoo-CHOHN | -
+table | Столик на двоих, пожалуйста | stolik na dvoikh, pozhaluysta | STOH-leek nah dvah-EEKH pah-ZHAHL-stah | -
+menu | Меню, пожалуйста | menyu, pozhaluysta | mee-NYOO pah-ZHAHL-stah | -
+water | Воды, пожалуйста | vody, pozhaluysta | vah-DIH pah-ZHAHL-stah | Still water is без газа (byez GAH-zah), sparkling is с газом (S-GAH-zahm). Don't drink the tap water.
+coffee | Кофе, пожалуйста | kofe, pozhaluysta | KOH-fyeh pah-ZHAHL-stah | -
+tea | Чай, пожалуйста | chay, pozhaluysta | CHAI pah-ZHAHL-stah | Чай rhymes with eye.
+beer | Пиво, пожалуйста | pivo, pozhaluysta | PEE-vah pah-ZHAHL-stah | -
+vegetarian | Я вегетарианец | ya vegetarianets | yah vee-gee-tah-ree-AH-neets | A man says вегетарианец, a woman says вегетарианка (vee-gee-tah-ree-AHN-kah).
+no-meat | Без мяса, пожалуйста | bez myasa, pozhaluysta | byez MYAH-sah pah-ZHAHL-stah | Fish may not count as meat; add и без рыбы (ee byez RIH-bih), and no fish.
+allergic | У меня аллергия на орехи | u menya allergiya na orekhi | oo mee-NYAH ah-leer-GEE-yah nah ah-RYEH-khee | -
+spicy | Без острого, пожалуйста | bez ostrogo, pozhaluysta | byez OH-strah-vah pah-ZHAHL-stah | Literally "without the spicy". Russian food is rarely hot.
+delicious | Очень вкусно! | ochen vkusno! | OH-cheen FKOOS-nah | -
+check | Счёт, пожалуйста | schyot, pozhaluysta | SHOHT pah-ZHAHL-stah | The sh is long and soft. A tip of about 10% is usual in restaurants.
+how-much | Сколько это стоит? | skolko eto stoit? | SKOHL-kah EH-tah STOH-eet | -
+expensive | Это слишком дорого | eto slishkom dorogo | EH-tah SLEESH-kahm DOH-rah-gah | -
+cheaper | Можно подешевле? | mozhno podeshevle? | MOZH-nah pah-dee-SHEV-lyeh | Bargaining is normal at markets, not in shops.
+card | Можно картой? | mozhno kartoy? | MOZH-nah KAHR-tay | Since 2022, Visa and Mastercard cards issued outside Russia generally do not work there, so carry cash.
+cash | наличные | nalichnyye | nah-LEECH-nih-yeh | In everyday speech, наличка (nah-LEECH-kah).
+take | Я это возьму | ya eto vozmu | yah EH-tah vahz-MOO | -
+just-looking | Я просто смотрю | ya prosto smotryu | yah PROH-stah smah-TRYOO | -
+one | один | odin | ah-DEEN | Before a feminine noun, одна (ahd-NAH).
+two | два | dva | DVAH | Before a feminine noun, две (DVYEH).
+three | три | tri | TREE | -
+four | четыре | chetyre | chee-TIH-ryeh | -
+five | пять | pyat | PYAHT | -
+six | шесть | shest | SHEST | -
+seven | семь | sem | SYEM | -
+eight | восемь | vosem | VOH-seem | -
+nine | девять | devyat | DYEH-veet | -
+ten | десять | desyat | DYEH-seet | -
+twenty | двадцать | dvadtsat | DVAH-tsaht | -
+hundred | сто | sto | STOH | -
+thousand | тысяча | tysyacha | TIH-see-chah | Prices are often written with a space: 1 000 ₽ (rubles).
+today | сегодня | segodnya | see-VOHD-nyah | -
+tomorrow | завтра | zavtra | ZAHF-trah | -
+yesterday | вчера | vchera | fchee-RAH | -
+now | сейчас | seychas | see-CHAHS | -
+what-time | Который час? | kotoryy chas? | kah-TOH-rih CHAHS | Сколько времени? (SKOHL-kah VRYEH-mee-nee) is just as common.
+open | открыто | otkryto | aht-KRIH-tah | -
+closed | закрыто | zakryto | zah-KRIH-tah | -
+help | Помогите! | pomogite! | pah-mah-GEE-tyeh | -
+police | Вызовите полицию! | vyzovite politsiyu! | VIH-zah-vee-tyeh pah-LEE-tsee-yoo | The emergency number is 112.
+doctor | Мне нужен врач | mne nuzhen vrach | mnyeh NOO-zhin VRAHCH | -
+ambulance | Вызовите скорую! | vyzovite skoruyu! | VIH-zah-vee-tyeh SKOH-roo-yoo | Скорая (SKOH-rah-yah) is the ambulance. Call 112 or 103.
+pharmacy | Где аптека? | gde apteka? | GDYEH ahp-TYEH-kah | -
+hurts | Здесь болит | zdes bolit | ZDYES bah-LEET | -
+passport | Я потерял паспорт | ya poteryal pasport | yah pah-tee-RYAHL PAHS-pahrt | A man says потерял, a woman says потеряла (pah-tee-RYAH-lah).
+stop | Прекратите! Отстаньте от меня! | prekratite! otstante ot menya! | pree-krah-TEE-tyeh aht-STAHN-tyeh aht mee-NYAH | -
+embassy | Где американское посольство? | gde amerikanskoye posolstvo? | GDYEH ah-mee-ree-KAHN-skah-yeh pah-SOHL-stvah | -

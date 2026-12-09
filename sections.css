@@ -895,3 +895,9 @@ details.info[open]>summary{margin-bottom:10px}
 /* People in Explore: cards as in Technology, with faces kept in the picture */
 .fig .teci img{object-position:50% 18%}#fign{margin:10px 0}.figd .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.figd .spmore .note{margin:4px 0 0}#figo .tecl{margin-bottom:18px}
 @media(max-width:760px){.spin .tecf{flex-wrap:nowrap}#fige,#figc,#tece,#tecc{flex:1 1 40%;min-width:0;width:40%}}
+.llangs{display:flex;flex-wrap:wrap;gap:6px}.llangs .chip.done{border-color:var(--green)}
+.lbook{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}.lbook summary{cursor:pointer;padding:11px 0;font-weight:600}.lbook summary small{color:var(--mut);font-weight:400;margin-left:6px}
+.lph{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}.lph .en{color:var(--ink2);font-size:14px;padding-top:3px}
+.lph .nv{font-size:19px;line-height:1.4}.lph .ro{font-size:14px;color:var(--ink2)}.lph .sl{font-size:13.5px;color:var(--mut);letter-spacing:.02em}.lph .note{margin:3px 0 0;font-size:12.5px}
+@media(max-width:560px){.lph{grid-template-columns:minmax(0,1fr)}.lbook{padding:0 10px}}
+.fc .lnat{font-family:var(--serif);font-size:28px;line-height:1.35;color:var(--ink);margin:0 0 10px}

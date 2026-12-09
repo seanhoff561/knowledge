@@ -1,0 +1,106 @@
+# Persian travel phrases. Format: tools/lang/HOW.txt
+name: Persian
+native: فارسی
+speech: fa-IR
+speakers: 110 million
+where: Iran, and as Dari in Afghanistan and Tajik in Tajikistan
+variety: Everyday spoken Persian of Tehran, the way people in Iran talk to strangers, with the polite shomā for "you". Written Persian on signs and menus is more formal, and Afghanistan (Dari) says some things differently.
+
+- Writing | Persian_alphabet | Persian uses the Arabic alphabet with four extra letters, written right to left, and the short vowels are usually left out, so read the romanization. You can skip the script for a trip, but learn the Persian digits on prices, buses and plates: ۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ (0 to 9). Note that ۴, ۵ and ۶ look different from the Arabic forms.
+- Vowels | Persian_phonology | Persian has six vowels: a as in cat, ā a deep "ah" with slightly rounded lips (shown as ah), e as in bed, i as ee, o as in go, u as oo. Keep a and ā apart, because they change the meaning. In the say-it-like column, a alone means the a of cat.
+- Consonants | Romanization_of_Persian | kh is the rough sound in Scottish loch, and gh is a gargled sound deep in the throat, like a French r. zh is the s in measure, r is tapped (rr), and ' is a small catch in the throat. Everything else is close to English.
+- Stress | Persian_grammar | Stress usually falls on the last syllable of a word: forudgāh (airport) is fo-rood-GAH. Verbs are the exception: the prefix mi- or the negative na-/ne- takes the stress, as in MEE-sheh (it can be) and NEH-mee-sham in motevajjeh nemisham (I don't understand). Persian has no he or she and no gendered words, so every phrase is the same whoever speaks or listens.
+- Spoken and written | Tehrani_accent | Spoken Tehran Persian shortens many words: ā before n often becomes u (nān, bread, is said nun), mikhāham (I want) is mikhām, and ast (is) becomes -e. The phrases are written the way people talk, so signs and menus may look a little different.
+- Politeness | Taarof | Use shomā (polite "you") with strangers; the verbs here already use it. Iranians practise taarof, ritual politeness: a driver or shopkeeper may say ghābel nadāre (it's not worth anything) when you ask the price. That is courtesy, not a gift; insist politely and pay. Thanks can be generous: mersi, mamnun, kheyli mamnun.
+
+hello | سلام | salām | sa-LAHM | Polite and used everywhere, any time of day.
+goodbye | خداحافظ | khodāhāfez | kho-dah-hah-FEZ | -
+please | لطفاً | lotfan | LOT-fan | When offering or inviting (please go ahead, help yourself), say befarmāyid.
+thanks | مرسی | mersi | mer-SEE | Also mamnun, or kheyli mamnun (thank you very much). Formal: moteshakkeram.
+welcome | خواهش می‌کنم | khāhesh mikonam | khah-HESH mee-ko-nam | Also ghābeli nadāsht (it was nothing).
+yes | بله | bale | BA-leh | Casual: āre (AH-reh).
+no | نه | na | NA | Politer: nakheyr.
+excuse | ببخشید | bebakhshid | BEH-bakh-sheed | Also the everyday word for a small "sorry".
+sorry | معذرت می‌خوام | ma'zerat mikhām | ma'-zeh-RAT mee-khahm | For small things, bebakhshid is enough.
+ok | باشه | bāshe | BAH-sheh | To agree to a request you will also hear chashm (literally "on my eye"), meaning gladly.
+english | انگلیسی بلدید؟ | engelisi baladid? | en-geh-lee-SEE ba-LA-deed? | More formal: engelisi sohbat mikonid?
+dont-understand | متوجه نمی‌شم | motevajjeh nemisham | mo-teh-vaj-JEH NEH-mee-sham | -
+slowly | لطفاً آروم‌تر صحبت کنید | lotfan ārumtar sohbat konid | LOT-fan ah-room-TAR soh-BAT ko-need | -
+again | می‌شه تکرار کنید؟ | mishe tekrār konid? | MEE-sheh tek-RAHR ko-need? | -
+good-morning | صبح بخیر | sobh bekheyr | SOBH beh-KHAYR | -
+good-evening | عصر بخیر | 'asr bekheyr | ASR beh-KHAYR | For late afternoon and early evening. After dark people say salām, and shab bekheyr (good night) when leaving.
+name-ask | اسمتون چیه؟ | esmetun chiye? | ES-meh-toon CHEE-yeh? | -
+name-is | من … هستم | man … hastam | MAN … HAS-tam | Literally "I am …". Also: esmam … e (my name is …).
+nice | خوشبختم | khoshbakhtam | khosh-BAKH-tam | Fuller: az āshnāyitun khoshbakhtam.
+how-are-you | حالتون چطوره؟ | hāletun chetore? | HAH-leh-toon cheh-TOH-reh? | Also khubid? (are you well?).
+fine | خوبم، مرسی | khubam, mersi | KHOO-bam, mer-SEE | -
+from | من اهل آمریکا هستم | man ahl-e āmrikā hastam | MAN AHL-eh ahm-ree-KAH HAS-tam | Iranians say āmrikā; the formal name is eyālāt-e mottahede.
+where | … کجاست؟ | … kojāst? | … ko-JAHST? | -
+toilet | دستشویی کجاست؟ | dastshuyi kojāst? | dast-shoo-YEE ko-JAHST? | Signs may say WC or servis-e behdāshti (سرویس بهداشتی).
+station | ایستگاه راه‌آهن | istgāh-e rāh-āhan | eest-GAH-heh rah-ah-HAN | Also istgāh-e ghatār (train station).
+airport | فرودگاه | forudgāh | fo-rood-GAH | -
+bus | ایستگاه اتوبوس | istgāh-e otobus | eest-GAH-heh o-to-BOOS | -
+hotel | هتل | hotel | ho-TEL | -
+hospital | بیمارستان | bimārestān | bee-mah-res-TAHN | -
+left | چپ | chap | CHAP | -
+right | راست | rāst | RAHST | The same word means "true".
+straight | مستقیم | mostaghim | mos-ta-GHEEM | -
+far | دوره؟ | dure? | DOO-reh? | -
+lost | گم شدم | gom shodam | GOM sho-dam | Also rāh ro gom kardam (I lost the way).
+ticket | یه بلیت برای …، لطفاً | ye belit barāye …, lotfan | yeh beh-LEET ba-rah-yeh …, LOT-fan | -
+taxi | تاکسی! | tāksi! | tahk-SEE! | Many taxis are shared and run fixed routes; say darbast for a private ride.
+here | همین‌جا، لطفاً | hamin-jā, lotfan | ha-meen-JAH, LOT-fan | Or: hamin-jā piyāde misham (I'll get out right here).
+map | می‌شه رو نقشه نشونم بدید؟ | mishe ru naghshe neshunam bedid? | MEE-sheh roo nagh-SHEH neh-SHOO-nam BEH-deed? | -
+reservation | رزرو دارم | rezerv dāram | reh-ZERV DAH-ram | -
+room | اتاق خالی دارید؟ | otāgh-e khāli dārid? | o-TAHGH-eh khah-LEE DAH-reed? | -
+night | برای یک شب | barāye yek shab | ba-RAH-yeh YEK SHAB | -
+wifi | رمز وای‌فای چیه؟ | ramz-e vāy-fāy chiye? | RAM-zeh VYE-fye CHEE-yeh? | -
+breakfast | صبحونه هم داره؟ | sobhune ham dāre? | sob-hoo-NEH HAM DAH-reh? | Literally "does it have breakfast too?". Written صبحانه (sobhāne).
+table | یه میز برای دو نفر، لطفاً | ye miz barāye do nafar, lotfan | yeh MEEZ ba-rah-yeh DOH na-FAR, LOT-fan | -
+menu | منو، لطفاً | menu, lotfan | meh-NOO, LOT-fan | -
+water | آب، لطفاً | āb, lotfan | AHB, LOT-fan | Bottled water is āb-e ma'dani.
+coffee | یه قهوه، لطفاً | ye ghahve, lotfan | yeh ghah-VEH, LOT-fan | Tea is far more common in Iran.
+tea | چای، لطفاً | chāy, lotfan | CHAH-ee, LOT-fan | Usually served black in small glasses, with sugar cubes (ghand) on the side.
+beer | یه آبجو، لطفاً | ye ābjo, lotfan | yeh ahb-JO, LOT-fan | Alcohol is banned in Iran; ābjo there means alcohol-free malt beer.
+vegetarian | من گیاه‌خوارم | man giyāhkhāram | MAN gee-yah-KHAH-ram | -
+no-meat | بدون گوشت، لطفاً | bedun-e gusht, lotfan | beh-doo-neh GOOSHT, LOT-fan | Chicken (morgh) may not count as gusht; add morgh ham na (no chicken either).
+allergic | به آجیل حساسیت دارم | be ājil hassāsiyat dāram | beh ah-JEEL has-sah-see-YAT DAH-ram | Ājil is nuts (and the mixed nuts served as a snack). Peanuts are bādām-zamini.
+spicy | تند نباشه، لطفاً | tond nabāshe, lotfan | TOND NA-bah-sheh, LOT-fan | Iranian food is rarely spicy.
+delicious | خیلی خوشمزه بود! | kheyli khoshmaze bud! | KHAY-lee khosh-ma-ZEH BOOD! | Literally "it was very tasty", said after eating.
+check | صورت‌حساب، لطفاً | surat-hesāb, lotfan | soo-rat-heh-SAHB, LOT-fan | Often you pay at the counter on the way out.
+how-much | چنده؟ | chande? | CHAN-deh? | Prices are often said in toman: one toman is ten rials.
+expensive | خیلی گرونه | kheyli gerune | KHAY-lee geh-ROO-neh | -
+cheaper | تخفیف می‌دید؟ | takhfif midid? | takh-FEEF MEE-deed? | Literally "will you give a discount?". Haggling is normal in the bazaar.
+card | با کارت می‌شه حساب کرد؟ | bā kārt mishe hesāb kard? | bah KAHRT MEE-sheh heh-SAHB kard? | Foreign bank cards do not work in Iran because of sanctions; bring cash.
+cash | پول نقد | pul-e naghd | POO-leh NAGHD | -
+take | می‌خرمش | mikharamesh | MEE-kha-ra-mesh | Literally "I'll buy it".
+just-looking | فقط دارم نگاه می‌کنم | faghat dāram negāh mikonam | FA-ghat DAH-ram neh-GAH mee-ko-nam | -
+one | یک | yek | YEK | ۱. Before a noun people say ye.
+two | دو | do | DOH | ۲
+three | سه | se | SEH | ۳
+four | چهار | chahār | cha-HAHR | ۴. Spoken quickly as chār.
+five | پنج | panj | PANJ | ۵
+six | شش | shesh | SHESH | ۶
+seven | هفت | haft | HAFT | ۷
+eight | هشت | hasht | HASHT | ۸
+nine | نه | noh | NOH | ۹
+ten | ده | dah | DAH | ۱۰
+twenty | بیست | bist | BEEST | ۲۰
+hundred | صد | sad | SAD | ۱۰۰
+thousand | هزار | hezār | heh-ZAHR | ۱۰۰۰
+today | امروز | emruz | em-ROOZ | -
+tomorrow | فردا | fardā | far-DAH | -
+yesterday | دیروز | diruz | dee-ROOZ | -
+now | الان | alān | a-LAHN | -
+what-time | ساعت چنده؟ | sā'at chande? | sah-'AT CHAN-deh? | -
+open | باز | bāz | BAHZ | -
+closed | بسته | baste | bas-TEH | -
+help | کمک! | komak! | ko-MAK! | -
+police | پلیس رو خبر کنید! | polis ro khabar konid! | po-LEES ro kha-BAR ko-need! | The police number in Iran is 110.
+doctor | دکتر لازم دارم | doktor lāzem dāram | dok-TOR lah-ZEM DAH-ram | -
+ambulance | آمبولانس خبر کنید! | āmbulāns khabar konid! | ahm-boo-LAHNS kha-BAR ko-need! | The ambulance number in Iran is 115.
+pharmacy | داروخانه کجاست؟ | dārukhāne kojāst? | dah-roo-khah-NEH ko-JAHST? | -
+hurts | اینجام درد می‌کنه | injām dard mikone | een-JAHM DARD mee-ko-neh | -
+passport | پاسپورتم رو گم کردم | pāsportam ro gom kardam | pahs-POR-tam ro GOM kar-dam | -
+stop | بس کن! ولم کن! | bas kon! velam kon! | BAS kon! VEH-lam kon! | Blunt on purpose, as you would say it to someone bothering you.
+embassy | سفارت آمریکا کجاست؟ | sefārat-e āmrikā kojāst? | seh-fah-RAH-teh ahm-ree-KAH ko-JAHST? | The US has no embassy in Iran; the Swiss embassy in Tehran looks after Americans: sefārat-e su'is.

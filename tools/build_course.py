@@ -79,7 +79,7 @@ for n, line in enumerate(open(os.path.join(HERE, 'course.txt'), encoding='utf-8'
         errs.append(f'line {n}: not understood')
 for s in subs:
     for k, w in (('why', 'how it follows (<)'), ('go', 'where to see it (>)'), ('sum', 'a summary (-)')):
-        if not s.get(k): errs.append(f'{s["id"]}: needs {w}')
+        if not s.get(k) and not (k == 'go' and s['id'].startswith('lang-')): errs.append(f'{s["id"]}: needs {w}')
 have = {f[:-5] for f in os.listdir(os.path.join(OUT, 'decks'))}
 extra = have - {s['id'] for s in subs}
 if extra: print('decks not in the course:', ', '.join(sorted(extra)))

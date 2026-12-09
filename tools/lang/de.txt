@@ -1,0 +1,107 @@
+# German phrasebook for Learn > Languages. Format: tools/lang/HOW.txt
+name: German
+native: Deutsch
+speech: de-DE
+speakers: 135 million
+where: Germany, Austria, Switzerland, Liechtenstein and Luxembourg, and parts of Belgium and northern Italy
+variety: Standard German as spoken in Germany, with the polite Sie for strangers. Austria and Switzerland say some things differently, noted where it matters.
+
+- Spelling | German_orthography | German uses the English alphabet plus ä, ö, ü and ß, and it is spelled very regularly, so a few rules let you read anything. Ei is said eye, ie is ee, eu is oy, au is ow; w is v, v is usually f, z is ts, j is y, and sp or st at the start of a word is shp or sht. ß is a double s. All nouns start with a capital letter.
+- The umlauts ü and ö | Germanic_umlaut | For ü, say ee and round your lips as if for oo; it is written ew in the say-it-like, as in für (FEWR). For ö, say eh with the same rounded lips; it is written oe, as in schön (SHOEN). Ä is simply eh. Don't worry: Germans will understand oo and oh, but the rounded sounds are what make you sound right.
+- The ch sound | Voiceless_palatal_fricative | Ch is never the ch of church. After a, o, u and au it is kh, the rough sound of Scottish loch, as in acht (AHKHT). After other vowels and consonants it is softer, like a strong h in huge, as in ich and nicht; the say-it-like writes both as kh, and a soft sh is an acceptable fallback for the second one.
+- The German r | Guttural_R | At the start of a syllable, r is made at the back of the throat, a light gargle like a soft French r, as in rechts. After a vowel it mostly melts into a short uh: Wasser is VAH-suh and Bier is nearly BEE-uh. A plain American r is understood but sounds foreign.
+- Final consonants | Final-obstruent_devoicing | At the end of a word or syllable, b, d and g turn into p, t and k: Tag is TAHK, Abend is AH-bent and Flughafen is FLOOK-hah-fen. The ending -ig is said ikh, as in zwanzig (TSVAHN-tsikh). Every final e is said, as a short uh: bitte is BIT-uh.
+- Sie and du | T–V_distinction | German has a polite you, Sie (zee), and a familiar one, du (doo). Use Sie with any adult stranger, in shops, hotels and offices; du is for friends, family, children and, often, young people among themselves. All phrases here use Sie. Shaking hands when you meet someone is normal.
+- Getting by | German_phonology | Stress usually falls on the first syllable, except in words borrowed from French or Latin, such as Hotel (hoh-TEL). Germans are direct, and saying exactly what you want is polite, not rude. Many Germans speak good English, but starting in German is appreciated.
+
+hello | Guten Tag | - | GOO-ten TAHK | Hallo (HAH-loh) is also fine with strangers. In southern Germany and Austria people say Grüß Gott (grewss GOT), in Switzerland Grüezi (GREW-uh-tsee).
+goodbye | Auf Wiedersehen | - | owf VEE-duh-zay-en | Tschüss (CHEWSS) is the casual everyday goodbye, fine in shops too.
+please | Bitte | - | BIT-uh | -
+thanks | Danke | - | DAHN-kuh | Danke schön (DAHN-kuh shoen) and Vielen Dank (FEE-len DAHNK) are warmer.
+welcome | Bitte | - | BIT-uh | The same word as please. Also Gern geschehen (GEHRN guh-SHAY-en), or just Gerne.
+yes | Ja | - | YAH | -
+no | Nein | - | NINE | -
+excuse | Entschuldigen Sie | - | ent-SHOOL-dee-gen zee | To get past someone: Darf ich mal vorbei? (DARF ikh mahl for-BYE).
+sorry | Entschuldigung | - | ent-SHOOL-dee-goong | For being truly sorry about something: Es tut mir leid (es toot meer LITE).
+ok | In Ordnung | - | in ORT-noong | Okay and Alles klar (AH-les KLAHR) are just as common.
+english | Sprechen Sie Englisch? | - | SHPREKH-en zee ENG-lish | -
+dont-understand | Ich verstehe das nicht | - | ikh fer-SHTAY-uh dahs nikht | -
+slowly | Können Sie bitte langsamer sprechen? | - | KOEN-en zee BIT-uh LAHNG-zah-muh SHPREKH-en | -
+again | Können Sie das bitte wiederholen? | - | KOEN-en zee dahs BIT-uh vee-duh-HOH-len | The short way: Wie bitte? (vee BIT-uh), "pardon?"
+good-morning | Guten Morgen | - | GOO-ten MOR-gen | -
+good-evening | Guten Abend | - | GOO-ten AH-bent | -
+name-ask | Wie heißen Sie? | - | vee HIGH-sen zee | -
+name-is | Ich heiße … | - | ikh HIGH-suh … | Mein Name ist … (mine NAH-muh ist) is a little more formal.
+nice | Freut mich | - | FROYT mikh | More formal: Schön, Sie kennenzulernen (SHOEN zee KEN-en-tsoo-lair-nen).
+how-are-you | Wie geht es Ihnen? | - | vee GAYT es EE-nen | Germans ask this of people they know; it is a real question, not a greeting for strangers.
+fine | Gut, danke | - | GOOT DAHN-kuh | -
+from | Ich komme aus den USA | - | ikh KOM-uh ows dayn oo-ess-AH | Ich komme aus Amerika (ah-MEH-ree-kah) is also common.
+where | Wo ist …? | - | VOH ist … | -
+toilet | Wo ist die Toilette? | - | VOH ist dee toy-LET-uh | Signs often say WC (vay-TSAY). Public toilets often cost 50 cents to 1 euro.
+station | der Bahnhof | - | dair BAHN-hohf | The main station of a city is the Hauptbahnhof (HOWPT-bahn-hohf), Hbf on signs.
+airport | der Flughafen | - | dair FLOOK-hah-fen | -
+bus | die Bushaltestelle | - | dee BOOS-hahl-tuh-shtel-uh | People often just say Haltestelle.
+hotel | ein Hotel | - | ine hoh-TEL | -
+hospital | ein Krankenhaus | - | ine KRAHNK-en-hows | -
+left | links | - | LINKS | -
+right | rechts | - | REKHTS | -
+straight | geradeaus | - | guh-rah-duh-OWS | -
+far | Ist es weit? | - | ist es VITE | -
+lost | Ich habe mich verlaufen | - | ikh HAH-buh mikh fer-LOW-fen | Said on foot; when driving, Ich habe mich verfahren. The same for men and women.
+ticket | Eine Fahrkarte nach …, bitte | - | INE-uh FAHR-kar-tuh nahkh … BIT-uh | Ein Ticket nach … is also common. Most tickets are bought from machines or an app.
+taxi | Taxi! | - | TAHK-see | Taxis are rarely waved down in the street; go to a taxi stand (Taxistand) or call one.
+here | Hier, bitte | - | HEE-uh BIT-uh | Fuller: Halten Sie bitte hier (HAHL-ten zee BIT-uh HEE-uh).
+map | Können Sie mir das auf der Karte zeigen? | - | KOEN-en zee meer dahs owf dair KAR-tuh TSIGH-gen | -
+reservation | Ich habe eine Reservierung | - | ikh HAH-buh INE-uh reh-zer-VEE-roong | -
+room | Haben Sie ein Zimmer frei? | - | HAH-ben zee ine TSIM-uh FRY | -
+night | Für eine Nacht | - | fewr INE-uh NAHKHT | -
+wifi | Wie ist das WLAN-Passwort? | - | vee ist dahs VAY-lahn-pahs-vort | Germans call Wi-Fi WLAN (VAY-lahn).
+breakfast | Ist das Frühstück inklusive? | - | ist dahs FREW-shtewk in-kloo-ZEE-vuh | -
+table | Einen Tisch für zwei Personen, bitte | - | INE-en TISH fewr TSVY pair-ZOH-nen BIT-uh | In casual places you just sit down at a free table.
+menu | Die Speisekarte, bitte | - | dee SHPY-zuh-kar-tuh BIT-uh | Karte alone also works. Menü means a set meal, not the menu.
+water | Ein Wasser, bitte | - | ine VAH-suh BIT-uh | You get sparkling water unless you ask for still: stilles Wasser (SHTIL-es VAH-suh).
+coffee | Einen Kaffee, bitte | - | INE-en KAH-fay BIT-uh | In Austria the stress is on the end: kah-FAY.
+tea | Einen Tee, bitte | - | INE-en TAY BIT-uh | -
+beer | Ein Bier, bitte | - | ine BEE-uh BIT-uh | -
+vegetarian | Ich bin Vegetarier | - | ikh bin veh-geh-TAH-ree-uh | A man says Vegetarier, a woman says Vegetarierin (veh-geh-TAH-ree-uh-rin).
+no-meat | Ohne Fleisch, bitte | - | OH-nuh FLYSH BIT-uh | -
+allergic | Ich bin allergisch gegen Nüsse | - | ikh bin ah-LAIR-gish GAY-gen NEW-suh | -
+spicy | Nicht scharf, bitte | - | nikht SHARF BIT-uh | -
+delicious | Sehr lecker! | - | zair LEK-uh | -
+check | Die Rechnung, bitte | - | dee REKH-noong BIT-uh | Many people just say Zahlen, bitte (TSAH-len BIT-uh). Round up or add about 10% when you pay, telling the server the total.
+how-much | Was kostet das? | - | vahs KOS-tet dahs | -
+expensive | Das ist zu teuer | - | dahs ist tsoo TOY-uh | -
+cheaper | Geht es etwas billiger? | - | GAYT es ET-vahs BIL-ee-guh | Bargaining is not usual in Germany, except at flea markets.
+card | Kann ich mit Karte zahlen? | - | kahn ikh mit KAR-tuh TSAH-len | Some small cafés and bakeries still take cash only.
+cash | Bargeld | - | BAR-gelt | To pay in cash is bar zahlen (BAR TSAH-len).
+take | Das nehme ich | - | dahs NAY-muh ikh | -
+just-looking | Ich schaue mich nur um | - | ikh SHOW-uh mikh noor OOM | -
+one | eins | - | INE-ss | Before a noun, ein or eine (ine, INE-uh).
+two | zwei | - | TSVY | On the phone and in announcements often zwo (TSVOH), so it is not confused with drei.
+three | drei | - | DRY | -
+four | vier | - | FEER | -
+five | fünf | - | FEWNF | -
+six | sechs | - | ZEKS | -
+seven | sieben | - | ZEE-ben | -
+eight | acht | - | AHKHT | -
+nine | neun | - | NOYN | -
+ten | zehn | - | TSAYN | -
+twenty | zwanzig | - | TSVAHN-tsikh | -
+hundred | hundert | - | HOON-dert | Also einhundert.
+thousand | tausend | - | TOW-zent | Also eintausend. Germans write 1.000 with a point and use a comma for decimals: 4,50 €.
+today | heute | - | HOY-tuh | -
+tomorrow | morgen | - | MOR-gen | -
+yesterday | gestern | - | GES-tern | -
+now | jetzt | - | YETST | -
+what-time | Wie spät ist es? | - | vee SHPAYT ist es | Times use the 24-hour clock. Halb drei (HAHLP DRY) means 2:30, half before three.
+open | geöffnet | - | guh-OEF-net | Signs also say offen.
+closed | geschlossen | - | guh-SHLOS-en | Most shops are closed on Sundays.
+help | Hilfe! | - | HIL-fuh | -
+police | Rufen Sie die Polizei! | - | ROO-fen zee dee poh-lee-TSY | Police: 110. Ambulance and fire: 112.
+doctor | Ich brauche einen Arzt | - | ikh BROW-khuh INE-en AHRTST | -
+ambulance | Rufen Sie einen Krankenwagen! | - | ROO-fen zee INE-en KRAHNK-en-vah-gen | The number is 112.
+pharmacy | Wo ist die Apotheke? | - | VOH ist dee ah-poh-TAY-kuh | A Drogerie sells toiletries but not medicine.
+hurts | Hier tut es weh | - | HEE-uh toot es VAY | -
+passport | Ich habe meinen Pass verloren | - | ikh HAH-buh MINE-en PAHS fer-LOH-ren | -
+stop | Hören Sie auf! Lassen Sie mich in Ruhe! | - | HOE-ren zee OWF LAHS-en zee mikh in ROO-uh | -
+embassy | Wo ist die amerikanische Botschaft? | - | VOH ist dee ah-meh-ree-KAH-nish-uh BOHT-shahft | The embassy is in Berlin; other big cities have a consulate (Konsulat).

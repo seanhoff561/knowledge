@@ -18,12 +18,19 @@ window.Learn = (function () {
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
   /* Read a card aloud (browser speech), for cards with something to hear. */
-  function say(t) {
+  let VO = [];
+  const voices = () => VO.length || !window.speechSynthesis ? VO : (VO = speechSynthesis.getVoices());
+  if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => { VO = speechSynthesis.getVoices(); });
+  /* the device's voice for a language: the exact variety, or another of the same language (never Mandarin for Cantonese) */
+  const voiceFor = l => { const lo = l.toLowerCase(), b = lo.split('-')[0], V = voices(), of = v => v.lang.replace('_', '-').toLowerCase(); return V.find(v => of(v) === lo) || (b === 'zh' ? null : V.find(v => of(v).split('-')[0] === b)); };
+  function say(t, l) {
     if (!t || !window.speechSynthesis) return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.speak(u);
+    const v = l && voiceFor(l);
+    if (l && !v && voices().length) return toast('This device has no voice for this language. Follow the “say it like” spelling.');
+    const u = new SpeechSynthesisUtterance(t); u.lang = l || 'en-US'; if (v) u.voice = v; u.rate = l ? 0.8 : 0.85; speechSynthesis.speak(u);
   }
-  const sayBtn = t => t && window.speechSynthesis ? `<button class="ic say" data-say="${esc(t)}" aria-label="Hear it" title="Hear it">🔊</button>` : '';
+  const sayBtn = (t, l) => t && window.speechSynthesis ? `<button class="ic say" data-say="${esc(t)}"${l ? ` data-sl="${esc(l)}"` : ''} aria-label="Hear it" title="Hear it">🔊</button>` : '';
   const bigHTML = c => c.big ? `<div class="qbig${[...c.big].length > 12 ? ' long' : ''}">${esc(c.big)}</div>` : '';
 
   /* ---------- the course ---------- */
@@ -41,7 +48,7 @@ window.Learn = (function () {
     if (loaded[id]) return Promise.resolve(loaded[id]);
     const s = CO.s.find(x => x.id === id); if (!s) return Promise.resolve(null);
     return fetch('data/learn/decks/' + encodeURIComponent(id) + '.json').then(r => r.ok ? r.json() : null).catch(() => null)
-      .then(D => D && (loaded[id] = {n: s.n, cards: s.max ? D.cards.slice(0, s.max) : D.cards}));
+      .then(D => D && (loaded[id] = {n: s.n, cards: s.max ? D.cards.slice(0, s.max) : D.cards, lang: D.lang}));
   }
   const q3 = id => window.Quest && Quest.forDeck(id);                                             // its quiz on the globe or in 3D
   const near = id => window.Quest ? Quest.list().filter(m => m.rel === id) : [];                  // other models on the subject
@@ -49,7 +56,7 @@ window.Learn = (function () {
   /* ---------- your cards ---------- */
   const CD = () => S('cards', {decks: [], cards: []});
   const key = o => (o.f || o.q) + '|' + (o.img || '') + '|' + (o.big || '') + '|' + (o.say || '');
-  const asCard = c => ({f: c.q, b: c.a + (c.x ? '\n\n' + c.x : ''), img: c.img, g: c.g, big: c.big, say: c.say, mc: c.mc});
+  const asCard = c => ({f: c.q, b: c.a + (c.x ? '\n\n' + c.x : ''), img: c.img, g: c.g, big: c.big, say: c.say, sl: c.sl, mc: c.mc});
   /* FSRS-4.5: models each card's memory stability and difficulty and schedules the next review
      for when recall would drop to 90%. Learning steps 1 and 10 minutes. */
   const FW = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
@@ -140,7 +147,7 @@ window.Learn = (function () {
       D.cards.forEach(x => {
         const o = asCard(x), k = key(o); if (have.has(k)) return; have.add(k);
         const c = {id: uid(), deck: dk.id, f: o.f, b: o.b, st: 0, reps: 0, lapses: 0, due: Date.now(), at: Date.now() + n};
-        ['img', 'g', 'big', 'say', 'mc'].forEach(f => { if (o[f]) c[f] = o[f]; });
+        ['img', 'g', 'big', 'say', 'sl', 'mc'].forEach(f => { if (o[f]) c[f] = o[f]; });
         if (G[h32(k)]) Object.assign(c, open(G[h32(k)]), {z: 1});     // answered in a quiz before subjects had their cards added
         C.cards.push(c); n++;
       });
@@ -192,9 +199,10 @@ window.Learn = (function () {
     if (!confirm(`Remove your progress in “${s.n}”? Its flashcards leave your review and its scores are deleted. The subject stays in the course, so you can start it again. This cannot be undone.`)) return false;
     forget(id); toast('Progress removed'); return true;
   }
+  const travel = s => /^lang-/.test(s.id);         // the travel languages: listed on their own, not offered on the path
   /* what to offer next: the next subject of the path, then others you are ready for, on different things */
   function options(P) {
-    const cur = going(P)[0], L = CO.s.filter(s => s !== cur && !begun(P(s.id)) && s.need.every(x => P(x).done));
+    const cur = going(P)[0], L = CO.s.filter(s => s !== cur && !travel(s) && !begun(P(s.id)) && s.need.every(x => P(x).done));
     const out = [], kind = s => s.id.split('-')[0], add = s => { if (s && !out.includes(s)) out.push(s); };
     add(L[0]);
     L.forEach(s => { if (!out.some(o => kind(o) === kind(s))) add(s); }); L.forEach(add);
@@ -265,7 +273,7 @@ window.Learn = (function () {
   const rowOf = (s, p) => `<a class="ldeck${p.done ? ' done' : ''}" href="${path(s.id)}"><div><b>${p.done ? '✓ ' : ''}${esc(s.n)}</b></div><div class="lmeta">${p.all ? `<span>${p.learned || !p.seen ? `${p.learned} of ${p.all} cards learned` : `${p.seen} of ${p.all} cards started`}</span>${bar(p.learned, p.all)}` : ''}</div></a>`;
   const going = P => CO.s.concat(own()).filter(s => P(s.id).on && !P(s.id).done).sort((a, b) => P(b.id).at - P(a.id).at);
   function dHome() {
-    const P = progress(), n = due(), mine = own(), G = going(P), cur = G[0], done = CO.s.filter(s => P(s.id).done), mark = CO.s.filter(s => begun(P(s.id)));
+    const P = progress(), n = due(), mine = own(), G = going(P), cur = G[0], done = CO.s.filter(s => P(s.id).done && !travel(s)), LG = CO.s.filter(travel), mark = CO.s.filter(s => begun(P(s.id)));
     const next = cur && step(P(cur.id)), first = !G.length && !done.length, opt = choices(P);
     main.innerHTML = `<h1>Learn</h1>
       ${first ? '<p class="lede">One path from counting to the world today. Each subject builds on the ones before it, and has a summary, flashcards and a quiz. What you learn comes back in a daily review, so you keep it.</p>' : ''}
@@ -273,8 +281,9 @@ window.Learn = (function () {
       <section class="card lstep col"><h3>2. Learn</h3>
         ${cur ? `<div class="lcur"><div><span class="note">${lvl(cur)}</span><b>${esc(cur.n)}</b></div><a class="btn${n ? ' g' : ''}" href="${path(cur.id, next[0])}">${next[1]}</a></div>${opt ? `<details class="lels"><summary>Start another subject</summary>${opt}</details>` : ''}`
         : opt ? `<p>${first ? 'The path starts here.' : 'Choose what to learn next.'}</p>${opt}` : '<p>You have finished the whole course. Keep reviewing, or make a subject of your own.</p>'}</section>
-      ${mark.length ? `<h2>What you have learned · ${done.length} of ${CO.s.length} finished</h2>${CO.levels.map((l, i) => { const L = mark.filter(s => s.lv === i + 1); return L.length ? `<h3 class="llv">${l}</h3><div class="ldecks">${L.map(s => `<div class="lrm">${rowOf(s, P(s.id))}<button class="ic" data-forget="${esc(s.id)}" aria-label="Remove progress in ${esc(s.n)}">Remove</button></div>`).join('')}</div>` : ''; }).join('')}` : ''}
-      <details class="lels lpath"><summary>See the whole path</summary>${CO.levels.map((l, i) => { const L = CO.s.filter(s => s.lv === i + 1); return `<h3 class="llv">${i + 1}. ${esc(l)} <small>${L.filter(s => P(s.id).done).length} of ${L.length}</small></h3><p>${L.map(s => `<a href="${path(s.id)}"${P(s.id).done ? ' class="done"' : ''}>${P(s.id).done ? '✓ ' : ''}${esc(s.n)}</a>`).join('')}</p>`; }).join('')}</details>
+      ${LG.length ? `<h2>Languages for travel</h2><p class="note">The words and phrases that get you around, with how to say them. Start with any of them.</p><div class="chips llangs">${LG.map(s => `<a class="chip${P(s.id).done ? ' done' : ''}" href="${path(s.id)}">${P(s.id).done ? '✓ ' : ''}${esc(s.n)}</a>`).join('')}</div>` : ''}
+      ${mark.length ? `<h2>What you have learned · ${done.length} of ${CO.s.length - LG.length} finished</h2>${CO.levels.map((l, i) => { const L = mark.filter(s => s.lv === i + 1); return L.length ? `<h3 class="llv">${l}</h3><div class="ldecks">${L.map(s => `<div class="lrm">${rowOf(s, P(s.id))}<button class="ic" data-forget="${esc(s.id)}" aria-label="Remove progress in ${esc(s.n)}">Remove</button></div>`).join('')}</div>` : ''; }).join('')}` : ''}
+      <details class="lels lpath"><summary>See the whole path</summary>${CO.levels.map((l, i) => { const L = CO.s.filter(s => s.lv === i + 1 && !travel(s)); return !L.length ? '' : `<h3 class="llv">${i + 1}. ${esc(l)} <small>${L.filter(s => P(s.id).done).length} of ${L.length}</small></h3><p>${L.map(s => `<a href="${path(s.id)}"${P(s.id).done ? ' class="done"' : ''}>${P(s.id).done ? '✓ ' : ''}${esc(s.n)}</a>`).join('')}</p>`; }).join('')}</details>
       <h2>Your own subjects</h2>${mine.length ? `<div class="ldecks">${mine.map(s => rowOf(s, P(s.id))).join('')}</div>` : ''}
       <div class="btns"><a class="ic" href="#learn/make">Make a subject</a><a class="ic" href="#personal/study">How to study</a></div>`;
     on('click', e => { const f = e.target.closest('[data-forget]'); if (f) { if (askForget(f.dataset.forget)) dHome(); return; } onChoice(e, () => { const was = !!main.querySelector('.lels'); dHome(); if (was) main.querySelector('.lels').open = true; }); });
@@ -306,14 +315,22 @@ window.Learn = (function () {
     return (M.length ? `<h2>See it in 3D</h2><div class="chips">${M.map(m => `<a class="chip" href="#learn/3d/${m.id}">${esc(m.n)}</a>`).join('')}</div>` : '')
       + (G.length ? `<h2>${uni ? 'Explore it in Universe' : 'Explore it in the app'}</h2><div class="chips">${G.map(g => `<a class="chip" href="#${esc(g[0])}">${esc(g[1])}</a>`).join('')}</div>` : '');
   }
-  function tSum(s) {
-    const L = s.sum || s.s || [], then = CO.s.filter(x => (x.need || []).includes(s.id)), labs = window.Labs ? Labs.of(s.id) : [];
+  function tSum(s, D) {
+    const L = s.sum || s.s || [], lg = D && D.lang, then = CO.s.filter(x => (x.need || []).includes(s.id)), labs = window.Labs ? Labs.of(s.id) : [];
     body(`${whyHTML(s)}${L.map(x => secHTML(x) + labs.filter(l => l.after === x[0]).map(l => Labs.html(l.id, s.id)).join('')).join('') || '<p class="tx">This subject has no summary.</p>'}
-      ${seeHTML(s)}${then.length ? `<p class="note">You will need this for ${namesOf(then)}.</p>` : ''}
+      ${lg ? bookHTML(D) : ''}${seeHTML(s)}${then.length ? `<p class="note">You will need this for ${namesOf(then)}.</p>` : ''}
       <div class="btns lgo"><a class="btn" href="${path(s.id, 'cards')}" data-read="1">Next: flashcards</a></div>${isOwn(s.id) ? mineBar(s) : ''}`);
     if (labs.length) Labs.mount(main);
+    if (lg && window.speechSynthesis) { const me = main, chk = () => { const x = me.querySelector('.lnov'); if (x && voices().length) x.hidden = !!voiceFor(lg.speech); }; chk(); setTimeout(chk, 800); }
     pictures(L.map(x => x[1]).filter(Boolean));
     on('click', e => { if (e.target.closest('[data-read]')) note(s.id, {read: Date.now()}); if (isOwn(s.id)) mineAct(e, s); });
+  }
+  /* a language's phrases by topic: in its script, the romanization, how to say it, and a note */
+  function bookHTML(D) {
+    const g = D.lang, by = {};
+    D.cards.forEach(c => (by[c.t] = by[c.t] || []).push(c));
+    return `<h2>Phrasebook</h2><p class="note">Capitals in the “say it like” spelling show the stressed syllable.${window.speechSynthesis ? ' Tap 🔊 to hear it.' : ''}</p><p class="note lnov" hidden>This device has no voice for ${esc(g.name)}, so follow the “say it like” spelling.</p>
+      ${Object.keys(g.topics).filter(k => by[k]).map((k, i) => `<details class="lbook"${i ? '' : ' open'}><summary>${esc(g.topics[k])} <small>${by[k].length}</small></summary>${by[k].map(c => `<div class="lph"><div class="en">${esc(c.q)}</div><div><div class="nv" lang="${esc(g.speech)}" dir="auto">${esc(c.n)} ${sayBtn(c.say, g.speech)}</div>${c.r ? `<div class="ro">${esc(c.r)}</div>` : ''}<div class="sl">${esc(c.p)}</div>${c.nt ? `<div class="note">${esc(c.nt)}</div>` : ''}</div></div>`).join('')}</details>`).join('')}`;
   }
   /* the lead picture of each page, from Wikipedia, whose page names Grokipedia shares */
   function pictures(pages) {
@@ -360,14 +377,14 @@ window.Learn = (function () {
   }
   function twins(C, id) { const dk = C.decks.find(d => d.src === id), m = {}; if (dk) C.cards.forEach(c => { if (c.deck === dk.id) m[key(c)] = mig(c); }); return m; }
   function optsOf(c, D) {
-    const w = c.w && c.w.length ? c.w : shuffle([...new Set(D.cards.map(x => x.a))].filter(x => x !== c.a));
+    const w = c.w && c.w.length ? shuffle(c.w) : shuffle([...new Set(D.cards.map(x => x.a))].filter(x => x !== c.a));
     return shuffle([c.a].concat(w.slice(0, 3)));
   }
 
   /* ---------- a question, in a quiz or in the review ---------- */
-  const qHTML = (c, opts, pick, back, from) => `<div class="qz">${from ? `<div class="qfrom">${esc(from)}</div>` : ''}${c.img ? `<img class="qimg" src="${esc(c.img)}" alt="">` : ''}${bigHTML(c)}<div class="qq">${esc(c.q).replace(/\n/g, '<br>')} ${sayBtn(c.say)}</div>
+  const qHTML = (c, opts, pick, back, from) => `<div class="qz">${from ? `<div class="qfrom">${esc(from)}</div>` : ''}${c.img ? `<img class="qimg" src="${esc(c.img)}" alt="">` : ''}${bigHTML(c)}<div class="qq">${esc(c.q).replace(/\n/g, '<br>')} ${c.sl ? '' : sayBtn(c.say)}</div>
       <div class="qopts">${opts.map((o, i) => `<button class="qo${pick != null ? (o === c.a ? ' ok' : o === pick ? ' bad' : '') : ''}" data-o="${i}"${pick != null ? ' disabled' : ''}><span class="k">${i + 1}</span>${esc(o)}</button>`).join('')}</div>
-      ${pick != null ? `<div class="qx">${pick === c.a ? '<b class="ok">Right.</b>' : `<b class="bad">The answer is ${esc(c.a)}.</b>`}${c.x ? ' ' + esc(c.x) : ''}${back ? `<div class="note qnext">Back ${back}</div>` : ''}${c.g || c.b ? `<div class="lx">${c.g ? gkA(c.g, 'Grokipedia') : ''}${c.b ? `<a href="#${esc(c.b)}" target="_blank">In this app ↗</a>` : ''}</div>` : ''}</div><div class="btns" style="justify-content:center"><button class="btn" data-act="next">Next</button></div>` : ''}</div>`;
+      ${pick != null ? `<div class="qx">${pick === c.a ? '<b class="ok">Right.</b>' : `<b class="bad">The answer is ${esc(c.a)}.</b>`}${c.sl ? ' ' + sayBtn(c.say, c.sl) : ''}${c.x ? ' ' + esc(c.x) : ''}${back ? `<div class="note qnext">Back ${back}</div>` : ''}${c.g || c.b ? `<div class="lx">${c.g ? gkA(c.g, 'Grokipedia') : ''}${c.b ? `<a href="#${esc(c.b)}" target="_blank">In this app ↗</a>` : ''}</div>` : ''}</div><div class="btns" style="justify-content:center"><button class="btn" data-act="next">Next</button></div>` : ''}</div>`;
   const missedHTML = L => L.length ? `<h2>Missed at first</h2>${L.map(c => `<div class="li"><span class="t">${esc(c.q)}<small>${esc(c.a)}${c.x ? '. ' + esc(c.x) : ''}</small></span></div>`).join('')}` : '';
   const quit = e => { e.preventDefault(); run = null; const s = at; at = null; render(el, s); };
   function dQuiz() {
@@ -434,11 +451,13 @@ window.Learn = (function () {
     if (R.more && !R.q) { R.again.shift(); return nextCard(); }
     dCard();
   }
+  /* the back of a card; in a language, the phrase big with its sound, then how to say it */
+  const ansHTML = c => { if (!c.sl) return esc(c.b).replace(/\n/g, '<br>'); const [h, ...r] = c.b.split('\n\n'); return `<div class="lnat" lang="${esc(c.sl)}" dir="auto">${esc(h)} ${sayBtn(c.say, c.sl)}</div>${esc(r.join('\n\n')).replace(/\n/g, '<br>')}`; };
   const GR = [[1, 'Again', 'Didn’t know it'], [3, 'Hard', 'Only just'], [4, 'Good', 'Knew it'], [5, 'Easy', 'At once']];
   function dCard() {
     const R = run, c = R.card;
     main.innerHTML = `<div class="crumb"><a href="#learn" data-act="quit">${R.kind === 'cards' ? esc(R.s.n) : 'Learn'}</a> / ${R.kind === 'cards' ? 'Flashcards' : 'Review'} · ${R.left} left</div>` + (R.q ? qHTML(R.q.c, R.q.opts, R.pick, R.back, R.from) : `
-      <div class="fc">${R.from ? `<div class="qfrom">${esc(R.from)}</div>` : ''}${c.img ? `<img class="qimg" src="${esc(c.img)}" alt="">` : ''}${bigHTML(c)}<div class="q">${esc(c.f).replace(/\n/g, '<br>')} ${sayBtn(c.say)}</div>${R.show ? `<div class="a">${esc(c.b).replace(/\n/g, '<br>')}${c.g ? `<div class="lx" style="justify-content:center">${gkA(c.g, 'Grokipedia')}</div>` : ''}</div>` : ''}</div>
+      <div class="fc">${R.from ? `<div class="qfrom">${esc(R.from)}</div>` : ''}${c.img ? `<img class="qimg" src="${esc(c.img)}" alt="">` : ''}${bigHTML(c)}<div class="q">${esc(c.f).replace(/\n/g, '<br>')} ${c.sl ? '' : sayBtn(c.say)}</div>${R.show ? `<div class="a">${ansHTML(c)}${c.g ? `<div class="lx" style="justify-content:center">${gkA(c.g, 'Grokipedia')}</div>` : ''}</div>` : ''}</div>
       <div class="btns" style="justify-content:center">${R.show ? `<div class="grade">${GR.map(([g, l, w]) => `<button class="btn${g === 4 ? '' : ' g'}" data-grade="${g}">${l}<small>${w}</small><small>${nextIv(c, g)}</small></button>`).join('')}</div>` : '<button class="btn" data-act="show">Show the answer</button>'}</div>`);
     on('click', e => {
       const g = e.target.closest('[data-grade]'); if (g) return doGrade(+g.dataset.grade);
@@ -465,7 +484,7 @@ window.Learn = (function () {
     draw(); window.scrollTo(0, 0);
   }
 
-  document.addEventListener('click', e => { const b = main && document.contains(main) && e.target.closest && e.target.closest('[data-say]'); if (b && main.contains(b)) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say); } }, true);
+  document.addEventListener('click', e => { const b = main && document.contains(main) && e.target.closest && e.target.closest('[data-say]'); if (b && main.contains(b)) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say, b.dataset.sl); } }, true);
   document.addEventListener('keydown', e => {
     if (!run || !main || !document.contains(main) || !document.getElementById('v-learn').classList.contains('on')) return;
     if ((e.target.closest && e.target.closest('input,textarea,select')) || e.ctrlKey || e.metaKey || e.altKey) return;

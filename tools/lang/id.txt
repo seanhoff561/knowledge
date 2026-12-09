@@ -1,0 +1,107 @@
+# Indonesian phrasebook for Learn > Languages. Format: tools/lang/HOW.txt
+name: Indonesian
+native: Bahasa Indonesia
+speech: id-ID
+speakers: 250 million
+where: Indonesia, where it is the shared language of hundreds of local languages; very close to the Malay of Malaysia, Brunei and Singapore
+variety: Everyday standard Indonesian as spoken in Jakarta, polite but not stiff, addressing strangers as Bapak or Ibu. Malay in Malaysia is close enough to be understood, though some everyday words differ.
+
+- Spelling | Indonesian_language | Indonesian uses the English alphabet and is spelled almost exactly as it is said, so you can read it at once. C is always ch (cari is CHAH-ree), j is j, y is y, ny is the ny of canyon, ng is the ng of sing, and ngg is the ng-g of finger. There are no tones, no genders and no verb endings to learn.
+- The two e sounds | Schwa | Most often e is a short, weak uh, as in terima kasih (tuh-REE-mah KAH-see) and sekarang (suh-KAH-rahng). In some words it is eh, as in enak (EH-nah') and meja (MEH-jah). The spelling does not show which, so copy the say-it-like.
+- Final k and h | Glottal_stop | A k at the end of a word is not said as k but as a glottal stop, a short catch in the throat like the middle of uh-oh, written ' in the say-it-like: tidak is TEE-dah'. A final h is a soft breath that is easy to drop, as in kasih. Inside a word, aa is said as two vowels with a catch between them: maaf is MAH'-ahf.
+- Vowels, r and stress | Malay_phonology | The vowels are a pure ah, ee, oo, oh, eh, without the glide English adds. R is tapped or lightly rolled, as in Spanish. Stress is light and usually falls on the second-to-last syllable, shown in CAPITALS; saying every syllable evenly is never wrong.
+- Bapak and Ibu | Indonesian_honorifics | Indonesians rarely say a word for you to strangers. Instead they call a man Bapak (BAH-pah'), short Pak, and a woman Ibu (EE-boo), short Bu, both meaning sir or madam, and use them where English says you: Terima kasih, Pak. Young people are called Mas (brother) and Mbak (sister) in Java. Anda (AHN-dah) is a formal you used in writing and announcements.
+- Please, three ways | Malay_language | English please has three translations. Tolong (TOH-long) is for asking someone to do something, minta (MIN-tah) is for asking for a thing, and silakan (see-LAH-kahn) is for offering ("please go ahead"). Adding ya at the end of a request softens it, much like "OK?" in English.
+- Getting by | Culture_of_Indonesia | Hand things over and eat with the right hand, and point with your thumb rather than a finger. A smile and a calm voice go a long way; open anger is embarrassing for everyone. Malay speakers in Malaysia will understand nearly all of these phrases.
+
+hello | Halo | - | HAH-loh | More polite, by time of day: Selamat pagi (morning), siang (midday), sore (afternoon), malam (evening), adding Pak or Bu.
+goodbye | Sampai jumpa | - | SAHM-pye JOOM-pah | When leaving a shop or home, people often just say Mari (MAH-ree) or Permisi (puhr-MEE-see).
+please | Tolong | - | TOH-long | Tolong is for asking someone to do something. To ask for a thing, use Minta (MIN-tah); to offer, Silakan (see-LAH-kahn).
+thanks | Terima kasih | - | tuh-REE-mah KAH-see | Add Pak to a man or Bu to a woman. Thank you very much: Terima kasih banyak (BAH-nyah').
+welcome | Sama-sama | - | SAH-mah SAH-mah | -
+yes | Ya | - | YAH | -
+no | Tidak | - | TEE-dah' | In everyday speech, nggak (NGAH'). To say "no, not that one": bukan (BOO-kahn).
+excuse | Permisi | - | puhr-MEE-see | Used both to get attention and to get past.
+sorry | Maaf | - | MAH'-ahf | Maaf, Pak or Maaf, Bu is also a polite way to get someone's attention.
+ok | Baik | - | BAH-ee' | Oke is just as common.
+english | Bisa bahasa Inggris? | - | BEE-sah bah-HAH-sah ING-grees | Add Pak to a man or Bu to a woman to be polite.
+dont-understand | Saya tidak mengerti | - | SAH-yah TEE-dah' muh-NGUHR-tee | -
+slowly | Tolong bicara pelan-pelan | - | TOH-long bee-CHAH-rah puh-LAHN puh-LAHN | -
+again | Bisa diulang? | - | BEE-sah dee-OO-lahng | -
+good-morning | Selamat pagi | - | suh-LAH-maht PAH-gee | Until about 11 am. Then Selamat siang (see-AHNG) until mid-afternoon.
+good-evening | Selamat malam | - | suh-LAH-maht MAH-lahm | After dark. In the late afternoon: Selamat sore (SOH-reh).
+name-ask | Siapa nama Bapak? | - | see-AH-pah NAH-mah BAH-pah' | To a man Bapak, to a woman Ibu: Siapa nama Ibu? (EE-boo).
+name-is | Nama saya … | - | NAH-mah SAH-yah … | -
+nice | Senang berkenalan | - | suh-NAHNG buhr-kuh-NAH-lahn | Literally "glad to get acquainted".
+how-are-you | Apa kabar? | - | AH-pah KAH-bahr | Add Pak or Bu.
+fine | Baik, terima kasih | - | BAH-ee' tuh-REE-mah KAH-see | -
+from | Saya dari Amerika | - | SAH-yah DAH-ree ah-MEH-ree-kah | Amerika Serikat is the formal name, but Amerika is what people say.
+where | Di mana …? | - | dee MAH-nah … | In speech the place often comes first: … di mana?
+toilet | Toiletnya di mana? | - | toy-LET-nyah dee MAH-nah | Also kamar kecil (KAH-mahr kuh-CHEEL). Signs say WC; carry tissues.
+station | stasiun kereta | - | stah-SEE-oon kuh-REH-tah | -
+airport | bandara | - | bahn-DAH-rah | -
+bus | halte bus | - | HAHL-teh BOOS | -
+hotel | hotel | - | hoh-TEL | -
+hospital | rumah sakit | - | ROO-mah SAH-keet | Literally "sick house".
+left | kiri | - | KEE-ree | -
+right | kanan | - | KAH-nahn | -
+straight | lurus | - | LOO-roos | Keep going straight: lurus terus (LOO-roos TUH-roos).
+far | Jauh tidak? | - | JAH-ooh TEE-dah' | -
+lost | Saya tersesat | - | SAH-yah tuhr-suh-SAHT | The same for men and women.
+ticket | Minta satu tiket ke … | - | MIN-tah SAH-too TEE-ket kuh … | Minta is the polite "may I have".
+taxi | Taksi! | - | TAHK-see | Most people book a car or motorbike taxi through a ride app.
+here | Berhenti di sini, Pak | - | buhr-HUHN-tee dee SEE-nee PAH' | Pak to a male driver, Bu to a female one. On a minibus people call Kiri! (KEE-ree, "left") to get off.
+map | Bisa tunjukkan di peta? | - | BEE-sah toon-JOO'-kahn dee PEH-tah | -
+reservation | Saya sudah pesan kamar | - | SAH-yah SOO-dah puh-SAHN KAH-mahr | Literally "I already booked a room".
+room | Ada kamar kosong? | - | AH-dah KAH-mahr KOH-song | -
+night | Untuk satu malam | - | OON-too' SAH-too MAH-lahm | -
+wifi | Password Wi-Fi-nya apa? | - | PAHS-wort WYE-fye-nyah AH-pah | People really use the English word password; the formal word is kata sandi (KAH-tah SAHN-dee).
+breakfast | Sudah termasuk sarapan? | - | SOO-dah tuhr-MAH-soo' sah-RAH-pahn | -
+table | Meja untuk dua orang | - | MEH-jah OON-too' DOO-ah OH-rahng | -
+menu | Minta menunya | - | MIN-tah meh-NOO-nyah | -
+water | Minta air putih | - | MIN-tah AH-eer POO-tee | Air putih ("white water") is plain drinking water. Don't drink tap water.
+coffee | Minta kopi satu | - | MIN-tah KOH-pee SAH-too | Coffee often comes with sugar; without sugar is tanpa gula (TAHN-pah GOO-lah).
+tea | Minta teh | - | MIN-tah TEH | Tea comes sweet unless you ask for teh tawar (TEH TAH-wahr).
+beer | Minta bir satu | - | MIN-tah BEER SAH-too | Beer is sold in many places, but not everywhere: many restaurants serve no alcohol.
+vegetarian | Saya vegetarian | - | SAH-yah veh-geh-TAH-ree-ahn | Also: Saya tidak makan daging (TEE-dah' MAH-kahn DAH-ging), I don't eat meat.
+no-meat | Tanpa daging, ya | - | TAHN-pah DAH-ging yah | Daging often means beef. Add tanpa ayam (AH-yahm, chicken) and tanpa ikan (EE-kahn, fish) if needed; shrimp paste is common in sauces.
+allergic | Saya alergi kacang | - | SAH-yah ah-LUHR-gee KAH-chahng | Kacang covers peanuts, other nuts and beans. Peanut sauce is in many dishes.
+spicy | Jangan pedas, ya | - | JAH-ngahn puh-DAHS yah | -
+delicious | Enak! | - | EH-nah' | Very delicious: Enak sekali (suh-KAH-lee).
+check | Minta bon | - | MIN-tah BON | People also say Minta bill. At a food stall, ask Berapa semuanya? (how much all together?).
+how-much | Berapa harganya? | - | buh-RAH-pah hahr-GAH-nyah | -
+expensive | Terlalu mahal | - | tuhr-LAH-loo MAH-hahl | -
+cheaper | Bisa kurang? | - | BEE-sah KOO-rahng | Bargaining is normal at markets and with street sellers, not in shops with marked prices.
+card | Bisa bayar pakai kartu? | - | BEE-sah BAH-yahr PAH-kye KAHR-too | -
+cash | uang tunai | - | OO-ahng TOO-nye | In everyday speech, cash (KESH).
+take | Saya ambil ini | - | SAH-yah AHM-beel EE-nee | -
+just-looking | Lihat-lihat saja | - | LEE-haht LEE-haht SAH-jah | -
+one | satu | - | SAH-too | -
+two | dua | - | DOO-ah | -
+three | tiga | - | TEE-gah | -
+four | empat | - | UHM-paht | -
+five | lima | - | LEE-mah | -
+six | enam | - | UH-nahm | -
+seven | tujuh | - | TOO-jooh | -
+eight | delapan | - | duh-LAH-pahn | -
+nine | sembilan | - | suhm-BEE-lahn | -
+ten | sepuluh | - | suh-POO-looh | -
+twenty | dua puluh | - | DOO-ah POO-looh | -
+hundred | seratus | - | suh-RAH-toos | -
+thousand | seribu | - | suh-REE-boo | Prices in rupiah run into thousands, so ribu (REE-boo) is heard all day: lima puluh ribu is 50,000, often written 50.000 or 50rb.
+today | hari ini | - | HAH-ree EE-nee | -
+tomorrow | besok | - | BEH-so' | -
+yesterday | kemarin | - | kuh-MAH-reen | -
+now | sekarang | - | suh-KAH-rahng | -
+what-time | Jam berapa sekarang? | - | JAHM buh-RAH-pah suh-KAH-rahng | -
+open | buka | - | BOO-kah | -
+closed | tutup | - | TOO-toop | -
+help | Tolong! | - | TOH-long | The same word as please: it means help.
+police | Panggil polisi! | - | PAHNG-geel poh-LEE-see | The emergency number is 112; police is 110.
+doctor | Saya perlu dokter | - | SAH-yah puhr-LOO DOK-tuhr | -
+ambulance | Panggil ambulans! | - | PAHNG-geel AHM-boo-lahns | The emergency number is 112.
+pharmacy | Apotek di mana? | - | ah-POH-tek dee MAH-nah | -
+hurts | Sakit di sini | - | SAH-keet dee SEE-nee | -
+passport | Paspor saya hilang | - | PAHS-por SAH-yah HEE-lahng | -
+stop | Berhenti! Jangan ganggu saya! | - | buhr-HUHN-tee JAH-ngahn GAHNG-goo SAH-yah | -
+embassy | Kedutaan Besar Amerika di mana? | - | kuh-doo-TAH-ahn buh-SAHR ah-MEH-ree-kah dee MAH-nah | Often shortened to Kedubes (kuh-doo-BEHS) Amerika.

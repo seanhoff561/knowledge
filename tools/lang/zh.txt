@@ -1,0 +1,106 @@
+# Mandarin Chinese phrasebook for Learn > Languages. Format: see HOW.txt.
+name: Mandarin Chinese
+native: 普通话
+speech: zh-CN
+speakers: 1.2 billion
+where: China, Taiwan and Singapore
+variety: Standard Mandarin (Putonghua) as spoken in mainland China, written in simplified characters. Taiwan uses traditional characters (谢谢 is written 謝謝 there) and some different words, noted where it matters.
+
+- Characters | Chinese_characters | Chinese is written in characters, each standing for a syllable with a meaning, not with letters. Mainland China and Singapore use simplified characters; Taiwan, Hong Kong and Macau use traditional ones. For a short trip, rely on Pinyin and learn a few signs: 入口 (entrance), 出口 (exit), 厕所 (toilet). Showing the characters for an address on your phone works better than saying it.
+- Tones | Standard_Chinese_phonology | Every syllable has a tone, and a wrong tone can change the word. First tone (ā) is high and level, like holding a sung note; second (á) rises, like a surprised "what?"; third (ǎ) dips low and comes back up; fourth (à) falls sharply, like a firm "No!". A syllable with no mark is short and light. The say-it-like column has no capitals: follow the tone marks in the Pinyin.
+- Pinyin | Pinyin | Pinyin letters do not all sound like English. x is a soft "sh" with a smile (xiè = shyeh), q is "ch" (qǐng = ching), j is "j", zh is a "j" with the tongue curled back, c is "ts", z is "dz", and r is like an American r with the tongue curled. ü (and u after j, q, x, y) is "ee" said with rounded lips, like French u, written ü in the say-it-like column.
+- Sounds English lacks | Standard_Chinese_phonology | After zh, ch, sh, r, z, c and s, the letter i is not "ee" but a buzzy sound held on the consonant: shì sounds like "shr", sì like "suh". The e in most syllables is an "uh" said far back (hē = huh). Two third tones in a row: the first one rises instead, so nǐ hǎo is said ní hǎo. 不 (bù) becomes bú and 一 (yī) changes tone before other syllables, as written below.
+- Politeness | Chinese_honorifics | 您 (nín) is the polite "you" for strangers, older people and staff; 你 (nǐ) is everyday. Chinese uses "please" less than English; a friendly tone and 谢谢 (thank you) carry politeness. Nothing changes with the speaker's sex. Waiters are called 服务员 (fúwùyuán) and taxi drivers 师傅 (shīfu, master).
+- Numbers by hand | Chinese_number_gestures | Numbers are shown on one hand, and 6 to 10 have their own signs: 6 is thumb and little finger out, 8 is thumb and index finger out like an L, 10 is crossed index fingers. In markets, people often type the price on a calculator or phone, which avoids confusion.
+
+hello | 你好 | nǐ hǎo | nee-how | To an older person or in a shop, 您好 (nín hǎo) is more polite.
+goodbye | 再见 | zàijiàn | dzeye-jyen | Many people also say 拜拜 (bāibāi), from English bye-bye.
+please | 请 | qǐng | ching | Goes before a verb, as in 请进 (qǐng jìn, please come in). To ask for things, people often just name the thing and add 谢谢.
+thanks | 谢谢 | xièxie | shyeh-shyeh | -
+welcome | 不客气 | bú kèqi | boo kuh-chee | Also 不用谢 (bú yòng xiè).
+yes | 是的 | shì de | shr duh | There is no single word for yes; people repeat the verb, or say 对 (duì, right) or 好 (hǎo, OK).
+no | 不是 | bú shì | boo shr | Means "it isn't". To refuse something offered, say 不要 (bú yào, I don't want it).
+excuse | 不好意思 | bù hǎoyìsi | boo how-ee-suh | To ask a stranger something, start with 请问 (qǐngwèn, may I ask); to squeeze past, say 借过 (jièguò).
+sorry | 对不起 | duìbuqǐ | dway-boo-chee | For small things, like bumping someone, 不好意思 (bù hǎoyìsi) is more usual.
+ok | 好的 | hǎo de | how duh | Also 行 (xíng) and 没问题 (méi wèntí, no problem).
+english | 您会说英语吗？ | Nín huì shuō Yīngyǔ ma? | nin hway shwaw eeng-yü mah | -
+dont-understand | 我听不懂 | wǒ tīng bu dǒng | waw teeng boo doong | Means "I hear it but don't understand". For something written, say 我看不懂 (wǒ kàn bu dǒng).
+slowly | 请说慢一点 | qǐng shuō màn yìdiǎn | ching shwaw mahn ee-dyen | -
+again | 您能再说一遍吗？ | Nín néng zài shuō yí biàn ma? | nin nung dzeye shwaw ee-byen mah | -
+good-morning | 早上好 | zǎoshang hǎo | dzow-shahng how | Among people who know each other, just 早 (zǎo).
+good-evening | 晚上好 | wǎnshang hǎo | wahn-shahng how | Used less than in English; 你好 works at any hour.
+name-ask | 请问您叫什么名字？ | Qǐngwèn nín jiào shénme míngzi? | ching-wun nin jyow shun-muh meeng-dzuh | Very polite, to ask the family name: 您贵姓？ (nín guìxìng?).
+name-is | 我叫… | wǒ jiào … | waw jyow … | -
+nice | 很高兴认识您 | hěn gāoxìng rènshi nín | hun gow-sheeng run-shr nin | -
+how-are-you | 您好吗？ | Nín hǎo ma? | nin how mah | A textbook phrase; strangers rarely ask it. Friends say 最近怎么样？ (zuìjìn zěnmeyàng?, how have you been?).
+fine | 我很好，谢谢 | wǒ hěn hǎo, xièxie | waw hun how, shyeh-shyeh | -
+from | 我是美国人 | wǒ shì Měiguó rén | waw shr may-gwaw run | Literally "I am an American", the usual way to say it.
+where | …在哪里？ | … zài nǎlǐ? | … dzeye nah-lee | In Beijing and the north, people say 在哪儿 (zài nǎr).
+toilet | 洗手间在哪里？ | Xǐshǒujiān zài nǎlǐ? | shee-shoh-jyen dzeye nah-lee | Signs say 厕所 (cèsuǒ) or 卫生间 (wèishēngjiān). Carry tissues; many public toilets have no paper.
+station | 火车站 | huǒchē zhàn | hwaw-chuh jahn | High-speed trains often leave from a 高铁站 (gāotiě zhàn).
+airport | 机场 | jīchǎng | jee-chahng | -
+bus | 公交车站 | gōngjiāo chē zhàn | goong-jyow chuh jahn | In Taiwan, 公車站 (gōngchē zhàn).
+hotel | 酒店 | jiǔdiàn | jyoh-dyen | Also 宾馆 (bīnguǎn); in Taiwan, 飯店 (fàndiàn).
+hospital | 医院 | yīyuàn | ee-ywen | -
+left | 左边 | zuǒbian | dzwaw-byen | -
+right | 右边 | yòubian | yoh-byen | -
+straight | 一直走 | yìzhí zǒu | ee-jr dzoh | -
+far | 远吗？ | Yuǎn ma? | ywen mah | -
+lost | 我迷路了 | wǒ mílù le | waw mee-loo luh | -
+ticket | 请给我一张去…的票 | qǐng gěi wǒ yì zhāng qù … de piào | ching gay waw ee jahng chü … duh pyow | -
+taxi | 出租车 | chūzūchē | choo-dzoo-chuh | In Taiwan, 計程車 (jìchéngchē). Ride-hailing apps are more common than hailing on the street.
+here | 请在这里停车 | qǐng zài zhèlǐ tíngchē | ching dzeye juh-lee teeng-chuh | Start with 师傅 (shīfu), the polite way to address a driver.
+map | 您能在地图上指给我看吗？ | Nín néng zài dìtú shang zhǐ gěi wǒ kàn ma? | nin nung dzeye dee-too shahng jr gay waw kahn mah | -
+reservation | 我有预订 | wǒ yǒu yùdìng | waw yoh yü-deeng | -
+room | 有空房间吗？ | Yǒu kòng fángjiān ma? | yoh koong fahng-jyen mah | -
+night | 住一晚 | zhù yì wǎn | joo ee wahn | -
+wifi | WiFi密码是多少？ | WiFi mìmǎ shì duōshao? | wye-fye mee-mah shr dwaw-shaow | WiFi is said much as in English. The password is often a number, hence 多少 (how much).
+breakfast | 含早餐吗？ | Hán zǎocān ma? | hahn dzow-tsahn mah | -
+table | 两位，谢谢 | liǎng wèi, xièxie | lyahng way, shyeh-shyeh | The host asks 几位？ (jǐ wèi?, how many?); answer this, or hold up two fingers.
+menu | 请给我菜单 | qǐng gěi wǒ càidān | ching gay waw tseye-dahn | Many restaurants have you order by scanning a QR code on the table.
+water | 请给我一杯水 | qǐng gěi wǒ yì bēi shuǐ | ching gay waw ee bay shway | Water often comes hot or warm. Tap water is not for drinking; bottled water is 矿泉水 (kuàngquánshuǐ).
+coffee | 一杯咖啡，谢谢 | yì bēi kāfēi, xièxie | ee bay kah-fay, shyeh-shyeh | -
+tea | 一杯茶，谢谢 | yì bēi chá, xièxie | ee bay chah, shyeh-shyeh | Green tea is 绿茶 (lǜchá).
+beer | 一瓶啤酒，谢谢 | yì píng píjiǔ, xièxie | ee peeng pee-jyoh, shyeh-shyeh | Literally "a bottle of beer"; beer usually comes in large bottles.
+vegetarian | 我吃素 | wǒ chī sù | waw chr soo | Many vegetable dishes are cooked with meat or meat broth, so also say the next phrase.
+no-meat | 请不要放肉 | qǐng bú yào fàng ròu | ching boo yow fahng roh | -
+allergic | 我对坚果过敏 | wǒ duì jiānguǒ guòmǐn | waw dway jyen-gwaw gwaw-meen | Peanuts are 花生 (huāshēng), used often in cooking.
+spicy | 不要辣，谢谢 | bú yào là, xièxie | boo yow lah, shyeh-shyeh | In Sichuan and Hunan, even "a little spicy" (微辣, wēi là) can be hot.
+delicious | 好吃！ | Hǎochī! | how-chr | For a drink, 好喝 (hǎohē).
+check | 买单 | mǎidān | my-dahn | Call out 服务员 (fúwùyuán) first to get attention. No tipping.
+how-much | 多少钱？ | Duōshao qián? | dwaw-shaow chyen | -
+expensive | 太贵了 | tài guì le | teye gway luh | -
+cheaper | 能便宜一点吗？ | Néng piányi yìdiǎn ma? | nung pyen-yee ee-dyen mah | Bargain at markets and small stalls, not in malls or supermarkets.
+card | 可以刷卡吗？ | Kěyǐ shuākǎ ma? | kuh-yee shwah-kah mah | In mainland China most people pay by phone (Alipay or WeChat Pay); many places do not take foreign cards.
+cash | 现金 | xiànjīn | shyen-jeen | -
+take | 我要这个 | wǒ yào zhège | waw yow juh-guh | Literally "I want this one".
+just-looking | 我随便看看 | wǒ suíbiàn kànkan | waw sway-byen kahn-kahn | -
+one | 一 | yī | ee | In phone and room numbers, 1 is often said 幺 (yāo).
+two | 二 | èr | ar | Before a thing being counted, 2 is 两 (liǎng): 两个 (two of them).
+three | 三 | sān | sahn | -
+four | 四 | sì | suh | Sounds like the word for death (死), so many buildings skip floor 4.
+five | 五 | wǔ | woo | -
+six | 六 | liù | lyoh | -
+seven | 七 | qī | chee | -
+eight | 八 | bā | bah | A lucky number.
+nine | 九 | jiǔ | jyoh | -
+ten | 十 | shí | shr | -
+twenty | 二十 | èrshí | ar-shr | -
+hundred | 一百 | yìbǎi | ee-bye | -
+thousand | 一千 | yìqiān | ee-chyen | -
+today | 今天 | jīntiān | jeen-tyen | -
+tomorrow | 明天 | míngtiān | meeng-tyen | -
+yesterday | 昨天 | zuótiān | dzwaw-tyen | -
+now | 现在 | xiànzài | shyen-dzeye | -
+what-time | 现在几点？ | Xiànzài jǐ diǎn? | shyen-dzeye jee dyen | -
+open | 开门 | kāimén | kye-mun | Shop signs say 营业中 (yíngyè zhōng, open for business).
+closed | 关门 | guānmén | gwahn-mun | Signs may say 休息 (xiūxi, resting) or 停止营业 (closed).
+help | 救命！ | Jiùmìng! | jyoh-meeng | -
+police | 快叫警察！ | Kuài jiào jǐngchá! | kwye jyow jeeng-chah | Police: 110, in both mainland China and Taiwan.
+doctor | 我需要看医生 | wǒ xūyào kàn yīshēng | waw shü-yow kahn ee-shung | -
+ambulance | 快叫救护车！ | Kuài jiào jiùhùchē! | kwye jyow jyoh-hoo-chuh | Ambulance: 120 in mainland China, 119 in Taiwan.
+pharmacy | 药店在哪里？ | Yàodiàn zài nǎlǐ? | yow-dyen dzeye nah-lee | Look for a green cross. In Taiwan, 藥局 (yàojú).
+hurts | 这里疼 | zhèlǐ téng | juh-lee tung | Point to the spot.
+passport | 我的护照丢了 | wǒ de hùzhào diū le | waw duh hoo-jow dyoh luh | -
+stop | 住手！走开！ | Zhùshǒu! Zǒukāi! | joo-shoh! dzoh-kye | Zhùshǒu means "hands off!", zǒukāi "go away!". Shout it loudly so people around notice.
+embassy | 美国大使馆在哪里？ | Měiguó dàshǐguǎn zài nǎlǐ? | may-gwaw dah-shr-gwahn dzeye nah-lee | The embassy is in Beijing; there are consulates in Shanghai, Guangzhou and other cities.

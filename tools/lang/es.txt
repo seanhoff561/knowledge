@@ -1,0 +1,107 @@
+# Spanish phrasebook for Learn > Languages. Format: tools/lang/HOW.txt. Phrases: tools/lang/phrases.txt.
+
+name: Spanish
+native: Español
+speech: es-MX
+speakers: 560 million
+where: Mexico, Spain, most of Central and South America and the Caribbean, and many parts of the United States
+variety: Latin American Spanish as spoken in Mexico, using usted (the polite "you") with strangers. Spain says some things differently, noted where it matters.
+
+- Spelling and vowels | Spanish_orthography | Spanish uses the English alphabet plus ñ, and words are spelled almost exactly as they sound, so ten minutes learning to read it pays off. The five vowels are short and pure: a is ah, e is eh, i is ee, o is oh, u is oo. Never let them slide into "ay-ee" or "oh-oo" the way English does: no is a clipped NOH.
+- Consonants | Spanish_phonology | A single r is a quick tap, like the tt in American "butter" (written r here); rr, and r at the start of a word, is rolled (written rr). J, and g before e or i, is a breathy h, a little throatier in Spain. H is always silent, ñ is ny as in canyon, ll and y sound like the y in yes (in Argentina and Uruguay more like sh), and b and v sound the same, a soft b. D between vowels is soft, close to the th in "this".
+- Stress | Stress_in_Spanish | Words ending in a vowel, n or s are stressed on the next-to-last syllable (MAH-pah, BWEH-nohs); other words on the last (ah-YEHR). A written accent, as in está or médico, marks a syllable that breaks the rule. The capitals in these phrases show the stress.
+- Being polite | Personal_pronouns_in_Spanish | Use usted with strangers, staff and older people; tú is for friends, family and children. All the phrases here use the usted form. Some words change with the speaker: a man says perdido (lost), a woman says perdida; the notes show where. In Latin America ustedes is "you" for any group; Spain also has a casual plural, vosotros, used only there.
+- Spain and Latin America | Spanish_dialects_and_varieties | In most of Spain, z and c before e or i are said like the th in "think" (gracias is GRAH-thyahs); in Latin America they are s. Some words differ: a computer is a computadora in Mexico but an ordenador in Spain, and a car is a carro in Mexico, a coche in Spain. Coger is an everyday "to take" or "catch" in Spain but vulgar in much of Latin America, so say tomar instead.
+- Being understood | Spanish_language | Greet before you ask anything: a buenos días or buenas tardes when you walk into a shop or up to a counter is expected. Say every vowel clearly and keep them short; that does more for you than getting the r right. In Mexico, if you didn't catch something, a quick ¿Mande? (MAHN-deh) means "Pardon?"
+
+hello | Hola | - | OH-lah | For extra politeness add buenos días (morning) or buenas tardes (afternoon).
+goodbye | Adiós | - | ah-DYOHS | Also very common: hasta luego (AHS-tah LWEH-goh), "see you later".
+please | Por favor | - | pohr fah-BOHR | -
+thanks | Gracias | - | GRAH-syahs | Spain: GRAH-thyahs.
+welcome | De nada | - | deh NAH-dah | -
+yes | Sí | - | SEE | -
+no | No | - | NOH | -
+excuse | Disculpe | - | dees-KOOL-peh | To get past someone, say con permiso (kohn pehr-MEE-soh).
+sorry | Perdón | - | pehr-DOHN | For something more serious: lo siento (loh SYEHN-toh).
+ok | Está bien | - | ehs-TAH BYEHN | Casual in Mexico: sale (SAH-leh). Spain: vale (BAH-leh).
+english | ¿Habla inglés? | - | AH-blah een-GLEHS | -
+dont-understand | No entiendo | - | noh ehn-TYEHN-doh | -
+slowly | Más despacio, por favor | - | MAHS dehs-PAH-syoh, pohr fah-BOHR | Spain: dehs-PAH-thyoh.
+again | ¿Puede repetir, por favor? | - | PWEH-deh rreh-peh-TEER, pohr fah-BOHR | In Mexico a quick ¿Mande? (MAHN-deh) also means "Pardon?"
+good-morning | Buenos días | - | BWEH-nohs DEE-ahs | Used until about noon; then buenas tardes (BWEH-nahs TAHR-dehs).
+good-evening | Buenas noches | - | BWEH-nahs NOH-chehs | Used after dark, as hello and as goodbye. Before dark, say buenas tardes.
+name-ask | ¿Cómo se llama? | - | KOH-moh seh YAH-mah | -
+name-is | Me llamo … | - | meh YAH-moh … | -
+nice | Mucho gusto | - | MOO-choh GOOS-toh | Also: encantado (said by a man) or encantada (said by a woman).
+how-are-you | ¿Cómo está? | - | KOH-moh ehs-TAH | -
+fine | Bien, gracias | - | BYEHN, GRAH-syahs | Polite to add ¿y usted? (ee oos-TEH), "and you?"
+from | Soy de Estados Unidos | - | SOY deh ehs-TAH-dohs oo-NEE-dohs | Or: soy estadounidense (ehs-tah-doh-oo-nee-DEHN-seh), "I'm American".
+where | ¿Dónde está …? | - | DOHN-deh ehs-TAH … | -
+toilet | ¿Dónde está el baño? | - | DOHN-deh ehs-TAH ehl BAH-nyoh | Spain: ¿Dónde están los servicios? Signs often say Damas (women) and Caballeros (men).
+station | la estación de tren | - | lah ehs-tah-SYOHN deh TREHN | Spain: ehs-tah-THYOHN.
+airport | el aeropuerto | - | ehl ah-eh-roh-PWEHR-toh | -
+bus | la parada de autobús | - | lah pah-RAH-dah deh ow-toh-BOOS | A city bus is often el camión in Mexico, el colectivo in Argentina, la guagua in Cuba.
+hotel | un hotel | - | oon oh-TEHL | The h is silent.
+hospital | un hospital | - | oon ohs-pee-TAHL | -
+left | a la izquierda | - | ah lah ees-KYEHR-dah | Spain: eeth-KYEHR-dah.
+right | a la derecha | - | ah lah deh-REH-chah | Don't mix it up with derecho, which means straight on.
+straight | todo derecho | - | TOH-doh deh-REH-choh | Spain: todo recto (TOH-doh RREHK-toh).
+far | ¿Está lejos? | - | ehs-TAH LEH-hohs | -
+lost | Estoy perdido | - | ehs-TOY pehr-DEE-doh | A man says perdido, a woman says perdida (pehr-DEE-dah).
+ticket | Un boleto para …, por favor | - | oon boh-LEH-toh PAH-rah …, pohr fah-BOHR | Spain: un billete (bee-YEH-teh) para …
+taxi | ¡Taxi! | - | TAHK-see | -
+here | Aquí, por favor | - | ah-KEE, pohr fah-BOHR | Also: aquí está bien (ah-KEE ehs-TAH BYEHN), "here is fine".
+map | ¿Me lo puede mostrar en el mapa? | - | meh loh PWEH-deh mohs-TRAHR ehn ehl MAH-pah | -
+reservation | Tengo una reservación | - | TEHN-goh OO-nah rreh-sehr-bah-SYOHN | Spain, and many places: una reserva (rreh-SEHR-bah).
+room | ¿Tiene una habitación? | - | TYEH-neh OO-nah ah-bee-tah-SYOHN | In Mexico you also hear un cuarto (KWAHR-toh).
+night | Para una noche | - | PAH-rah OO-nah NOH-cheh | -
+wifi | ¿Cuál es la contraseña del wifi? | - | KWAHL ehs lah kohn-trah-SEH-nyah dehl WEE-fee | Many in Mexico say wifi the English way. Also heard: la clave del wifi.
+breakfast | ¿Está incluido el desayuno? | - | ehs-TAH een-kloo-EE-doh ehl deh-sah-YOO-noh | -
+table | Una mesa para dos, por favor | - | OO-nah MEH-sah PAH-rah DOHS, pohr fah-BOHR | -
+menu | El menú, por favor | - | ehl meh-NOO, pohr fah-BOHR | Spain usually says la carta; there el menú is often the fixed-price lunch.
+water | Agua, por favor | - | AH-gwah, pohr fah-BOHR | In Mexico, agua mineral is sparkling and agua natural is still.
+coffee | Un café, por favor | - | oon kah-FEH, pohr fah-BOHR | -
+tea | Un té, por favor | - | oon TEH, pohr fah-BOHR | -
+beer | Una cerveza, por favor | - | OO-nah sehr-BEH-sah, pohr fah-BOHR | Spain: thehr-BEH-thah.
+vegetarian | Soy vegetariano | - | SOY beh-heh-tah-RYAH-noh | A man says vegetariano, a woman says vegetariana (beh-heh-tah-RYAH-nah).
+no-meat | Sin carne, por favor | - | seen KAHR-neh, pohr fah-BOHR | Some people don't count chicken or ham as carne; add sin pollo (POH-yoh) or sin jamón (hah-MOHN) to be safe.
+allergic | Tengo alergia a las nueces | - | TEHN-goh ah-LEHR-hyah ah lahs NWEH-sehs | Peanuts: cacahuates in Mexico, maní in much of South America, cacahuetes in Spain.
+spicy | Sin picante, por favor | - | seen pee-KAHN-teh, pohr fah-BOHR | In Mexico you can ask ¿pica? (PEE-kah), "is it hot?"
+delicious | ¡Delicioso! | - | deh-lee-SYOH-soh | In Mexico people more often say ¡Qué rico! (keh RREE-koh).
+check | La cuenta, por favor | - | lah KWEHN-tah, pohr fah-BOHR | Understood everywhere. Miming a signature in the air works too.
+how-much | ¿Cuánto cuesta? | - | KWAHN-toh KWEHS-tah | -
+expensive | Está muy caro | - | ehs-TAH MOOY KAH-roh | -
+cheaper | ¿Me lo deja más barato? | - | meh loh DEH-hah MAHS bah-RAH-toh | Bargaining is normal at markets and stalls, not in ordinary shops.
+card | ¿Puedo pagar con tarjeta? | - | PWEH-doh pah-GAHR kohn tahr-HEH-tah | -
+cash | En efectivo | - | ehn eh-fehk-TEE-boh | Means "in cash"; cash itself is el efectivo.
+take | Me lo llevo | - | meh loh YEH-boh | For a feminine thing (la camisa), me la llevo.
+just-looking | Solo estoy viendo, gracias | - | SOH-loh ehs-TOY BYEHN-doh, GRAH-syahs | Spain: solo estoy mirando.
+one | uno | - | OO-noh | Before a noun it becomes un or una: un café, una cerveza.
+two | dos | - | DOHS | -
+three | tres | - | TREHS | -
+four | cuatro | - | KWAH-troh | -
+five | cinco | - | SEEN-koh | Spain: THEEN-koh.
+six | seis | - | SAYS | -
+seven | siete | - | SYEH-teh | -
+eight | ocho | - | OH-choh | -
+nine | nueve | - | NWEH-beh | -
+ten | diez | - | DYEHS | Spain: DYEHTH.
+twenty | veinte | - | BAYN-teh | -
+hundred | cien | - | SYEHN | Before smaller numbers it becomes ciento: ciento uno, 101.
+thousand | mil | - | MEEL | -
+today | hoy | - | OY | -
+tomorrow | mañana | - | mah-NYAH-nah | Also means "morning".
+yesterday | ayer | - | ah-YEHR | -
+now | ahora | - | ah-OH-rah | In Mexico ahorita can mean "right now" or "in a little while".
+what-time | ¿Qué hora es? | - | keh OH-rah EHS | -
+open | abierto | - | ah-BYEHR-toh | -
+closed | cerrado | - | seh-RRAH-doh | Spain: theh-RRAH-doh.
+help | ¡Auxilio! | - | owk-SEE-lyoh | ¡Ayuda! (ah-YOO-dah) also works.
+police | ¡Llame a la policía! | - | YAH-meh ah lah poh-lee-SEE-ah | Emergency number: 911 in Mexico, 112 in Spain.
+doctor | Necesito un médico | - | neh-seh-SEE-toh oon MEH-dee-koh | -
+ambulance | ¡Llame a una ambulancia! | - | YAH-meh ah OO-nah ahm-boo-LAHN-syah | -
+pharmacy | ¿Dónde está la farmacia? | - | DOHN-deh ehs-TAH lah fahr-MAH-syah | -
+hurts | Me duele aquí | - | meh DWEH-leh ah-KEE | Point to the spot.
+passport | Perdí mi pasaporte | - | pehr-DEE mee pah-sah-POHR-teh | -
+stop | ¡Basta! ¡Déjeme en paz! | - | BAHS-tah. DEH-heh-meh ehn PAHS | -
+embassy | ¿Dónde está la embajada de Estados Unidos? | - | DOHN-deh ehs-TAH lah ehm-bah-HAH-dah deh ehs-TAH-dohs oo-NEE-dohs | -

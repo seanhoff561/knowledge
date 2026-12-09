@@ -1,0 +1,107 @@
+# Tamil travel phrases. Format: see HOW.txt.
+name: Tamil
+native: தமிழ்
+speech: ta-IN
+speakers: 87 million
+where: Tamil Nadu in southern India, northern and eastern Sri Lanka, Singapore and Malaysia
+variety: Everyday spoken Tamil as in Chennai, in the polite nīṅga (you) form, written in Tamil script the way people type it in messages. Written Tamil is very different and would sound like a news broadcast; Sri Lankan Tamil also differs.
+
+- Script | Tamil_script | Tamil has its own rounded script, one letter per syllable, with vowel signs attached to the consonants. It has fewer letters than other Indian scripts: one letter serves for both k and g, another for t and d, and the sound shifts with position. You do not need it for a trip; the romanization follows how the words are said and marks long vowels with a line (ā, ī, ū, ē, ō).
+- Spoken and written | Tamil_language | Tamil has a large gap between its written form (books, signs, news) and its spoken form (daily life): written "irukkiṟatu" (it is) is spoken "irukku", and written "nīṅkaḷ" (you) is spoken "nīṅga". This phrasebook uses the spoken forms, because written Tamil sounds odd in conversation. Signs will look different, and some notes give the written word you will see on them.
+- Sounds | Tamil_phonology | Dotted letters (ṭ, ḍ, ṇ, ḷ) are said with the tongue tip curled back. The ḻ in "Tamiḻ" is like an American r with the tongue curled even further back; many speakers say it like l, and the say-it-like writes l. A short u at the end of a word is very light, almost uh.
+- Stress and length | Tamil_language | Stress is light and falls on the first syllable, shown in capitals in the say-it-like. Hold long vowels (ā, ī, ū, ē, ō) about twice as long as short ones; a short a sounds like uh, as in VUH-nuk-kum.
+- Politeness | Tamil_grammar | Say nīṅga (NEENG-guh) for you to any stranger; nī is only for close friends and children. Ending a word or request with -ṅga makes it polite: "sari" (OK) becomes "sariṅga", "kuḍu" (give) becomes "kuḍuṅga" (please give). Call a man "sār" (sir) or "aṇṇā" (big brother) and a woman "mēḍam" or "akkā" (big sister).
+- Men and women | Tamil_grammar | Tamil verbs change for he and she, but not for I or you, so every phrase here is the same whether a man or a woman says it. People mix in English words constantly (ṭikkeṭ, bas, ṭākṭar), and that is perfectly natural.
+- Tips | Tamil_language | The verb comes last, and questions end in -ā: "tūramā?" (is it far?). A sideways tilt of the head means yes or OK. Vaṇakkam with palms together works as hello and goodbye.
+
+hello | வணக்கம் | vaṇakkam | VUH-nuk-kum | Said with palms pressed together; also used for goodbye.
+goodbye | போயிட்டு வரேன் | pōyiṭṭu varēn | POH-yit-too VUH-rayn | Literally "I'll go and come back"; saying only "I'm going" sounds abrupt. "Pōyiṭṭu varēṅga" is extra polite.
+please | தயவுசெய்து | tayavuseydu | TUH-yuh-voo-SAY-doo | Formal; in speech the polite -ṅga ending does the work, as in "kuḍuṅga" (please give).
+thanks | நன்றி | nandri | NUN-dree | "Romba nandri" is thanks a lot; "thanks" in English is also common.
+welcome | பரவாயில்ல | paravāyilla | PUH-ruh-vah-yil-luh | Means "no problem"; Tamil has no fixed reply to thank you.
+yes | ஆமாங்க | āmāṅga | AH-mahng-guh | A sideways tilt of the head also means yes or OK.
+no | இல்லங்க | illaṅga | IL-lung-guh | Means "no, it isn't"; to turn something down, say "vēṇām" (வேணாம், I don't want it).
+excuse | எக்ஸ்க்யூஸ் மீ | ekskyūs mī | ex-KYOOZ MEE | Tamil speakers use the English words; you can also call "sār" (சார்) to a man or "mēḍam" (மேடம்) to a woman.
+sorry | மன்னிச்சிடுங்க | mannichchiḍuṅga | MUN-nich-chih-doong-guh | Literally "please forgive me"; "sorry" in English is very common.
+ok | சரிங்க | sariṅga | SUH-reeng-guh | "Sari" alone is fine among equals.
+english | உங்களுக்கு இங்கிலீஷ் தெரியுமா? | uṅgaḷukku iṅgilīsh teriyumā? | OONG-guh-look-koo ING-gih-leesh TEH-ree-yoo-mah | Literally "Do you know English?"
+dont-understand | எனக்கு புரியல | enakku puriyala | EH-nuk-koo POO-ree-yuh-luh | Spoken form; written Tamil says "puriyavillai".
+slowly | கொஞ்சம் மெதுவா பேசுங்க | konjam meduvā pēsuṅga | KON-jum MEH-doo-vah PAY-soong-guh | -
+again | திரும்ப சொல்லுங்க | tirumba solluṅga | TIH-room-buh SOL-loong-guh | Literally "please say it again".
+good-morning | காலை வணக்கம் | kālai vaṇakkam | KAH-lie VUH-nuk-kum | Formal; most people just say vaṇakkam or "good morning" in English.
+good-evening | மாலை வணக்கம் | mālai vaṇakkam | MAH-lie VUH-nuk-kum | Formal; most people just say vaṇakkam or "good evening" in English.
+name-ask | உங்க பேர் என்ன? | uṅga pēr enna? | OONG-guh PAYR EN-nuh | Spoken form; written Tamil says "uṅkaḷ peyar enna?"
+name-is | என் பேர் … | en pēr … | EN PAYR … | Tamil needs no word for "is" here.
+nice | உங்கள சந்திச்சதுல ரொம்ப சந்தோஷம் | uṅgaḷa sandichchadula romba santōsham | OONG-guh-luh SUN-dich-chuh-doo-luh ROM-buh SUN-toh-shum | -
+how-are-you | எப்படி இருக்கீங்க? | eppaḍi irukkīṅga? | EP-puh-dee IH-rook-keeng-guh | -
+fine | நல்லா இருக்கேன், நன்றி | nallā irukkēn, nandri | NUL-lah IH-rook-kayn, NUN-dree | The same for a man or a woman.
+from | நான் அமெரிக்காவுல இருந்து வந்திருக்கேன் | nān amerikkāvula irundu vandirukkēn | NAHN UH-meh-rik-kah-voo-luh IH-roon-doo VUN-dih-rook-kayn | Literally "I have come from America"; Indians usually call the United States America.
+where | … எங்க இருக்கு? | … eṅga irukku? | … ENG-guh IH-rook-koo | The place name comes first; written Tamil says "eṅkē irukkiṟatu?"
+toilet | டாய்லெட் எங்க இருக்கு? | ṭāyleṭ eṅga irukku? | TIE-let ENG-guh IH-rook-koo | "Bāttrūm" is also understood.
+station | ரயில்வே ஸ்டேஷன் | rayilvē sṭēshan | RUH-yil-vay STAY-shun | Signs say "rayil nilaiyam" (ரயில் நிலையம்).
+airport | ஏர்போர்ட் | ērpōrṭ | AIR-port | Signs say "vimāna nilaiyam" (விமான நிலையம்).
+bus | பஸ் ஸ்டாப் | bas sṭāp | BUS-stahp | Signs say "pērundu niṟuttam" (பேருந்து நிறுத்தம்).
+hotel | ஹோட்டல் | hōṭṭal | HOHT-tul | In Tamil Nadu a "hōṭṭal" is usually a restaurant; for a place to sleep, "lāj" (lodge) or "rūm" is clearer.
+hospital | ஆஸ்பத்திரி | āspattiri | AHS-put-tih-ree | Signs say "maruttuvamanai" (மருத்துவமனை).
+left | இடது பக்கம் | iḍadu pakkam | IH-duh-doo PUK-kum | Literally "left side"; "left" in English is widely understood.
+right | வலது பக்கம் | valadu pakkam | VUH-luh-doo PUK-kum | Literally "right side"; "right" in English is widely understood.
+straight | நேரா | nērā | NAY-rah | "Nērā pōṅga" means go straight.
+far | ரொம்ப தூரமா? | romba tūramā? | ROM-buh TOO-ruh-mah | Literally "Is it very far?"
+lost | எனக்கு வழி தெரியல | enakku vaḻi teriyala | EH-nuk-koo VUH-lee TEH-ree-yuh-luh | Literally "I don't know the way".
+ticket | …க்கு ஒரு டிக்கெட் குடுங்க | …kku oru ṭikkeṭ kuḍuṅga | …koo OH-roo TIK-ket KOO-doong-guh | The ending -kku joins the place name.
+taxi | டாக்சி | ṭāksi | TAHK-see | Auto-rickshaws ("āṭṭō") are more common for short trips; agree on the fare first.
+here | இங்க நிறுத்துங்க | iṅga niṟuttuṅga | ING-guh NIH-root-toong-guh | Means "stop here".
+map | மேப்ல காட்ட முடியுமா? | mēpla kāṭṭa muḍiyumā? | MAYP-luh KAHT-tuh MOO-dee-yoo-mah | Literally "Can you show it on the map?"
+reservation | நான் புக் பண்ணியிருக்கேன் | nān buk paṇṇiyirukkēn | NAHN BOOK PUN-nee-yih-rook-kayn | Literally "I have booked".
+room | ரூம் இருக்கா? | rūm irukkā? | ROOM IH-rook-kah | Literally "Is there a room?"
+night | ஒரு ராத்திரிக்கு | oru rāttirikku | OH-roo RAHT-tih-rik-koo | -
+wifi | வைஃபை பாஸ்வேர்ட் என்ன? | vaifai pāsvērḍ enna? | VY-fy PAHS-vayrd EN-nuh | -
+breakfast | பிரேக்ஃபாஸ்ட்டும் இருக்கா? | brēkfāsṭum irukkā? | BRAYK-fahst-oom IH-rook-kah | Literally "Is there breakfast too?"; breakfast is often called "ṭiffan".
+table | ரெண்டு பேருக்கு டேபிள் வேணும் | reṇḍu pērukku ṭēbiḷ vēṇum | REN-doo PAY-rook-koo TAY-bil VAY-noom | Literally "A table for two people is needed".
+menu | மெனு குடுங்க | menu kuḍuṅga | MEH-noo KOO-doong-guh | -
+water | தண்ணி குடுங்க | taṇṇi kuḍuṅga | TUN-nee KOO-doong-guh | Spoken for written "taṇṇīr"; drink bottled water.
+coffee | ஒரு காபி குடுங்க | oru kāpi kuḍuṅga | OH-roo KAH-pee KOO-doong-guh | Tamil Nadu is famous for "filṭar kāpi", filter coffee with milk and sugar.
+tea | ஒரு டீ குடுங்க | oru ṭī kuḍuṅga | OH-roo TEE KOO-doong-guh | Tea usually comes milky and sweet.
+beer | ஒரு பீர் குடுங்க | oru bīr kuḍuṅga | OH-roo BEER KOO-doong-guh | In Tamil Nadu beer is sold in licensed bars and state liquor shops, not in most restaurants.
+vegetarian | நான் சைவம் | nān saivam | NAHN SY-vum | "Saivam" means vegetarian food; "veg" is understood everywhere. The same for a man or a woman.
+no-meat | கறி வேணாம் | kaṟi vēṇām | KUH-ree VAY-nahm | "Kaṟi" means meat; to rule out fish and eggs too, say "non-veg vēṇām".
+allergic | எனக்கு நட்ஸ் அலர்ஜி | enakku naṭs alarji | EH-nuk-koo NUTS UH-lur-jee | The English words are best understood; peanuts are "vērkkaḍalai" (வேர்க்கடலை).
+spicy | காரம் வேணாம் | kāram vēṇām | KAH-rum VAY-nahm | Means "no chili heat"; "kāram kammiyā" asks for less.
+delicious | ரொம்ப நல்லா இருக்கு! | romba nallā irukku! | ROM-buh NUL-lah IH-rook-koo | Literally "It's very good".
+check | பில் குடுங்க | bil kuḍuṅga | BILL KOO-doong-guh | -
+how-much | இது எவ்ளோ? | idu evlō? | IH-doo EV-loh | Spoken form; written Tamil says "evvaḷavu".
+expensive | ரொம்ப ஜாஸ்தி | romba jāsti | ROM-buh JAHS-tee | Literally "too much".
+cheaper | கொஞ்சம் குறைச்சு குடுங்க | konjam kuṟaichchu kuḍuṅga | KON-jum KOO-rye-choo KOO-doong-guh | Literally "Lower it a little for me"; haggle at markets and with auto drivers, not in shops with fixed prices.
+card | கார்டுல பே பண்ணலாமா? | kārḍula pē paṇṇalāmā? | KAR-doo-luh PAY PUN-nuh-lah-mah | Paying by phone with a UPI QR code is everywhere.
+cash | கேஷ் | kēsh | KAYSH | "Paṇam" (பணம்) means money.
+take | இத எடுத்துக்கறேன் | ida eḍuttukkaṟēn | IH-duh EH-doot-took-kuh-rayn | Literally "I'll take this"; the same for a man or a woman.
+just-looking | சும்மா பாக்கறேன் | summā pākkaṟēn | SOOM-mah PAHK-kuh-rayn | -
+one | ஒண்ணு | oṇṇu | ON-noo | Written "onṟu" (ஒன்று); Tamil numeral ௧, though everyday digits are 1, 2, 3.
+two | ரெண்டு | reṇḍu | REN-doo | Written "iraṇḍu" (இரண்டு); ௨
+three | மூணு | mūṇu | MOO-noo | Written "mūnṟu" (மூன்று); ௩
+four | நாலு | nālu | NAH-loo | Written "nāngu" (நான்கு); ௪
+five | அஞ்சு | anju | UN-joo | Written "aindu" (ஐந்து); ௫
+six | ஆறு | āṟu | AH-roo | ௬
+seven | ஏழு | ēḻu | AY-loo | ௭
+eight | எட்டு | eṭṭu | ET-too | ௮
+nine | ஒன்பது | onbadu | ON-buh-doo | ௯
+ten | பத்து | pattu | PUT-too | ௰ (old sign), now written ௧௦
+twenty | இருபது | irubadu | IH-roo-buh-doo | ௨௦
+hundred | நூறு | nūṟu | NOO-roo | ௱ (old sign), now written ௧௦௦
+thousand | ஆயிரம் | āyiram | AH-yih-rum | ௲ (old sign), now written ௧௦௦௦
+today | இன்னிக்கு | innikku | IN-nik-koo | Written "inṟu" (இன்று).
+tomorrow | நாளைக்கு | nāḷaikku | NAH-lie-koo | -
+yesterday | நேத்து | nēttu | NAYT-too | Written "nēṟṟu" (நேற்று).
+now | இப்போ | ippō | IP-poh | Written "ippōdu" (இப்போது).
+what-time | மணி என்ன? | maṇi enna? | MUH-nee EN-nuh | Literally "What is the hour?"
+open | திறந்திருக்கு | tiṟandirukku | TIH-run-dih-rook-koo | Literally "it is open".
+closed | மூடியிருக்கு | mūḍiyirukku | MOO-dee-yih-rook-koo | Literally "it is closed".
+help | காப்பாத்துங்க! | kāppāttuṅga! | KAHP-paht-toong-guh | Means "save me!"; the emergency number in India is 112.
+police | போலீஸ கூப்பிடுங்க! | pōlīsa kūppiḍuṅga! | POH-lee-suh KOOP-pih-doong-guh | Emergency number 112; police 100.
+doctor | எனக்கு டாக்டர் வேணும் | enakku ṭākṭar vēṇum | EH-nuk-koo DAHK-tur VAY-noom | -
+ambulance | ஆம்புலன்ஸ கூப்பிடுங்க! | āmbulansa kūppiḍuṅga! | AHM-boo-lun-suh KOOP-pih-doong-guh | The ambulance number in India is 108.
+pharmacy | மெடிக்கல் ஷாப் எங்க இருக்கு? | meḍikkal shāp eṅga irukku? | MEH-dik-kul SHAHP ENG-guh IH-rook-koo | In India a pharmacy is called a "medical shop".
+hurts | இங்க வலிக்குது | iṅga valikkudu | ING-guh VUH-lik-koo-doo | Point to the spot.
+passport | என் பாஸ்போர்ட் காணாம போச்சு | en pāspōrṭ kāṇāma pōchchu | EN PAHS-port KAH-nah-muh POHCH-choo | Literally "My passport went missing".
+stop | நிறுத்துங்க! என்ன விட்டுடுங்க! | niṟuttuṅga! enna viṭṭuḍuṅga! | NIH-root-toong-guh! EN-nuh VIT-too-doong-guh | Say it loudly so people nearby notice.
+embassy | அமெரிக்க தூதரகம் எங்க இருக்கு? | amerikka tūdaragam eṅga irukku? | UH-meh-rik-kuh TOO-duh-ruh-gum ENG-guh IH-rook-koo | "American embassy" in English is understood; the US has a consulate in Chennai, and the embassy is in New Delhi.

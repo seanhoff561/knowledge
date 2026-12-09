@@ -1,0 +1,31 @@
+How to write tools/lang/<code>.txt, one file per language, for Learn > Languages in the knowledge app.
+The reader is an American adult who speaks only English and wants to get around as a traveler. Plain, friendly, correct.
+
+THE FILE
+Lines starting with # are ignored. UTF-8. The file has three parts, in this order.
+
+1. The header, one per line:
+name: Spanish                      (the English name)
+native: Español                    (the name in the language itself, in its own script)
+speech: es-MX                      (BCP 47 code for the browser's speech voice; the variety the phrases are written in)
+speakers: 560 million              (all speakers, first and second language, rounded; Ethnologue 2025 figures where you know them)
+where: Spain, Mexico and most of Central and South America     (where it is spoken, short)
+variety: Latin American Spanish, as in Mexico. Spain says some things differently, noted where it matters.   (one or two sentences: which variety and register you used)
+
+2. The pronunciation guide: 5 to 7 lines, each
+- heading | Wikipedia page title, with _ for spaces | two to four plain sentences
+Cover, for an English speaker: the writing system (and whether to bother learning it for a trip); the sounds that English lacks and how to make them; stress, or tones for a tonal language (with each tone described in plain words); politeness (formal you, gendered forms, polite particles); one or two tips that make you understood. Use the same "say it like" spellings as below when you give examples. No he/she for people you mention unless certain; prefer the language's own terms explained in English.
+
+3. The phrases: one line for each line of tools/lang/phrases.txt, same ids, same order, all of them:
+id | in the language | romanization | say it like | note
+- in the language: in its normal script, as a polite native speaker would really say it to a stranger in that situation: natural and current, not word-for-word, not stiff textbook. Use the polite or formal register for strangers. Keep … where phrases.txt has ….
+- romanization: the standard romanization for non-Latin scripts (Hanyu Pinyin with tone marks; Jyutping with tone numbers for Cantonese; Hepburn for Japanese; Revised Romanization for Korean; for Thai use a readable system WITH tone marks, such as Paiboon; for Arabic, Persian, Urdu, Hindi, Bengali, Marathi, Telugu, Tamil, Russian and the rest, a simple readable transliteration with long vowels marked where useful). For languages written in the Latin alphabet put - here.
+- say it like: how an American would read it to sound right, in English-like syllables split by hyphens, the stressed syllable in CAPITALS. Use: ah (father), eh (bed), ee (see), ih (sit), oh (go), oo (food), uh (but), ay (day), eye (eye), ow (cow), oy (boy), zh (measure), kh (Scottish loch), rr (rolled or tapped r), ny (canyon), ng (sing), ' between syllables for a glottal stop. Nasal vowels: add n and say so in the guide. For tonal languages give the syllables without capitals and rely on the romanization's tone marks; mention this in the guide. Keep it simple; it is a guide, not phonetics.
+- note: optional and short. Use it when a form changes with who speaks or who is addressed (write both: "a man says …, a woman says …"), when the word differs by region, or when a gesture or custom matters. Otherwise -.
+Numbers: write the word (and the digit in the native numerals if that script has its own, such as ٣ or ३, in the note).
+Where a phrase has no natural equivalent, give what a local would say and explain in the note.
+
+QUALITY
+Only write what you are sure a native speaker would accept. Check every line twice: the script, the spelling and diacritics, the tone marks, that the romanization matches the script, and that the say-it-like matches the romanization. If you can, check doubtful phrases against good sources (WebSearch or WebFetch: Wiktionary, Wikivoyage phrasebooks, Omniglot), but do not copy long text from them. No placeholder text, no "TODO".
+
+Finish each file by checking: every id of phrases.txt appears once, in order, with five | separated fields, and none empty (use - for none).

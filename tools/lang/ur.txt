@@ -1,0 +1,108 @@
+# Urdu phrasebook for Learn > Languages. Format: see HOW.txt.
+
+name: Urdu
+native: اردو
+speech: ur-PK
+speakers: 245 million
+where: Pakistan, where it is the national language, and India, with communities worldwide
+variety: Everyday polite Urdu as spoken in Pakistani cities such as Karachi and Lahore, with آپ (āp) forms and the English words people really use.
+
+- Writing | Urdu_alphabet | Urdu is written right to left in a Perso-Arabic script, usually in the flowing, slanting Nastaliq style. Short vowels are not written, so words are hard to read until you know them. For a trip the romanization is enough; city signs often have English too.
+- Hindi and Urdu | Hindustani_language | Spoken everyday Urdu and Hindi are mutually understood: the grammar and common words are the same. They differ in script and in formal words, which Urdu takes from Persian and Arabic and Hindi from Sanskrit.
+- Sounds | Hindustani_phonology | Urdu has two kinds of t and d: one with the tongue on the teeth, one with the tongue tip curled back (ṭ and ḍ in the romanization). Letters like th, bh, chh are said with a puff of air, never the th of "thin". kh is the throaty sound of Scottish "loch", gh a gargled g, and q a k made deep in the throat; the r is a quick tap.
+- Vowels and stress | Nasal_vowel | Some vowels are nasal: nahīn (nuh-HEEN), no; hūn (hoon), am. The n after the vowel means say it through your nose and barely touch the n. Long vowels ā, ī, ū are held a little longer; stress is light, so lean only gently on the capital syllable. ہے is said "heh", ہیں "hen".
+- Politeness | Hindustani_grammar | Use آپ (āp) for anyone you do not know, with verbs ending in -iye: dījiye, please give; boliye, please speak. جی (jī) makes a word politer: jī hān, yes. People call a man بھائی (bhāī, brother) and a woman باجی (bājī, sister).
+- Gender | Grammatical_gender | Some verbs change with the speaker's gender: a man says "bhūl gayā hūn" (I'm lost), a woman "bhūl gaī hūn". Some change with the listener's: "kaise hain?" to a man, "kaisī hain?" to a woman. The notes give both forms.
+- Customs | As-salamu_alaykum | Greet with السلام علیکم; the reply is وعلیکم السلام (wa alaikum assalām). Give, take and eat with the right hand. Dress modestly, and let a woman offer her hand first before shaking it.
+
+hello | السلام علیکم | assalāmu alaikum | us-suh-LAH-moo uh-LAY-kum | The reply is وعلیکم السلام (wa alaikum assalām). Hello is used on the phone.
+goodbye | خدا حافظ | khudā hāfiz | khoo-DAH HAH-fiz | Also اللہ حافظ (allāh hāfiz), very common in Pakistan.
+please | مہربانی کر کے | mehrbānī kar ke | mehr-BAH-nee kur kay | Often left out: the polite verb ending -iye does the work, and English please is common.
+thanks | شکریہ | shukriyā | SHOOK-ree-yah | بہت شکریہ (bahut shukriyā), thank you very much.
+welcome | کوئی بات نہیں | koī bāt nahīn | KOH-ee baht nuh-HEEN | Literally "it's nothing".
+yes | جی ہاں | jī hān | jee HAHN | Or just جی (jī). Plain ہاں (hān) is less polite.
+no | جی نہیں | jī nahīn | jee nuh-HEEN | Plain نہیں (nahīn) is less polite.
+excuse | سنیے | suniye | SOO-nee-yay | Literally "please listen", to get attention. To get past, people say excuse me in English.
+sorry | معاف کیجیے | māf kījiye | MAHF KEE-jee-yay | English sorry is very common too.
+ok | ٹھیک ہے | ṭhīk hai | TEEK heh | OK in English works as well.
+english | کیا آپ انگریزی بولتے ہیں؟ | kyā āp angrezī bolte hain? | kyah ahp ung-RAY-zee BOHL-tay hen? | To a man. To a woman say بولتی (boltī, BOHL-tee) for بولتے.
+dont-understand | مجھے سمجھ نہیں آیا | mujhe samajh nahīn āyā | moo-JAY suh-MUJ nuh-HEEN AH-yah | Same for men and women.
+slowly | تھوڑا آہستہ بولیے | thoṛā āhista boliye | TOH-rah AH-his-tah BOH-lee-yay | -
+again | دوبارہ بولیے؟ | dobāra boliye? | doh-BAH-rah BOH-lee-yay? | Or just جی؟ (jī?) with a rising voice, meaning "pardon?".
+good-morning | صبح بخیر | subah bakhair | SOO-buh buh-KHEHR | Used, but السلام علیکم is the usual greeting at any hour.
+good-evening | شام بخیر | shām bakhair | SHAHM buh-KHEHR | Used, but السلام علیکم is the usual greeting at any hour.
+name-ask | آپ کا نام کیا ہے؟ | āp kā nām kyā hai? | AHP kah nahm kyah heh? | -
+name-is | میرا نام … ہے | merā nām … hai | MAY-rah nahm … heh | -
+nice | آپ سے مل کر خوشی ہوئی | āp se mil kar khushī huī | AHP say MIL kur khoo-SHEE hoo-EE | Same for men and women.
+how-are-you | آپ کا کیا حال ہے؟ | āp kā kyā hāl hai? | ahp kah kyah HAHL heh? | Same to anyone. Also آپ کیسے ہیں؟ (āp kaise hain?), with کیسی (kaisī) to a woman.
+fine | میں ٹھیک ہوں، شکریہ | main ṭhīk hūn, shukriyā | men TEEK hoon, SHOOK-ree-yah | Same for men and women. Many add الحمدللہ (alhamdulillāh), thank God.
+from | میں امریکہ سے ہوں | main amrīka se hūn | men um-REE-kah say hoon | People say امریکہ (America) for the United States.
+where | … کہاں ہے؟ | … kahān hai? | … kuh-HAHN heh? | The place comes first: اسٹیشن کہاں ہے؟ (isṭeshan kahān hai?)
+toilet | واش روم کہاں ہے؟ | vāsh rūm kahān hai? | WAHSH room kuh-HAHN heh? | Pakistanis usually say washroom; ٹوائلٹ (toilet) is understood too.
+station | ریلوے اسٹیشن | relve isṭeshan | RAYL-way is-TAY-shun | Often just اسٹیشن.
+airport | ایئرپورٹ | eyarporṭ | AIR-port | ہوائی اڈہ (havāī aḍḍa) is the Urdu word, also understood.
+bus | بس اسٹاپ | bas isṭāp | BUS is-TAHP | A bus station is a بس اڈہ (bas aḍḍa).
+hotel | ہوٹل | hoṭal | HOH-tul | In Pakistan ہوٹل also means a simple restaurant.
+hospital | ہسپتال | haspatāl | hus-puh-TAHL | -
+left | بائیں | bāen | BAH-en | Or لیفٹ (left). بائیں مڑیں (bāen muṛen), turn left.
+right | دائیں | dāen | DAH-en | Or رائٹ (right). دائیں مڑیں (dāen muṛen), turn right.
+straight | سیدھا | sīdhā | SEE-dhah | سیدھا جائیں (sīdhā jāen), go straight.
+far | یہاں سے دور ہے؟ | yahān se dūr hai? | yuh-HAHN say DOOR heh? | Literally "is it far from here?"
+lost | میں راستہ بھول گیا ہوں | main rāsta bhūl gayā hūn | men RAHS-tah bhool guh-YAH hoon | A man says گیا (gayā); a woman says میں راستہ بھول گئی ہوں (bhūl gaī hūn, guh-EE hoon).
+ticket | … کا ایک ٹکٹ دیجیے | … kā ek ṭikaṭ dījiye | … kah AYK TIK-ut DEE-jee-yay | The place comes first: لاہور کا ایک ٹکٹ دیجیے, one ticket to Lahore.
+taxi | ٹیکسی! | ṭaiksī | TECK-see | In cities most people book a ride by app; rickshaws are everywhere too.
+here | یہیں روکیے | yahīn rokiye | yuh-HEEN ROH-kee-yay | Start with بھائی (bhāī), brother, to a driver.
+map | ذرا نقشے پر دکھا دیجیے | zarā naqshe par dikhā dījiye | zuh-RAH NUK-shay pur dih-KAH DEE-jee-yay | Literally "please show me on the map". Many say میپ (map).
+reservation | میری بکنگ ہے | merī buking hai | MAY-ree BOO-king heh | Pakistanis usually say booking.
+room | کیا کوئی کمرہ خالی ہے؟ | kyā koī kamra khālī hai? | kyah KOH-ee KUM-rah KHAH-lee heh? | Literally "is any room free?" روم (room) is also used.
+night | ایک رات کے لیے | ek rāt ke liye | AYK raht kay LEE-yay | -
+wifi | وائی فائی کا پاس ورڈ کیا ہے؟ | vāī fāī kā pāsvarḍ kyā hai? | WHY-fye kah PAHS-ward kyah heh? | -
+breakfast | کیا ناشتہ شامل ہے؟ | kyā nāshta shāmil hai? | kyah NAHSH-tah SHAH-mil heh? | -
+table | دو لوگوں کے لیے ایک میز چاہیے | do logon ke liye ek mez chāhiye | DOH LOH-gohn kay LEE-yay AYK MAYZ CHAH-hee-yay | Literally "we need a table for two people". Restaurants also say ٹیبل (table).
+menu | مینو دیجیے | menū dījiye | MAY-noo DEE-jee-yay | -
+water | پانی دیجیے | pānī dījiye | PAH-nee DEE-jee-yay | Drink sealed bottled water: ask for منرل واٹر (mineral water).
+coffee | ایک کافی دیجیے | ek kāfī dījiye | AYK KAH-fee DEE-jee-yay | -
+tea | چائے دیجیے | chāe dījiye | CHAI DEE-jee-yay | چائے comes sweet and milky, and is offered everywhere. For tea without milk ask for قہوہ (qahva), green tea, or black tea.
+beer | ایک بیئر دیجیے | ek biyar dījiye | AYK BEE-yur DEE-jee-yay | Restaurants in Pakistan do not serve alcohol; a few large hotels sell it to foreigners with a permit.
+vegetarian | میں سبزی خور ہوں | main sabzī-khor hūn | men SUB-zee khor hoon | Uncommon in Pakistan, so add: گوشت نہیں کھاتا (gosht nahīn khātā), I don't eat meat; a woman says کھاتی (khātī).
+no-meat | بغیر گوشت کے دیجیے | baghair gosht ke dījiye | buh-GHEHR GOHSHT kay DEE-jee-yay | گوشت often means red meat only, so add مرغی بھی نہیں (murghī bhī nahīn), no chicken either.
+allergic | مجھے میووں سے الرجی ہے | mujhe mevon se alarjī hai | moo-JAY MAY-vohn say uh-LUR-jee heh | میوے (meve) are nuts and dried fruit. Peanuts are مونگ پھلی (mūngphalī), almonds بادام (bādām).
+spicy | مرچ نہ ڈالیے | mirch na ḍāliye | MIRCH nuh DAH-lee-yay | Literally "don't put in chili". Or مرچ کم (mirch kam), less chili.
+delicious | بہت مزیدار ہے! | bahut mazedār hai! | buh-HOOT muh-zay-DAHR heh! | -
+check | بل دیجیے | bil dījiye | BILL DEE-jee-yay | -
+how-much | یہ کتنے کا ہے؟ | yeh kitne kā hai? | yeh KIT-nay kah heh? | For a total or a fare: کتنا ہوا؟ (kitnā huā?)
+expensive | یہ بہت مہنگا ہے | yeh bahut mahangā hai | yeh buh-HOOT MEHNG-gah heh | -
+cheaper | تھوڑا کم کیجیے | thoṛā kam kījiye | TOH-rah KUM KEE-jee-yay | Bargaining is normal in bazaars and with rickshaws, not in malls or fixed-price shops.
+card | کارڈ چلے گا؟ | kārḍ chalegā? | KAHRD chuh-LAY-gah? | Literally "will a card do?" Many small shops take only cash.
+cash | کیش | kaish | KESH | The Urdu word is نقد (naqd).
+take | یہ لے لوں گا | yeh le lūngā | yeh lay LOON-gah | A man says لوں گا (lūngā); a woman says یہ لے لوں گی (lūngī, LOON-gee).
+just-looking | بس دیکھ رہا ہوں | bas dekh rahā hūn | BUS dayk ruh-HAH hoon | A man says رہا (rahā); a woman says بس دیکھ رہی ہوں (rahī, ruh-HEE).
+one | ایک | ek | AYK | Urdu digit ۱; most prices and signs use 1.
+two | دو | do | DOH | Urdu digit ۲.
+three | تین | tīn | TEEN | Urdu digit ۳.
+four | چار | chār | CHAHR | Urdu digit ۴.
+five | پانچ | pānch | PAHNCH | Urdu digit ۵.
+six | چھ | chhe | CHAY | Urdu digit ۶.
+seven | سات | sāt | SAHT | Urdu digit ۷.
+eight | آٹھ | āṭh | AHT | Urdu digit ۸.
+nine | نو | nau | NAW | Urdu digit ۹.
+ten | دس | das | DUS | Urdu digits ۱۰.
+twenty | بیس | bīs | BEES | Urdu digits ۲۰.
+hundred | سو | sau | SAW | Urdu digits ۱۰۰. Also ایک سو (ek sau).
+thousand | ہزار | hazār | huh-ZAHR | Urdu digits ۱۰۰۰. Big numbers go by لاکھ (lākh), 1,00,000, and کروڑ (karoṛ), 1,00,00,000.
+today | آج | āj | AHJ | -
+tomorrow | کل | kal | KUL | کل means both tomorrow and yesterday; the verb or context tells which.
+yesterday | کل | kal | KUL | The same word as tomorrow; the verb or context tells which.
+now | ابھی | abhī | uh-BHEE | -
+what-time | کیا وقت ہوا ہے؟ | kyā vaqt huā hai? | kyah VUKT hoo-AH heh? | Or ٹائم کیا ہوا ہے؟ (ṭāim kyā huā hai?)
+open | کھلا | khulā | koo-LAH | کھلا ہے؟ (khulā hai?), is it open?
+closed | بند | band | BUND | بند ہے (band hai), it's closed.
+help | بچاؤ! | bachāo! | buh-CHOW! | Or مدد کیجیے! (madad kījiye!), please help!
+police | پولیس کو بلائیں! | pulis ko bulāen! | POO-lis koh boo-LAH-en! | The police number in Pakistan is 15.
+doctor | مجھے ڈاکٹر چاہیے | mujhe ḍākṭar chāhiye | moo-JAY DAHK-tur CHAH-hee-yay | -
+ambulance | ایمبولینس بلائیں! | embulens bulāen! | EM-boo-lens boo-LAH-en! | Dial 1122 (Rescue) in most of Pakistan, or 115 (Edhi).
+pharmacy | میڈیکل اسٹور کہاں ہے؟ | meḍikal isṭor kahān hai? | MAY-dih-kul is-TOR kuh-HAHN heh? | Pakistanis say medical store or chemist.
+hurts | یہاں درد ہو رہا ہے | yahān dard ho rahā hai | yuh-HAHN DURD hoh ruh-HAH heh | Same for men and women.
+passport | میرا پاسپورٹ کھو گیا ہے | merā pāsporṭ kho gayā hai | MAY-rah PAHS-port KOH guh-YAH heh | Same for men and women.
+stop | رکو! مجھے تنگ مت کرو! | ruko! mujhe tang mat karo! | ROO-koh! moo-JAY TUNG mut kuh-ROH! | Uses the blunt تم (tum) form on purpose, which sounds firmer. جاؤ یہاں سے! (jāo yahān se!), go away!, also works.
+embassy | امریکی سفارت خانہ کہاں ہے؟ | amrīkī sifārat khāna kahān hai? | um-REE-kee sih-FAH-rut KHAH-nah kuh-HAHN heh? | Many say American embassy. It is in Islamabad; there are consulates in Karachi, Lahore and Peshawar.
