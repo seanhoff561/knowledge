@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="sections.css?v=36">
+<link rel="stylesheet" href="sections.css?v=37">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
@@ -687,7 +687,8 @@ body[data-mode="x"] .sub,body[data-mode="m"] .sub,body[data-mode="l"] .sub,body[
 <script src="eras.js?v=2"></script>
 <script src="species.js?v=2"></script>
 <script src="technology.js?v=2"></script>
-<script src="explore.js?v=21"></script>
+<script src="figures.js?v=1"></script>
+<script src="explore.js?v=22"></script>
 <script src="layers.js?v=3"></script>
 <script src="compare.js?v=2"></script>
 <script src="current.js?v=14"></script>
@@ -969,14 +970,14 @@ function buildSearch() {
     for (const st of STOPS) { const sc = score(st.n, st.d + ' ' + (st.pins || []).map(p => p.n).join(' ')); if (sc) res.push({sc: sc + 0.5, kind: 'time', st}); }
     for (const id in B) { const b = B[id]; const sc = score(b.t, plain(b.s)); if (sc) res.push({sc, kind: b.part, id}); }
     res.sort((a, b) => b.sc - a.sc);
-    const hits = res.slice(0, 9), graph = Explore.graphFind(raw, 5), ppl = window.People ? People.find(raw, 4) : [], nws = window.News ? News.find(raw, 4) : [], tec = Tech.find(raw, 4);
+    const hits = res.slice(0, 9), graph = Explore.graphFind(raw, 5), ppl = window.People ? People.find(raw, 4) : [], nws = window.News ? News.find(raw, 4) : [], tec = Tech.find(raw, 4), seen = new Set(ppl.map(p => p.n)), fig = Figures.find(raw, 8).filter(x => !seen.has(x.n)).slice(0, 5);
     sel = 0;
     let html = hits.map(h => {
       if (h.kind === 'time') return `<a href="#${h.st.id}"><span class="k">Time</span><span class="t">${esc(h.st.n)}</span><span class="s">${esc(stopDateShort(h.st))}</span></a>`;
       const b = B[h.id];
       return `<a href="#${h.id}"><span class="k"><b style="color:${pc(b.p)}">${fmt(b.p)}</b></span><span class="t">${esc(b.t)}</span><span class="s">${b.part === 'a' ? 'Action' : 'Belief'} · ${esc(CAT[b.c].n)}</span></a>`;
     }).join('');
-    if (ppl.length) html += '<div class="h">People</div>' + ppl.map(p => `<a href="#${People.hrefOf(p)}"><span class="k" style="color:#e8b04a">${p.base ? 'Person' : 'Contact'}</span><span class="t">${esc(p.n)}</span><span class="s">${esc(p.d || '')}</span></a>`).join('');
+    if (ppl.length || fig.length) html += '<div class="h">People</div>' + fig.map(x => `<a href="#figures/${x.id}"><span class="k" style="color:#e8b04a">Person</span><span class="t">${esc(x.n)}</span><span class="s">${esc(x.d)}</span></a>`).join('') + ppl.map(p => `<a href="#${People.hrefOf(p)}"><span class="k" style="color:#e8b04a">${p.base ? 'Person' : 'Contact'}</span><span class="t">${esc(p.n)}</span><span class="s">${esc(p.d || '')}</span></a>`).join('');
     if (nws.length) html += '<div class="h">Current events</div>' + nws.map(n => `<a href="#news/${n.month}/${encodeURIComponent(n.id)}"><span class="k"><b style="color:${pc(n.p)}">${fmt(n.p)}</b></span><span class="t">${esc(n.t)}</span><span class="s">${esc(n.label)}</span></a>`).join('');
     if (tec.length) html += '<div class="h">Technology</div>' + tec.map(x => `<a href="#technology/${x.id}"><span class="k" style="color:#8cc3ee">Invention</span><span class="t">${esc(x.n)}</span><span class="s">${esc(x.d)}</span></a>`).join('');
     if (graph.length) html += '<div class="h">In the graph</div>' + graph.map(g => `<a href="#topic/${encodeURIComponent(g.k)}"><span class="k" style="color:${g.col}">Graph</span><span class="t">${esc(g.t)}</span><span class="s">${esc(g.c)} · ${g.d} connections</span></a>`).join('');
@@ -999,7 +1000,7 @@ function buildSearch() {
   q.addEventListener('input', run);
   q.addEventListener('focus', () => {
     if (window.People) People.load(); if (window.News) News.load();
-    Tech.load().then(() => { if (q.value.trim() && document.activeElement === q) run(); }).catch(() => {});
+    [Tech, Figures].forEach(T => T.load().then(() => { if (q.value.trim() && document.activeElement === q) run(); }).catch(() => {}));
     const p = Explore.loadGraph();
     if (p) p.then(() => { if (q.value.trim() && document.activeElement === q) run(); }).catch(() => {});
     if (q.value.trim()) run();
@@ -1031,13 +1032,14 @@ let mode = null, view = null, secId = null, curHash = 'explore', stopHash = null
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   let m = mode, v = view, s = secId;
-  let goStop = null, gTopic = null, gSpec = null, gTech = null;
+  let goStop = null, gTopic = null, gSpec = null, gTech = null, gFig = null;
   if (ROUTES[h]) { [m, v] = ROUTES[h]; s = v === 'sec' ? h : null; openId = null; curHash = h; }
   else if (B[h]) { openId = h; if (!v) { m = B[h].part; v = 'index'; curHash = hashOf(m, v); } }
   else if (SECT[h.split('/')[0]]) { const i = h.indexOf('/'); [m, v] = SECT[h.split('/')[0]]; s = null; openId = null; curHash = h; subPath = i < 0 ? '' : h.slice(i + 1); }
   else if (h === 'topics' || /^topic\//.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; gTopic = h.slice(6); }
   else if (h === 'species' || /^species\//.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; gSpec = h.slice(8); }
   else if (h === 'technology' || /^technology\//.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; gTech = h.slice(11); }
+  else if (h === 'figures' || /^figures\//.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; gFig = h.slice(8); }
   else if (/^t-/.test(h)) { m = 'x'; v = 'explore'; s = null; openId = null; curHash = h; goStop = h; }
   else { m = 'x'; v = 'explore'; s = null; openId = null; curHash = 'explore'; }
   hideTip();
@@ -1048,6 +1050,7 @@ function route() {
     if (gTopic != null) Explore.setMode('graph', gTopic || null);
     else if (gSpec != null) Explore.setMode('species', gSpec);
     else if (gTech != null) Explore.setMode('tech', gTech);
+    else if (gFig != null) Explore.setMode('people', gFig);
     else if (!openId) { const wasGlobe = Explore.mode() === 'globe'; Explore.setMode(curHash === 'explore' ? 'current' : 'globe'); if (curHash === 'universe' && !wasGlobe) Explore.goFirst(); }
     if (goStop && goStop !== stopHash) Explore.goStop(goStop, !changed ? false : true);
     Explore.show();

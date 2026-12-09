@@ -282,7 +282,8 @@ function build() {
   <div class="cur" id="cur"></div>
   <div class="spv" id="sp" tabindex="-1"></div>
   <div class="spv" id="tec" tabindex="-1"></div>
-  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a><a href="#species" data-xm="species" role="tab">Species</a><a href="#technology" data-xm="tech" role="tab">Technology</a></div>
+  <div class="spv" id="figv" tabindex="-1"></div>
+  <div class="xmode" id="xmode" role="tablist"><a href="#explore" data-xm="current" class="on" role="tab">Current</a><a href="#universe" data-xm="globe" role="tab">Universe</a><a href="#topics" data-xm="graph" role="tab">Graph</a><a href="#species" data-xm="species" role="tab">Species</a><a href="#technology" data-xm="tech" role="tab">Technology</a><a href="#figures" data-xm="people" role="tab">People</a></div>
   <div class="xplace" id="xplace"><input id="xpq" type="search" placeholder="Find a place" autocomplete="off" enterkeyhint="search" aria-label="Find a place on the globe"><div class="xpres" id="xpres" hidden></div></div>
   <div class="xinfo" id="xinfo"></div>
   <div class="xright"><aside class="xside" id="xside"></aside><aside class="xppl" id="xppl" hidden></aside><aside class="xppl xlife" id="xlife" hidden></aside></div>
@@ -361,7 +362,7 @@ X.show = function (stopId) {
   if (xmode === 'current') { Current.show(); return; }
   resize(); kick();
 };
-X.hide = function () { visible = false; Tech.hide(); stopPlay(); hidePop(); if (window.KGraph && xmode === 'graph') KGraph.hide(); if (window.Current) Current.hide(); };
+X.hide = function () { visible = false; Tech.hide(); Figures.hide(); stopPlay(); hidePop(); if (window.KGraph && xmode === 'graph') KGraph.hide(); if (window.Current) Current.hide(); };
 X.goStop = function (id, instant) {
   uniSeen = true;
   const s = SBYID[id];
@@ -771,10 +772,11 @@ X.setMode = function (m, key) {
   }
   if (window.Current) Current.hide();
   if (m !== 'tech') Tech.hide();
-  if (m === 'species' || m === 'tech') {
+  if (m !== 'people') Figures.hide();
+  if (m === 'species' || m === 'tech' || m === 'people') {
     hidePop(); stopPlay();
     if (window.KGraph) KGraph.hide();
-    if (m === 'tech') Tech.show(document.getElementById('tec'), key); else Species.show(document.getElementById('sp'), key);
+    if (m === 'tech') Tech.show(document.getElementById('tec'), key); else if (m === 'people') Figures.show(document.getElementById('figv'), key); else Species.show(document.getElementById('sp'), key);
     return;
   }
   if (m === 'graph') {

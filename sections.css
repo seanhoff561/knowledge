@@ -800,8 +800,8 @@ details.info[open]>summary{margin-bottom:10px}
 @media(max-width:760px){.dst{grid-template-columns:52px minmax(0,1fr);gap:10px}.story.day .body{padding:0 12px 12px}}
 /* Species */
 .spv{display:none;position:absolute;inset:0;overflow-y:auto;background:var(--bg);outline:0;scrollbar-width:thin}
-#v-explore[data-xm="species"]>*:not(.xmode):not(#sp),#v-explore[data-xm="tech"]>*:not(.xmode):not(#tec){display:none!important}
-#v-explore[data-xm="species"] #sp,#v-explore[data-xm="tech"] #tec{display:block}
+#v-explore[data-xm="species"]>*:not(.xmode):not(#sp),#v-explore[data-xm="tech"]>*:not(.xmode):not(#tec),#v-explore[data-xm="people"]>*:not(.xmode):not(#figv){display:none!important}
+#v-explore[data-xm="species"] #sp,#v-explore[data-xm="tech"] #tec,#v-explore[data-xm="people"] #figv{display:block}
 .spin{max-width:1240px;margin:0 auto;padding:66px 24px 60px}.spin h1{font-family:var(--serif);font-weight:500;font-size:36px;letter-spacing:-.8px;line-height:1.15;margin:0 0 14px}
 .sptb{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:12px}.sptb .chips{margin:0}.sptb .in{flex:1 1 220px;max-width:340px;width:auto}.sptb .sel{max-width:100%}
 .spin .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.spnar{margin-top:10px}.spnar .note{margin:0 4px 0 0}.spin .crumb{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.spin .crumb a:hover{color:var(--ink)}
@@ -892,3 +892,6 @@ details.info[open]>summary{margin-bottom:10px}
 .skpc p{margin:0 0 8px;font-size:14.5px;line-height:1.55;color:var(--ink2)}.skpc p b{color:var(--ink);font-weight:600}.skpc p.note{font-size:13px;color:var(--mut)}.skpc dl{margin:0;border-top:1px solid var(--line);padding-top:8px}.skpc dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.55}.skpc dt{color:var(--mut)}.skpc dd{margin:0;color:var(--ink2)}
 .skwt span{flex-basis:200px}.skfc{align-items:center;gap:6px;margin:4px 0 12px}.skfc .note{margin:0 4px 0 0}.skal{fill:none;stroke:#fff;opacity:.09}.skcn{stroke:#7f93c4;stroke-width:1;opacity:.55}.skdm text{stroke:none}.skdm text.cn{fill:#8fa3d6}.skdm text.sn{fill:#b9b9b9}.skdm text.b{paint-order:stroke;stroke:#090d18;stroke-width:3px}.skdm text.sknw{font-size:14px;fill:var(--mut)}.skdm text.sknw.b{fill:var(--ink);stroke:none}
 .skup ul{list-style:none;margin:0;padding:0}.skup li{display:flex;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}.skup li:first-child{border-top:0}.skup li>i.s{width:5px;height:5px;margin:0 9px 0 2px}.skup b{font-weight:600}.skup small{color:var(--mut);font-size:12.5px}.skup li span{display:block;color:var(--ink2);font-size:13.5px}
+/* People in Explore: cards as in Technology, with faces kept in the picture */
+.fig .teci img{object-position:50% 18%}#fign{margin:10px 0}.figd .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.figd .spmore .note{margin:4px 0 0}#figo .tecl{margin-bottom:18px}
+@media(max-width:760px){.spin .tecf{flex-wrap:nowrap}#fige,#figc,#tece,#tecc{flex:1 1 40%;min-width:0;width:40%}}

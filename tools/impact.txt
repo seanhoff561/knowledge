@@ -1,0 +1,616 @@
+# The main people on Explore > People. tools/build_impact.py turns this into data/impact.json.
+# One per line: Wikipedia page [= name to show] | field | impact 1-100 | credited with | criticized for (- for nothing notable)
+# People who are also in tools/figures.txt take their one line, years and place from there. Others add:  | who they were | place, country today [| born,died where Wikidata has none or is unsure]
+# impact: how much they changed how people live and think, over all of history, whether for good or bad. It is not a mark for being good.
+# Living politicians are left to the longer list, which has facts only.
+# fields: lead leaders and rulers, rights, faith, ideas philosophy and society, sci science and math, health, make invention and business, art, write, stage music, film and sport, go exploration and space
+
+## leaders and rulers
+Narmer | lead | 58 | Beginning one of the first large states, which lasted about 3,000 years | Known mostly from carvings that show the killing of enemies
+Djoser | lead | 42 | The first pyramid, and one of the first great buildings of cut stone | -
+Khufu | lead | 52 | A pyramid that stayed the tallest building for about 3,800 years | Greek writers called Khufu a tyrant; how true that is cannot be known
+Gilgamesh | lead | 46 | A story about friendship and death that is still read | The real king is almost unknown behind the legend
+Sargon of Akkad | lead | 62 | Showing that many cities could be ruled as one empire | Conquest and the crushing of repeated revolts
+Ur-Nammu | lead | 45 | Laws that often set fines instead of bodily punishment | The laws took slavery for granted
+Hammurabi | lead | 70 | Laws written down for all to see, with the idea that guilt needs proof | Harsh punishments that depended on a person's rank
+Hatshepsut | lead | 52 | Peace, trade voyages and some of Egypt's finest buildings | -
+Thutmose III | lead | 45 | Egypt's greatest reach, won in about 17 campaigns | Plunder, tribute and taking princes hostage
+Akhenaten | lead | 48 | One of the first known attempts to worship a single god | Closing old temples and neglecting the empire
+Tutankhamun | lead | 44 | A tomb that taught the world about ancient Egypt | Did little that is known; others ruled in the king's name
+Nefertiti | lead | 40 | A leading role in Egypt's new religion and art | Shared in closing the old temples
+Ramesses II | lead | 58 | Long stability, vast building works and an early peace treaty | Claimed a drawn battle as a great victory
+Ashurbanipal | lead | 48 | A library that saved much of Mesopotamia's writing | Extreme cruelty to defeated cities
+Nebuchadnezzar II | lead | 52 | Rebuilding Babylon as the greatest city of its time | Destroying Jerusalem and its Temple and deporting its people
+David | lead | 62 | A lasting model of kingship for Jews, Christians and Muslims | The Bible itself blames David for adultery and a killing
+Cyrus the Great | lead | 78 | Ruling many peoples while leaving them their customs and gods | Built the empire by conquest
+Darius the Great | lead | 64 | Roads, coinage and provinces that later empires copied | Took the throne in a disputed coup and invaded Greece
+Leonidas I | lead | 36 | A lasting symbol of standing firm against the odds | Sparta lived off the work of enslaved helots
+Solon | lead | 56 | Ending slavery for debt in Athens and opening the way to democracy | Pleased neither rich nor poor, and a tyrant soon took over | Lawmaker of Athens who canceled debts and shared power more widely. | Athens, Greece | -630,-560
+Cleisthenes | lead | 60 | Founding the first well-known democracy | Women, foreigners and the enslaved had no vote | Reorganized Athens so that ordinary male citizens held power. | Athens, Greece | -570,-508
+Pericles | lead | 58 | The golden age of Athens: its democracy, theater and the Parthenon | Paid for much of it with allies' money and led Athens into a ruinous war
+Alexander the Great | lead | 88 | Spreading Greek language and ideas from Egypt to India | Massacres and destroyed cities; the empire split at once
+Chandragupta Maurya | lead | 60 | Uniting most of India for the first time | Ruled with a large network of spies, by some accounts
+Ashoka | lead | 78 | Turning from war to public care and tolerance, and spreading Buddhism | The Kalinga war before that killed perhaps 100,000 people
+Qin Shi Huang | lead | 88 | One China with one script, one coinage and one set of measures | Forced labor, harsh laws and the burning of books
+Hannibal | lead | 50 | Battle tactics that armies still study | Years of war that ruined much of Italy and brought Carthage nothing
+Emperor Wu of Han | lead | 64 | Opening the Silk Road and making Confucian learning the path to office | Costly wars and heavy taxes
+Spartacus | lead | 46 | A symbol of revolt against slavery ever since | The revolt failed, and 6,000 captives were crucified
+Cicero | lead | 56 | Passing on Greek thought and shaping Latin prose and ideas of law | Executed citizens without trial as consul
+Julius Caesar | lead | 86 | The calendar most of the world's dates descend from, and reforms for the poor | Ended the Roman Republic; the war in Gaul killed or enslaved huge numbers
+Cleopatra | lead | 56 | Keeping Egypt independent for two decades beside Rome | Had rivals in the family killed and picked the losing side
+Augustus | lead | 86 | Two centuries of relative peace in the Roman world | Left elections with little meaning and had many opponents killed on the way up
+Boudica | lead | 38 | A lasting symbol of resistance to conquest | The revolt burned three towns and killed their people
+Trưng sisters | lead | 40 | Vietnam's early heroes of independence | -
+Trajan | lead | 48 | Roads, bridges and help for poor children | Conquered Dacia and took its people and gold
+Marcus Aurelius | lead | 62 | The Meditations, private notes on duty and calm that are still widely read | Chose an unfit son as heir; Christians were persecuted in this reign
+Zenobia | lead | 36 | Built a tolerant, learned court in a short-lived empire | Broke with Rome and brought ruin on Palmyra
+Constantine the Great | lead | 86 | Ending the persecution of Christians and founding Constantinople | Had a wife and a son killed; tied church to state power
+Ezana of Axum | lead | 42 | Making Ethiopia one of the first Christian states | Wars against its neighbors
+Samudragupta | lead | 42 | Power and patronage that opened India's Gupta age | Conquest of many kingdoms
+Attila | lead | 54 | Uniting the Huns into a power that Rome had to pay | Sacked cities across Europe
+Justinian I | lead | 72 | A collection of Roman law that much of Europe's law grew from | Costly wars and 30,000 killed in putting down one riot
+Theodora (wife of Justinian I) | lead | 48 | Laws that protected women and actresses | Ruthless toward rivals, according to a hostile historian
+Emperor Taizong of Tang | lead | 58 | One of the best-run reigns in China's history | Killed two brothers to take the throne
+Umar | lead | 70 | Building the laws and offices of the early Muslim state | Conquest by war, and lesser status for other faiths
+Wu Zetian | lead | 58 | Opening office to talent through exams; the only woman to rule China as emperor | Secret police and the killing of rivals
+K'inich Janaab' Pakal | lead | 34 | Temples and writings that opened up Maya history | -
+Charlemagne | lead | 76 | Reviving schools and copying books that would have been lost | Forced baptism and mass killing of Saxons
+Harun al-Rashid | lead | 50 | The brilliance of Baghdad, with gifts to scholars and poets | Destroyed the family of ministers who ran the state
+Alfred the Great | lead | 48 | Saving England from the Vikings and teaching in its own language | -
+Otto the Great | lead | 46 | Founding what became the Holy Roman Empire | Used the church as a tool of rule
+William the Conqueror | lead | 60 | Joined England to Europe and left the Domesday Book, a detailed survey | Laid waste to northern England, where very many starved
+Suryavarman II | lead | 46 | Angkor Wat, the largest religious monument on Earth | Costly wars that failed
+Eleanor of Aquitaine | lead | 46 | Power and patronage across two kingdoms in an age of kings | Backed a revolt that split the family and the realm
+Saladin | lead | 58 | Fair treatment of defeated enemies, praised even by them | Years of war, also against other Muslims
+Genghis Khan | lead | 92 | Founding what became the largest connected land empire, with safe trade and free worship | Conquests that killed millions and wiped out whole cities
+Sundiata Keita | lead | 48 | Founding the Mali Empire and, by tradition, an early charter of rights | -
+Kublai Khan | lead | 70 | Reuniting China and opening it to the world | Huge costs, failed invasions and lower rank for most Chinese
+Osman I | lead | 56 | Founding a dynasty that ruled for 600 years | Raids and conquest of neighbors
+Mansa Musa | lead | 56 | Schools and mosques that made Timbuktu a center of learning | Gave away so much gold that its price fell in Cairo
+Timur | lead | 60 | Samarkand's splendor, with artists and scholars gathered from afar | Campaigns that killed enormous numbers of people
+Hongwu Emperor | lead | 50 | Land for farmers and an end to Mongol rule | Purges that killed tens of thousands
+Yongle Emperor | lead | 50 | The Forbidden City, great voyages and a vast encyclopedia | Took the throne by war and killed critics with their families
+Joan of Arc | lead | 56 | Turning the Hundred Years' War and giving France a lasting symbol | -
+Sejong the Great | lead | 64 | An alphabet so simple that ordinary Koreans could learn to read | -
+Itzcoatl | lead | 36 | Founding the alliance that became the Aztec Empire | Burned older histories; ruled by tribute
+Pachacuti | lead | 54 | Building the Inca state, its roads and probably Machu Picchu | Conquest and moving whole peoples
+Mehmed II | lead | 62 | Making Istanbul a great capital of many faiths | Sacked Constantinople and had a brother killed
+Isabella I of Castile | lead | 66 | Uniting Spain and paying for Columbus's voyage | Drove out Spain's Jews and began the Spanish Inquisition
+Hernán Cortés | lead | 66 | Joining two worlds that did not know each other | Destroyed the Aztec state, with massacres and forced labor
+Moctezuma II | lead | 44 | The Aztec Empire at its largest | Heavy tribute and human sacrifice; misjudged the Spanish
+Babur | lead | 50 | Founding the Mughal Empire and writing a frank life story | Conquest and killing of prisoners
+Henry VIII | lead | 58 | Breaking with Rome, which opened the way to a Protestant England, and building its navy | Executed two wives and many others; looted the monasteries
+Suleiman the Magnificent | lead | 60 | Clear laws and a golden age of Ottoman art | Constant wars, and the killing of two sons
+Akbar | lead | 64 | Rule with tolerance across faiths, and no special tax on Hindus | Massacred the people of Chittor early on
+Elizabeth I | lead | 64 | Relative peace at home and a great age of theater | Harsh rule in Ireland, and backing for early slave voyages
+Toyotomi Hideyoshi | lead | 44 | Ending a century of civil war in Japan | Two invasions that devastated Korea
+Tokugawa Ieyasu | lead | 58 | Over 250 years of peace in Japan | A rigid order of ranks and the suppression of Christianity
+Yi Sun-sin | lead | 46 | Saving Korea from invasion, often against far larger fleets | - | Korean admiral who won every one of more than 20 sea battles against Japan. | Hansan Island, South Korea
+Nzinga of Ndongo and Matamba | lead | 48 | Three decades of holding off Portuguese conquest | Took part in the slave trade as well as fighting it
+Shah Jahan | lead | 46 | The Taj Mahal and the height of Mughal building | Costly projects and wars, and destroyed temples
+Oliver Cromwell | lead | 56 | Showing that a king could be held to account by law | Massacres in Ireland, and rule as a near-dictator
+Louis XIV | lead | 60 | Making France the center of European art and manners | Endless wars, heavy debt and a ban on Protestant worship
+Kangxi Emperor | lead | 56 | One of China's longest and most stable reigns | Conquest on the borders and punishment of writers
+Peter the Great | lead | 68 | Bringing Russia schools, a navy and European science | Serfs and soldiers died in great numbers; had a son tortured
+Frederick the Great | lead | 54 | Ending most torture, allowing all faiths and spreading the potato | Wars of conquest that killed hundreds of thousands | King of Prussia who made it a great power and wrote music and philosophy. | Potsdam, Germany
+Catherine the Great | lead | 60 | Schools for girls, smallpox inoculation and patronage of the arts | Serfdom grew harsher; Poland was divided up
+Toussaint Louverture | lead | 66 | Leading the only slave revolt that founded a free state | Forced former slaves to stay on the plantations
+Jean-Jacques Dessalines | lead | 52 | Haiti's independence and a lasting end to slavery there | Ordered the massacre of most remaining French settlers
+George Washington | lead | 80 | Winning independence and giving up power after two terms | Held hundreds of people in slavery; war on Native nations
+Thomas Jefferson | lead | 76 | The words that all men are created equal, and freedom of religion | Enslaved over 600 people in a lifetime, among them, most historians agree, Jefferson's own children
+Alexander Hamilton | lead | 58 | The financial system that the United States grew on | Distrusted popular rule | First US treasury secretary, who set up its banking and credit. | New York, United States
+James Madison | lead | 66 | Much of the US Constitution and its Bill of Rights | Enslaved people for life; led a war that saw Washington burned | Fourth US president, often called the father of the Constitution. | Montpelier, Virginia, United States
+Maximilien Robespierre | lead | 50 | Speaking up for the poor and for ending slavery | The Terror, in which about 17,000 people were sentenced to death
+Napoleon | lead | 86 | A code of law, schools and measures that much of the world took up | Wars that killed millions, and slavery brought back in the colonies
+Simón Bolívar | lead | 72 | Freeing the lands that became six countries | Took dictator's powers; the union fell apart
+José de San Martín | lead | 54 | Crossing the Andes to free Argentina, Chile and Peru, then stepping aside | Enslaved men were recruited with a promise of freedom, and few are said to have come home | Argentine general who led southern South America to independence. | Buenos Aires, Argentina
+Miguel Hidalgo y Costilla = Miguel Hidalgo | lead | 44 | Starting Mexico's fight for independence and calling for an end to slavery | Let followers massacre civilians | Priest whose call to revolt in 1810 began Mexico's war of independence. | Dolores Hidalgo, Mexico
+Shaka | lead | 50 | Turning a small clan into a powerful nation | Wars and rule by fear that killed or drove out many
+Kamehameha I | lead | 40 | Uniting Hawaii and keeping it independent | Conquest with Western guns | Founder and first king of a united Hawaii. | Kailua-Kona, Hawaii, United States | 1758,1819
+Tecumseh | lead | 42 | Uniting many Native nations to defend their land | - | Shawnee leader who built an alliance against the loss of Native land. | Prophetstown, Indiana, United States
+Queen Victoria | lead | 62 | A steady symbol through decades of industry and reform | Head of an empire built on conquest; famine in Ireland and India
+Giuseppe Garibaldi | lead | 52 | Making one country of Italy, then refusing rewards | Southern Italy felt conquered instead of freed | General whose volunteers helped unite Italy. | Caprera, Italy
+Benito Juárez | lead | 48 | Equal law in Mexico and defeat of a foreign emperor | Stayed in power by disputed means; village lands were sold off | Zapotec lawyer who became president of Mexico. | Mexico City, Mexico
+Abraham Lincoln | lead | 82 | Ending slavery in the United States and holding the country together | Jailed people without trial in wartime; war on Native peoples went on
+Otto von Bismarck | lead | 66 | Uniting Germany, and the first national health insurance and pensions | Three wars, and laws against Catholics and socialists
+Emperor Meiji | lead | 60 | The reign in which Japan became a modern industrial country | It also became an empire that took Taiwan and Korea
+Empress Dowager Cixi | lead | 52 | Late reforms, such as girls' schools and an edict against foot-binding | Blocked earlier reform and backed the disastrous Boxer uprising | The power behind China's throne for almost 50 years. | Beijing, China
+Sitting Bull | lead | 46 | Defending the Lakota way of life against overwhelming force | - | Lakota leader and holy man who resisted the taking of the Plains. | Standing Rock, North Dakota, United States
+Menelik II | lead | 50 | Defeating Italy and keeping Ethiopia free | Conquests in the south that brought slavery and famine
+Leopold II of Belgium | lead | 62 | Public buildings and parks in Belgium | Forced labor in the Congo that killed people by the million | King who held the Congo as private property. | Brussels, Belgium
+Theodore Roosevelt | lead | 58 | Huge national parks and forests, and limits on big companies | Imperial policies and contempt for Native peoples | US president from 1901 to 1909. | New York, United States
+Wilhelm II | lead | 56 | - | Reckless policy that helped bring on the First World War
+Franz Ferdinand, Archduke of Austria | lead | 46 | Had argued against a war with Serbia | The murder set off a world war; the life itself changed little
+Woodrow Wilson | lead | 58 | The idea of a league of nations that settles disputes by talking | Brought segregation into federal offices and jailed critics of the war
+Nicholas II | lead | 50 | Signed Russia's first elected parliament into being | Blocked reform; troops fired on peaceful marchers
+Vladimir Lenin | lead | 86 | Ending the old order of landlords and bringing mass schooling | One-party rule, secret police and terror
+Leon Trotsky | lead | 52 | Building the Red Army; later warned about Stalin | Used terror and hostages in the civil war
+Sun Yat-sen | lead | 64 | Ending over 2,000 years of emperors in China | Never gained firm control, and the republic broke up
+Mustafa Kemal Atatürk | lead | 68 | Votes for women, schools and a new alphabet in Turkey | One-party rule and harsh treatment of the Kurds
+Mahatma Gandhi | lead | 88 | Showing that mass protest without violence can beat an empire | Early racist remarks about Africans; troubling tests of celibacy
+Emiliano Zapata | lead | 42 | Making land for farmers a lasting cause | Armed struggle that also cost civilians dearly | Farmer who led peasants in the Mexican Revolution. | Anenecuilco, Mexico
+Franklin D. Roosevelt | lead | 80 | Relief in the Great Depression, old-age pensions and victory in war | Locked up about 120,000 people of Japanese descent
+Winston Churchill | lead | 78 | Refusing to give in to Hitler when Britain stood almost alone | Views on race and empire, and the response to famine in Bengal
+Joseph Stalin | lead | 90 | Rapid industry, and the largest share in defeating Nazi Germany | Famine, purges and labor camps that killed millions
+Adolf Hitler | lead | 94 | - | The Holocaust, in which six million Jews were murdered, and the deadliest war in history
+Benito Mussolini | lead | 64 | Some public works and the draining of malarial marshes | Founding fascism, ending democracy, and gas attacks in Ethiopia
+Hirohito | lead | 60 | The surrender broadcast, and decades as a peaceful symbol | Emperor during Japan's wars and atrocities in Asia; how much to blame is disputed
+Francisco Franco | lead | 52 | Kept Spain out of the Second World War; the economy grew later | Overthrew an elected government, executed tens of thousands and ruled as dictator | General who won Spain's civil war and ruled until 1975. | Madrid, Spain
+Chiang Kai-shek | lead | 54 | Leading China's resistance to Japan; land reform in Taiwan | Corruption, flooding of farmland and decades of martial law
+Charles de Gaulle | lead | 60 | Keeping French resistance alive and founding a stable republic | Slow and bloody end to the war in Algeria | General who led Free France and later became president. | Paris, France
+Dwight D. Eisenhower | lead | 60 | Leading the defeat of Germany in the west, and the interstate highways | Approved secret coups in Iran and Guatemala | Allied commander in the Second World War and later US president. | Washington, D.C., United States
+George C. Marshall | lead | 54 | The aid plan that helped rebuild Western Europe | - | US general and secretary of state, honored with the Nobel Peace Prize. | Washington, D.C., United States
+Jean Monnet | lead | 56 | Joining old enemies in a community that grew into the European Union | Built by officials with little say for voters, critics argue | French planner behind the first European community. | Paris, France
+Harry S. Truman | lead | 64 | Ending the war, aid for Europe and desegregating the US army | Two atomic bombs on cities, still debated
+Jawaharlal Nehru | lead | 68 | Building a democracy of hundreds of millions, with science institutes | Slow growth under state control and a lost war with China
+Muhammad Ali Jinnah | lead | 60 | Founding Pakistan and speaking up for equal citizens | Partition, in which up to a million or more people died
+David Ben-Gurion | lead | 54 | Founding the state of Israel and taking in refugees | The flight and expulsion of some 700,000 Palestinians in the 1948 war
+Mao Zedong | lead | 92 | Uniting China, longer lives, and literacy for hundreds of millions | A famine that killed tens of millions, and the Cultural Revolution
+Josip Broz Tito | lead | 50 | Resisting the Nazis, then Stalin, and holding Yugoslavia together | One-party rule, prison camps and killings after the war | Partisan leader who ruled Yugoslavia until 1980. | Belgrade, Serbia
+Haile Selassie | lead | 48 | Standing up to fascist Italy and helping found African unity | Slow reform and a hidden famine | Last emperor of Ethiopia. | Addis Ababa, Ethiopia
+Gamal Abdel Nasser | lead | 54 | Land reform, the Aswan High Dam and pride across the Arab world | Police rule, and defeat in the 1967 war | President of Egypt who took over the Suez Canal. | Cairo, Egypt
+Kwame Nkrumah | lead | 54 | Leading Ghana, one of the first African colonies to win independence | Jailed opponents and banned other parties
+Julius Nyerere | lead | 46 | Schools, health and a sense of one nation in Tanzania | Forced villages that hurt farming | First president of Tanzania. | Dar es Salaam, Tanzania
+Patrice Lumumba | lead | 46 | Speaking for a free and united Congo | In power only months, as the country fell into crisis | First prime minister of the Congo, murdered in 1961. | Kinshasa, Democratic Republic of the Congo
+John F. Kennedy | lead | 64 | Avoiding nuclear war over Cuba and setting the goal of the Moon | Deeper involvement in Vietnam and the failed Bay of Pigs invasion
+Nikita Khrushchev | lead | 56 | Freeing prisoners and exposing Stalin's crimes | Crushed Hungary's uprising and put missiles in Cuba
+Fidel Castro | lead | 58 | Free health care and near-universal literacy in Cuba | One-party rule, jailed critics and a poor economy
+Che Guevara | lead | 48 | A lasting symbol of rebellion against injustice | Oversaw executions and favored armed revolution | Argentine doctor who helped lead the Cuban Revolution. | Havana, Cuba
+Ho Chi Minh | lead | 62 | Vietnam's independence from France | One-party rule, and land reform in which thousands were executed
+Richard Nixon | lead | 56 | Opening to China and founding the environmental agency | Watergate, the only case of a US president resigning
+Pol Pot | lead | 56 | - | A genocide that killed about a quarter of Cambodia's people | Leader of the Khmer Rouge, who ruled Cambodia from 1975 to 1979. | Phnom Penh, Cambodia
+Anwar Sadat | lead | 46 | The first peace between an Arab state and Israel | Mass arrests of critics | President of Egypt who made peace with Israel. | Cairo, Egypt
+Lee Kuan Yew | lead | 54 | Turning a poor port into one of the richest countries | Tight limits on speech and opposition | First prime minister of Singapore. | Singapore, Singapore
+Deng Xiaoping | lead | 84 | Reforms that helped lift hundreds of millions out of poverty | The killing of protesters in 1989, and the one-child policy
+Ruhollah Khomeini | lead | 62 | Ending the shah's rule, with wide popular support | Mass executions, and harsh limits on women and critics
+Margaret Thatcher | lead | 56 | Britain's first woman prime minister; lower inflation and more growth in the end | Mass unemployment and broken mining towns
+Ronald Reagan | lead | 60 | A nuclear arms treaty that helped end the Cold War | Rising debt and inequality, and the Iran-Contra affair
+Mikhail Gorbachev | lead | 74 | Ending the Cold War with little bloodshed | The Soviet economy collapsed; force was used in the Baltic states
+Osama bin Laden | lead | 62 | - | Planning the attacks that killed almost 3,000 people on September 11, 2001
+
+## rights and reform
+Bartolomé de las Casas | rights | 52 | Exposing cruelty to Native Americans and pleading for their rights | At first suggested African slaves instead, and later regretted it | Spanish priest who reported what conquest did to the Americas. | San Cristóbal de las Casas, Mexico
+Pocahontas | rights | 34 | A go-between in the first years of English settlement | The story was bent into legend by others
+Olympe de Gouges | rights | 42 | Claiming equal rights for women in 1791 | -
+Mary Wollstonecraft | rights | 56 | One of the first full arguments for equal education of women | -
+William Wilberforce | rights | 58 | Leading Parliament to ban the British slave trade | Backed laws against workers' unions
+Frederick Douglass | rights | 62 | Turning many Americans against slavery with speeches and books | -
+Harriet Tubman | rights | 56 | Leading about 70 people out of slavery and guiding a raid that freed 700 | -
+Sojourner Truth | rights | 46 | Joining the causes of Black people and of women | - | Escaped slavery and became a famous speaker for equal rights. | Battle Creek, Michigan, United States | 1797,1883
+Elizabeth Cady Stanton | rights | 50 | Calling for votes for women in 1848 and for fairer marriage laws | Racist arguments when Black men got the vote first | Leader of the first American movement for women's rights. | Seneca Falls, New York, United States
+Susan B. Anthony | rights | 50 | Fifty years of work for women's right to vote | Opposed giving the vote to Black men before women
+Henry Dunant | rights | 60 | The Red Cross and the first Geneva Convention | Business failures in Algeria | Swiss businessman who founded the Red Cross after seeing a battlefield. | Geneva, Switzerland
+Clara Barton | rights | 44 | Nursing soldiers at the front and founding the American Red Cross | Kept too tight a hold on the organization | Nurse who brought the Red Cross to the United States. | Washington, D.C., United States
+Louis Braille | rights | 60 | A way to read and write for blind people everywhere | - | Blind teacher who invented, at 15, the raised dots that blind people read. | Paris, France
+Emmeline Pankhurst | rights | 52 | Forcing the question of votes for women in Britain | Arson and window-breaking; some say it slowed the cause
+Jane Addams | rights | 44 | Founding social work in the United States; working for peace | - | Opened Hull House, where neighbors could learn and get help. | Chicago, Illinois, United States
+W. E. B. Du Bois | rights | 52 | Co-founding the NAACP and the careful study of Black life | Praised Stalin and Mao late in life | Sociologist and leading voice for Black rights. | Atlanta, Georgia, United States
+Helen Keller | rights | 46 | Changing what people thought deaf and blind people could do | Once supported eugenics | Deaf and blind writer who spoke for disabled people worldwide. | Westport, Connecticut, United States
+Anne Frank | rights | 60 | A diary that gives the Holocaust a human voice | -
+Raoul Wallenberg | rights | 46 | Saving thousands of Hungarian Jews with Swedish papers | -
+Raphael Lemkin | rights | 50 | Naming genocide and making it a crime in world law | - | Polish lawyer who coined the word genocide. | Warsaw, Poland
+Eleanor Roosevelt | rights | 62 | Guiding the Universal Declaration of Human Rights to agreement | -
+B. R. Ambedkar | rights | 62 | Drafting India's constitution and fighting caste | -
+Rosa Parks | rights | 56 | Refusing to give up a bus seat, which set off a year-long boycott | -
+Malcolm X | rights | 48 | Giving many Black Americans pride and a sharper voice | Called white people devils, then gave that up after Mecca | Muslim minister who urged Black Americans to rely on themselves. | Harlem, New York, United States
+Martin Luther King Jr. | rights | 80 | Leading the peaceful struggle that ended legal segregation | Copied parts of the doctoral thesis
+Cesar Chavez | rights | 42 | Better pay and safety for farm workers through boycotts | In 2026 three women, among them the union's co-founder Dolores Huerta, said Chavez had sexually abused them, two of them from the ages of 12 and 13 | Co-founder of the union of American farm workers. | Delano, California, United States
+Margaret Sanger | rights | 50 | Opening the first US birth control clinic | Supported eugenics
+Rachel Carson | rights | 60 | Waking the world to the harm of careless pesticide use | Critics say fear of DDT slowed the fight against malaria; others dispute it
+Desmond Tutu | rights | 50 | Opposing apartheid peacefully, then leading the search for truth and healing | Some victims felt the commission let the guilty off | Archbishop who helped end apartheid in South Africa. | Cape Town, South Africa
+Nelson Mandela | rights | 80 | Ending apartheid without a civil war after 27 years in prison | Helped found an armed wing; slow to act on AIDS as president
+Wangari Maathai | rights | 46 | Tens of millions of trees planted by rural women | Was quoted casting doubt on where HIV came from
+Malala Yousafzai | rights | 44 | Winning attention for girls who are kept out of school | -
+Diana, Princess of Wales | rights | 36 | Touching people with AIDS when many were afraid, and opposing land mines | -
+
+## religion
+Abraham | faith | 78 | The shared forefather of Judaism, Christianity and Islam | No evidence outside scripture shows that Abraham lived | Founding figure of three religions in their scriptures. | Hebron, Palestine | -2000,-1825
+Moses | faith | 80 | The Ten Commandments, at the root of law and faith for billions | No evidence outside scripture confirms the story | Prophet who, in the Bible, led the Israelites out of Egypt. | Mount Sinai, Egypt | -1390,-1270
+Zoroaster | faith | 62 | Ideas of good against evil and a last judgment that may have shaped later faiths | -
+The Buddha | faith | 92 | A path of calm, kindness and self-knowledge followed by some 500 million people | Was slow to admit women as nuns, by tradition
+Mahavira | faith | 56 | Making harm to no living thing the highest duty | Very strict self-denial
+Jesus | faith | 98 | Teaching love of neighbor and enemy; followed by over two billion people | Wars and persecution were later carried out in Jesus's name
+Mary, mother of Jesus | faith | 66 | A model of faith and mercy for Christians and Muslims | -
+Paul the Apostle | faith | 88 | Carrying Christianity beyond Judaism to everyone | Passages on women and slaves used to justify unequal treatment
+Nagarjuna | faith | 48 | The idea that nothing exists on its own, central to Buddhism in East Asia | - | Buddhist thinker of southern India. | Nagarjunakonda, India | 150,250
+Augustine of Hippo | faith | 72 | Shaping Christian thought on grace, time and the self | Harsh views on sin and sex; approved force against heretics
+Muhammad | faith | 98 | Founding Islam, followed by about two billion people; care for orphans and the poor | Critics point to the wars of the early community; rulers later used the faith to justify conquest
+Khadija bint Khuwaylid | faith | 54 | The first to believe in Muhammad's message, and its support | -
+Xuanzang | faith | 44 | Bringing 657 Buddhist texts to China and describing Asia on the way | -
+Adi Shankara | faith | 54 | Giving Hindu thought one of its most influential systems | Accepted limits by caste | Indian philosopher who taught that the self and the absolute are one. | Sringeri, India | 700,750
+Al-Ghazali | faith | 54 | Joining inner faith and strict scholarship in Islam | Blamed by some for turning Muslims away from philosophy
+Hildegard of Bingen | faith | 42 | Music, books on nature and advice to popes, all rare for a woman then | Took only nobles into the convent
+Maimonides | faith | 54 | Ordering Jewish law and joining faith with reason | Some rabbis banned the books as too philosophical
+Francis of Assisi | faith | 54 | A life of poverty, and love of nature and peace | -
+Thomas Aquinas | faith | 70 | Joining Christian faith with the reason of Aristotle | Argued that heretics could be put to death
+Guru Nanak | faith | 64 | Founding Sikhism, with equality and free kitchens for all | -
+Martin Luther | faith | 88 | Opening the Bible to ordinary people and breaking one church's hold | Violent writings against Jews and rebelling peasants
+John Calvin | faith | 66 | A faith of hard work and learning that spread to many lands | Pressed for the execution of Michael Servetus for heresy
+Ignatius of Loyola | faith | 52 | Founding the Jesuits and their schools across the world | The order was later accused of meddling in politics | Spanish soldier who founded the Jesuits. | Rome, Italy
+John Wesley | faith | 48 | Founding Methodism, and work for the poor and against slavery | - | English preacher who rode the country to speak outdoors. | London, United Kingdom
+Joseph Smith | faith | 50 | Founding the Latter-day Saint movement, now of many millions | Secret marriages, some to teenagers | American who published the Book of Mormon in 1830. | Nauvoo, Illinois, United States
+Baháʼu'lláh | faith | 46 | Teaching that all religions and all people are one | - | Founder of the Baháʼí Faith. | Acre, Israel
+Mother Teresa | faith | 48 | Caring for the dying whom no one else would touch | Poor medical care in the homes and gifts from dubious donors | Nun who founded a worldwide order in the slums of Calcutta. | Kolkata, India
+Pope John Paul II | faith | 58 | Helping end communist rule in Poland and reaching out to other faiths | Slow to act on abuse by priests
+
+## philosophy and society
+Laozi | ideas | 72 | Daoism: simple living in step with nature | May never have existed
+Confucius | ideas | 92 | Respect, learning and duty as the base of good government | Used for centuries to justify obedience and lower status for women
+Thales of Miletus | ideas | 54 | Looking for natural causes instead of acts of the gods | Nothing written by Thales survives
+Heraclitus | ideas | 46 | The idea that everything is in constant change | So hard to follow that ancient writers complained of it | Greek thinker who said no one steps into the same river twice. | Ephesus, Turkey | -540,-480
+Democritus | ideas | 52 | Arguing that all things are made of atoms | Had no way to test the idea | Greek thinker who taught that everything is atoms and empty space. | Abdera, Greece | -460,-370
+Sun Tzu | ideas | 58 | A short book on strategy still read by soldiers and managers | Probably written by more than one person
+Socrates | ideas | 82 | Asking questions until a belief stands or falls | Condemned by Athens, partly for ties to its enemies
+Plato | ideas | 88 | Founding the Academy and asking most of philosophy's great questions | An ideal state with no freedom of speech
+Aristotle | ideas | 92 | Founding logic and biology and ordering all knowledge of the time | Defended slavery; errors in physics stood for 1,800 years
+Diogenes | ideas | 38 | Showing how little a person needs to be free | Shocked people on purpose | Greek thinker who lived in a jar and mocked the powerful. | Corinth, Greece | -404,-323
+Zhuang Zhou = Zhuangzi | ideas | 50 | Playful stories about freedom and doubt at the heart of Daoism | - | Chinese thinker who dreamed of being a butterfly and wondered which was real. | Shangqiu, China | -369,-286
+Mencius | ideas | 54 | Teaching that people are born good and that bad rulers may be removed | -
+Epicurus | ideas | 50 | A calm view of pleasure and death, with women and slaves welcome to study | Wrongly remembered as a glutton | Greek thinker who sought a quiet life free of fear. | Athens, Greece | -341,-270
+Zeno of Citium | ideas | 54 | Stoicism: accept what you cannot control and act well | - | Merchant from Cyprus who founded the Stoic school. | Athens, Greece | -334,-262
+Chanakya | ideas | 48 | Planning the Mauryan state, by tradition | The book linked to that name advises spying and deceit | Adviser to the first Mauryan emperor and traditional author of the Arthashastra. | Patna, India | -375,-283
+Herodotus | ideas | 56 | Asking witnesses and comparing accounts, the start of history writing | Repeated many tall tales
+Thucydides | ideas | 50 | History based on evidence, with no help from the gods | Made up the speeches, as the book admits | Athenian general who wrote the history of the war with Sparta. | Athens, Greece | -460,-400
+Sima Qian | ideas | 52 | The model for 2,000 years of Chinese history writing | -
+Ban Zhao | ideas | 42 | Finishing a great history; arguing that girls should be taught | Told wives to be humble and obey
+Hypatia | ideas | 46 | Teaching mathematics and philosophy to students of every faith | -
+Al-Farabi | ideas | 46 | Bringing Greek logic into the Muslim world | -
+Averroes | ideas | 58 | Explaining Aristotle to Europe and defending reason in faith | -
+Zhu Xi | ideas | 56 | The form of Confucian teaching that East Asia's schools used for centuries | Grew rigid as exam doctrine | Scholar who renewed Confucian thought in Song China. | Wuyishan, China
+William of Ockham | ideas | 48 | The rule of thumb to prefer the simpler explanation | -
+Ibn Khaldun | ideas | 58 | Early ideas of sociology and economics, 400 years ahead of their time | Harsh generalizations about nomads and Africans
+Niccolò Machiavelli | ideas | 62 | Describing politics as it is, not as it should be | Taken as a guide for tyrants
+Francis Bacon | ideas | 66 | Arguing that knowledge must come from careful experiment | Removed from office for taking bribes
+Thomas Hobbes | ideas | 58 | The idea that government rests on an agreement among people | Thought that agreement called for an almost all-powerful ruler | English thinker who said life without government is nasty, brutish and short. | London, United Kingdom
+René Descartes | ideas | 80 | Joining algebra with geometry, and doubt as the start of knowledge | Held that animals are machines without feeling
+Baruch Spinoza | ideas | 56 | Freedom of thought, and God seen as nature itself | Expelled by the Jewish community of Amsterdam
+John Locke | ideas | 78 | Natural rights and government by consent | Invested in the slave trade
+Montesquieu | ideas | 60 | The separation of powers, used in most constitutions | Odd theories about climate and character | French judge who argued for splitting the powers of government. | Bordeaux, France
+Voltaire | ideas | 68 | Fighting for tolerance and free speech with wit | Wrote with contempt about Jews and Africans
+David Hume | ideas | 62 | Showing how much of what we believe rests on habit | A racist footnote
+Jean-Jacques Rousseau | ideas | 70 | Rule by the people, and respect for childhood | Gave five children to an orphanage
+Denis Diderot | ideas | 52 | The Encyclopedia, which put knowledge in everyone's hands | -
+Adam Smith | ideas | 86 | Explaining how trade and specialization create wealth | Used to excuse greed, which Smith did not defend
+Immanuel Kant | ideas | 76 | Treating every person as an end, never merely as a means | Early writings that ranked races
+Jeremy Bentham | ideas | 50 | Judging laws by the happiness they bring; early support for animal and gay rights | Reduces all that matters to pleasure and pain, critics say | English thinker who founded utilitarianism. | London, United Kingdom
+Thomas Robert Malthus | ideas | 56 | Showing how population presses on resources, which inspired Darwin | The predicted famines did not come; used against help for the poor
+David Ricardo | ideas | 56 | Explaining why trade helps even a country that is worse at everything | Assumed workers would stay poor
+Georg Wilhelm Friedrich Hegel = Hegel | ideas | 60 | Seeing history as ideas in conflict that move forward | Very hard to read; dismissed Africa | German philosopher who shaped Marx and many others. | Berlin, Germany
+John Stuart Mill | ideas | 62 | A classic defense of liberty and an early call for votes for women | Thought colonies were not ready for liberty | English thinker who wrote On Liberty. | London, United Kingdom
+Søren Kierkegaard | ideas | 46 | Putting personal choice and doubt at the center of philosophy | - | Danish thinker often called the first existentialist. | Copenhagen, Denmark
+Karl Marx | ideas | 92 | Describing how class and money drive history; inspired labor movements | States that claimed these ideas killed millions; key predictions failed
+Friedrich Nietzsche | ideas | 62 | Questioning where morals come from | Contempt for the weak; later misused by the Nazis
+William James | ideas | 50 | Founding psychology in America and judging ideas by what they do | Spent years on mediums | American who wrote the first great textbook of psychology. | Cambridge, Massachusetts, United States
+Sigmund Freud | ideas | 68 | Talking as treatment, and the idea of an unconscious mind | Many theories cannot be tested or proved wrong
+Carl Jung | ideas | 50 | Introvert and extravert, and the study of shared symbols | Little scientific support; unclear stance in Nazi times | Swiss psychiatrist who broke with Freud. | Zurich, Switzerland
+Émile Durkheim | ideas | 48 | Making the study of society a science | Relied on weak statistics about suicide | French scholar who helped found sociology. | Paris, France
+Max Weber | ideas | 52 | Explaining bureaucracy, power and how faith shapes work | The link between Protestants and capitalism is disputed | German scholar who helped found sociology. | Heidelberg, Germany
+Maria Montessori | ideas | 52 | Schools where children learn by doing, at their own pace | Worked with Mussolini's government for some years | Italian doctor who created a new way of teaching. | Rome, Italy
+John Dewey | ideas | 48 | Learning by doing, and schools as training for democracy | Blamed by some for weaker drilling of basics | American philosopher of education. | New York, United States
+Bertrand Russell | ideas | 52 | Modern logic, clear writing and work against nuclear arms | Opposed the First World War, and the Second until 1940; changed positions often | British philosopher who won the Nobel Prize in Literature. | Cambridge, United Kingdom
+Ludwig Wittgenstein | ideas | 50 | Showing how language leads thinking astray | Struck pupils as a village teacher | Austrian philosopher of language and logic. | Cambridge, United Kingdom
+John Maynard Keynes | ideas | 70 | The idea that governments can soften a slump by spending | Blamed for debt and inflation
+Joseph Schumpeter | ideas | 46 | Seeing that new firms grow by destroying old ones | Wrongly expected capitalism to fade away
+Friedrich Hayek | ideas | 56 | Showing how prices carry knowledge that no planner has | Spoke well of Pinochet's rule in Chile
+Karl Popper | ideas | 50 | The test that a scientific claim must be able to fail | Real science is messier, critics say | Philosopher of science born in Vienna. | London, United Kingdom
+Jean Piaget | ideas | 50 | Showing that children think in their own ways, stage by stage | Underrated what babies know | Swiss psychologist who studied how children learn. | Geneva, Switzerland
+Simone de Beauvoir | ideas | 50 | The Second Sex, which set off modern feminism | Relationships with young students | French philosopher and novelist. | Paris, France
+Hannah Arendt | ideas | 46 | Explaining how ordinary people take part in great evil | Harsh words on Jewish councils in the Holocaust | Thinker who fled Nazi Germany and wrote about tyranny. | New York, United States
+Milton Friedman | ideas | 60 | Showing how money supply drives inflation | Advice used by Chile's dictatorship; unequal results
+B. F. Skinner | ideas | 46 | Showing how rewards shape behavior | Left out thoughts and feelings | American psychologist who studied learning by reward. | Cambridge, Massachusetts, United States
+John Forbes Nash Jr. | ideas | 50 | Game theory used in economics, biology and politics | -
+Daniel Kahneman | ideas | 52 | Showing the predictable errors in how we judge | Some studies cited in the famous book did not hold up
+Amartya Sen | ideas | 46 | Showing that famines come from lost income, not only lost food | -
+Elinor Ostrom | ideas | 44 | Showing how neighbors can manage shared land and water themselves | -
+
+## science and math
+Pythagoras | sci | 64 | Seeing numbers behind music and nature | The theorem was known earlier; a secretive sect
+Euclid | sci | 80 | The Elements, the geometry textbook of the world for 2,000 years | -
+Archimedes | sci | 74 | Levers, floating bodies, and areas worked out close to modern calculus | War machines, too
+Eratosthenes | sci | 52 | Measuring the size of the Earth with shadows | -
+Zhang Heng | sci | 44 | The first known device to detect distant earthquakes | -
+Ptolemy | sci | 62 | Maps and star tables used for over 1,000 years | Placed the Earth at the center
+Diophantus | sci | 42 | Early algebra with symbols | -
+Aryabhata | sci | 52 | Place value, a good value for pi and an Earth that spins | -
+Brahmagupta | sci | 60 | The first known rules for zero and negative numbers | Wrong about division by zero
+al-Khwarizmi | sci | 78 | Algebra, and the spread of the digits we use; the word algorithm | -
+Ibn al-Haytham | sci | 68 | Explaining sight and testing ideas by experiment | -
+Al-Biruni | sci | 54 | Measuring the Earth closely and a fair study of India | -
+Omar Khayyam | sci | 48 | Solving cubic equations and a very exact calendar | -
+Shen Kuo | sci | 46 | Describing the compass, fossils and changing coastlines | -
+Fibonacci | sci | 56 | Bringing Hindu-Arabic numbers to European trade | -
+Nicolaus Copernicus | sci | 84 | Putting the Sun, not the Earth, at the center | Kept perfect circles, so the predictions were no better
+Tycho Brahe | sci | 48 | The most exact star records before the telescope | Kept the Earth at the center
+Galileo Galilei | sci | 86 | Using a telescope on the sky and experiments on motion | Wrong about the tides; mocked opponents
+Johannes Kepler | sci | 76 | The true paths of the planets | Also cast horoscopes
+Blaise Pascal | sci | 58 | Founding probability, and an early calculator | -
+Robert Boyle | sci | 52 | Turning alchemy into chemistry by open experiment | Still hoped to make gold | Irish-born chemist who found how the pressure and volume of a gas are linked. | London, United Kingdom
+Robert Hooke | sci | 50 | The first pictures of cells and the law of springs | Bitter fights over who was first
+Antonie van Leeuwenhoek | sci | 62 | Discovering the world of microbes | Kept the best lens-making secret
+Isaac Newton | sci | 97 | Laws of motion and gravity, calculus and the nature of light | Ruthless to rivals such as Leibniz and Hooke
+Gottfried Wilhelm Leibniz | sci | 66 | Calculus in the notation we still use, and binary numbers | Mocked for calling this the best of all possible worlds
+Maria Sibylla Merian | sci | 40 | Showing how insects change, drawn from life | Relied on enslaved people in Suriname
+Émilie du Châtelet | sci | 42 | Clarifying energy and bringing Newton to France | -
+Carl Linnaeus | sci | 66 | The two-part names used for every living thing | Sorted humans into ranked varieties
+Leonhard Euler | sci | 70 | More mathematics than almost anyone, and much of its notation | -
+James Hutton | sci | 52 | Seeing that the Earth is immensely old | Wrote so badly that a friend had to explain it | Scottish farmer who founded geology. | Edinburgh, United Kingdom
+Antoine Lavoisier | sci | 74 | Making chemistry exact and naming oxygen | Collected taxes for the king, and was executed for it
+Carl Friedrich Gauss | sci | 74 | Deep results in almost every field of mathematics, and of magnetism | Held back discoveries that others then had to find again | German mathematician and astronomer. | Göttingen, Germany
+Alessandro Volta | sci | 60 | The first battery, the start of steady electric current | - | Italian physicist who built the first battery in 1800. | Como, Italy
+John Dalton | sci | 60 | The theory that each element has its own kind of atom | Got several weights and formulas wrong | English teacher who gave chemistry its atoms. | Manchester, United Kingdom
+Alexander von Humboldt | sci | 54 | Seeing nature as one connected whole, and warning of harm to climate | - | German explorer who mapped how climate and life fit together. | Berlin, Germany
+Mary Anning | sci | 42 | Finding the first complete plesiosaur and changing ideas of past life | - | English fossil hunter who sold finds from a small shop. | Lyme Regis, United Kingdom
+Nicolas Léonard Sadi Carnot = Sadi Carnot | sci | 48 | Showing the limit on what any engine can do | - | French engineer whose one book founded the science of heat. | Paris, France | 1796,1832
+Michael Faraday | sci | 86 | The principle behind every electric motor and generator | -
+Charles Lyell | sci | 50 | Showing that slow, everyday processes shaped the Earth | Slow to accept evolution | Scottish geologist who influenced Darwin. | London, United Kingdom
+Charles Darwin | sci | 94 | Explaining how all life evolved | Shared some of the period's views of race and sex; others misused the theory
+Alfred Russel Wallace | sci | 50 | Finding natural selection independently of Darwin | Believed in spirits and opposed vaccination
+Gregor Mendel | sci | 72 | The rules of heredity, from eight years of growing peas | -
+James Clerk Maxwell | sci | 86 | Uniting electricity, magnetism and light | -
+Dmitri Mendeleev | sci | 70 | The periodic table, with gaps for elements not yet found | Doubted atoms had parts
+William Thomson, 1st Baron Kelvin = Lord Kelvin | sci | 54 | The absolute temperature scale and cables under the Atlantic | Insisted the Earth was far too young | Physicist who helped found the science of heat. | Glasgow, United Kingdom
+Ludwig Boltzmann | sci | 56 | Explaining heat by the motion of atoms | - | Austrian physicist who linked entropy with chance. | Vienna, Austria
+Georg Cantor | sci | 52 | Showing that some infinities are larger than others | - | German mathematician who founded set theory. | Halle, Germany
+Heinrich Hertz | sci | 56 | Proving that radio waves exist | Saw no use for them | German physicist who first made and detected radio waves. | Karlsruhe, Germany
+Wilhelm Röntgen | sci | 68 | X-rays, left without a patent for all to use | - | German physicist who discovered X-rays in 1895. | Würzburg, Germany
+J. J. Thomson | sci | 56 | Discovering the electron | - | English physicist who found the first particle smaller than an atom. | Cambridge, United Kingdom
+Max Planck | sci | 68 | Starting quantum physics | Stayed in a leading post under the Nazis | German physicist who found that energy comes in packets. | Berlin, Germany
+Marie Curie | sci | 80 | Founding the study of radioactivity; mobile X-ray units in war | Underrated the dangers of radiation
+Ernest Rutherford | sci | 68 | Finding the nucleus of the atom | Called power from atoms moonshine | New Zealand physicist who found what atoms are made of. | Cambridge, United Kingdom
+Albert Einstein | sci | 94 | Relativity, and the idea that light comes in packets | Cold to the first wife and family; never accepted quantum chance
+Niels Bohr | sci | 64 | The first quantum model of the atom | - | Danish physicist at the center of quantum physics. | Copenhagen, Denmark
+Alfred Wegener | sci | 56 | Showing that the continents were once joined | Could not explain what moves them | German scientist who proposed continental drift. | Graz, Austria
+Emmy Noether | sci | 60 | Linking symmetry to the laws of conservation | -
+Henrietta Swan Leavitt | sci | 48 | The pulsing stars that let us measure the universe | - | American astronomer who found how to tell the distance of certain stars. | Cambridge, Massachusetts, United States
+Srinivasa Ramanujan | sci | 48 | Thousands of results found almost without training | - | Indian mathematician who taught himself. | Chennai, India
+Erwin Schrödinger | sci | 60 | The equation that describes matter as waves | Accused of abusing teenage girls; a 2026 study of the diaries disputes it | Austrian physicist known for a thought experiment with a cat. | Dublin, Ireland
+Werner Heisenberg | sci | 60 | The uncertainty principle | Led work on Germany's nuclear program under the Nazis | German physicist who helped found quantum mechanics. | Leipzig, Germany
+Paul Dirac | sci | 56 | Predicting antimatter from an equation | - | English physicist who joined quantum theory with relativity. | Cambridge, United Kingdom
+Georges Lemaître | sci | 54 | Proposing that the universe began from one point | - | Belgian priest and astronomer behind the Big Bang idea. | Leuven, Belgium
+Edwin Hubble | sci | 64 | Proving that other galaxies exist, and that farther ones move away faster | Gave little credit to others
+Cecilia Payne-Gaposchkin | sci | 46 | Finding that stars are mostly hydrogen and helium | - | Astronomer who worked out what stars are made of. | Cambridge, Massachusetts, United States
+Lise Meitner | sci | 54 | Explaining how an atom splits; refusing to work on the bomb | - | Austrian physicist passed over for the Nobel Prize. | Stockholm, Sweden
+Enrico Fermi | sci | 62 | The first controlled nuclear chain reaction | Worked on the atomic bomb | Italian physicist who built the first reactor. | Chicago, Illinois, United States
+J. Robert Oppenheimer | sci | 66 | Leading the atomic bomb project, then warning of an arms race | The bombs killed over 100,000 people
+Kurt Gödel | sci | 58 | Proving that mathematics can never prove all its truths | - | Logician who showed the limits of proof. | Princeton, New Jersey, United States
+Linus Pauling | sci | 56 | Explaining how atoms bond, and work against nuclear tests | Promoted huge doses of vitamin C without good evidence | American chemist with two Nobel Prizes of different kinds. | Pasadena, California, United States
+Barbara McClintock | sci | 46 | Finding that genes can jump | - | American scientist who studied maize. | Cold Spring Harbor, New York, United States
+Rosalind Franklin | sci | 60 | The X-ray pictures that revealed the shape of DNA | -
+Francis Crick | sci | 70 | The structure of DNA and how genes code for proteins | Used Franklin's data without telling her; favored eugenics
+James Watson | sci | 66 | The structure of DNA, and early leadership of the genome project | Racist remarks, for which honors were taken away
+Frederick Sanger | sci | 56 | Ways to read both proteins and DNA | - | English chemist who won the Nobel Prize in Chemistry twice. | Cambridge, United Kingdom
+Richard Feynman | sci | 54 | Explaining how light and matter interact, and teaching it clearly | Behavior toward women | American physicist and famous teacher. | Pasadena, California, United States
+Chien-Shiung Wu | sci | 46 | Showing that nature can tell left from right | - | Physicist from China whose experiment overturned a law of physics. | New York, United States
+Jane Goodall | sci | 52 | Showing that chimpanzees make tools and have personalities | Fed the animals, which changed how they behaved
+Carl Sagan | sci | 46 | Bringing space to hundreds of millions on television | - | American astronomer and writer who made Cosmos. | Ithaca, New York, United States
+Lynn Margulis | sci | 48 | Showing that our cells hold former bacteria | Later doubted that HIV causes AIDS | American biologist who changed the story of how complex cells arose. | Amherst, Massachusetts, United States
+Vera Rubin | sci | 48 | Strong evidence for dark matter | - | American astronomer who measured how galaxies turn. | Washington, D.C., United States
+Stephen Hawking | sci | 60 | Predicting that black holes give off radiation; a best-selling book on time | -
+Francis Collins | sci | 48 | Leading the public project to read the human genome | -
+Craig Venter | sci | 46 | Faster ways to read genomes | Wanted to sell access to the results
+Jennifer Doudna | sci | 64 | Turning CRISPR into a tool to edit genes | Editing embryos raises hard questions, which Doudna raised early
+Emmanuelle Charpentier | sci | 62 | Finding the key part of CRISPR in bacteria | -
+
+## medicine
+Imhotep | health | 48 | The first architect known by name, later worshiped as a god of healing | Later legend covers the real person
+Hippocrates | health | 72 | Looking for natural causes of disease | Many of the writings are by others; the four humors were wrong
+Sushruta | health | 50 | Describing hundreds of operations, among them rebuilding a nose | When the text was written is unsure | Indian physician credited with one of the oldest books on surgery. | Varanasi, India | -600,-500
+Galen | health | 64 | The most complete medicine of the ancient world | Errors, taken from animals, that stood for 1,300 years
+Abu Bakr al-Razi | health | 52 | Telling smallpox from measles, and testing treatments | -
+Avicenna | health | 70 | A medical textbook used for 600 years in Asia and Europe | -
+Andreas Vesalius | health | 60 | Correct anatomy, from real human bodies | Took bodies from graves and gallows
+Ambroise Paré | health | 46 | Gentler treatment of wounds, and tied-off arteries | - | French army surgeon who gave up burning wounds with oil. | Paris, France | 1510,1590
+William Harvey | health | 64 | Proving that the heart pumps blood in a circle | Experiments on living animals
+Lady Mary Wortley Montagu | health | 46 | Bringing inoculation against smallpox from Turkey to Britain | Early trials were done on prisoners | Writer who had both children inoculated. | London, United Kingdom
+Edward Jenner | health | 88 | The first vaccine, which led to the end of smallpox | Tested it on a gardener's eight-year-old son
+William T. G. Morton | health | 58 | Showing that surgery can be painless | Tried to patent ether and denied others credit | American dentist who showed ether in public in 1846. | Boston, Massachusetts, United States
+Ignaz Semmelweis | health | 60 | Cutting deaths in childbirth by making doctors wash their hands | Insulted those who doubted it, which slowed acceptance | Hungarian doctor who was ignored until after death. | Vienna, Austria
+John Snow | health | 58 | Tracing cholera to a water pump and founding the study of epidemics | - | English doctor who mapped a cholera outbreak in 1854. | London, United Kingdom
+Florence Nightingale | health | 66 | Modern nursing, and charts that changed hospitals | Slow to accept germs; had colonial views
+Elizabeth Blackwell | health | 42 | Opening medicine to women | Opposed vaccination | The first woman to earn a medical degree in the United States. | New York, United States
+Louis Pasteur | health | 90 | Proving that germs cause disease; safer milk and a rabies vaccine | Hid some methods and used others' ideas without credit
+Robert Koch | health | 78 | Finding the germs of tuberculosis and cholera | Drug trials in Africa that blinded people
+Joseph Lister | health | 74 | Germ-free surgery, which made operations far safer | -
+Santiago Ramón y Cajal | health | 54 | Showing that the brain is made of separate cells | - | Spanish doctor who drew the nerve cells. | Madrid, Spain
+Ivan Pavlov | health | 52 | Showing how habits are learned by association | Harsh surgery on dogs | Russian scientist whose dogs learned to expect food at a signal. | Saint Petersburg, Russia
+Karl Landsteiner | health | 68 | Blood groups, which made transfusion safe | - | Austrian doctor who found the blood groups in 1901. | Vienna, Austria
+Frederick Banting | health | 64 | Insulin for diabetes, with the patent sold for a dollar | Bitter disputes over credit | Canadian doctor who helped discover insulin in 1921. | Toronto, Canada
+Alexander Fleming | health | 84 | Discovering penicillin | Others turned it into a medicine, with less fame
+Howard Florey | health | 74 | Turning penicillin into a drug that saved millions | -
+Charles R. Drew | health | 50 | Large blood banks in wartime | - | American surgeon who worked out how to store blood plasma. | Washington, D.C., United States
+Virginia Apgar | health | 46 | A one-minute check that saves newborn babies | - | American doctor who created the score given to every baby at birth. | New York, United States
+Jonas Salk | health | 70 | The first effective polio vaccine, left without a patent | Gave little credit to the team; early tests in institutions
+Albert Sabin | health | 62 | A polio vaccine on a lump of sugar, used across the world | In rare cases the live vaccine causes polio | Doctor who made the polio vaccine taken by mouth. | Cincinnati, Ohio, United States
+Maurice Hilleman | health | 66 | More than 40 vaccines, which save millions of lives a year | - | American scientist who made most of the vaccines children get. | West Point, Pennsylvania, United States
+Gregory Goodwin Pincus | health | 60 | The birth control pill | Trials in Puerto Rico without full consent
+Gertrude B. Elion | health | 50 | Drugs for leukemia, transplants, gout and herpes | - | American chemist who shared the Nobel Prize without having a doctorate. | Durham, North Carolina, United States
+Christiaan Barnard | health | 42 | Showing that a heart can be replaced | Sought fame; most early patients died soon | South African surgeon who did the first human heart transplant. | Cape Town, South Africa
+Donald Henderson | health | 68 | Leading the campaign that wiped out smallpox | -
+Tu Youyou | health | 62 | A malaria drug from an old Chinese remedy that has saved millions | -
+Katalin Karikó | health | 60 | Decades of work that made mRNA vaccines possible | -
+
+## invention and business
+Cai Lun | make | 70 | Better and cheaper paper | Took part in deadly palace plots
+Bi Sheng | make | 52 | The first movable type, four centuries before Gutenberg | -
+Johannes Gutenberg | make | 92 | Cheap books, and with them mass learning | -
+Cosimo de' Medici | make | 46 | Money for the art and learning of the Renaissance | Ran Florence from behind the scenes
+Benjamin Franklin | make | 68 | The lightning rod, libraries, and help in founding the United States | Enslaved people for decades before turning against slavery
+Richard Arkwright | make | 56 | The first large factories, which made cheap cloth | Long shifts for children; others claimed the inventions | English barber who built the first modern cotton mills. | Cromford, United Kingdom
+James Watt | make | 84 | A steam engine efficient enough to power the Industrial Revolution | Used patents to hold back rivals
+Eli Whitney | make | 56 | The cotton gin and early work on interchangeable parts | The gin made cotton pay and so spread slavery | American who built a machine to clean cotton. | New Haven, Connecticut, United States
+George Stephenson | make | 60 | Railways that carried people and goods | - | English engineer who built the first public steam railways. | Newcastle upon Tyne, United Kingdom
+Charles Babbage | make | 54 | Designing a general computer a century early | Never finished one, despite large public funds | English mathematician who designed the Analytical Engine. | London, United Kingdom
+Ada Lovelace | make | 56 | Seeing that a computer could do more than sums | How much of the program was Lovelace's own is debated
+Louis Daguerre | make | 52 | The first practical photographs | Gave little credit to a partner, Niépce | French artist who made photography public in 1839. | Paris, France
+Samuel Morse | make | 58 | Messages in seconds over any distance | Campaigned for slavery and against immigrants | American painter who developed the telegraph and its code. | New York, United States
+Isambard Kingdom Brunel | make | 46 | Railways, bridges and the first great iron ships | Costs ran wild, and workers died | British engineer of daring works. | London, United Kingdom
+Henry Bessemer | make | 58 | Cheap steel for rails, ships and tall buildings | - | English inventor who found how to make steel in minutes. | Sheffield, United Kingdom
+Alfred Nobel | make | 58 | Safer explosives for building, and the Nobel Prizes | Made a fortune from explosives, also used in war | Swedish chemist who invented dynamite. | Stockholm, Sweden
+Alexander Graham Bell | make | 72 | The telephone | Campaigned against sign language
+Thomas Edison | make | 80 | Electric light, recorded sound and the research lab | Took credit for teamwork; helped electrocute animals to discredit a rival's current
+Nikola Tesla | make | 72 | The alternating current motor behind today's power grids | Many late claims were never shown to work
+Carl Benz | make | 66 | The first practical car | - | German engineer who built a car with a gasoline engine in 1885. | Mannheim, Germany | 1844,1929
+Rudolf Diesel | make | 52 | An engine that moves most of the world's goods | Its exhaust harms lungs and climate | German engineer who invented the diesel engine. | Augsburg, Germany
+Andrew Carnegie | make | 56 | Cheap steel and more than 2,500 public libraries | Low pay, and the deadly Homestead strike | Scottish-born steel maker who gave away most of a vast fortune. | Pittsburgh, Pennsylvania, United States
+John D. Rockefeller | make | 60 | Cheap lamp oil, and gifts to medicine and schools | Crushed rivals to control about 90 percent of US oil refining | American who built Standard Oil. | Cleveland, Ohio, United States
+J. P. Morgan | make | 50 | Stopping the panic of 1907 | Too much power over industry in one person's hands
+Auguste and Louis Lumière = The Lumière brothers | make | 50 | The film shows of 1895 that made cinema a success | Louis Lumière later supported France's wartime Vichy government | French brothers who made the cinema. | Lyon, France | 1862,1954
+Guglielmo Marconi | make | 64 | Radio across oceans, which saved lives at sea | Used others' patents; a supporter of Mussolini | Italian who built the first long-range radio. | Bologna, Italy
+Wright brothers | make | 82 | The first controlled, powered flight | Long patent fights that slowed American aviation
+Fritz Haber | make | 84 | Fertilizer from air, which feeds billions | Led Germany's use of poison gas in war
+Carl Bosch | make | 70 | Making fertilizer from air at a huge scale | Led a chemical company that later served the Nazis | German engineer who turned Haber's reaction into an industry. | Ludwigshafen, Germany
+Leo Baekeland | make | 54 | The first fully synthetic plastic | Plastic waste that lasts for centuries | Belgian-born chemist who invented Bakelite. | Yonkers, New York, United States
+Henry Ford | make | 72 | Cars that ordinary people could buy, and the moving assembly line | Spread hatred of Jews and used thugs against unions
+Frederick Winslow Taylor | make | 48 | Measuring work to make it more productive | Treated workers like machines | American engineer who timed jobs with a stopwatch. | Philadelphia, Pennsylvania, United States
+Willis Carrier | make | 52 | Air conditioning, which changed where people can live | It uses much energy, and early gases harmed the ozone layer | American engineer who built the first modern air conditioner. | Buffalo, New York, United States
+Philo Farnsworth | make | 50 | The first fully electronic television | - | American farm boy who sketched electronic television at 14. | San Francisco, California, United States
+Coco Chanel | make | 40 | Simple, comfortable clothes for women | Worked with German agents in the Second World War | French designer who changed how women dress. | Paris, France
+Alan Turing | make | 82 | The idea of the computer, and breaking Nazi codes | -
+John von Neumann | make | 72 | The design most computers follow, and game theory | Worked on nuclear bombs and favored striking first | Hungarian-born mathematician of vast range. | Princeton, New Jersey, United States
+Claude Shannon | make | 74 | The theory behind all digital communication | - | American who founded information theory in 1948. | Murray Hill, New Jersey, United States
+Grace Hopper | make | 52 | Programs written in words instead of numbers | - | US Navy officer who built one of the first compilers. | Arlington, Virginia, United States
+William Shockley | make | 58 | Sharing in the transistor, and starting Silicon Valley | Spent later years promoting racist ideas about intelligence | American physicist who shared the Nobel Prize for the transistor. | Mountain View, California, United States
+John Bardeen | make | 64 | The transistor, in nearly every electronic device, and the theory of superconductors | - | American who won the Nobel Prize in Physics twice. | Urbana, Illinois, United States
+Malcom McLean | make | 60 | The shipping container, which made world trade cheap | Dock workers lost their jobs | American trucker who put whole truck boxes on ships. | Newark, New Jersey, United States
+Jack Kilby | make | 62 | The first integrated circuit, the ancestor of every chip | - | American engineer who built the first chip in 1958. | Dallas, Texas, United States
+Robert Noyce | make | 62 | A chip that could be made in large numbers; co-founding Intel | - | American engineer called the mayor of Silicon Valley. | Santa Clara, California, United States
+Norman Borlaug | make | 84 | High-yield wheat that kept hundreds of millions from hunger | More use of water, fertilizer and pesticides
+Douglas Engelbart | make | 52 | The computer mouse, links and shared screens | - | American engineer who showed the future of computers in 1968. | Menlo Park, California, United States
+Walt Disney | make | 52 | Animated film as an art, and theme parks | Fought unions; stereotypes in early films | American who made cartoons and the first Disneyland. | Los Angeles, California, United States
+Vint Cerf | make | 64 | With Bob Kahn, the rules that let all computers connect | - | American engineer who co-designed the internet. | Stanford, California, United States
+Bob Kahn | make | 62 | With Vint Cerf, the rules that let all computers connect | - | American engineer who co-designed the internet. | Arlington, Virginia, United States
+Dennis Ritchie | make | 60 | C and Unix, which most of today's software rests on | - | American who wrote the C programming language. | Murray Hill, New Jersey, United States
+John C. Bogle | make | 48 | Low-cost index funds for ordinary savers | A few fund companies now hold a large share of most big US companies
+Steve Jobs | make | 70 | The personal computer, and the smartphone as we know it | Harsh to staff, and for years denied being a daughter's father
+Bill Gates | make | 66 | A computer on every desk, and billions for vaccines | Microsoft broke competition law; met often with Jeffrey Epstein after Epstein's conviction, which Gates calls a mistake
+Warren Buffett | make | 42 | Patient investing, and a pledge to give almost all of it away | -
+Tim Berners-Lee | make | 84 | The World Wide Web, given away for free | -
+Linus Torvalds | make | 56 | Linux, which runs most servers and phones | Abusive messages, for which Torvalds apologized | Finnish programmer who started Linux and Git. | Portland, Oregon, United States
+Larry Page | make | 60 | Web search that finds what you need | A US court ruled in 2024 that Google illegally kept a monopoly in search, which Google is appealing; tracks its users | American who co-founded Google. | Mountain View, California, United States
+Sergey Brin | make | 58 | Web search that finds what you need | A US court ruled in 2024 that Google illegally kept a monopoly in search, which Google is appealing; tracks its users | Co-founder of Google, born in Moscow. | Mountain View, California, United States
+Jeff Bezos | make | 58 | Online shopping and rented computing for everyone | Hard working conditions in warehouses | American who founded Amazon. | Seattle, Washington, United States
+Jimmy Wales | make | 50 | Free knowledge in some 300 languages | Wikipedia has gaps and errors, and the share of credit is disputed | American who co-founded Wikipedia. | St. Petersburg, Florida, United States
+Geoffrey Hinton | make | 62 | Neural networks that learn, the base of today's AI | Now warns of the risks of that work
+Demis Hassabis | make | 54 | AI that predicts the shape of proteins, opened to all scientists | Defended Google's 2025 decision to drop its ban on AI for weapons
+
+## art and architecture
+Phidias | art | 44 | The sculptures of the Parthenon and the giant Zeus of Olympia | Accused of stealing gold | The most famous sculptor of ancient Greece. | Athens, Greece | -480,-430
+Giotto | art | 46 | People who look real and feel something, the start of Renaissance painting | - | Painter of Florence who broke with flat medieval pictures. | Florence, Italy | 1267,1337
+Filippo Brunelleschi | art | 50 | The dome of Florence, and perspective in drawing | - | Architect who found how to draw depth. | Florence, Italy
+Jan van Eyck | art | 42 | Oil paint used with astonishing detail | -
+Leonardo da Vinci | art | 78 | The Mona Lisa, and notebooks full of anatomy and machines | Finished little; the notebooks stayed hidden
+Albrecht Dürer | art | 42 | Prints that carried art all over Europe | - | German painter and printmaker. | Nuremberg, Germany
+Michelangelo | art | 72 | The Sistine ceiling, David and the dome of St. Peter's | Hard to work with
+Raphael | art | 50 | Clear, balanced pictures that schools held up for centuries | - | Italian painter of The School of Athens. | Rome, Italy
+Mimar Sinan | art | 42 | Some 300 buildings, among them the great mosques of Istanbul and Edirne | - | Chief architect of the Ottoman Empire for 50 years. | Istanbul, Turkey | 1490,1588
+Caravaggio | art | 44 | Dramatic light and ordinary people in holy scenes | Killed a man in a brawl | Italian painter who changed the use of light. | Rome, Italy
+Diego Velázquez | art | 42 | Portraits that later painters studied most of all | - | Court painter of Spain who made Las Meninas. | Madrid, Spain
+Rembrandt | art | 52 | Portraits that show a whole inner life | Had a former companion locked up
+Johannes Vermeer | art | 40 | Quiet rooms full of light, in fewer than 40 pictures | - | Dutch painter of Girl with a Pearl Earring. | Delft, Netherlands
+Francisco Goya | art | 44 | Showing war without heroes | - | Spanish painter who drew the horrors of war. | Madrid, Spain
+Hokusai | art | 46 | The Great Wave, which changed art in Europe too | - | Japanese printmaker who worked until almost 90. | Tokyo, Japan
+Claude Monet | art | 50 | Impressionism: painting light itself | - | French painter of water lilies. | Giverny, France
+Vincent van Gogh | art | 56 | Color and brushwork that show feeling | -
+Antoni Gaudí | art | 40 | Buildings shaped like living things | - | Architect of the Sagrada Família. | Barcelona, Spain
+Frank Lloyd Wright | art | 42 | Houses that fit their land | Leaking roofs and broken budgets | American architect who built Fallingwater. | Spring Green, Wisconsin, United States
+Henri Matisse | art | 42 | Bold, free color | - | French painter who later cut pictures from paper. | Nice, France
+Pablo Picasso | art | 64 | Cubism and new ways to show the world | Cruel to the women in his life
+Marcel Duchamp | art | 46 | Asking what counts as art | Blamed for art that only insiders understand | French artist who submitted a urinal as a sculpture. | New York, United States
+Le Corbusier | art | 50 | Light, open modern buildings | High-rise estates that cut people off; fascist sympathies | Swiss-French architect who shaped modern cities. | Paris, France
+Frida Kahlo | art | 42 | Painting pain and identity with total honesty | -
+Andy Warhol | art | 42 | Everyday products and fame as art | Called shallow | American artist of soup cans and film stars. | New York, United States
+
+## writers
+Enheduanna | write | 46 | The first author known by name | Whether every poem is Enheduanna's own is debated
+Homer | write | 74 | Two poems at the root of Western literature | May be several poets
+Sappho | write | 46 | Putting private feeling into poetry | -
+Sophocles | write | 50 | Tragedies that still fill theaters | -
+Virgil | write | 50 | The Aeneid, Rome's national epic | Written partly to flatter Augustus
+Kālidāsa | write | 44 | The finest plays and poems in Sanskrit | -
+Li Bai | write | 44 | Poems that Chinese children still learn by heart | -
+Du Fu | write | 46 | Poems about war and the poor, often called China's greatest | -
+Ferdowsi | write | 46 | Keeping the Persian language and its old stories alive | - | Poet of the Shahnameh, the epic of Iran. | Tus, Iran | 940,1020
+Murasaki Shikibu | write | 56 | The Tale of Genji, often called the first novel | -
+Rumi | write | 52 | Poems of love and faith read around the world | Popular English versions leave out much of the Islam
+Dante Alighieri | write | 58 | The Divine Comedy, which shaped the Italian language | Placed personal enemies in hell
+Petrarch | write | 44 | Bringing back ancient books and setting the form of the love sonnet | -
+Geoffrey Chaucer | write | 44 | Showing what English could do | -
+William Shakespeare | write | 82 | Plays and words that changed the English language | Borrowed most plots
+Miguel de Cervantes | write | 58 | Don Quixote, often called the first modern novel | -
+Matsuo Bashō | write | 38 | Making haiku a great art | - | Japanese poet who wandered and wrote. | Tokyo, Japan
+Johann Wolfgang von Goethe = Goethe | write | 56 | Faust, and a body of work that shaped the German language | A theory of color that physics rejected | German poet, also a minister and naturalist. | Weimar, Germany
+Jane Austen | write | 50 | Sharp, funny novels about money and marriage | -
+Mary Shelley | write | 46 | Frankenstein, the start of science fiction | -
+Victor Hugo | write | 48 | Les Misérables, and a voice for the poor and against executions | - | French novelist and poet. | Paris, France
+Charles Dickens | write | 54 | Novels that made people see child poverty | Cruel to a wife of 22 years | English novelist of Oliver Twist. | London, United Kingdom
+Harriet Beecher Stowe | write | 52 | Uncle Tom's Cabin, which turned many against slavery | Stereotypes of Black people | American writer whose novel sold by the hundred thousand. | Hartford, Connecticut, United States
+Fyodor Dostoevsky | write | 52 | Looking deeper into guilt and faith than any novelist before | Hostile to Jews and other peoples | Russian author of Crime and Punishment. | Saint Petersburg, Russia
+Leo Tolstoy | write | 58 | War and Peace, and ideas of nonviolence that moved Gandhi | Hard on the family
+Mark Twain | write | 48 | Writing the way Americans speak, and mocking racism | Huckleberry Finn is still disputed for its language | American author of Huckleberry Finn. | Hartford, Connecticut, United States
+Rabindranath Tagore | write | 48 | Songs and poems that became two national anthems | - | Bengali poet, the first Nobel winner in literature from Asia. | Kolkata, India
+James Joyce | write | 44 | New ways to put thought on the page | Very hard to read | Irish author of Ulysses. | Dublin, Ireland
+Virginia Woolf | write | 46 | Novels of inner life, and A Room of One's Own | Snobbish remarks about servants and Jews | English novelist and essayist. | London, United Kingdom
+Franz Kafka | write | 46 | Naming the fear of faceless power | - | Writer from Prague who asked for the work to be burned. | Prague, Czechia
+Lu Xun | write | 44 | Founding modern Chinese literature | - | Medical student turned writer who used everyday Chinese. | Shanghai, China
+Ernest Hemingway | write | 42 | Short, plain sentences that many copied | Glorified killing animals and tough men | American novelist. | Havana, Cuba
+George Orwell | write | 58 | Warnings about lies and total power that still name things today | Gave the government a list of writers thought to be communist
+J. R. R. Tolkien | write | 44 | The Lord of the Rings, the model for modern fantasy | - | English scholar who invented languages, then a world for them. | Oxford, United Kingdom
+Jorge Luis Borges | write | 40 | Short stories like puzzles about time and infinity | Praised military rulers for a time | Argentine writer and librarian. | Buenos Aires, Argentina
+Chinua Achebe | write | 44 | Things Fall Apart, which told of Africa from the inside | - | Nigerian novelist. | Nsukka, Nigeria
+Gabriel García Márquez | write | 46 | One Hundred Years of Solitude | A friend and defender of Fidel Castro | Colombian novelist known for magic realism. | Mexico City, Mexico
+Toni Morrison | write | 44 | Novels that put Black women's lives at the center | - | American novelist who won the Nobel Prize. | New York, United States
+
+## music, film and sport
+Antonio Vivaldi | stage | 40 | The Four Seasons and the form of the concerto | - | Priest who taught music to orphaned girls. | Venice, Italy
+Johann Sebastian Bach | stage | 66 | Music that nearly every later composer learned from | -
+George Frideric Handel | stage | 42 | Messiah, still sung everywhere | Owned shares in slave-trading companies | German-born composer who worked in London. | London, United Kingdom
+Wolfgang Amadeus Mozart | stage | 66 | Over 600 works, many among the best ever written | -
+Ludwig van Beethoven | stage | 68 | Music on a new scale of feeling, much of it written while deaf | Fought bitterly to control a nephew
+Frédéric Chopin | stage | 42 | Giving the piano its own voice | - | Polish composer who wrote mostly for piano. | Paris, France
+Giuseppe Verdi | stage | 42 | Operas that are still the most performed | - | Italian composer of La traviata. | Milan, Italy
+Richard Wagner | stage | 50 | Opera as one complete work of art, and new harmony | Wrote hatefully against Jews; later used by the Nazis | German composer of the Ring. | Bayreuth, Germany
+Pyotr Ilyich Tchaikovsky = Tchaikovsky | stage | 44 | Swan Lake and The Nutcracker | - | Russian composer. | Klin, Russia
+Pierre de Coubertin | stage | 48 | Bringing back the Olympic Games | Did not want women to compete | French teacher who founded the modern Olympics. | Paris, France
+Igor Stravinsky | stage | 44 | The Rite of Spring, which broke the rules of rhythm | - | Russian composer whose ballet caused an uproar in 1913. | Paris, France
+Charlie Chaplin | stage | 50 | Film comedy that needed no words, and a brave satire of Hitler | Relationships with teenage girls | English actor and director known as the Tramp. | Los Angeles, California, United States
+Louis Armstrong | stage | 48 | Making jazz an art of solo playing | - | American trumpeter and singer. | New Orleans, Louisiana, United States
+Jesse Owens | stage | 42 | Four gold medals in Berlin in front of Hitler | - | American sprinter at the 1936 Olympics. | Cleveland, Ohio, United States
+Jackie Robinson | stage | 46 | Breaking the color line in baseball | - | The first Black player in modern major league baseball. | Brooklyn, New York, United States
+Alfred Hitchcock | stage | 40 | Teaching film how to build suspense | Harassed the actress Tippi Hedren, by her account | English director of Psycho. | Los Angeles, California, United States
+Akira Kurosawa | stage | 40 | Films that directors all over the world copied | - | Japanese director of Seven Samurai. | Tokyo, Japan
+Elvis Presley | stage | 50 | Taking rock and roll to the whole world | Grew famous with Black music whose makers earned far less
+The Beatles | stage | 56 | Changing what a pop record could be | -
+Bob Dylan | stage | 46 | Song lyrics taken seriously as poetry | Often borrowed lines from others | American songwriter who won the Nobel Prize in Literature. | New York, United States
+Aretha Franklin | stage | 40 | Respect, a song for both women and civil rights | - | American known as the Queen of Soul. | Detroit, Michigan, United States
+Muhammad Ali | stage | 48 | Greatness in the ring, and losing the title for refusing to go to war | Cruel taunts of Joe Frazier
+Pelé | stage | 44 | Three World Cups, and soccer as a joy to watch | Kept silent about Brazil's dictatorship | Brazilian soccer player. | Santos, Brazil
+Bruce Lee | stage | 40 | Bringing martial arts and Asian heroes to world cinema | - | Actor and fighter from Hong Kong. | Hong Kong, China
+Bob Marley | stage | 46 | Carrying reggae and a message of unity around the world | - | Jamaican singer. | Kingston, Jamaica
+Billie Jean King | stage | 40 | Equal prize money for women in tennis | - | American tennis champion. | Long Beach, California, United States
+Michael Jackson | stage | 50 | The best-selling album ever, and music video as an art | Accused of abusing children; acquitted at trial in 2005; later claims, which the estate denies, are unresolved | American singer and dancer. | Los Angeles, California, United States
+Michael Jordan | stage | 40 | Making basketball a world sport | Long silent on public issues | American basketball player. | Chicago, Illinois, United States
+
+## exploration and space
+Leif Erikson | go | 46 | Reaching North America about 500 years before Columbus | The settlements did not last
+Marco Polo | go | 56 | A book that made Europe dream of Asia | Left things out and repeated tall tales
+Ibn Battuta | go | 50 | Some 73,000 miles of travel, and a record of the Muslim world | Copied some descriptions from others
+Zheng He | go | 56 | Seven great voyages from China as far as Africa | Used force against rulers who resisted
+Christopher Columbus | go | 90 | Joining two halves of the world for good | Enslaved and brutalized the Taíno; conquest and disease followed
+Vasco da Gama | go | 66 | The sea route from Europe to India | Burned a ship full of pilgrims and bombarded Calicut
+Ferdinand Magellan | go | 64 | Leading the first voyage around the world, finished by others | Killed in a needless battle in the Philippines
+James Cook | go | 60 | Exact maps of the Pacific, and healthy crews | Opened the way to colonization; shot at islanders
+Sacagawea | go | 42 | Helping Lewis and Clark cross a continent | - | Shoshone interpreter who traveled with a newborn baby. | Fort Mandan, North Dakota, United States | 1788,1812
+David Livingstone | go | 44 | Reports that turned Britain against the East African slave trade | Opened the way for colonial rule | Scottish doctor and missionary who crossed Africa. | Ujiji, Tanzania
+Roald Amundsen | go | 44 | Reaching the South Pole first, with nobody lost | Hid the plan from a rival | Norwegian polar explorer. | Oslo, Norway
+Ernest Shackleton | go | 40 | Bringing every one of the Endurance's crew home alive | Three men laying supplies on the other side died | Anglo-Irish explorer of Antarctica. | London, United Kingdom
+Konstantin Tsiolkovsky | go | 50 | The mathematics of space travel, decades before it happened | Held views close to eugenics | Russian teacher who worked out the rocket equation. | Kaluga, Russia
+Robert H. Goddard | go | 50 | The first rocket with liquid fuel | Worked in secret, so others had to find it again | American who launched a liquid-fuel rocket in 1926. | Roswell, New Mexico, United States
+Amelia Earhart | go | 42 | The first woman to fly alone across the Atlantic | -
+Edmund Hillary | go | 42 | With Tenzing Norgay, the first to stand on Everest; later built schools in Nepal | - | New Zealand beekeeper and climber. | Auckland, New Zealand
+Tenzing Norgay | go | 42 | With Edmund Hillary, the first to stand on Everest | - | Sherpa climber. | Darjeeling, India | 1914,1986
+Jacques Cousteau | go | 42 | Showing people life under the sea, and helping invent the Aqua-Lung | Harmed sea life in early films | French diver and filmmaker. | Monaco, Monaco
+Sergei Korolev | go | 60 | The first satellite and the first human in space | - | Chief of the Soviet space program, whose name was secret until death. | Korolyov, Russia
+Wernher von Braun | go | 62 | The rocket that took people to the Moon | Built Nazi rockets with slave labor | German engineer who led US rocket building. | Huntsville, Alabama, United States
+Yuri Gagarin | go | 66 | The first human in space | -
+Katherine Johnson | go | 46 | Working out the paths of America's first space flights | -
+Neil Armstrong | go | 70 | The first steps on the Moon | -
