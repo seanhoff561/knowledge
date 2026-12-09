@@ -2,32 +2,159 @@
  "month": "2026-12",
  "days": [
   {
+   "date": "2026-12-09",
+   "headline": "The AfD won a German state premiership for the first time; the US House votes today on a stopgap to avoid Friday's shutdown; China's trade surplus reached a record $1.16 trillion for January to November.",
+   "stories": [
+    {
+     "t": "On 8 December 2026 the Saxony-Anhalt state parliament elected Ulrich Siegmund of the AfD as minister-president with 44 votes in the second round, 42 being needed.",
+     "d": "Siegmund missed the required majority by one vote in the first secret ballot and won the second; the CDU candidate got 25 votes, the Left's 9, with 5 abstentions (SRF, t-online). The AfD holds 39 of 83 seats, so at least five members of other parties voted for him; who they were is not known. It is the first time an AfD politician has led a German state.",
+     "area": "politics",
+     "p": 97,
+     "impact": 55,
+     "src": [
+      [
+       "SRF, 8 Dec 2026",
+       "https://www.srf.ch/news/international/wahl-in-sachsen-anhalt-novum-in-deutschland-siegmund-wird-erster-afd-ministerpraesident"
+      ],
+      [
+       "t-online, 8 Dec 2026",
+       "https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101566818/sachsen-anhalt-afd-politiker-ulrich-siegmund-ist-ministerpraesident.html"
+      ]
+     ]
+    },
+    {
+     "t": "On 8 December 2026 US House Speaker Mike Johnson scheduled a vote for 9 December on a stopgap bill that would fund most of the federal government through 19 March 2027.",
+     "d": "Funding lapses at midnight on Friday 11 December. Johnson calls the House bill 'clean'; it does not limit spending on the Iran war, which Senate Democrats want, and any bill needs 60 Senate votes, so Democratic support (Reuters). Senate leader John Thune said both parties are negotiating with the White House on pairing Iran war limits with more military money but gave no vote date. Whether a shutdown, and the Pentagon's drafted halt to Ukraine aid, is avoided is not yet known.",
+     "area": "politics",
+     "p": 93,
+     "impact": 45,
+     "recheck": true,
+     "src": [
+      [
+       "Reuters via West Hawaii Today, 9 Dec 2026",
+       "https://www.westhawaiitoday.com/2026/12/09/nation-world-news/house-tees-up-wednesday-vote-to-extend-government-funding-and-avert-shutdown/"
+      ]
+     ]
+    },
+    {
+     "t": "China's customs data, released on 8 December 2026, show a trade surplus of $1.16 trillion for January to November 2026, with November exports up 30.2% and imports up 41.8% from a year earlier.",
+     "d": "The November surplus was $117.5 billion, up from $105.3 billion in October; the 11-month figure is a record and puts the year on course to pass 2025's $1.19 trillion (Reuters). Analysts credit demand linked to AI hardware and shipments brought forward before a US-China tariff truce expires on 10 January; whether the pace lasts is not known.",
+     "area": "economy",
+     "p": 97,
+     "impact": 35,
+     "src": [
+      [
+       "RTÉ / Reuters, 8 Dec 2026",
+       "https://www.rte.ie/news/business/2026/1208/1602082-chinas-trade-surplus-hits-record/"
+      ]
+     ]
+    },
+    {
+     "t": "Nigeria's President Bola Tinubu signed a constitutional amendment on 8 December 2026 that lets Nigeria's 36 states set up their own police forces.",
+     "d": "The amendment moves policing to the shared federal-state list; the federal police stay in every state until a state force is certified operational, and the attorney-general has 14 days to send a national policing bill (News Agency of Nigeria). Reports differ on how many state legislatures ratified it: 36 by the state news agency, 28 by Reuters; 24 were needed. It comes days after gunmen killed at least 72 people in Plateau State.",
+     "area": "society",
+     "p": 95,
+     "impact": 35,
+     "src": [
+      [
+       "News Agency of Nigeria, 9 Dec 2026",
+       "https://nannews.ng/tinubu-signs-state-police-bill-into-law/"
+      ],
+      [
+       "Reuters via Yahoo, 8 Dec 2026",
+       "https://www.yahoo.com/news/world/articles/nigerias-tinubu-signs-state-police-165930206.html"
+      ]
+     ]
+    },
+    {
+     "t": "Riots in Wamena, Papua, Indonesia, have killed more than 60 people, and the military had flown 5,119 people out of the town by late 8 December 2026.",
+     "d": "Police put the dead at more than 60 and the displaced at 11,000; reports give 62 or 64 (AFP). Violence followed an attack the week before on Papuan students in Sulawesi who had marked an independence anniversary Jakarta does not recognise. The military calls many dead separatist fighters, while the separatist army says some were civilians and other reports say most were migrants from Sulawesi; who the dead were is not settled.",
+     "area": "conflict",
+     "p": 90,
+     "impact": 30,
+     "recheck": true,
+     "src": [
+      [
+       "Gulf News / AFP, 9 Dec 2026",
+       "https://gulfnews.com/world/asia/indonesia-says-has-evacuated-more-than-5100-from-riot-hit-papua-town-1.500776396"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-08",
    "headline": "US federal funding runs out on Friday and the Pentagon has drafted a halt to Ukraine aid if it does; Pakistan struck Afghanistan after a deadly attack on a mine; Tesla and SpaceX dropped their merger.",
    "stories": [
     {
      "t": "A draft, unsigned memo from US Defense Secretary Pete Hegseth, reported on 7 December 2026, would stop all US military support for Ukraine and start pulling US forces out of Europe if federal funding lapses after Friday 11 December.",
      "d": "Reuters saw the memo, provided by a Pentagon official, and the Wall Street Journal reported it first. It cites \"insufficient funding for the Joint Force\" and does not say how many of the roughly 80,000 US troops in Europe would leave. President Trump posted that a shutdown would mean no more foreign aid, including to Ukraine. The House and Senate have not agreed on a stopgap bill; whether the memo will be signed or Congress will act by Friday is not known.",
-     "area": "politics", "p": 92, "impact": 50, "recheck": true,
-     "src": [["Reuters, via Investing.com, 7 Dec 2026", "https://www.investing.com/news/economy-news/pentagon-readies-ukraine-aid-halt-european-troop-drawdown-if-no-budget-deal-in-congress-memo-says-5072313"], ["Just Security, Early Edition, 8 Dec 2026", "https://www.justsecurity.org/177080/early-edition-december-8-2026/"]]
+     "area": "politics",
+     "p": 92,
+     "impact": 50,
+     "recheck": true,
+     "src": [
+      [
+       "Reuters, via Investing.com, 7 Dec 2026",
+       "https://www.investing.com/news/economy-news/pentagon-readies-ukraine-aid-halt-european-troop-drawdown-if-no-budget-deal-in-congress-memo-says-5072313"
+      ],
+      [
+       "Just Security, Early Edition, 8 Dec 2026",
+       "https://www.justsecurity.org/177080/early-edition-december-8-2026/"
+      ]
+     ]
     },
     {
      "t": "Pakistan carried out an airstrike in Nimroz province, Afghanistan, overnight into 8 December 2026, three days after an attack on the Reko Diq copper and gold mine in Balochistan killed eight hostages.",
      "d": "Both governments confirm the strike. Pakistan's information minister says it killed more than three dozen militants at a compound where the mine attack was planned; a Nimroz police official says it hit a security post and killed three officers. The mine attack killed five Pakistanis, two South Africans and one Australian, and Pakistan says all attackers died. Pakistan blames militants based in Afghanistan and backed by India; both deny it. Neither side's casualty figures are independently confirmed.",
-     "area": "conflict", "p": 95, "impact": 40, "recheck": true,
-     "src": [["AP, via KSAT, 8 Dec 2026", "https://www.ksat.com/news/2026/12/08/pakistan-airstrike-on-afghanistan-security-post-kills-3-and-wounds-4-afghan-official-says/"], ["Just Security (citing Reuters), 8 Dec 2026", "https://www.justsecurity.org/177080/early-edition-december-8-2026/"]]
+     "area": "conflict",
+     "p": 95,
+     "impact": 40,
+     "recheck": true,
+     "src": [
+      [
+       "AP, via KSAT, 8 Dec 2026",
+       "https://www.ksat.com/news/2026/12/08/pakistan-airstrike-on-afghanistan-security-post-kills-3-and-wounds-4-afghan-official-says/"
+      ],
+      [
+       "Just Security (citing Reuters), 8 Dec 2026",
+       "https://www.justsecurity.org/177080/early-edition-december-8-2026/"
+      ]
+     ]
     },
     {
      "t": "Tesla and SpaceX said on 7 December 2026 that they had ended talks on merging, and Tesla's shares fell about 10.4% that day.",
      "d": "Both companies said so in filings; Tesla said they could not agree on terms, including valuation. People familiar with the talks told CNBC that a premium of 10% to 30% on Tesla's shares was discussed without agreement. SpaceX shares fell 2.9%. Analysts' views on other reasons, such as regulatory scrutiny, are not confirmed by the companies.",
-     "area": "economy", "p": 99, "impact": 35,
-     "src": [["CNBC, 7 Dec 2026", "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"], ["Al Jazeera, 7 Dec 2026", "https://www.aljazeera.com/economy/2026/12/7/tesla-spacex-merger-fails-to-take-off-amid-valuation-roadblock"]]
+     "area": "economy",
+     "p": 99,
+     "impact": 35,
+     "src": [
+      [
+       "CNBC, 7 Dec 2026",
+       "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"
+      ],
+      [
+       "Al Jazeera, 7 Dec 2026",
+       "https://www.aljazeera.com/economy/2026/12/7/tesla-spacex-merger-fails-to-take-off-amid-valuation-roadblock"
+      ]
+     ]
     },
     {
      "t": "US state health departments count 17 measles-associated deaths in 2026, against 12 counted by federal officials, as of 7 December 2026.",
      "d": "On 7 December the Council of State and Territorial Epidemiologists adopted a common definition of a measles death (for example, death within 30 days of infection with no other cause) and said states should make the call; it asked the CDC to accept state totals. The CDC has started its own review of deaths states linked to measles. Two recent deaths were newborns with congenital measles, in Wisconsin and Indiana. It is the highest US measles death toll in more than three decades, and the US lost its measles-elimination status in November.",
-     "area": "health", "p": 95, "impact": 35,
-     "src": [["AP, via The Philadelphia Inquirer, 7 Dec 2026", "https://www.inquirer.com/news/nation-world/measles-death-definition-council-state-territorial-epidemiologists-explosion-cases-us-congenital-20261207.html"], ["STAT, 7 Dec 2026", "https://www.statnews.com/2026/12/07/new-definition-measles-associated-death-council-state-territorial-epidemiologists/"]]
+     "area": "health",
+     "p": 95,
+     "impact": 35,
+     "src": [
+      [
+       "AP, via The Philadelphia Inquirer, 7 Dec 2026",
+       "https://www.inquirer.com/news/nation-world/measles-death-definition-council-state-territorial-epidemiologists-explosion-cases-us-congenital-20261207.html"
+      ],
+      [
+       "STAT, 7 Dec 2026",
+       "https://www.statnews.com/2026/12/07/new-definition-measles-associated-death-council-state-territorial-epidemiologists/"
+      ]
+     ]
     }
    ]
   },
@@ -38,38 +165,106 @@
     {
      "t": "Two men carrying supplies for the Ebola response in DR Congo were killed in an armed attack late on 5 December 2026.",
      "d": "The head of the WHO announced it on 6 December. Reuters says they were a driver and his assistant working for a WHO contractor, not WHO staff, and were killed at a checkpoint near the border of North Kivu and Ituri. The WHO counted 12,550 confirmed cases and 6,209 confirmed deaths by 2 December. The reports do not say who attacked.",
-     "area": "health", "p": 96, "impact": 65,
-     "src": [["Reuters, via Club of Mozambique, 7 Dec 2026", "https://clubofmozambique.com/news/whos-tedros-says-two-workers-killed-carrying-congo-relief-supplies/"], ["WHO outbreak report, 4 Dec 2026", "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632"], ["Al Jazeera, 6 Dec 2026", "https://www.aljazeera.com/news/2026/12/6/who-warns-violence-in-drc-making-it-nearly-impossible-to-contain-ebola"]]
+     "area": "health",
+     "p": 96,
+     "impact": 65,
+     "src": [
+      [
+       "Reuters, via Club of Mozambique, 7 Dec 2026",
+       "https://clubofmozambique.com/news/whos-tedros-says-two-workers-killed-carrying-congo-relief-supplies/"
+      ],
+      [
+       "WHO outbreak report, 4 Dec 2026",
+       "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632"
+      ],
+      [
+       "Al Jazeera, 6 Dec 2026",
+       "https://www.aljazeera.com/news/2026/12/6/who-warns-violence-in-drc-making-it-nearly-impossible-to-contain-ebola"
+      ]
+     ]
     },
     {
      "t": "Gunmen killed at least 72 people in attacks on communities in Plateau State, Nigeria, between about 3 and 5 December 2026.",
      "d": "The figure of 72 is from Amnesty International. Local authorities later said at least 80, and a community leader said at least 98, with 11 missing. Nobody has claimed the attacks, and the final toll is not known.",
-     "area": "conflict", "p": 94, "impact": 60, "recheck": true,
-     "src": [["Al Jazeera, 7 Dec 2026", "https://www.aljazeera.com/news/2026/12/7/death-toll-in-central-nigeria-village-attacks-rises-to-98"], ["AP, via The Korea Times, 6 Dec 2026", "https://www.koreatimes.co.kr/world/20261206/at-least-72-people-killed-by-gunmen-in-simultaneous-attacks-in-north-central-nigeria"]]
+     "area": "conflict",
+     "p": 94,
+     "impact": 60,
+     "recheck": true,
+     "src": [
+      [
+       "Al Jazeera, 7 Dec 2026",
+       "https://www.aljazeera.com/news/2026/12/7/death-toll-in-central-nigeria-village-attacks-rises-to-98"
+      ],
+      [
+       "AP, via The Korea Times, 6 Dec 2026",
+       "https://www.koreatimes.co.kr/world/20261206/at-least-72-people-killed-by-gunmen-in-simultaneous-attacks-in-north-central-nigeria"
+      ]
+     ]
     },
     {
      "t": "On 6 December 2026 Gadi Eisenkot told Israel's president that he had formed a government, which the Knesset must still approve.",
      "d": "His bloc has 47 of 120 seats, so it would probably be a minority government that needs votes or abstentions from Arab-led parties. The vote must be held by 13 December. Until then Benjamin Netanyahu stays on as interim prime minister, and it is not certain that the vote will pass.",
-     "area": "politics", "p": 98, "impact": 60,
-     "src": [["The Times of Israel, 7 Dec 2026", "https://www.timesofisrael.com/eisenkot-announced-he-formed-a-government-what-happens-now/"], ["CBS News and AP, 6 Dec 2026", "https://www.cbsnews.com/news/israel-gadi-eisenkot-new-government-netanyahu/"]]
+     "area": "politics",
+     "p": 98,
+     "impact": 60,
+     "src": [
+      [
+       "The Times of Israel, 7 Dec 2026",
+       "https://www.timesofisrael.com/eisenkot-announced-he-formed-a-government-what-happens-now/"
+      ],
+      [
+       "CBS News and AP, 6 Dec 2026",
+       "https://www.cbsnews.com/news/israel-gadi-eisenkot-new-government-netanyahu/"
+      ]
+     ]
     },
     {
      "t": "US employers had 6,000 fewer jobs in November 2026 than in October, by the first official estimate.",
      "d": "The Bureau of Labor Statistics reported it on 4 December and calls it essentially unchanged; unemployment was 4.0%. Forecasters expected about 86,000 more jobs. The Federal Reserve is still widely expected to raise interest rates by a quarter point on Wednesday 9 December. The first estimate will be revised.",
-     "area": "economy", "p": 99, "impact": 50,
-     "src": [["US Bureau of Labor Statistics, 4 Dec 2026", "https://www.bls.gov/news.release/empsit.nr0.htm"], ["CNBC, 4 Dec 2026", "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"]]
+     "area": "economy",
+     "p": 99,
+     "impact": 50,
+     "src": [
+      [
+       "US Bureau of Labor Statistics, 4 Dec 2026",
+       "https://www.bls.gov/news.release/empsit.nr0.htm"
+      ],
+      [
+       "CNBC, 4 Dec 2026",
+       "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
+      ]
+     ]
     },
     {
      "t": "An Israeli strike on Gaza City, announced on 6 December 2026, killed Nafez Sbeih, the head of Hamas' armed wing.",
      "d": "Israel's military announced it, and Hamas confirmed it and said three other commanders died. Palestinian health officials say six people were killed, two of them children.",
-     "area": "conflict", "p": 98, "impact": 50,
-     "src": [["Reuters, via Yahoo News, 6 Dec 2026", "https://www.yahoo.com/news/articles/israeli-military-says-chief-hamas-083251494.html"], ["Anadolu, via Yeni Safak, 6 Dec 2026", "https://en.yenisafak.com/world/hamas-confirms-military-wing-chief-3-other-commanders-killed-in-gaza-city-3726382"]]
+     "area": "conflict",
+     "p": 98,
+     "impact": 50,
+     "src": [
+      [
+       "Reuters, via Yahoo News, 6 Dec 2026",
+       "https://www.yahoo.com/news/articles/israeli-military-says-chief-hamas-083251494.html"
+      ],
+      [
+       "Anadolu, via Yeni Safak, 6 Dec 2026",
+       "https://en.yenisafak.com/world/hamas-confirms-military-wing-chief-3-other-commanders-killed-in-gaza-city-3726382"
+      ]
+     ]
     },
     {
      "t": "Five tankers caught fire after hitting mines in the Strait of Hormuz on 5 December 2026.",
      "d": "This is a claim by Iran's Revolutionary Guards. CBS News says it is unclear whether mines, drones or missiles were involved, and the US says the international lane is clear of mines. The British maritime agency UKMTO reported one ship hit by an unknown projectile in the Gulf of Oman that day, with the fire out and the crew safe.",
-     "area": "conflict", "p": 15, "impact": 45, "recheck": true,
-     "src": [["CBS News, live updates", "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"]]
+     "area": "conflict",
+     "p": 15,
+     "impact": 45,
+     "recheck": true,
+     "src": [
+      [
+       "CBS News, live updates",
+       "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"
+      ]
+     ]
     }
    ]
   }
