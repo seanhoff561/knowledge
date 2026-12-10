@@ -2,6 +2,108 @@
  "month": "2026-12",
  "days": [
   {
+   "date": "2026-12-10",
+   "headline": "The Fed raised rates a second time this year; the House passed a stopgap but the Senate failed to advance its own, two days before funding lapses; WHO asked for a six-month truce in eastern DR Congo to stop Ebola.",
+   "stories": [
+    {
+     "t": "On 9 December 2026 the US Federal Reserve raised its federal funds target range by 0.25 points to 4.00–4.25%, effective 10 December, in a 12-0 vote.",
+     "d": "The Fed's implementation note sets the new range, raises interest on reserves to 4.15% and the discount rate to 4.25%. It is the second rise of 2026 after September's, made while US payrolls fell by 6,000 in November; Chair Kevin Warsh cited strong growth and said the Fed is acting independently, and President Trump said rates should be cut. Whether more rises follow in 2027, as some banks now forecast, is not decided; November consumer prices are due on 10 December.",
+     "area": "economy",
+     "p": 99,
+     "impact": 50,
+     "src": [
+      [
+       "Federal Reserve, implementation note, 9 Dec 2026",
+       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
+      ],
+      [
+       "Al Jazeera, 9 Dec 2026",
+       "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year"
+      ]
+     ]
+    },
+    {
+     "t": "On 9 December 2026 the US House passed a stopgap funding bill through 19 March 2027 by 344 to 74, and the Senate failed 45 to 50 to advance its own funding package, which needed 60 votes.",
+     "d": "Funding lapses at the end of Friday 11 December. The Senate package adds the defense policy bill, a five-year farm bill and surveillance (FISA) renewal; Senate Democrats voted no while seeking an amendment, led by Senators Duckworth and Kaine, to bar money for offensive operations against Iran, including the naval blockade, without Congress's approval. Speaker Johnson wants the Senate to take the House bill; whether either bill passes both chambers by Friday is not known.",
+     "area": "politics",
+     "p": 96,
+     "impact": 50,
+     "recheck": true,
+     "src": [
+      [
+       "Al Jazeera, 9 Dec 2026",
+       "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms"
+      ],
+      [
+       "Anadolu Agency, Morning Briefing, 10 Dec 2026",
+       "https://aa.com.tr/en/world/morning-briefing-dec-10-2026/4153846"
+      ],
+      [
+       "Government Executive, 9 Dec 2026",
+       "https://www.govexec.com/management/2026/12/house-passes-stopgap-spending-bill-avert-government-shutdown/417676/"
+      ]
+     ]
+    },
+    {
+     "t": "On 9 December 2026 WHO Director-General Tedros asked the UN Security Council for a six-month humanitarian truce in eastern DR Congo, where the Ebola outbreak has passed 12,700 confirmed cases and 6,300 deaths since May.",
+     "d": "Tedros said transmission has stopped in the four affected provinces without fighting and continues in the four with it, and WHO counts 119 attacks on health workers and facilities. The CDC counts 12,888 confirmed cases and 6,416 confirmed deaths as of 7 December. Neither the Congolese government nor the M23 rebels have agreed to a truce.",
+     "area": "health",
+     "p": 97,
+     "impact": 55,
+     "src": [
+      [
+       "Al Jazeera, 10 Dec 2026",
+       "https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak"
+      ],
+      [
+       "CDC, Ebola situation summary, 9 Dec 2026",
+       "https://www.cdc.gov/ebola/situation-summary/index.html"
+      ]
+     ]
+    },
+    {
+     "t": "Afghanistan's Defence Ministry said on 9 December 2026 that it struck an intelligence site and military posts in Nushki district, Balochistan, Pakistan, killing or wounding 24 Pakistani personnel.",
+     "d": "Kabul called it retaliation for Pakistan's airstrike in Nimroz province on the night of 7–8 December, which killed at least three people. Pakistan has not confirmed the casualty claim, and no one has independently verified the strikes' effect; the Taliban have no known working air force, so drones are likely. The UN counted more than 500 civilians killed in the border conflict from October 2025 to September 2026.",
+     "area": "conflict",
+     "p": 70,
+     "impact": 35,
+     "recheck": true,
+     "src": [
+      [
+       "France 24, 9 Dec 2026",
+       "https://www.france24.com/en/middle-east/20261209-afghanistan-launches-retaliatory-strikes-on-pakistan-as-conflict-intensifies"
+      ]
+     ]
+    },
+    {
+     "t": "A Houthi aerial attack hit the Kingdom Centre tower in Riyadh early on 9 December 2026, wounding 13 people, according to Saudi civil defence.",
+     "d": "It is the second Riyadh skyscraper hit in under a week, after a drone struck the Faisaliah Tower on 6 December with no injuries; Houthi spokesman Yahya Saree had called the tower a 'legitimate target'. Saudi authorities report no deaths; the extent of damage and the weapon used are not confirmed.",
+     "area": "conflict",
+     "p": 93,
+     "impact": 35,
+     "src": [
+      [
+       "NBC News / AP, 9 Dec 2026",
+       "https://www.nbcnews.com/world/saudi-arabia/missile-hits-central-riyadh-houthis-threaten-attack-tower-reuters-witn-rcna613613"
+      ]
+     ]
+    },
+    {
+     "t": "EU governments and the European Parliament announced on 10 December 2026 a provisional agreement on the law creating a digital euro.",
+     "d": "Under the deal, the European Central Bank would set holding limits under a ceiling chosen by EU governments, basic use would be free for consumers, most shops would have to accept it, and shops could not refuse cash from customers. Both institutions must still formally approve it, and no launch date is set.",
+     "area": "economy",
+     "p": 95,
+     "impact": 30,
+     "src": [
+      [
+       "Eunews, 10 Dec 2026",
+       "https://www.eunews.it/en/2026/12/10/european-parliament-and-council-reach-agreement-on-the-digital-euro/"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-09",
    "headline": "The AfD won a German state premiership for the first time; the US House votes today on a stopgap to avoid Friday's shutdown; China's trade surplus reached a record $1.16 trillion for January to November.",
    "stories": [
@@ -26,15 +128,15 @@
      "t": "On 8 December 2026 US House Speaker Mike Johnson scheduled a vote for 9 December on a stopgap bill that would fund most of the federal government through 19 March 2027.",
      "d": "Funding lapses at midnight on Friday 11 December. Johnson calls the House bill 'clean'; it does not limit spending on the Iran war, which Senate Democrats want, and any bill needs 60 Senate votes, so Democratic support (Reuters). Senate leader John Thune said both parties are negotiating with the White House on pairing Iran war limits with more military money but gave no vote date. Whether a shutdown, and the Pentagon's drafted halt to Ukraine aid, is avoided is not yet known.",
      "area": "politics",
-     "p": 93,
+     "p": 99,
      "impact": 45,
-     "recheck": true,
      "src": [
       [
        "Reuters via West Hawaii Today, 9 Dec 2026",
        "https://www.westhawaiitoday.com/2026/12/09/nation-world-news/house-tees-up-wednesday-vote-to-extend-government-funding-and-avert-shutdown/"
       ]
-     ]
+     ],
+     "fix": "10 Dec: the House held the vote on 9 December and passed the bill 344 to 74, so the claim is confirmed."
     },
     {
      "t": "China's customs data, released on 8 December 2026, show a trade surplus of $1.16 trillion for January to November 2026, with November exports up 30.2% and imports up 41.8% from a year earlier.",
