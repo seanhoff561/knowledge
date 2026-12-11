@@ -2,6 +2,108 @@
  "month": "2026-12",
  "days": [
   {
+   "date": "2026-12-11",
+   "headline": "Gadi Eisenkot replaced Netanyahu as Israel's prime minister; US inflation held at 3.7% and stocks fell about 3%; November was the first month on record more than 2°C above pre-industrial levels.",
+   "stories": [
+    {
+     "t": "On 10 December 2026 Israel's Knesset approved Gadi Eisenkot's government by 58 votes to 50, and Eisenkot was sworn in as prime minister, ending Benjamin Netanyahu's tenure.",
+     "d": "Eisenkot leads a minority government that took office because the 11 Joint List members abstained and Ra'am's eight members voted in favour, according to Al Jazeera and the Times of Israel. Avigdor Liberman is defence minister and Yair Lapid foreign minister; Eisenkot says he will set up an inquiry into 7 October in the first week. Netanyahu moved to opposition and said he would return; how long a government with this narrow support lasts is not known.",
+     "area": "politics",
+     "p": 98,
+     "impact": 50,
+     "src": [
+      [
+       "Al Jazeera, 10 Dec 2026",
+       "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+      ],
+      [
+       "Times of Israel live blog, 10 Dec 2026",
+       "https://www.timesofisrael.com/liveblog-december-10-2026/"
+      ]
+     ]
+    },
+    {
+     "t": "US consumer prices fell 0.1% in November 2026 from October and were 3.7% higher than a year earlier, the Bureau of Labor Statistics reported on 10 December 2026.",
+     "d": "Prices excluding food and energy rose 0.2% in the month and 2.9% over the year; energy fell 4.6% in the month but is up 13.9% over the year, with gasoline up 22.2% (BLS). The day after the Fed's rate rise, the Dow closed down 1,586.58 points (3.13%) at 49,148.59 and the S&P 500 fell 2.91%, which CNBC linked to the inflation figure and to Nscale pausing a West Virginia data-centre build while it seeks funding.",
+     "area": "economy",
+     "p": 99,
+     "impact": 40,
+     "src": [
+      [
+       "US Bureau of Labor Statistics, 10 Dec 2026",
+       "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+      ],
+      [
+       "CNBC, 10 Dec 2026",
+       "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+      ]
+     ]
+    },
+    {
+     "t": "Copernicus said on 10 December 2026 that November 2026 averaged 2.05°C above the 1850–1900 level, the first month on record more than 2°C above pre-industrial temperatures.",
+     "d": "November was 1.16°C above the 1991–2020 average and the warmest November on record, according to the EU's Copernicus Climate Change Service, which links it to a strong El Niño on top of long-term warming. Copernicus says one month above 2°C does not mean the Paris Agreement's long-term limit has been passed, and gives more than a 70% chance that 2026 will equal or beat 2024 as the warmest year.",
+     "area": "climate",
+     "p": 97,
+     "impact": 40,
+     "src": [
+      [
+       "Copernicus Climate Change Service, 10 Dec 2026",
+       "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels"
+      ]
+     ]
+    },
+    {
+     "t": "US Senate Majority Leader John Thune set a vote for 11 December 2026 on the House-passed stopgap that funds most of the government through 19 March 2027, hours before funding lapses at 12:01 a.m. on 12 December.",
+     "d": "Thune dropped the Senate's larger package after it failed on 9 December, and Democratic leader Chuck Schumer endorsed the House bill on 10 December, according to Newsmax and other outlets. The bill does not include Democrats' proposed limits on the Iran war. Whether it passes before the deadline, or after a brief lapse, is not yet known.",
+     "area": "politics",
+     "p": 95,
+     "impact": 35,
+     "recheck": true,
+     "src": [
+      [
+       "Newsmax via Yahoo News, 10 Dec 2026",
+       "https://www.yahoo.com/news/politics/articles/thune-scuttles-megabill-senate-votes-210824299.html"
+      ],
+      [
+       "Democracy Now!, 10 Dec 2026",
+       "https://www.democracynow.org/2026/12/10/headlines"
+      ]
+     ]
+    },
+    {
+     "t": "President Trump said on 10 December 2026 that the US will extend its trade truce with China beyond its 10 January 2027 expiry.",
+     "d": "Trump said 'We'll extend it' and that China would buy more soybeans, days before he is due to meet Xi Jinping at the G20 summit in Miami, according to AP and the South China Morning Post. No written extension, new end date or Chinese confirmation has been published; the US has called China's rare-earth exports inadequate.",
+     "area": "economy",
+     "p": 85,
+     "impact": 35,
+     "recheck": true,
+     "src": [
+      [
+       "AP via Local 10, 10 Dec 2026",
+       "https://www.local10.com/news/florida/2026/12/10/trump-says-us-and-china-will-extend-a-trade-truce-set-to-expire-jan-10-as-he-prepares-to-meet-xi/"
+      ],
+      [
+       "South China Morning Post, 10 Dec 2026",
+       "https://www.scmp.com/news/us/economy-trade-business/article/3377639/trump-says-us-will-extend-china-trade-truce-ahead-g20-meeting-xi-miami"
+      ]
+     ]
+    },
+    {
+     "t": "South Korea's National Assembly voted 169 to 4 on 10 December 2026 to impeach Chief Justice Jo Hee-de, the first impeachment of a chief justice in the country's history.",
+     "d": "The ruling Democratic Party and four smaller parties cite six grounds, including his handling of the 2024 martial-law period and of President Lee Jae Myung's election-law case; the People Power Party opposed it and judges' groups and a UN special rapporteur called it a threat to judicial independence (UPI, Yonhap). Jo is suspended, and the Constitutional Court has up to 180 days to rule; he reaches retirement age in June 2027.",
+     "area": "politics",
+     "p": 97,
+     "impact": 25,
+     "src": [
+      [
+       "UPI, 10 Dec 2026",
+       "https://www.upi.com/Top_News/World-News/2026/12/10/korea-South-Korea-impeach-Supreme-Court-justice-Jo-Hee-de/4901796894034/"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-10",
    "headline": "The Fed raised rates a second time this year; the House passed a stopgap but the Senate failed to advance its own, two days before funding lapses; WHO asked for a six-month truce in eastern DR Congo to stop Ebola.",
    "stories": [
