@@ -2,6 +2,82 @@
  "month": "2026-12",
  "days": [
   {
+   "date": "2026-12-12",
+   "headline": "The Senate passed a stopgap hours before the deadline, so the US government stays open; Trump and the Kremlin announced holiday ceasefires in Ukraine as Russian strikes killed 25 on two buses; a blast at a Serbian explosives plant injured about 700.",
+   "stories": [
+    {
+     "t": "On 11 December 2026 the US Senate passed the House's stopgap funding bill 82 to 14, funding most of the federal government through 19 March 2027 and averting a shutdown at 12:01 a.m. on 12 December.",
+     "d": "The Senate first voted 85 to 14 to end debate, then passed the bill on Friday evening after Sen. Rick Scott dropped a hold he had placed to get a vote on daylight saving time, according to Government Executive and Federal News Network. The defence policy bill, farm bill and FISA renewal that the Senate had wanted to attach were left out, as was a Democratic amendment to cut off money for offensive operations against Iran. The bill went to President Trump, who has said he will sign it; a signature had not been reported at the time of writing.",
+     "area": "politics",
+     "p": 97,
+     "impact": 35,
+     "src": [
+      [
+       "Government Executive, 11 Dec 2026",
+       "https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/"
+      ],
+      [
+       "Federal News Network, 11 Dec 2026",
+       "https://federalnewsnetwork.com/government-shutdown/2026/12/senators-are-on-the-clock-as-they-try-to-avert-a-possible-government-shutdown-2/"
+      ]
+     ]
+    },
+    {
+     "t": "On 11 December 2026 President Trump said Vladimir Putin had agreed to halt fighting in Ukraine from 31 December to 2 January and from 6 to 8 January, and to exchange 3,404 prisoners, 1,702 from each side.",
+     "d": "Kremlin aide Yuri Ushakov confirmed the two pauses, presenting them as Putin's proposal, and said Putin proposed a large prisoner exchange on 15–16 December; President Zelensky said Ukraine supports pauses on 24–26 December, 31 December–2 January and 6–8 January. A 24–26 December pause has not been agreed, and no one has said how the pauses would be monitored. Putin has repeatedly rejected a long-term ceasefire.",
+     "area": "conflict",
+     "p": 93,
+     "impact": 40,
+     "recheck": true,
+     "src": [
+      [
+       "RFE/RL, 11 Dec 2026",
+       "https://www.rferl.org/a/ukrainian-general-killed-kyiv-car-explosion-trump-putin-holiday-ceasefire/33918073.html"
+      ],
+      [
+       "NBC News, 11 Dec 2026",
+       "https://www.nbcnews.com/world/russia/trump-putin-holiday-ceasefires-ukraine-prisoner-exchange-rcna614095"
+      ]
+     ]
+    },
+    {
+     "t": "Russian strikes on a city bus and a minibus in Zaporizhzhia, Ukraine, on 11 December 2026 killed at least 25 civilians.",
+     "d": "Regional governor Mykhailo Semikin said 20 people died on the city bus and 5 on the minibus, which were hit in separate places; an AFP reporter saw bodies at the minibus site, according to Gulf News. Russia had not commented on the strikes. The same day a car bomb in central Kyiv killed four people, among them Brigadier General Serhiy Sirchenko, a former commander of the 11th Army Corps; Ukraine's security service blamed Russia.",
+     "area": "conflict",
+     "p": 95,
+     "impact": 30,
+     "src": [
+      [
+       "Gulf News (AFP), 11 Dec 2026",
+       "https://gulfnews.com/world/europe/russian-bus-strikes-kill-25-in-ukraine-as-holiday-truce-takes-shape-1.500780444"
+      ],
+      [
+       "RFE/RL, 11 Dec 2026",
+       "https://www.rferl.org/a/ukrainian-general-killed-kyiv-car-explosion-trump-putin-holiday-ceasefire/33918073.html"
+      ]
+     ]
+    },
+    {
+     "t": "An explosion at the Prva Iskra explosives plant in Barič, about 20 km southwest of Belgrade, at about 3:30 a.m. on 12 December 2026 injured about 700 people.",
+     "d": "Luka Čaušić of Serbia's Interior Ministry gave the figure of about 700 injured, including dozens of children, and said the blast began in a building for drying explosives; at least one firefighter died, and no full death toll had been given. Nearly every house nearby was damaged and parts of Barič and neighbouring villages were evacuated while firefighters tried to keep the fire away from a stockpile. The cause is not known, and early figures differed (CBS first reported at least 600 injured).",
+     "area": "society",
+     "p": 90,
+     "impact": 30,
+     "recheck": true,
+     "src": [
+      [
+       "Al Jazeera, 12 Dec 2026",
+       "https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents"
+      ],
+      [
+       "NBC News, 12 Dec 2026",
+       "https://www.nbcnews.com/world/europe/powerful-explosions-rip-industrial-area-serbia-rcna614184"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-11",
    "headline": "Gadi Eisenkot replaced Netanyahu as Israel's prime minister; US inflation held at 3.7% and stocks fell about 3%; November was the first month on record more than 2°C above pre-industrial levels.",
    "stories": [
@@ -56,7 +132,7 @@
      "t": "US Senate Majority Leader John Thune set a vote for 11 December 2026 on the House-passed stopgap that funds most of the government through 19 March 2027, hours before funding lapses at 12:01 a.m. on 12 December.",
      "d": "Thune dropped the Senate's larger package after it failed on 9 December, and Democratic leader Chuck Schumer endorsed the House bill on 10 December, according to Newsmax and other outlets. The bill does not include Democrats' proposed limits on the Iran war. Whether it passes before the deadline, or after a brief lapse, is not yet known.",
      "area": "politics",
-     "p": 95,
+     "p": 99,
      "impact": 35,
      "recheck": true,
      "src": [
@@ -68,7 +144,8 @@
        "Democracy Now!, 10 Dec 2026",
        "https://www.democracynow.org/2026/12/10/headlines"
       ]
-     ]
+     ],
+     "fix": "12 Dec: the Senate held the vote on 11 December and passed the bill 82 to 14 before funding lapsed, so the claim is confirmed."
     },
     {
      "t": "President Trump said on 10 December 2026 that the US will extend its trade truce with China beyond its 10 January 2027 expiry.",
